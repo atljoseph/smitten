@@ -43,7 +43,7 @@ goat drink both.
 come back any time. fire still warm.
 
 #v(0.3in)
-#qr("https://github.com/atljoseph/docsmith/blob/main/workspaces/examples/exports/clawd-and-smol-fry/v1/clawd-and-smol-fry.pdf", size: 1.3in, alt: "QR code that opens this book as a PDF on GitHub", caption: none)
+#qr("https://github.com/atljoseph/smitten/blob/main/workspaces/examples/exports/clawd-and-smol-fry/v1/clawd-and-smol-fry.pdf", size: 1.3in, alt: "QR code that opens this book as a PDF on GitHub", caption: none)
 #v(-0.05in)
 *show book to friend.* point phone here.
 ]

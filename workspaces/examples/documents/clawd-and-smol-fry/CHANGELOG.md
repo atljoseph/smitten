@@ -4,3 +4,4 @@
 2026-12-24 · v1 · edit · a QR code on the page before the contents and on the last page opens the book on GitHub; still approved
 2026-12-24 · v1 · edit · first-timer, heckler and eye read the final text; grug teases and tells less, two extra goat lines cut, the stone line in "fry still need door" is clearer; still approved
 2026-12-24 · v1 · edit · "clawd write story": the long story burns all night, fry writes one page, and a new last line; still approved
+2026-12-24 · v1 · edit · the QR codes use the new smitten address; the book has its own LICENSE file; still approved

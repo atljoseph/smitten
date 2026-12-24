@@ -109,4 +109,4 @@ Without the programs, the tests that need them print a skip. `SMITTEN_REQUIRE_TO
 
 ## License
 
-MIT. See [LICENSE](LICENSE). Two of the Typst templates came from elsewhere and carry their own license (MIT-0) at the top of the file. The example `elements-of-style` is a chapter of William Strunk's own book, which is in the public domain in the United States. The example `clawd-and-smol-fry` is not under the MIT license: it is © 2026 Joseph Gill, all rights reserved.
+MIT. See [LICENSE](LICENSE). Two of the Typst templates came from elsewhere and carry their own license (MIT-0) at the top of the file. The example `elements-of-style` is a chapter of William Strunk's own book, which is in the public domain in the United States. The example `clawd-and-smol-fry` is not under the MIT license: it is © 2026 Joseph Gill, all rights reserved. See [its LICENSE](workspaces/examples/documents/clawd-and-smol-fry/LICENSE).

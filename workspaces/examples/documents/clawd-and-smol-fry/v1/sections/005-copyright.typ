@@ -42,7 +42,7 @@ go read #link("https://grugbrain.dev")[The Grug Brained Developer] by Carson Gro
   align: center + horizon,
   pic("around-the-fire.svg", width: 100%, caption: none),
   [
-    #qr("https://github.com/atljoseph/docsmith/blob/main/workspaces/examples/exports/clawd-and-smol-fry/v1/clawd-and-smol-fry.pdf", size: 1.2in, alt: "QR code that opens this book as a PDF on GitHub", caption: none)
+    #qr("https://github.com/atljoseph/smitten/blob/main/workspaces/examples/exports/clawd-and-smol-fry/v1/clawd-and-smol-fry.pdf", size: 1.2in, alt: "QR code that opens this book as a PDF on GitHub", caption: none)
     #v(-0.08in)
     *show friend.*
   ],

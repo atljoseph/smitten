@@ -1,0 +1,35 @@
+{
+  "assets": [
+    {
+      "alias": "local",
+      "path": "assets"
+    }
+  ],
+  "title": "The Elements of Style",
+  "reviewers": [
+    "layout"
+  ],
+  "authors": [
+    "William Strunk, Jr."
+  ],
+  "date": "2026-12-24",
+  "theme": "smith-default",
+  "page": {
+    "header": [
+      "{title}",
+      "{section}"
+    ],
+    "footer": [
+      "{prev} · {top} · {next} · {toc}",
+      "Page {page} of {pages}"
+    ],
+    "skip": [
+      "first"
+    ]
+  },
+  "formats": {
+    "pdf": {
+      "papersize": "us-letter"
+    }
+  }
+}

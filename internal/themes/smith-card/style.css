@@ -1,0 +1,23 @@
+/* The card theme in html: its front and its back (the two sides of the card, in manuscript order) read as one plain page, top to bottom.
+   Nothing is sized to a card, and the theme draws no header, footer or contents.
+   The rules below are the default theme's. */
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+}
+/* The one column: the export wraps the whole page in <main id="doc">. */
+main#doc { max-width: 42rem; margin: 0 auto; padding: 2rem 1rem; box-sizing: border-box; }
+img { max-width: 100%; height: auto; }
+figure { margin: 1.5rem 0; }
+figcaption { font-style: italic; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #bbb; padding: 0.25rem 0.5rem; }
+/* The To-do note (the lib's todo()): a bar on the left, #cccccc unless colors.note sets it. */
+.todo { border-left: 3px solid #cccccc; padding: 4px 0 4px 10px; margin: 1rem 0; }
+/* A page break in normal html is a quiet rule; the preview marks it (div.page-break-mark): a
+   dashed line with a little room above and below and a small label. */
+hr.page-break { border: 0; border-top: 1px solid #ddd; margin: 2rem 0; }
+div.page-break-mark { margin: 1.25rem 0; text-align: center; }
+div.page-break-mark hr { border: 0; border-top: 1px dashed #999; margin: 0; }
+div.page-break-mark p { margin: 0.25rem 0 0; font-size: 0.7rem; color: #777; }

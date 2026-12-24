@@ -1,0 +1,37 @@
+/* The default theme's HTML layout: a readable width, the system font, images that never
+   overflow, and italic figure captions. */
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+}
+/* The one column: the export wraps the whole page in <main id="doc">. */
+main#doc { max-width: 42rem; margin: 0 auto; padding: 2rem 1rem; box-sizing: border-box; }
+h1, h2, h3, h4, h5, h6 { scroll-margin-top: calc(var(--bar-h) + 0.5rem); }
+img { max-width: 100%; height: auto; }
+figure { margin: 1.5rem 0; }
+figcaption { font-style: italic; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #bbb; padding: 0.25rem 0.5rem; }
+/* The To-do note (the lib's todo()): a bar on the left, #cccccc unless colors.note sets it. */
+.todo { border-left: 3px solid #cccccc; padding: 4px 0 4px 10px; margin: 1rem 0; }
+/* A page break in normal html is a quiet rule; the preview marks it (div.page-break-mark): a
+   dashed line with a little room above and below and a small label. */
+hr.page-break { border: 0; border-top: 1px solid #ddd; margin: 2rem 0; }
+div.page-break-mark { margin: 1.25rem 0; text-align: center; }
+div.page-break-mark hr { border: 0; border-top: 1px dashed #999; margin: 0; }
+div.page-break-mark p { margin: 0.25rem 0 0; font-size: 0.7rem; color: #777; }
+/* The page header and footer. Each section is a .part holding one .bars box, which takes no room
+   in the page: it spans the part and one bar's height above and below it, and the part clips what
+   falls outside. The header bar sticks to the top of the window and the footer bar to the bottom,
+   so they show while the part is on screen and are clipped, not drawn between sections, when it
+   is not. CSS only, no script. The bars are opaque over their whole height; the rule takes
+   colors.accent and the text keeps its color. The part is a flow-root so a heading's top margin and
+   the last paragraph's bottom margin stay inside it: parts touch, and no gap belongs to none. The clip
+   is 1px inside the part so the rule of a bar parked just outside it is not drawn at the edge. */
+:root { --bar-h: 2.25rem; }
+.part { position: relative; display: flow-root; clip-path: inset(1px -100vmax); }
+.bars { position: absolute; top: calc(-1 * var(--bar-h)); bottom: calc(-1 * var(--bar-h)); left: 0; right: 0; display: flex; flex-direction: column; justify-content: space-between; pointer-events: none; z-index: 2; }
+.bar { position: sticky; box-sizing: border-box; height: var(--bar-h); display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-size: 0.85rem; background: Canvas; border: 0 solid #999; pointer-events: auto; }
+.bar-header { top: 0; border-bottom-width: 1px; margin-bottom: auto; }
+.bar-footer { bottom: 0; border-top-width: 1px; margin-top: auto; }

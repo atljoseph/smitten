@@ -1,0 +1,78 @@
+// Package themes holds the built-in themes inside the binary. Typst and Pandoc read the
+// themes folder from disk, so Extract writes the embedded files to a cache folder.
+package themes
+
+import (
+	"crypto/sha256"
+	"embed"
+	"encoding/hex"
+	"fmt"
+	"io/fs"
+	"os"
+	"path"
+	"path/filepath"
+)
+
+//go:embed all:smith-default all:smith-card all:smith-program
+var files embed.FS
+
+// Extract writes the embedded themes to <cacheRoot>/docsmith/themes-<hash>/themes and returns
+// that folder. The hash covers every embedded path and byte, so a new build never reuses stale
+// files. The files go to a temp folder first and are renamed into place, so two runs at once
+// never see a half-written folder.
+func Extract(cacheRoot string) (string, error) {
+	sum := sha256.New()
+	err := fs.WalkDir(files, ".", func(p string, d fs.DirEntry, err error) error {
+		if err != nil || d.IsDir() {
+			return err
+		}
+		b, err := files.ReadFile(p)
+		if err != nil {
+			return err
+		}
+		fmt.Fprintf(sum, "%s\x00%d\x00", p, len(b))
+		sum.Write(b)
+		return nil
+	})
+	if err != nil {
+		return "", fmt.Errorf("themes: hash: %w", err)
+	}
+	base := filepath.Join(cacheRoot, "docsmith", "themes-"+hex.EncodeToString(sum.Sum(nil))[:12])
+	final := filepath.Join(base, "themes")
+	if st, err := os.Stat(final); err == nil && st.IsDir() {
+		return final, nil
+	}
+	if err := os.MkdirAll(filepath.Dir(base), 0o755); err != nil {
+		return "", fmt.Errorf("themes: %w", err)
+	}
+	tmp, err := os.MkdirTemp(filepath.Dir(base), "themes-tmp-")
+	if err != nil {
+		return "", fmt.Errorf("themes: %w", err)
+	}
+	defer os.RemoveAll(tmp)
+	err = fs.WalkDir(files, ".", func(p string, d fs.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+		dst := filepath.Join(tmp, "themes", filepath.FromSlash(p))
+		if d.IsDir() {
+			return os.MkdirAll(dst, 0o755)
+		}
+		b, err := files.ReadFile(path.Clean(p))
+		if err != nil {
+			return err
+		}
+		return os.WriteFile(dst, b, 0o644)
+	})
+	if err != nil {
+		return "", fmt.Errorf("themes: write: %w", err)
+	}
+	if err := os.Rename(tmp, base); err != nil {
+		// Another run won the race; its folder is complete.
+		if st, serr := os.Stat(final); serr == nil && st.IsDir() {
+			return final, nil
+		}
+		return "", fmt.Errorf("themes: %w", err)
+	}
+	return final, nil
+}

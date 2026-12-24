@@ -1,0 +1,17 @@
+{
+  "doc": "d",
+  "version": "v1",
+  "contextHash": "43ce3dfc15d4366ba2da219130489bf392fdbfa695089cd35236318a7f1f4097",
+  "context": "= T\n",
+  "ok": true,
+  "errors": [],
+  "warnings": [
+    {
+      "rule": "dead-image",
+      "file": "assets/pic.png",
+      "message": "nothing references this image"
+    }
+  ],
+  "feedback": [],
+  "reviewers": []
+}

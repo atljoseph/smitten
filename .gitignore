@@ -1,0 +1,31 @@
+# Ignore imported documents
+imports/
+
+# Ignore useless Claude artifacts (the editor leaves .cc-writes folders in many .claude/ folders)
+.cc-writes/
+.claude/settings.local.json
+
+# macOS folder files
+.DS_Store
+
+# Some other example documents
+examples2/
+workspaces/personal/
+
+# And other planning docs noone needs but me
+BOOKS.md
+PLAN.md
+NEXT.md
+eh.md
+/TODO.md
+
+# Finished files. Only the PDFs ship: a clone makes the rest with `docsmith export`.
+# Scoped to exports folders so the themes' reference.docx and reference.pptx and the
+# testdata fixtures are never caught.
+**/exports/**/*.html
+**/exports/**/*.docx
+**/exports/**/*.pptx
+
+# A PDF never sits in a run folder. The findings files beside them ship;
+# these leftovers do not.
+**/reviews/**/*.pdf

@@ -1,0 +1,20 @@
+{
+  "round": 1,
+  "oldFile": "chili-book.pdf",
+  "oldFileNote": "temporary export of v1 made from the text before the change",
+  "intended": "Tighten \"Start here\" with the iterator smith-role-iterator-strunk-and-white: cut words that do no work, change no fact.",
+  "vet": "0 errors, 0 warnings",
+  "compare": {
+    "oldFile": "chili-book.pdf",
+    "newFile": "exports/chili-book/v1/chili-book.pdf",
+    "lostPercent": 2.5,
+    "note": "The word check flags the loss, because the words were cut on purpose."
+  },
+  "whatChanged": [
+    "020-start-here: \"This book is for home cooks who want a good pot of chili without fuss. ... It holds seven chili recipes\" -> \"This book gives home cooks seven chili recipes\"",
+    "020-start-here: the sentence listing the parts of a recipe is cut",
+    "020-start-here: the definitions of boil and simmer say the same in fewer words"
+  ],
+  "clean": false,
+  "whyNotClean": "The word check flags the loss, because the words were cut on purpose. No proofreader ran."
+}

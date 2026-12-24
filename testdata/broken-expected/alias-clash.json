@@ -1,0 +1,17 @@
+{
+  "doc": "d",
+  "version": "v1",
+  "contextHash": "150294307129b31ea254eccb403401d2ab7e5bbd316579baa83da9ff4a8cb377",
+  "context": "= T\n",
+  "ok": false,
+  "errors": [
+    {
+      "rule": "alias-clash",
+      "file": "../../../work.smith.json",
+      "message": "alias \"x\" is <ws>/two here and <ws>/one in ../../../work.smith.json"
+    }
+  ],
+  "warnings": [],
+  "feedback": [],
+  "reviewers": []
+}

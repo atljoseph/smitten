@@ -1,0 +1,17 @@
+{
+  "doc": "d",
+  "version": "v1",
+  "contextHash": null,
+  "context": null,
+  "ok": false,
+  "errors": [
+    {
+      "rule": "unsafe-code",
+      "file": "manuscript.typ",
+      "message": "line 3 uses read(); author files use pic() for images and may not read files or import"
+    }
+  ],
+  "warnings": [],
+  "feedback": [],
+  "reviewers": []
+}

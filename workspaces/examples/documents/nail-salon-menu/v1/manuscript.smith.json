@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "alias": "local",
+      "path": "assets"
+    }
+  ],
+  "date": "2026-12-24",
+  "title": "Painted Nail Salon",
+  "page": {
+    "header": false,
+    "footer": false
+  }
+}

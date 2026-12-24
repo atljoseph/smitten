@@ -1,0 +1,18 @@
+{
+  "type": "proofreader",
+  "description": "Compares the current version's export with the draft after a request, word for word; only the section the request names may change",
+  "kind": "edit",
+  "who": "A careful proofreader holding the old file beside the new export, checking words only, never how the pages look.",
+  "caresAbout": "Are the new words the old words? The old file is the current version's export and the new export is the draft after a request such as \"make the safety section shorter\". Only the section the request names may change, and only in the way it asks.",
+  "check": [
+    "Each passage `compare` lists as different: does it sit in the section the request names, and is it the change the request asks for? Anything outside that section, or a change the request does not ask for, is a finding: quote both sides",
+    "Inside the named section, a fact, number, date, name, unit or safety wording that was lost or changed when the request only asked for a different length or order",
+    "A table row, list item, heading, caption or image description missing outside the named section",
+    "A theme difference (fonts, colors, spacing, page breaks) and the header and footer text the page settings add: not a finding"
+  ],
+  "outOfScope": "Style, wording quality, layout, whether the document is good, and whether a fact is true or sourced (smith-role-reviewer-fact-checker reads that). Never improve the wording.",
+  "alwaysMust": [
+    "Words lost from the old file that the rules above do not explain",
+    "Words added that the rules above do not explain"
+  ]
+}

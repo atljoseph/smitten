@@ -1,0 +1,22 @@
+{
+  "doc": "d",
+  "version": "v1",
+  "contextHash": "d3c84c59e5828e008ac53c7e5c9e5d2c757f47d3b6ca4b2677ba1736671acd0a",
+  "context": "= T\n\nBody.\n",
+  "ok": true,
+  "errors": [],
+  "warnings": [
+    {
+      "rule": "unchecked-intake",
+      "file": "intake.smith.json",
+      "message": "the link https://example.org/a on page 2 has not been checked by a person"
+    },
+    {
+      "rule": "unchecked-intake",
+      "file": "intake.smith.json",
+      "message": "the phone \"555-123-4567\" on page 3 has not been checked by a person"
+    }
+  ],
+  "feedback": [],
+  "reviewers": []
+}

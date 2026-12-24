@@ -1,0 +1,51 @@
+{
+  "title": "Chili Recipe Book",
+  "theme": "smith-default",
+  "links": {
+    "more-about-chili": "https://en.wikipedia.org/wiki/Chili_con_carne",
+    "kidney-bean-safety": "https://extension.illinois.edu/blogs/live-well-eat-well/2024-02-29-kidney-beans-and-slow-cookers",
+    "usda-safe-temperatures": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+    "usda-leftovers": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety"
+  },
+  "authors": [
+    "Sample Author"
+  ],
+  "assets": [
+    {
+      "alias": "local",
+      "path": "assets"
+    },
+    {
+      "alias": "logos",
+      "path": "../../../shared/logos"
+    }
+  ],
+  "page": {
+    "header": [
+      "{title}",
+      "{section}"
+    ],
+    "footer": [
+      "{prev} · {top} · {next} · {toc}",
+      "Not an official publication",
+      "{version} · {date} · Page {page} of {pages}"
+    ],
+    "skip": [
+      "first",
+      "toc"
+    ]
+  },
+  "formats": {
+    "pdf": {
+      "papersize": "us-letter"
+    },
+    "html": {},
+    "docx": {},
+    "pptx": {}
+  },
+  "reviewers": [
+    "first-timer",
+    "fact-checker",
+    "layout"
+  ]
+}

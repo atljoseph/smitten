@@ -1,0 +1,17 @@
+{
+  "doc": "d",
+  "version": "v1",
+  "contextHash": null,
+  "context": null,
+  "ok": false,
+  "errors": [
+    {
+      "rule": "unknown-field",
+      "file": "manuscript.smith.json",
+      "message": "the key \"colour\" is not a setting at the manuscript level"
+    }
+  ],
+  "warnings": [],
+  "feedback": [],
+  "reviewers": []
+}

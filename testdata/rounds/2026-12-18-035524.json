@@ -1,0 +1,24 @@
+{
+  "round": 1,
+  "oldFile": "examples/documents/clawd-and-smol-fry/v2/reviews/2026-12-18-035524/old-file.pdf",
+  "intended": [
+    "renumber chapters 255-261 and the total into reading order (vet section-file-order)",
+    "the total: seven -> eight burns from chat (fact-check must)",
+    "clawd make too many PR: trim the rambling paragraph and cost line (fry-tone must)"
+  ],
+  "vet": "ok, no warnings",
+  "findings": {
+    "lostPercent": 1.1,
+    "diffs": 3,
+    "lost": "only the intended changes"
+  },
+  "proofreader": "not run this round",
+  "changed": [
+    "sections renamed 255->260, 257->270, 259->280, 261->290, 260-the-total->300",
+    "sections/300-the-total.typ",
+    "sections/280-too-many-prs.typ"
+  ],
+  "feedbackUsed": [],
+  "clean": false,
+  "whyNotClean": "the word check flagged 1.1% lost (all from the intended changes) and the proofreader did not run"
+}

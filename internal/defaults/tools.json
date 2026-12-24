@@ -1,0 +1,42 @@
+// The programs docsmith needs: the lowest version it accepts and how to get each one.
+// Install data is copied from the official pages, read 2026-12-17. "pairs" is the version
+// pairs table from eh/docsitter/README.md (read from Pandoc's changelog 2026-12-06).
+{
+  "tools": {
+    "pandoc": {
+      "version": "3.14",
+      "install": "see https://pandoc.org/installing.html",
+      "official": "https://pandoc.org/installing.html",
+      "releases": "https://github.com/jgm/pandoc/releases/latest",
+      "search": ["pandoc install", "pandoc releases"],
+      "mac": ["brew install pandoc", "port install pandoc"],
+      "windows": ["choco install pandoc", "winget install --source winget --exact --id JohnMacFarlane.Pandoc"],
+      "linux": "the page gives no command, it lists distro packages: https://pandoc.org/installing.html. It says \"Check whether the pandoc version in your package manager is not outdated.\"",
+      "any": ["conda install -c conda-forge pandoc"],
+      "notes": ["Using multiple installation methods can result in two separate installations of pandoc; it is recommended to properly uninstall pandoc before switching to an alternative installation method."]
+    },
+    "typst": {
+      "version": "0.15.1",
+      "install": "see https://github.com/typst/typst#installation",
+      "official": "https://github.com/typst/typst#installation",
+      "releases": "https://github.com/typst/typst/releases",
+      "search": ["typst install", "typst releases"],
+      "mac": ["brew install typst"],
+      "windows": ["winget install --id Typst.Typst"],
+      "linux": "the page gives no command: https://repology.org/project/typst/versions, https://snapcraft.io/typst",
+      "any": ["cargo install --locked typst-cli", "nix-shell -p typst", "docker run ghcr.io/typst/typst:latest --help"],
+      "notes": [
+        "Note that the versions in the package managers might lag behind the latest release.",
+        "To stay up to date with future releases, you can simply run `typst update`.",
+        "Install Typst from its GitHub release or Homebrew, never from npm or pip."
+      ]
+    }
+  },
+  "pairs": [
+    { "pandoc": "3.14 (2026-11-12)", "typst": "0.15.1 (2026-07-17)", "basis": "Newest of each. The Pandoc template polyfills `divider` for Typst before 0.15, so it targets 0.15 and still compiles on older." },
+    { "pandoc": "3.10.1 (2026-07-21)", "typst": "0.15.0 (2026-06-15)", "basis": "Changelog 3.10.1: \"Polyfill `divider` for typst < 0.15\". The template now follows Typst 0.15." },
+    { "pandoc": "3.10 (2026-06-04)", "typst": "0.14.2 (2025-12-12)", "basis": "Typst 0.15.0 came out 11 days later, so 0.14.2 was the current Typst. Pandoc's changelog names no Typst version." },
+    { "pandoc": "3.9 (2026-02-04)", "typst": "0.14.2 (2025-12-12)", "basis": "Same reason: 0.14.2 was current. 3.9.0.2 (2026-03-19) fixed a template regression." },
+    { "pandoc": "3.8.3 (2025-12-01)", "typst": "0.14.1 (2025-12-03) or 0.14.2", "basis": "Changelog 3.8.3: \"Fix font for compatibility with typst 0.14\". Use 0.14.2, since 0.14.0 and 0.14.1 have a memory flaw." }
+  ]
+}

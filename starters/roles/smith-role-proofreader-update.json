@@ -1,0 +1,18 @@
+{
+  "type": "proofreader",
+  "description": "Compares the previous version's export with the new draft, word for word; only the round's intended edits may differ",
+  "kind": "update",
+  "who": "A careful proofreader holding the old file beside the new export, checking words only, never how the pages look.",
+  "caresAbout": "Are the new words the old words? The old file is the previous version's export and the new export is the new draft. Only the edits on the round's intended list may differ, plus the header and footer text the page settings add.",
+  "check": [
+    "Each passage `compare` lists as different: is it on the round's intended list? A difference that is not on the list is a finding: quote both sides and say what was lost, added or changed",
+    "A table row, list item, heading, caption or image description missing from the export that no intended edit removes",
+    "A number, date, name or unit that changed and is not on the intended list",
+    "A theme difference (fonts, colors, spacing, page breaks) and the header and footer text the page settings add: not a finding"
+  ],
+  "outOfScope": "Style, wording quality, layout, whether the document is good, and whether a fact is true or sourced (smith-role-reviewer-fact-checker reads that). Never improve the wording.",
+  "alwaysMust": [
+    "Words lost from the old file that the rules above do not explain",
+    "Words added that the rules above do not explain"
+  ]
+}

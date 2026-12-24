@@ -1,0 +1,34 @@
+{
+  "assets": [
+    {
+      "alias": "local",
+      "path": "assets"
+    }
+  ],
+  "date": "2026-12-24",
+  "title": "Clawd and Smol Fry",
+  "reviewers": [
+    "clawd",
+    "goat",
+    "fact-checker",
+    "layout"
+  ],
+  "authors": [
+    "Joseph Gill"
+  ],
+  "theme": "smith-default",
+  "page": {
+    "header": "smith-navigation",
+    "footer": "navigation-copyright",
+    "skip": [
+      "first",
+      "toc"
+    ]
+  },
+  "formats": {
+    "pdf": {
+      "papersize": "us-letter"
+    },
+    "html": {}
+  }
+}

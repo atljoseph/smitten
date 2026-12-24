@@ -1,0 +1,29 @@
+{
+  "round": 1,
+  "oldFile": "clawd-and-smol-fry.pdf",
+  "oldFileNote": "temporary export of v1 made from the text before the change",
+  "intended": "Take the cost and lesson labels out, so each story ends on its own. Iterator for the last wording fixes: smith-role-iterator-plain-spoken.",
+  "vet": "0 errors, 0 warnings",
+  "compare": {
+    "oldFile": "clawd-and-smol-fry.pdf",
+    "newFile": "exports/clawd-and-smol-fry/v1/clawd-and-smol-fry.pdf",
+    "lostPercent": 20.9,
+    "note": "The word check flags the loss, because the labels were taken out on purpose."
+  },
+  "whatChanged": [
+    "all seven stories: the cost and lesson labels are gone; good lines from them stay as part of the story",
+    "310 and 360: three phrases that would trip a reader reworded"
+  ],
+  "clean": false,
+  "whyNotClean": "The word check flags the loss, because the labels were taken out on purpose. No proofreader ran.",
+  "review": "2026-12-24-062605",
+  "fixes": [
+    {
+      "reviewers": [
+        "human"
+      ],
+      "request": "\"a story is a story without a bunch of things\"",
+      "done": "The cost and lesson labels are out of every story."
+    }
+  ]
+}

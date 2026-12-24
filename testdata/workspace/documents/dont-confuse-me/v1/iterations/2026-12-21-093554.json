@@ -1,0 +1,38 @@
+{
+  "round": 1,
+  "oldFile": "/tmp/claude-501/dcm-check/dont-confuse-me/v1/dont-confuse-me.pdf",
+  "oldFileNote": "temporary export folder; PDFs stay out of the manuscript and the documents tree",
+  "intended": "Two fixes from review round 1 (reviews/2026-12-21-081113): the contents line says \"Six rules in one table\" instead of \"one page\" (the book runs seven pages), and Rule 6 glosses \"bootstrap context\" at its first use instead of defining it a page later.",
+  "vet": "clean, exit 0",
+  "compare": {
+    "oldFile": "/tmp/claude-501/dcm-check/dont-confuse-me/v1/dont-confuse-me.pdf",
+    "newFile": "$TMPDIR/dcm-round2/dont-confuse-me/v1/dont-confuse-me.pdf",
+    "lostPercent": 0.4,
+    "lostWords": ["rules,", "speed."],
+    "note": "both lost words are punctuation artifacts of the two intended edits (the contents comma after \"rules\"; the definition sentence's period, which the new gloss ends with a parenthesis); the rest of the diffs are the intended text and the one-line reflow it caused"
+  },
+  "proofreader": {
+    "name": "smith-proofreader-edit",
+    "from": "built-in",
+    "findings": 0
+  },
+  "whatChanged": [
+    "sections/010-contents.typ: \"Six rules, one page, no filler:\" -> \"Six rules in one table, no filler:\"",
+    "sections/080-rule-6-stay-on-mission.typ: the list item gains \"(a short note that gets a new session up to speed)\" and the sentence after the list becomes \"A bootstrap context has four lines.\""
+  ],
+  "feedbackEntriesUsed": [],
+  "clean": true,
+  "review": "2026-12-21-081113",
+  "fixes": [
+    {
+      "reviewers": ["jack-of-all-trades"],
+      "request": "\"A first-timer on page 1 is told the whole book is one page, but the export runs 7 pages\"",
+      "done": "The contents line now ties the promise to the one-table summary of the six rules."
+    },
+    {
+      "reviewers": ["jack-of-all-trades"],
+      "request": "\"the definition arrives only in the next paragraph, on the following page\"",
+      "done": "Rule 6 glosses \"bootstrap context\" inside the list item that first uses it; the following sentence keeps only what the gloss does not say."
+    }
+  ]
+}

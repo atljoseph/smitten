@@ -1,0 +1,36 @@
+{
+  "reviewer": "fact-check",
+  "manuscriptHash": "609e974cab59a56eab38ad649fc58d203328e44fbc4c3b1d00bd2ae1b12e9029",
+  "from": "manuscript",
+  "reads": "manuscript",
+  "findings": [
+    {
+      "where": "Pantry and tools > Canned or dried beans",
+      "quote": "Under-cooked kidney beans can make you ill; a hard boil removes the cause. Do not cook dried beans from raw at a low temperature, such as in a slow cooker.",
+      "issue": "This is a food-safety rule. It gives 'at least 10 minutes' of boiling and 8 to 12 hours of soaking, and it names no official source. It is not marked as unverified. The workspace supplied no reference text, so it is not checked against the official text.",
+      "fix": "Add an official source for the boil time and the soaking advice, or mark the passage as unverified until one is added. To check against the official source.",
+      "severity": "must"
+    },
+    {
+      "where": "Pantry and tools > Safe handling",
+      "quote": "Times and temperatures follow USDA food safety guidance (to check the current text before publishing).",
+      "issue": "The source is named only in general terms, with no link or document title. The text also carries an unresolved editorial note. The figures that follow are not checked against the official text: 160 and 165 degrees Fahrenheit, two hours, four days, three months. No reference text was supplied.",
+      "fix": "Link the specific USDA page for each figure and remove the note once the figures are checked. Until then, mark the passage as unverified.",
+      "severity": "must"
+    },
+    {
+      "where": "Recipes > Weeknight chili, White bean chili, Turkey chili (steps and tips)",
+      "quote": "Beef is done at 160 degrees Fahrenheit.",
+      "issue": "The same temperature rules appear in three recipes: 'until the chicken is cooked through (165 degrees Fahrenheit)', 'Ground turkey is done at 165 degrees Fahrenheit', and this quote. None of them names a source or says it is unverified. They are not checked against the official text. They match the Safe handling section, but only that section carries the USDA note.",
+      "fix": "Cite the same USDA source in each recipe, or point back to Safe handling. Mark them as unverified until the source is checked.",
+      "severity": "should"
+    },
+    {
+      "where": "Pantry and tools > Canned or dried beans",
+      "quote": "One pound of dried beans, about 2 1/4 cups, makes about 6 cups cooked. That is the same as four cans.",
+      "issue": "This is a conversion with no source. It is unverified. It is consistent inside the book (4 cans at 1.5 cups is 6 cups), but the 2 1/4 cups figure and the per-bean times in the table are not checked against any reference.",
+      "fix": "Name the source for the conversions and the simmer times, or mark them as the author's own testing.",
+      "severity": "could"
+    }
+  ]
+}

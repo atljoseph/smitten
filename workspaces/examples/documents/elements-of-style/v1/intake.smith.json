@@ -1,0 +1,23 @@
+{
+  "source": "elements-of-style-rules-of-usage.html",
+  "sections": [
+    { "file": "sections/010-cover.typ", "pages": [1] },
+    { "file": "sections/030-possessives.typ", "pages": [7] },
+    { "file": "sections/040-series-commas.typ", "pages": [7] },
+    { "file": "sections/050-parenthetic-commas.typ", "pages": [8, 10] },
+    { "file": "sections/060-comma-before-conjunction.typ", "pages": [10, 11] },
+    { "file": "sections/070-no-comma-splice.typ", "pages": [11, 12] },
+    { "file": "sections/080-no-broken-sentences.typ", "pages": [12, 13] },
+    { "file": "sections/090-participial-phrases.typ", "pages": [13, 14] }
+  ],
+  "flags": [
+    { "issue": "hidden text not checked in html" },
+    { "issue": "the source is a web page, so the page numbers are those of the printed book" },
+    { "page": 1, "issue": "the publisher's mark on the title page was left out" },
+    { "issue": "Rules 14, 16 and 18 are named but sit in a chapter that was not brought in, so those names are plain text, not links" }
+  ],
+  "hidden": [],
+  "links": [],
+  "personal": [],
+  "proven": { "clean": true, "rounds": 1 }
+}

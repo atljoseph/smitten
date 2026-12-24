@@ -1,0 +1,17 @@
+{
+  "reviewer": "human",
+  "manuscriptHash": "2f2892fa11db0a11279e61caecfb924e68096e30d98a08f8aa0609539881529f",
+  "from": "iterate",
+  "reads": "manuscript",
+  "findings": [
+    {
+      "where": "every story",
+      "quote": "To do: which rule came from this burn?",
+      "issue": "a story is a story without a bunch of things",
+      "fix": "Take the cost and lesson labels out, and let each story end on its own.",
+      "severity": "must",
+      "decision": "accept",
+      "result": "done"
+    }
+  ]
+}

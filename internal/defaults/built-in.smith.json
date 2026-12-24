@@ -1,0 +1,5 @@
+{
+  "theme": "smith-default",
+  "outDir": "exports",
+  "formats": { "pdf": {}, "html": {} }
+}

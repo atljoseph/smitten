@@ -1,0 +1,19 @@
+{
+  "assets": [
+    { "alias": "local", "path": "assets" }
+  ],
+  "date": "2026-12-21",
+  "title": "Don't Confuse Me",
+  "reviewers": ["jack-of-all-trades"],
+  "authors": ["Sample Author"],
+  "theme": "smith-default",
+  "page": {
+    "header": "smith-navigation",
+    "footer": "smith-navigation",
+    "skip": ["first", "toc"]
+  },
+  "formats": {
+    "pdf": { "papersize": "us-letter" },
+    "html": {}
+  }
+}

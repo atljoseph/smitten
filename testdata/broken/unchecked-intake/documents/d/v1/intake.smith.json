@@ -1,0 +1,6 @@
+{
+  "source": "old.pdf",
+  "sections": [{ "file": "sections/01.md", "pages": [1] }],
+  "links": [{ "page": 2, "url": "https://example.org/a", "from": "text", "checked": false }],
+  "personal": [{ "page": 3, "kind": "phone", "text": "555-123-4567" }]
+}

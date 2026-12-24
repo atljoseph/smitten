@@ -1,0 +1,17 @@
+{
+  "doc": "d",
+  "version": "v1",
+  "contextHash": "6eefccfb1ff21b6a36294bce90db823c8c1ee1c5e461685977b939167bae4a7a",
+  "context": "= T\n\nSee #link(\"#nowhere\")[nowhere].\n",
+  "ok": false,
+  "errors": [
+    {
+      "rule": "broken-link",
+      "file": "manuscript.typ",
+      "message": "link \"#nowhere\" goes to a heading that does not exist"
+    }
+  ],
+  "warnings": [],
+  "feedback": [],
+  "reviewers": []
+}

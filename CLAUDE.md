@@ -1,0 +1,61 @@
+# docsmith
+
+docsmith takes Typst as its source format. Typst makes the PDF, PNG and SVG. Pandoc reads old files in and makes the HTML, DOCX and PPTX.
+
+The block between the markers is the sample `docsmith install agent claude <folder>` writes into an agent file. This repo keeps it word for word; a test fails when it drifts.
+
+<!-- docsmith:begin (written by docsmith install agent; edit outside these lines) -->
+## docsmith
+
+```
+docsmith               every command takes --help · --config
+j --json · w --workspace · a --all-workspaces · d --doc <doc>[/<version>]
+name! required
+│
+├── Library
+│   ├── docs           list{jw} · new{as! w}
+│   ├── assets         list{jwad} · new{dw}
+│   ├── roles          list{jwad} · show{jw} · new{name! from! w d j} · weights{j}
+│   ├── themes         list{jwad} · show{jw} · new{name! from! w j}
+│   │   ├── fonts      list{jwad}
+│   │   ├── colors     list{jwad} · new{w}
+│   │   ├── headers    list{jwad} · new{w}
+│   │   └── footers    list{jwad} · new{w}
+│   └── workspaces     list{j} · show{j} · new
+│
+├── Workbench
+│   ├── export{w}
+│   │   └── formats    list{j}
+│   ├── preview{w}
+│   ├── vet{jw}
+│   │   └── rules      list{j} · show
+│   ├── reviews        list{jwd} · show{jw} · save{reviewer! file! jw} · close{jw} · reopen{jw}
+│   ├── iterations     list{jwd} · show{jw} · save{file! jw}
+│   ├── config{jw}
+│   └── syntax         list{j} · show
+│       └── templates  list{j} · show
+│
+└── Utilities
+    ├── start-here
+    ├── skills         list{j} · show
+    ├── install        agent · deps{j}
+    ├── man            list{j} · show
+    ├── compare
+    ├── extract
+    ├── image          list{jwad} · show{jwd} · add{alt! dw} · update{dw} · remove{dw}
+    ├── qr             list{jwad} · encode{out!} · decode{j}
+    ├── tidy{jw}
+    ├── version{j}
+    └── completion     bash · zsh · fish · powershell
+```
+
+- Run `docsmith start-here` first to find the command for a task and `docsmith skills list` for the skill that runs it; `docsmith <thing> man` for detail.
+- Run `docsmith vet <doc>` after every edit.
+- Never invent content. A fix never adds a fact the workspace did not supply (policy, a time, a number, a price, a date, a contact, safety wording): leave a `TODO:` line and ask.
+- With no `--out`, export writes to the workspace's `exports/` folder. `--out` can name any other folder, such as a temporary one for a check, but never the workspace folder or one of its source folders.
+- Headings and body text are never colored, and a section never writes a color literal (`rgb(`, `luma(`, `cmyk(`): the theme and `colors` in manuscript.smith.json own the colors.
+- Author files are Typst. They never call `image(`, `read(`, `json(`, `yaml(`, `csv(`, `toml(`, `xml(`, `cbor(` or `plugin(`, and never `#import`. Pictures go through `#pic`, and a QR code is `#pic("qr:URL")` or `#qr(url)`. vet reports a breach as `unsafe-code`.
+- In Typst markup a `;` right after `#call(...)[...]` is swallowed. Write `\;`.
+<!-- docsmith:end -->
+
+The development side of this repo lives in CLAUDE-DEV.md: the layout, running Go, the proof bar and the full repo rules. @CLAUDE-DEV.md

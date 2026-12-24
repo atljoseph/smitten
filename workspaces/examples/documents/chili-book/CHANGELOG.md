@@ -1,0 +1,5 @@
+2026-12-24 · v1 · edit · the QR code on "What to cook next" is 2cm wide, so it fits on page 12 with the section's text instead of alone on a page; 12 pages; not approved
+2026-12-24 · v1 · edit · the "To do" notes from the 2026-12-17 reviews are filled in: the "(to check the current text before publishing)" note is gone, Safe handling links the USDA pages, and the recipes and sections carry the clarifications the reviewers asked for; not approved
+2026-12-24 · v1 · iterate · 1 round: "Start here" tightened in the Strunk and White voice; no fact changed; 12 pages; not approved
+2026-12-24 · v1 · edit · a cover: a drawn pot of chili in place of the checkered tile, title and picture centered; not approved
+2026-12-24 · v1 · review · the 2026-12-17 review is cut to six of its findings, as a short example; each is fixed in the text; not approved

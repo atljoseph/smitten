@@ -1,0 +1,23 @@
+{
+  "authors": [
+    "Sample Author"
+  ],
+  "date": "2026-01-01",
+  "footer": [
+    "{prev} · {top} · {next} · {toc}",
+    "Not an official publication",
+    "{version} · 2026-01-01 · Page {page} of {pages}"
+  ],
+  "header": [
+    "{title}",
+    "{section}"
+  ],
+  "lang": "en",
+  "paper": "us-letter",
+  "skip": [
+    "first",
+    "toc"
+  ],
+  "title": "Chili Recipe Book",
+  "version": "v1"
+}

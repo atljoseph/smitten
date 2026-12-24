@@ -1,0 +1,17 @@
+{
+  "doc": "d",
+  "version": "v1",
+  "contextHash": null,
+  "context": null,
+  "ok": false,
+  "errors": [
+    {
+      "rule": "bad-json",
+      "file": "manuscript.smith.json",
+      "message": "invalid character '}' looking for beginning of object key string"
+    }
+  ],
+  "warnings": [],
+  "feedback": [],
+  "reviewers": []
+}

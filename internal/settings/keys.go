@@ -1,0 +1,176 @@
+package settings
+
+// KeyDoc describes one setting for the generated reference page. Name is the key as it is
+// written in a config file; Sub lists the keys inside an object. The table below sits beside
+// allowed and the struct tags of Layer, Page, Colors, QR and Alias, and TestKeyDocsCoverTheCode
+// fails when one of them has no row, or a row has no key.
+type KeyDoc struct {
+	Name  string
+	Type  string
+	Text  string
+	Notes []string
+	Sub   []KeyDoc
+}
+
+// LevelFiles names the file of each level, in cascade order from the least local.
+var LevelFiles = map[Level]string{
+	BuiltIn:    "built-in.smith.json, built into the program",
+	User:       "user.smith.json in the user's config folder, or the file --config names",
+	Workspace:  "work.smith.json in the workspace folder",
+	Doc:        "doc.smith.json in the doc folder",
+	Manuscript: "manuscript.smith.json in the version folder",
+}
+
+// Levels returns the five levels, least local first.
+func Levels() []Level { return []Level{BuiltIn, User, Workspace, Doc, Manuscript} }
+
+// AllowedKeys returns the top-level keys a level takes; any other key is unknown-field.
+func AllowedKeys(l Level) []string { return append([]string(nil), allowed[l]...) }
+
+// KeyLevels returns the levels that take a top-level key, least local first.
+func KeyLevels(key string) []Level {
+	var out []Level
+	for _, l := range Levels() {
+		for _, k := range allowed[l] {
+			if k == key {
+				out = append(out, l)
+			}
+		}
+	}
+	return out
+}
+
+// FormatList returns the format names the formats key accepts, in export order.
+func FormatList() []string {
+	out := make([]string, 0, len(validFormats))
+	for _, f := range FormatOrder {
+		if validFormats[f] {
+			out = append(out, f)
+		}
+	}
+	return out
+}
+
+// KeyDocs is the table of every setting, top-level keys in alphabetical order.
+var KeyDocs = []KeyDoc{
+	{Name: "assets", Type: "list of {alias, path}",
+		Text: "Image folders. An alias names a folder, and #pic(\"alias/file.png\") reads a file from it; a bare file name is searched through the aliases in order.",
+		Notes: []string{
+			"A relative path is read from the folder of the file that declares it; a leading ~ is the home folder.",
+			"Unlike the other keys, assets are not merged. Every level's aliases are kept, listed from the most local level outward, and a bare name finds the first alias that holds it.",
+			"The same alias at more than one level is fine only when each declaration is the same folder; otherwise vet reports alias-clash.",
+			"The alias docsmith is the built-in assets folder, added when the program finds one. The alias sections and every alias that starts with _ are reserved and refused.",
+		},
+		Sub: []KeyDoc{
+			{Name: "alias", Type: "string", Text: "The name a #pic source starts with. Required."},
+			{Name: "path", Type: "string", Text: "The folder. Required."},
+		}},
+	{Name: "authors", Type: "list of strings", Text: "The authors, written into the document properties of the pdf, png and svg."},
+	{Name: "colors", Type: "object",
+		Text: "The colors a document carries over from its source, as \"#rrggbb\", set in a manuscript or shared by the whole workspace in work.smith.json. The theme draws them; a section never writes a color literal (vet reports color-literal).",
+		Notes: []string{
+			"Each key is replaced on its own, and named is merged name by name; a manuscript's own value wins over work.smith.json.",
+			"A key left out changes nothing: the theme's own color stays.",
+			"Headings and body text are never colored.",
+		},
+		Sub: []KeyDoc{
+			{Name: "accent", Type: "#rrggbb", Text: "The rule above the footer and below the header. The smith-program theme draws the bar at the top of each panel with it, and the smith-card theme the thin rule under a label."},
+			{Name: "tableHeader", Type: "#rrggbb", Text: "The fill of a table's header row."},
+			{Name: "tableHeaderText", Type: "#rrggbb", Text: "The text color of a table's header row."},
+			{Name: "tableRule", Type: "#rrggbb", Text: "The table rule, 0.5pt wide. #e2e2e2 when unset."},
+			{Name: "note", Type: "#rrggbb", Text: "The 3pt bar of the To-do note that #todo draws. #cccccc when unset."},
+			{Name: "codeFill", Type: "#rrggbb", Text: "The background of a code block."},
+			{Name: "named", Type: "object of name to #rrggbb", Text: "The swatches #swatch(\"name\") reads. A name is lowercase letters, digits and hyphens and starts with a letter."},
+		}},
+	{Name: "current", Type: "string", Text: "The version an export or a vet uses when none is named. Required; vet reports bad-option when it is missing or names a folder with no manuscript.smith.json."},
+	{Name: "date", Type: "YYYY-MM-DD", Text: "The version's release date: {date} in the header and footer. When it is not set, {date} is the export date, or the date SOURCE_DATE_EPOCH gives. New versions start with the date they were made."},
+	{Name: "default", Type: "string", Text: "The name in workspaces that docsmith uses when it is not run inside a workspace and no --workspace is given."},
+	{Name: "formats", Type: "object of format to options",
+		Text: "The formats an export makes. A format is listed to be made: pdf, png, svg, html, docx or pptx; any other name is bad-option. The built-in setting is {\"pdf\": {}, \"html\": {}}.",
+		Notes: []string{
+			"A format's options are replaced whole by the most local level that names the format; options from less local levels are dropped.",
+			"lang and papersize are read when the format goes through Typst, which is pdf, png and svg. The code reads neither for html, docx or pptx, and it does not check their values. page is read for every format that has a header and footer.",
+		},
+		Sub: []KeyDoc{
+			{Name: "page", Type: "object", Text: "A page object for this format alone, with the keys of the top-level page. It replaces the top-level page whole for this format. pdf, png, svg and html take it; docx and pptx have no header or footer, so a page there is bad-option."},
+			{Name: "lang", Type: "string", Text: "The text language Typst hyphenates and quotes by. en when unset."},
+			{Name: "papersize", Type: "string", Text: "The paper size name Typst takes for the page. us-letter when unset. The smith-program and smith-card themes set their own page."},
+		}},
+	{Name: "image", Type: "object",
+		Text:  "The default width of a picture that #pic draws with no width or height, and how the caption of an image figure is set. A width, caption-size, caption-wrap, caption-width or caption-align on one call still wins; a QR code takes qr.size instead of width.",
+		Notes: []string{"Taken at the manuscript level only. With no image.width a picture keeps its own size. With no caption key set, an image's caption stays Typst's own."},
+		Sub: []KeyDoc{
+			{Name: "width", Type: "length or percent", Text: "A number and pt, mm, cm, in, em or %, such as 12cm or 80%. Anything else is bad-option."},
+			{Name: "captionSize", Type: "length", Text: "The font size of the caption of an image figure, such as 9pt. Unset, the caption keeps its own size. Anything else is bad-option."},
+			{Name: "captionWrap", Type: "true or false", Text: "true (the default) wraps the caption inside the width of the picture (or captionWidth). false keeps it on one line, centered under the picture, and lets it run past the picture's width."},
+			{Name: "captionWidth", Type: "length", Text: "The width the caption wraps at, such as 8cm. It may be wider than the picture; a caption wider than the room on the page wraps at the room. Anything else is bad-option."},
+			{Name: "captionAlign", Type: "left or center", Text: "center (the default) centers the caption on the picture. left starts it at the picture's left edge. Anything else is bad-option."},
+		}},
+	{Name: "install", Type: "folder", Text: "The folder that holds the docsmith program. The setup skill writes it when the program is not on PATH; no command reads it."},
+	{Name: "iterator", Type: "name", Text: "The iterator iterate edits as, by name: a file in the doc's roles/, else in rolesDir, else a built-in iterator (smith-role-iterator-strunk-and-white or smith-role-iterator-plain-spoken). The most local level that sets it wins, and \"\" turns off one a less local level names. Unset, the edits have no persona. A name that is neither, or a role whose type is not iterator, is bad-option.",
+		Notes: []string{"Set it in work.smith.json for the whole workspace, in doc.smith.json for one doc or in manuscript.smith.json for one version."}},
+	{Name: "headers", Type: "object of name to text",
+		Text:  "The workspace's own header templates, each a name and the text of page.header: a string, or a list of 2 or 3 strings. A page.header names one by its name. A template with a built-in's name (smith-navigation) replaces the built-in.",
+		Notes: []string{"Taken in work.smith.json only; any other level rejects it as unknown-field. A template name is lowercase letters, digits and hyphens. docsmith themes headers new writes one."}},
+	{Name: "footers", Type: "object of name to text",
+		Text:  "The workspace's own footer templates, as headers but for page.footer.",
+		Notes: []string{"Taken in work.smith.json only. docsmith themes footers new writes one."}},
+	{Name: "links", Type: "object of name to URL",
+		Text: "The web addresses the manuscript uses, each under a name that says in plain words what the page is. A section writes #go(\"name\")[text] for a link, or #qr(\"name\") or #pic(\"qr:name\") for a QR code of it, and the URL is written once, here.",
+		Notes: []string{
+			"Taken at the manuscript level only; any other level rejects it as unknown-field.",
+			"A name is lower-case letters, digits and -, such as health-risk-factors or local-library-locator, never a cryptic one such as risk. A URL must hold ://. Anything else is bad-option.",
+			"A #go or #qr name that links does not define is unknown-link in vet and stops an export. A name that no source uses is the warning unused-link. A string with :// in #qr or #pic(\"qr:...\") is still a literal URL.",
+		}},
+	{Name: "outDir", Type: "folder", Text: "The export folder, read from the workspace folder; it may also be an absolute path or start with ~. The built-in setting is exports.",
+		Notes: []string{"Export refuses the workspace folder itself, and srcDir, rolesDir, themesDir and feedback/ and anything inside them, as bad-option. In a workspace file outDir is also checked against the other folder keys."}},
+	{Name: "page", Type: "object",
+		Text: "The header and footer printed on each page, and the pages left bare. A placeholder in the text is filled as the Placeholders section below says.",
+		Notes: []string{
+			"header, footer and skip are each replaced on their own by the most local level that sets them. A page object under formats replaces this one whole for its format.",
+			"The pdf, png and svg draw the header and footer from the theme. The html draws them as bars at the top and bottom of each level 2 section. The docx and pptx have none. The smith-program and smith-card themes draw none.",
+		},
+		Sub: []KeyDoc{
+			{Name: "header", Type: "string, list of 2 or 3 strings, or false", Text: "A string is left-aligned. A list of 2 is left and right; a list of 3 is left, center and right. false turns it off. A string of lowercase letters, digits and hyphens is the name of a header template (headers in work.smith.json, else a built-in such as smith-navigation) and prints that template's text; a name that is nowhere is unknown-template. Any other string is the text itself."},
+			{Name: "footer", Type: "string, list of 2 or 3 strings, or false", Text: "As header, with footers in work.smith.json."},
+			{Name: "skip", Type: "list of first, toc", Text: "Pages left with no header and footer: first is page 1, toc is the pages the contents take (the pages of an #outline). Any other value is bad-option. The html honors first only."},
+		}},
+	{Name: "preview", Type: "object of format to command",
+		Text:  "The program that opens a file for export --preview, by format. {file} in the command is replaced by the path of the file; without it the path is added at the end. When a format has none, the system's own opener runs.",
+		Notes: []string{"The key is merged format by format."}},
+	{Name: "qr", Type: "object",
+		Text:  "The default size of a QR code that #qr or #pic(\"qr:...\") draws, and how the caption under it is set. A size, caption-size, caption-wrap, caption-width or caption-align written on one call still wins.",
+		Notes: []string{"Each key is replaced by the most local level that sets it; size is 2.5cm, captionSize is a ninth of the code's width, captionWrap is true, captionWidth is the code's width and captionAlign is center when none does. A QR code takes its caption keys from here, then from image.captionSize and so on. labelSize, labelWrap, labelWidth and labelAlign are the old names of the four caption keys and work as before; the caption key wins when both are set."},
+		Sub: []KeyDoc{
+			{Name: "size", Type: "length", Text: "A number and pt, mm, cm, in or em, such as 3cm or 1.25in. Anything else is bad-option."},
+			{Name: "captionSize", Type: "length", Text: "The font size of the caption under a QR code, in the same units as size, such as 9pt. Unset, it is the code's rendered width divided by 9 (about 8pt for a 2.5cm code). Anything else is bad-option."},
+			{Name: "captionWrap", Type: "true or false", Text: "true (the default) wraps the caption inside the width of the code, so a long link breaks over lines under it. false keeps the caption on one line, centered under the code, and lets it run past the code's width."},
+			{Name: "captionWidth", Type: "length", Text: "The width the caption wraps at, in the same units as size, such as 6cm. It may be wider than the code, and it wins over the code's width when captionWrap is true. A caption wider than the room on the page wraps at the room. Unset, the caption wraps at the code's width. Anything else is bad-option."},
+			{Name: "captionAlign", Type: "left or center", Text: "center (the default) centers the caption on the code, and a caption wider than the code runs past both sides. left starts the caption at the code's left edge. The code itself does not move. Anything else is bad-option."},
+			{Name: "labelSize", Type: "length", Text: "The old name of captionSize."},
+			{Name: "labelWrap", Type: "true or false", Text: "The old name of captionWrap."},
+			{Name: "labelWidth", Type: "length", Text: "The old name of captionWidth."},
+			{Name: "labelAlign", Type: "left or center", Text: "The old name of captionAlign."},
+		}},
+	{Name: "reviewers", Type: "list of names", Text: "The reviewers the review runs for this version, by name: a file in the doc's roles/, else in rolesDir, else a built-in reviewer. A name found nowhere is unknown-reviewer. A name may be a composite reviewer (a file with members): it is one reviewer wearing its members' hats. A role whose type is not reviewer, such as an iterator, is an error.",
+		Notes: []string{"Taken at the manuscript level only. docsmith roles list marks the roles the type fits."}},
+	{Name: "proofreaders", Type: "object of kind to name", Text: "The proofreader iterate runs for each kind of round (intake, update or edit), by name: a file in the doc's roles/, else in rolesDir, else a built-in proofreader. A kind it does not name uses a file in one of those folders called after the kind, else the built-in smith-role-proofreader-<kind>. A named proofreader whose own kind differs is an error.",
+		Notes: []string{"Taken at the manuscript level only. docsmith vet <doc> --proofread <kind> prints the one chosen."}},
+	{Name: "rolesDir", Type: "folder", Text: "The folder of the workspace's own role files, reviewers, proofreaders and iterators alike, one <name>.json file each. Default roles. A doc may hold roles of its own in a roles/ folder beside doc.smith.json, which this key does not rename."},
+	{Name: "srcDir", Type: "folder", Text: "The folder that holds the docs. Default documents."},
+	{Name: "systems", Type: "object of name to {skills, agent}", Text: "Agent tools docsmith install can write for, beyond the built-in claude: {\"mytool\": {\"skills\": \".mytool/skills\", \"agent\": \"MYTOOL.md\"}}. skills is the folder under the install folder where the tool reads skills; agent is the file name of its agent file. A name equal to a built-in system replaces it. docsmith skills man lists them all."},
+	{Name: "theme", Type: "string", Text: "The theme that lays the document out: a folder in the workspace's themesDir, else a built-in theme of that name (smith-default, smith-program or smith-card); a workspace theme with a built-in's name replaces it. The built-in setting is smith-default. A theme without the file a format needs is unknown-theme (template.typ for pdf, png and svg; style.css for html; reference.docx for docx; reference.pptx for pptx)."},
+	{Name: "themesDir", Type: "folder", Text: "The folder of the workspace's own themes, one folder each. Default themes."},
+	{Name: "title", Type: "string", Text: "The title of the version, {title} in the header and footer. Required."},
+	{Name: "workspaces", Type: "object of name to folder", Text: "The workspaces the user has registered; --workspace takes a name from it, and workspaces new adds one."},
+}
+
+// KeyDocFor returns the row of a top-level key.
+func KeyDocFor(name string) (KeyDoc, bool) {
+	for _, k := range KeyDocs {
+		if k.Name == name {
+			return k, true
+		}
+	}
+	return KeyDoc{}, false
+}

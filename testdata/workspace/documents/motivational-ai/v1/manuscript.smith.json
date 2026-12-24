@@ -1,0 +1,11 @@
+{
+  "title": "Motivational AI",
+  "theme": "smith-default",
+  "authors": ["Sample Author"],
+  "reviewers": ["first-timer", "smith-role-reviewer-fact-checker", "layout"],
+  "assets": [
+    { "alias": "local", "path": "assets" }
+  ],
+  "page": { "header": "{title}", "skip": ["first", "toc"] },
+  "formats": { "pdf": { "papersize": "us-letter" }, "html": {}, "docx": {}, "pptx": {} }
+}

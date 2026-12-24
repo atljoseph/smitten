@@ -1,0 +1,44 @@
+{
+  "reviewer": "first-timer",
+  "manuscriptHash": "609e974cab59a56eab38ad649fc58d203328e44fbc4c3b1d00bd2ae1b12e9029",
+  "from": "manuscript",
+  "reads": "manuscript",
+  "findings": [
+    {
+      "where": "Chili Recipe Book > Pantry and tools > Tools",
+      "quote": "a meat thermometer",
+      "issue": "The tool is listed but the book never says how to use it: where to insert it, or how long to wait for a reading. A first-timer who checks '160 degrees' has no instructions for doing so.",
+      "fix": "Add one line: push the tip into the thickest part of the meat, away from the pot, and read it once the number stops moving.",
+      "severity": "should",
+      "decision": "accept",
+      "result": "done"
+    },
+    {
+      "where": "Chili Recipe Book > Recipes > Slow beef and bean chili > Steps",
+      "quote": "Cover and cook for 2 hours, stirring now and then, until a fork pulls the beef apart.",
+      "issue": "No heat level is given for the 2-hour cook, so I do not know whether to keep medium-high from the browning step. The oven tip says 300 degrees, so I might choose the wrong setting on the stove.",
+      "fix": "Give the stovetop heat (for example, low) for the 2-hour cook.",
+      "severity": "must",
+      "decision": "accept",
+      "result": "done"
+    },
+    {
+      "where": "Chili Recipe Book > Pantry and tools > Canned or dried beans",
+      "quote": "Then bring them to a full, rolling boil for at least 10 minutes before you lower the heat.",
+      "issue": "The text says to boil 'them' but not in what: fresh water, or the pot of the recipe. A first-timer cannot tell whether to cover the beans with fresh water, and the soaking water is thrown away. The table also says 'Simmer from dry' while the text says to soak first, which is confusing.",
+      "fix": "Say 'put the soaked beans in the pot with fresh water to cover', and say what the 'Simmer from dry' column means.",
+      "severity": "should",
+      "decision": "accept",
+      "result": "done"
+    },
+    {
+      "where": "Chili Recipe Book > Pantry and tools > Safe handling",
+      "quote": "Times and temperatures follow USDA food safety guidance (to check the current text before publishing).",
+      "issue": "This is an unresolved note to the author left in the reader-facing text. A reader will see it as part of the book.",
+      "fix": "Remove the parenthetical before publishing once the figures are checked against the official source.",
+      "severity": "must",
+      "decision": "accept",
+      "result": "done"
+    }
+  ]
+}

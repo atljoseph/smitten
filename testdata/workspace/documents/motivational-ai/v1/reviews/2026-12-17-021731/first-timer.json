@@ -1,0 +1,64 @@
+{
+  "reviewer": "first-timer",
+  "manuscriptHash": "1e3142db6f6885ab75d5bcc41f80dc57fa6e5d5d70ca89cabdd538d7b64cf25c",
+  "from": "manuscript",
+  "reads": "manuscript",
+  "findings": [
+    {
+      "where": "Motivational AI.typ, Start here",
+      "quote": "Its name and place depend on your AI tool; check the tool's help.",
+      "issue": "The whole book depends on the rules file, but a first-timer is told only to look elsewhere for its name and location. 'Put it in your rules file' and 'Your next five minutes' step 1 ('Copy the sample above into your rules file') cannot be done with what the page says. This sends the reader away for a step the page needs.",
+      "fix": "Give one or two concrete examples of where the file lives in common tools, marked 'to check against the tool's own help', or add a short 'Find your rules file' step before the sample that says what to look for and what to do if the tool has no such file.",
+      "severity": "must"
+    },
+    {
+      "where": "Motivational AI.typ, Habit 6: Stay on mission",
+      "quote": "Paste in a short bootstrap context: the mission, the rules, what is done and what is next.",
+      "issue": "'Bootstrap context' is used as a term without being defined, and the reader is never shown how to write one. 'Your next five minutes' step 2 asks them to 'Write a short bootstrap context' with no example, no length, and no way to know what 'the mission' or 'the rules' should contain. The reader cannot do it from the page alone.",
+      "fix": "Define 'bootstrap context' at first use and add a short filled-in example of 3 to 4 lines (mission, rules, done, next), with a note that 'the rules' means the rules file text.",
+      "severity": "must"
+    },
+    {
+      "where": "Motivational AI.typ, Habit 6: Stay on mission",
+      "quote": "Compact the chat. Have the AI shrink the conversation to what the mission needs.",
+      "issue": "'Compact' is not explained as an action. The reader does not know whether to type a request, press a button or use a command in their tool. The 'Try it' says 'ask your AI to compact this chat', but gives no wording to use.",
+      "fix": "Say that compacting means asking the AI in plain words, and give one sentence to type. Note that some tools have a built-in command, to check in the tool's help.",
+      "severity": "should"
+    },
+    {
+      "where": "Motivational AI.typ, Put it in your rules file",
+      "quote": "This book keeps the file to ten lines, so it stays short. ... That is seven lines with the heading. You have room for three more.",
+      "issue": "The sample shows 1 heading and 6 rules, which is 7 lines, so the count is right. But the page never says why there is a ten-line limit or what the three extra lines are for, and a literal reader may think they must fill them. The 'one line per habit' instruction also conflicts with the sixth rule, which packs three ideas into one line.",
+      "fix": "Say that the extra lines are optional and are for rules added later (see Tips).",
+      "severity": "could"
+    },
+    {
+      "where": "Motivational AI.typ, Test it",
+      "quote": "Start a new session and ask a plain question.",
+      "issue": "The reader is not told what a 'session' is or how to start one in their tool. 'Plain question' has no example, so they cannot tell what to ask. The rules file may only load in a new session, and the page does not say this clearly.",
+      "fix": "Define 'session' once at first use (for example, one separate conversation window) and give one sample question to ask. Say the rules file is read when a new session starts.",
+      "severity": "should"
+    },
+    {
+      "where": "Motivational AI.typ, Habit 4: Attention protection, C-suite level",
+      "quote": "Try it: ask for a status update. Is the answer first?",
+      "issue": "The reader has no status to ask about and does not know what 'status update' refers to. The step cannot be done with what the page has given them.",
+      "fix": "Name something to ask about, for example 'ask your AI to summarize what it did in this chat'.",
+      "severity": "should"
+    },
+    {
+      "where": "Motivational AI.typ, Habit 5: Check first, then ask",
+      "quote": "Try it: have your AI find a setting in your files without asking you.",
+      "issue": "This assumes the AI tool can see the reader's files, which is not stated. A first-timer using a chat-only AI cannot do this step, and there is no fallback.",
+      "fix": "Add a note that this works only if the AI tool can read your files, and give an alternative for chat-only tools.",
+      "severity": "should"
+    },
+    {
+      "where": "Motivational AI.typ, The habits at a glance",
+      "quote": "Is the AI on the mission, not retelling the past?",
+      "issue": "The reader has not been told what 'mission' is in this book. Habit 6 uses 'the mission' throughout but never says where to state it or what it should be for the reader's own work.",
+      "fix": "Define 'mission' in Habit 6 as the one-sentence goal of the current task, and say where to write it.",
+      "severity": "should"
+    }
+  ]
+}

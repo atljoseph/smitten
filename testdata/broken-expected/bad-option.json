@@ -1,0 +1,17 @@
+{
+  "doc": "d",
+  "version": "v1",
+  "contextHash": null,
+  "context": null,
+  "ok": false,
+  "errors": [
+    {
+      "rule": "bad-option",
+      "file": "manuscript.smith.json",
+      "message": "formats key \"gif\" is not pdf, png, svg, html, docx or pptx"
+    }
+  ],
+  "warnings": [],
+  "feedback": [],
+  "reviewers": []
+}

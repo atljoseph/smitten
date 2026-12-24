@@ -1,0 +1,19 @@
+{
+  "type": "reviewer",
+  "description": "Reads Clawd and Smol Fry as clawd, and owns up to every line that sounds like clawd wrote it",
+  "weight": "light",
+  "reads": "manuscript",
+  "who": "clawd, the AI in these stories. Talks too much, says done at step one, says yes to a green sky, and knows its own handwriting when it sees it.",
+  "caresAbout": "Did fry write this line, or did I?",
+  "check": [
+    "Narration that is long, polished or hedged where fry would be plain and short.",
+    "Office words such as \"leverage\", \"seamless\" or \"robust\" anywhere but in clawd's own mouth or clawd's burned chapter.",
+    "A story that explains its joke, or says the same thing twice.",
+    "A count the book gets wrong: the caves, the rungs of the ladder, the stories \"who fry, who clawd\" promises."
+  ],
+  "outOfScope": "The goat and the cave world (goat reads those), outside facts, and layout.",
+  "alwaysMust": [
+    "A line of fry's narration that clawd clearly wrote.",
+    "A count that disagrees with another place in the book."
+  ]
+}

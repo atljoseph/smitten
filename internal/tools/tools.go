@@ -1,0 +1,282 @@
+// Package tools finds, version-checks and runs Pandoc and Typst.
+package tools
+
+import (
+	"bytes"
+	"fmt"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"regexp"
+	"runtime"
+	"strconv"
+	"strings"
+
+	"docsmith/internal/cli"
+	"docsmith/internal/defaults"
+	"docsmith/internal/devpath"
+	"docsmith/internal/jsonc"
+	"docsmith/internal/themes"
+)
+
+// Spec is one program in tools.json: the lowest version docsmith accepts, the short install
+// hint and the install data copied from the official pages.
+type Spec struct {
+	Version  string   `json:"version"`
+	Install  string   `json:"install"`
+	Official string   `json:"official"`
+	Releases string   `json:"releases"`
+	Search   []string `json:"search"`
+	Mac      []string `json:"mac"`
+	Windows  []string `json:"windows"`
+	Linux    string   `json:"linux"`
+	Any      []string `json:"any"`
+	Notes    []string `json:"notes"`
+}
+
+// Pair is one row of the version pairs table.
+type Pair struct {
+	Pandoc string `json:"pandoc"`
+	Typst  string `json:"typst"`
+	Basis  string `json:"basis"`
+}
+
+type file struct {
+	Tools map[string]Spec `json:"tools"`
+	Pairs []Pair          `json:"pairs"`
+}
+
+func readFile() (file, error) {
+	var f file
+	if err := jsonc.Unmarshal(defaults.ToolsJSON(), &f); err != nil {
+		return f, fmt.Errorf("tools.json: %w", err)
+	}
+	return f, nil
+}
+
+// Specs reads the programs in tools.json.
+func Specs() (map[string]Spec, error) {
+	f, err := readFile()
+	return f.Tools, err
+}
+
+// Pairs reads the version pairs in tools.json, newest first.
+func Pairs() ([]Pair, error) {
+	f, err := readFile()
+	return f.Pairs, err
+}
+
+// Exe adds the .exe suffix on Windows.
+func Exe(name string) string {
+	if runtime.GOOS == "windows" {
+		return name + ".exe"
+	}
+	return name
+}
+
+// Home is where the lookup order starts: DOCSMITH_HOME, then the folder beside the binary.
+// Both are folders shaped like the download. Executable is the binary's path, which main reads.
+type Home struct {
+	Env        []string
+	Executable string
+}
+
+// Dirs returns the download-shaped folders in lookup order, with a label for each, whether
+// or not they exist.
+func (h Home) Dirs() (dirs, labels []string) {
+	if v, ok := (cli.IO{Env: h.Env}).Lookup("DOCSMITH_HOME"); ok && v != "" {
+		dirs = append(dirs, v)
+		labels = append(labels, "DOCSMITH_HOME "+v)
+	}
+	exe := h.Executable
+	if exe != "" {
+		if r, err := filepath.EvalSymlinks(exe); err == nil {
+			exe = r
+		}
+		d := filepath.Dir(exe)
+		dirs = append(dirs, d)
+		labels = append(labels, "the folder beside the binary "+d)
+	}
+	return
+}
+
+// FindItem looks for a themes, fonts or assets folder: DOCSMITH_HOME, beside the binary, then
+// (dev build only) internal. It returns the folder, or "" and every place it looked.
+func (h Home) FindItem(name string) (string, []string) {
+	dirs, labels := h.Dirs()
+	var looked []string
+	for i, d := range dirs {
+		p := filepath.Join(d, name)
+		looked = append(looked, labels[i]+" ("+p+")")
+		if isDir(p) {
+			return p, looked
+		}
+	}
+	if root := devpath.Root(); root != "" {
+		p := filepath.Join(root, "internal", name)
+		looked = append(looked, "the dev build's internal ("+p+")")
+		if isDir(p) {
+			return p, looked
+		}
+	}
+	if name == "themes" {
+		p, label := embeddedThemes()
+		looked = append(looked, label)
+		return p, looked
+	}
+	return "", looked
+}
+
+// embeddedThemes writes the themes bundled in the binary to the user cache folder. It
+// returns the folder ("" when it cannot) and a label for the list of places looked.
+func embeddedThemes() (string, string) {
+	root, err := os.UserCacheDir()
+	if err != nil {
+		return "", "the themes bundled in the binary (no cache folder: " + err.Error() + ")"
+	}
+	p, err := themes.Extract(root)
+	if err != nil {
+		return "", "the themes bundled in the binary (" + err.Error() + ")"
+	}
+	return p, "the themes bundled in the binary (" + p + ")"
+}
+
+// FindProgram looks for pandoc or typst: DOCSMITH_HOME, beside the binary, then PATH.
+func (h Home) FindProgram(name string) (string, []string) {
+	dirs, labels := h.Dirs()
+	var looked []string
+	for i, d := range dirs {
+		p := filepath.Join(d, Exe(name))
+		looked = append(looked, labels[i])
+		if isFile(p) {
+			return p, looked
+		}
+	}
+	path := (cli.IO{Env: h.Env}).Getenv("PATH")
+	looked = append(looked, "PATH ("+path+")")
+	for _, d := range filepath.SplitList(path) {
+		if d == "" {
+			continue
+		}
+		p := filepath.Join(d, Exe(name))
+		if isFile(p) {
+			return p, looked
+		}
+	}
+	return "", looked
+}
+
+func isDir(p string) bool {
+	st, err := os.Stat(p)
+	return err == nil && st.IsDir()
+}
+
+func isFile(p string) bool {
+	st, err := os.Stat(p)
+	return err == nil && !st.IsDir()
+}
+
+var versionRe = regexp.MustCompile(`\d+(\.\d+)*`)
+
+// ParseVersion reads the first run of digits and dots on the first line of --version output.
+func ParseVersion(out string) string {
+	line := out
+	if i := strings.IndexByte(line, '\n'); i >= 0 {
+		line = line[:i]
+	}
+	return versionRe.FindString(line)
+}
+
+// Compare compares two dotted versions number by number: 3.1.11 is newer than 3.1.9, and a
+// missing number counts as 0. It returns -1, 0 or 1.
+func Compare(a, b string) int {
+	as, bs := strings.Split(a, "."), strings.Split(b, ".")
+	for i := 0; i < len(as) || i < len(bs); i++ {
+		var x, y int
+		if i < len(as) {
+			x, _ = strconv.Atoi(as[i])
+		}
+		if i < len(bs) {
+			y, _ = strconv.Atoi(bs[i])
+		}
+		if x != y {
+			if x < y {
+				return -1
+			}
+			return 1
+		}
+	}
+	return 0
+}
+
+// Info is what docsmith knows about one program.
+type Info struct {
+	Name    string
+	Path    string // "" when not found
+	Version string
+	Lowest  string
+	Install string
+	Looked  []string
+}
+
+// Inspect finds a program and reads its version. It never fails: a missing or older program
+// shows in the result.
+func Inspect(h Home, name string) Info {
+	info := Info{Name: name}
+	if specs, err := Specs(); err == nil {
+		info.Lowest, info.Install = specs[name].Version, specs[name].Install
+	}
+	info.Path, info.Looked = h.FindProgram(name)
+	if info.Path == "" {
+		return info
+	}
+	out, _, err := Run(info.Path, []string{"--version"}, "", h.Env, nil)
+	if err == nil {
+		info.Version = ParseVersion(string(out))
+	}
+	return info
+}
+
+// Old reports whether the program is older than the lowest version in tools.json. A lowest
+// version that is not a number yet ("to fill") accepts any version.
+func (i Info) Old() bool {
+	if i.Lowest == "" || !versionRe.MatchString(i.Lowest) || !isNumeric(i.Lowest) {
+		return false
+	}
+	return i.Version == "" || Compare(i.Version, i.Lowest) < 0
+}
+
+func isNumeric(s string) bool { return versionRe.FindString(s) == s }
+
+// Problem returns the message for a missing or too old program, or "" when it is fine.
+// It names the program, the lowest version docsmith accepts and how to install it.
+func (i Info) Problem() string {
+	switch {
+	case i.Path == "":
+		return fmt.Sprintf("%s was not found. docsmith needs %s, version %s or newer. To install it: %s. Looked in: %s.",
+			i.Name, i.Name, i.Lowest, i.Install, strings.Join(i.Looked, "; "))
+	case i.Old():
+		have := i.Version
+		if have == "" {
+			have = "(version not readable)"
+		}
+		return fmt.Sprintf("%s %s is older than %s, the lowest version docsmith accepts (%s). To install it: %s.",
+			i.Name, have, i.Lowest, i.Path, i.Install)
+	}
+	return ""
+}
+
+// Run starts a program with env as its whole environment and returns stdout and stderr.
+// dir is the working folder ("" for the current one).
+func Run(path string, args []string, dir string, env []string, stdin []byte) (stdout, stderr []byte, err error) {
+	cmd := exec.Command(path, args...)
+	cmd.Dir = dir
+	cmd.Env = env
+	if stdin != nil {
+		cmd.Stdin = bytes.NewReader(stdin)
+	}
+	var so, se bytes.Buffer
+	cmd.Stdout, cmd.Stderr = &so, &se
+	err = cmd.Run()
+	return so.Bytes(), se.Bytes(), err
+}

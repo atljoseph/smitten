@@ -1,0 +1,26 @@
+{
+  "reviewer": "fact-checker",
+  "manuscriptHash": "609e974cab59a56eab38ad649fc58d203328e44fbc4c3b1d00bd2ae1b12e9029",
+  "from": "manuscript",
+  "reads": "manuscript",
+  "findings": [
+    {
+      "where": "Pantry and tools > Canned or dried beans",
+      "quote": "Under-cooked kidney beans can make you ill; a hard boil removes the cause. Do not cook dried beans from raw at a low temperature, such as in a slow cooker.",
+      "issue": "This is a food-safety rule. It gives 'at least 10 minutes' of boiling and 8 to 12 hours of soaking, and it names no official source. It is not marked as unverified. The workspace supplied no reference text, so it is not checked against the official text.",
+      "fix": "Add an official source for the boil time and the soaking advice, or mark the passage as unverified until one is added. To check against the official source.",
+      "severity": "must",
+      "decision": "accept",
+      "result": "done"
+    },
+    {
+      "where": "Pantry and tools > Safe handling",
+      "quote": "Times and temperatures follow USDA food safety guidance (to check the current text before publishing).",
+      "issue": "The source is named only in general terms, with no link or document title. The text also carries an unresolved editorial note. The figures that follow are not checked against the official text: 160 and 165 degrees Fahrenheit, two hours, four days, three months. No reference text was supplied.",
+      "fix": "Link the specific USDA page for each figure and remove the note once the figures are checked. Until then, mark the passage as unverified.",
+      "severity": "must",
+      "decision": "accept",
+      "result": "done"
+    }
+  ]
+}

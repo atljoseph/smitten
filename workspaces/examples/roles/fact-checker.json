@@ -1,0 +1,9 @@
+{
+  "type": "reviewer",
+  "description": "The built-in fact checker under a short name",
+  "weight": "standard",
+  "reads": "manuscript",
+  "members": [
+    { "reviewer": "smith-role-reviewer-fact-checker", "weight": 1 }
+  ]
+}

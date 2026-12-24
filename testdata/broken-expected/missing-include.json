@@ -1,0 +1,17 @@
+{
+  "doc": "d",
+  "version": "v1",
+  "contextHash": null,
+  "context": null,
+  "ok": false,
+  "errors": [
+    {
+      "rule": "missing-include",
+      "file": "manuscript.typ",
+      "message": "line 3: manuscript.typ includes \"sections/gone.typ\", which is missing (chain: manuscript.typ -> sections/gone.typ)"
+    }
+  ],
+  "warnings": [],
+  "feedback": [],
+  "reviewers": []
+}

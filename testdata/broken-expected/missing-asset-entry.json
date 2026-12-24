@@ -1,0 +1,17 @@
+{
+  "doc": "d",
+  "version": "v1",
+  "contextHash": "944a114de01f6c5f0647558429452b17ae3d739f41444df5e301eceff127b2fa",
+  "context": "= T\n\n#pic(\"pic.png\")\n",
+  "ok": true,
+  "errors": [],
+  "warnings": [
+    {
+      "rule": "missing-asset-entry",
+      "file": "assets/pic.png",
+      "message": "this image has no entry in assets.smith.json"
+    }
+  ],
+  "feedback": [],
+  "reviewers": []
+}

@@ -1,0 +1,17 @@
+{
+  "doc": "d",
+  "version": "v1",
+  "contextHash": "150294307129b31ea254eccb403401d2ab7e5bbd316579baa83da9ff4a8cb377",
+  "context": "= T\n",
+  "ok": true,
+  "errors": [],
+  "warnings": [
+    {
+      "rule": "dead-file",
+      "file": "sections/orphan.typ",
+      "message": "no include names this file"
+    }
+  ],
+  "feedback": [],
+  "reviewers": []
+}

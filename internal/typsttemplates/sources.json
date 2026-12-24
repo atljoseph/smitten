@@ -1,0 +1,50 @@
+[
+  {
+    "name": "appreciated-letter",
+    "kind": "letter",
+    "version": "0.2.0",
+    "license": "MIT-0",
+    "source": "https://typst.app/universe/package/appreciated-letter",
+    "lines": 108
+  },
+  {
+    "name": "charged-ieee",
+    "kind": "paper",
+    "version": "0.1.4",
+    "license": "MIT-0",
+    "source": "https://typst.app/universe/package/charged-ieee",
+    "lines": 365
+  },
+  {
+    "name": "plain-sheet",
+    "kind": "sheet",
+    "source": "docsmith",
+    "lines": 3
+  },
+  {
+    "name": "flyer",
+    "kind": "flyer",
+    "source": "docsmith",
+    "lines": 5
+  },
+  {
+    "name": "checklist",
+    "kind": "checklist",
+    "source": "docsmith",
+    "lines": 11
+  },
+  {
+    "name": "program",
+    "kind": "program",
+    "source": "docsmith",
+    "lines": 21,
+    "theme": "smith-program"
+  },
+  {
+    "name": "study-card",
+    "kind": "card",
+    "source": "docsmith",
+    "lines": 17,
+    "theme": "smith-card"
+  }
+]

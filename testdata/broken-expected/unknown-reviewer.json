@@ -1,0 +1,17 @@
+{
+  "doc": "d",
+  "version": "v1",
+  "contextHash": "150294307129b31ea254eccb403401d2ab7e5bbd316579baa83da9ff4a8cb377",
+  "context": "= T\n",
+  "ok": false,
+  "errors": [
+    {
+      "rule": "unknown-reviewer",
+      "file": "manuscript.smith.json",
+      "message": "the manuscript names the reviewer \"ghost\", which is neither a file in the doc's roles/ or the workspace's roles/ nor a built-in reviewer"
+    }
+  ],
+  "warnings": [],
+  "feedback": [],
+  "reviewers": []
+}

@@ -1,0 +1,10 @@
+{
+  "type": "reviewer",
+  "description": "Reads with a reference file",
+  "who": "A reader",
+  "caresAbout": "Whether it is clear",
+  "check": [],
+  "outOfScope": "",
+  "alwaysMust": [],
+  "references": ["notes.txt"]
+}

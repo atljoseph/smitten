@@ -1,0 +1,18 @@
+{
+  "round": 1,
+  "oldFile": "sources/elements-of-style-rules-of-usage.html",
+  "intended": "Bring the title page and chapter II in word for word, one section per rule.",
+  "vet": "0 errors, 0 warnings",
+  "compare": {
+    "oldFile": "sources/elements-of-style-rules-of-usage.html",
+    "newFile": "elements-of-style.pdf",
+    "lostPercent": 0,
+    "lostWords": [],
+    "note": "the only differences are the table of contents, the header and footer, and the space before each two-column table"
+  },
+  "whatChanged": [
+    "sections/050-parenthetic-commas.typ: the italics on The Rime of the Ancient Mariner, which the import had dropped, are back",
+    "sections/030-possessives.typ: the apostrophe in the heading of rule 1 faces the right way"
+  ],
+  "clean": true
+}

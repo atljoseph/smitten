@@ -1,0 +1,17 @@
+{
+  "doc": "d",
+  "version": "v1",
+  "contextHash": "",
+  "context": "= T\n\n#pic(\"https://example.org/a.png\")\n",
+  "ok": false,
+  "errors": [
+    {
+      "rule": "undeclared-asset",
+      "file": "manuscript.typ",
+      "message": "image \"https://example.org/a.png\" is a web address; docsmith sends nothing anywhere, so save the file and use a declared alias"
+    }
+  ],
+  "warnings": [],
+  "feedback": [],
+  "reviewers": []
+}

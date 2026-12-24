@@ -1,0 +1,11 @@
+{
+  "assets": [
+    { "alias": "local", "path": "assets" }
+  ],
+  "date": "2026-12-24",
+  "title": "Chili Recipe Card",
+  "theme": "smith-card",
+  "formats": {
+    "pdf": {}
+  }
+}

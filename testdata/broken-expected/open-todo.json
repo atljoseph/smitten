@@ -1,0 +1,17 @@
+{
+  "doc": "d",
+  "version": "v1",
+  "contextHash": "2c624711ec07b522b9c25465728355210da4f56b758282f06787885aceee1a05",
+  "context": "= T\n\nTODO: fill in the date\n",
+  "ok": true,
+  "errors": [],
+  "warnings": [
+    {
+      "rule": "open-todo",
+      "file": "manuscript.typ",
+      "message": "line 3 starts with TODO: and still needs filling in"
+    }
+  ],
+  "feedback": [],
+  "reviewers": []
+}

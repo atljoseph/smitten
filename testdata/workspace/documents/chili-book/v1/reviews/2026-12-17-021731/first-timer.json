@@ -1,0 +1,155 @@
+{
+  "reviewer": "first-timer",
+  "manuscriptHash": "609e974cab59a56eab38ad649fc58d203328e44fbc4c3b1d00bd2ae1b12e9029",
+  "from": "manuscript",
+  "reads": "manuscript",
+  "findings": [
+    {
+      "where": "Chili Recipe Book > Heat and spice",
+      "quote": "Add one diced jalapeno",
+      "issue": "The heat table tells me to add a jalapeno or serrano, but gives no amount of chili powder or cumin for 'Mild' and no guidance on when to add them. I cannot tell at which step to add them in any recipe.",
+      "fix": "Say in the paragraph or table at which step to add the extra chile (for example, with the onion), and how much cayenne to use.",
+      "severity": "should"
+    },
+    {
+      "where": "Chili Recipe Book > How to use this book",
+      "quote": "Dried beans need soaking and a hard boil first.",
+      "issue": "'Hard boil' is used before it is explained. The explanation is only in a later section, and the sentence names no amount or time.",
+      "fix": "Add a short phrase: 'a hard boil is a full rolling boil for at least 10 minutes (see Canned or dried beans)'.",
+      "severity": "should"
+    },
+    {
+      "where": "Chili Recipe Book > Pantry and tools > Tools",
+      "quote": "a meat thermometer",
+      "issue": "The tool is listed but the book never says how to use it: where to insert it, or how long to wait for a reading. A first-timer who checks '160 degrees' has no instructions for doing so.",
+      "fix": "Add one line: push the tip into the thickest part of the meat, away from the pot, and read it once the number stops moving.",
+      "severity": "should"
+    },
+    {
+      "where": "Chili Recipe Book > Recipes > Weeknight chili > Steps",
+      "quote": "Add the beef and break it up. Cook until no pink remains, about 6 minutes. Beef is done at 160 degrees Fahrenheit.",
+      "issue": "The step does not say how to check 160 degrees in a pot of crumbled meat. It also gives two doneness tests ('no pink' and 160) without saying which governs. Step 1 also says 'medium heat' while later steps give no heat setting.",
+      "fix": "Say which test to follow and how to take the reading. State the heat for the later steps.",
+      "severity": "should"
+    },
+    {
+      "where": "Chili Recipe Book > Recipes > Weeknight chili > Steps",
+      "quote": "1 teaspoon salt and black pepper",
+      "issue": "The ingredient list gives an amount for salt but none for pepper. The step says 'Season with the salt and black pepper', so I do not know how much pepper to use.",
+      "fix": "Give a pepper amount (for example, 1/2 teaspoon) or say 'to taste'.",
+      "severity": "should"
+    },
+    {
+      "where": "Chili Recipe Book > Recipes > Weeknight chili > You need",
+      "quote": "1 cup stock or water",
+      "issue": "The pantry names stocks, but the recipe never says which one or whether canned or boxed stock is meant. A first-timer may not know that water is acceptable. Also 'stock' is never defined.",
+      "fix": "Add 'beef or chicken stock (from a carton or can) or water' in the recipe.",
+      "severity": "could"
+    },
+    {
+      "where": "Chili Recipe Book > Recipes > Black bean chili > You need",
+      "quote": "2 teaspoons salt, black pepper and lime wedges",
+      "issue": "One line mixes three items with a single amount. I cannot tell how much pepper or how many lime wedges to use. The line also reads as if the salt is added with the beans, but the step adds it late.",
+      "fix": "List the three items on separate lines, each with its own amount.",
+      "severity": "should"
+    },
+    {
+      "where": "Chili Recipe Book > Recipes > Black bean chili > Steps",
+      "quote": "Bring to a rolling boil and boil hard for 10 minutes.",
+      "issue": "The step does not say what heat to use or what a rolling boil looks like. The book also does not say whether the lid is on or off, which a first-timer would not know.",
+      "fix": "Say 'over high heat, lid off, until the surface bubbles constantly and cannot be stirred down'.",
+      "severity": "could"
+    },
+    {
+      "where": "Chili Recipe Book > Recipes > Black bean chili > Steps",
+      "quote": "Add the beans, water and bay leaf.",
+      "issue": "The ingredients list '6 cups water or stock' and the step says only 'water', so I do not know whether stock is allowed here. The bay leaf is never explained, and I do not know whether to eat it.",
+      "fix": "Say 'water or stock' in the step. Add a note that the bay leaf is a dried leaf for flavor that is removed at the end (step 6 says remove it, but does not say why).",
+      "severity": "could"
+    },
+    {
+      "where": "Chili Recipe Book > Recipes > Black bean chili > You need",
+      "quote": "1 pound dried black beans, soaked 8 to 12 hours and drained",
+      "issue": "A first-timer reaching this recipe cold must plan 8 to 12 hours ahead. The soaking steps are in another section, and the recipe's own steps do not repeat the rinse or the 'throw the soaking water away' instruction. The page sends me elsewhere for a needed step.",
+      "fix": "Add a short 'Night before' step to the recipe, or say clearly that the soaking section must be done first.",
+      "severity": "should"
+    },
+    {
+      "where": "Chili Recipe Book > Recipes > Black bean chili > Tips",
+      "quote": "Use 2 cups of water, skip the hard boil and simmer for 30 minutes.",
+      "issue": "The canned-bean variant gives no changes to the other steps, such as when to add tomatoes and salt, or how long the whole recipe then takes. The recipe steps cannot be followed as written with canned beans.",
+      "fix": "Give a short step list for the canned version.",
+      "severity": "should"
+    },
+    {
+      "where": "Chili Recipe Book > Recipes > Slow beef and bean chili > Steps",
+      "quote": "Cover and cook for 2 hours, stirring now and then, until a fork pulls the beef apart.",
+      "issue": "No heat level is given for the 2-hour cook, so I do not know whether to keep medium-high from the browning step. The oven tip says 300 degrees, so I might choose the wrong setting on the stove.",
+      "fix": "Give the stovetop heat (for example, low) for the 2-hour cook.",
+      "severity": "must"
+    },
+    {
+      "where": "Chili Recipe Book > Recipes > Slow beef and bean chili > Steps",
+      "quote": "Heat 1 tablespoon oil in a Dutch oven over medium-high heat.",
+      "issue": "Dutch oven is first used here, and the Tools list says 'a large heavy pot or Dutch oven' without explaining what one is. Also the 3 hours of cook time is stated, yet step times add to about 2 hours 50 minutes, which is fine, but the 'Cook' time in the table does not say it includes browning.",
+      "fix": "Add 'a heavy lidded pot' in the Tools list.",
+      "severity": "could"
+    },
+    {
+      "where": "Chili Recipe Book > Recipes > Slow beef and bean chili > Steps",
+      "quote": "Brown the beef in two batches, about 4 minutes a side, until deep brown.",
+      "issue": "The beef is cut into cubes with several sides. A first-timer will not know what to do with 'a side' or which cubes go in the first batch. 'Pat the beef dry' is given before the heat is on, with no mention of paper towels.",
+      "fix": "Say 'turn each cube so two or more sides brown' and 'pat dry with paper towels'.",
+      "severity": "could"
+    },
+    {
+      "where": "Chili Recipe Book > Recipes > Sweet potato chili > Steps",
+      "quote": "Bring to a boil, then simmer for 25 to 30 minutes until a fork slides into the sweet potato.",
+      "issue": "The book never defines 'simmer' (gentle small bubbles) or says what heat to use. Several steps say 'Bring to a boil, then lower the heat' without saying to what setting.",
+      "fix": "Define simmer once in 'How to use this book', for example 'small bubbles breaking the surface now and then, usually low to medium-low heat'.",
+      "severity": "should"
+    },
+    {
+      "where": "Chili Recipe Book > Recipes > Turkey chili > Steps",
+      "quote": "Heat the oil in a pot. Cook the onion and pepper for 6 minutes.",
+      "issue": "No heat setting is given for the first step, and the recipe leaves out the lid. The step list names 'pepper' where the ingredient list says 'red bell pepper', and the reader may think it means black pepper, which appears later.",
+      "fix": "Give 'over medium heat' and write 'bell pepper' in the step.",
+      "severity": "should"
+    },
+    {
+      "where": "Chili Recipe Book > Recipes > Vegetarian chili > Steps",
+      "quote": "Heat the oil in a large pot. Cook the onion, pepper and carrots for 8 minutes",
+      "issue": "The step does not give a heat setting, and 'pepper' could be read as black pepper, which appears at the end. 'Diced' and 'chopped' sizes are never given for any recipe.",
+      "fix": "Add 'over medium heat' and write 'bell pepper'.",
+      "severity": "should"
+    },
+    {
+      "where": "Chili Recipe Book > Recipes > White bean chili > Steps",
+      "quote": "Mash a cup of the beans against the side of the pot to thicken the broth.",
+      "issue": "The step does not say to use the spoon, or to take the cup of beans out. It is unclear whether to measure out a cup or mash about that many in the pot.",
+      "fix": "Say 'with the back of the wooden spoon, mash about a cup of the beans in the pot'.",
+      "severity": "could"
+    },
+    {
+      "where": "Chili Recipe Book > Pantry and tools > Canned or dried beans",
+      "quote": "Then bring them to a full, rolling boil for at least 10 minutes before you lower the heat.",
+      "issue": "The text says to boil 'them' but not in what: fresh water, or the pot of the recipe. A first-timer cannot tell whether to cover the beans with fresh water, and the soaking water is thrown away. The table also says 'Simmer from dry' while the text says to soak first, which is confusing.",
+      "fix": "Say 'put the soaked beans in the pot with fresh water to cover', and say what the 'Simmer from dry' column means.",
+      "severity": "should"
+    },
+    {
+      "where": "Chili Recipe Book > Pantry and tools > Safe handling",
+      "quote": "Times and temperatures follow USDA food safety guidance (to check the current text before publishing).",
+      "issue": "This is an unresolved note to the author left in the reader-facing text. A reader will see it as part of the book.",
+      "fix": "Remove the parenthetical before publishing once the figures are checked against the official source.",
+      "severity": "must"
+    },
+    {
+      "where": "Chili Recipe Book > Start here",
+      "quote": "To start, go to the first recipe.",
+      "issue": "The page sends me to the first recipe, but the book says 'Dried beans need soaking' and the recipe uses canned beans. A first-timer is not told to buy canned beans in the shopping list for it. Also the book tells me to 'Chop everything first' but the recipe steps do not list the prep order.",
+      "fix": "Add a line that Weeknight chili uses canned beans and needs no soaking.",
+      "severity": "could"
+    }
+  ]
+}

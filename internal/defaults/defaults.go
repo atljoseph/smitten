@@ -1,5 +1,5 @@
-// Package defaults holds the built-in.smith.json (the root of the settings cascade) and
-// tools.json (the lowest Pandoc and Typst versions docsmith accepts). Both are embedded; a
+// Package defaults holds the built-in.smit.json (the root of the settings cascade) and
+// tools.json (the lowest Pandoc and Typst versions smitten accepts). Both are embedded; a
 // dev build reads the repo's copy directly, so edits apply without rebuilding.
 package defaults
 
@@ -8,17 +8,17 @@ import (
 	"os"
 	"path/filepath"
 
-	"docsmith/internal/devpath"
+	"smitten/internal/devpath"
 )
 
-//go:embed built-in.smith.json
-var docsmithJSON []byte
+//go:embed built-in.smit.json
+var smittenJSON []byte
 
 //go:embed tools.json
 var toolsJSON []byte
 
-// DocsmithJSON returns the built-in.smith.json.
-func DocsmithJSON() []byte { return read("built-in.smith.json", docsmithJSON) }
+// SmittenJSON returns the built-in.smit.json.
+func SmittenJSON() []byte { return read("built-in.smit.json", smittenJSON) }
 
 // ToolsJSON returns tools.json.
 func ToolsJSON() []byte { return read("tools.json", toolsJSON) }

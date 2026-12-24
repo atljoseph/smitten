@@ -9,13 +9,13 @@ import (
 	"path/filepath"
 	"testing"
 
-	"docsmith/internal/testutil"
+	"smitten/internal/testutil"
 )
 
-// TestMakeJPEG writes testdata/extract/photo.jpg once when DOCSMITH_MAKE_FIXTURES=1: a small
+// TestMakeJPEG writes testdata/extract/photo.jpg once when SMITTEN_MAKE_FIXTURES=1: a small
 // JPEG with an EXIF segment that holds a made-up GPS tag, to show extract drops it.
 func TestMakeJPEG(t *testing.T) {
-	if os.Getenv("DOCSMITH_MAKE_FIXTURES") != "1" {
+	if os.Getenv("SMITTEN_MAKE_FIXTURES") != "1" {
 		t.Skip("fixtures are kept in testdata/")
 	}
 	img := image.NewRGBA(image.Rect(0, 0, 64, 48))

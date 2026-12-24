@@ -1,14 +1,14 @@
-# docsmith
+# smitten
 
-docsmith takes Typst as its source format. Typst makes the PDF, PNG and SVG. Pandoc reads old files in and makes the HTML, DOCX and PPTX.
+smitten takes Typst as its source format. Typst makes the PDF, PNG and SVG. Pandoc reads old files in and makes the HTML, DOCX and PPTX.
 
-The block between the markers is the sample `docsmith install agent claude <folder>` writes into an agent file. This repo keeps it word for word; a test fails when it drifts.
+The block between the markers is the sample `smitten install agent claude <folder>` writes into an agent file. This repo keeps it word for word; a test fails when it drifts.
 
-<!-- docsmith:begin (written by docsmith install agent; edit outside these lines) -->
-## docsmith
+<!-- smitten:begin (written by smitten install agent; edit outside these lines) -->
+## smitten
 
 ```
-docsmith               every command takes --help · --config
+smitten               every command takes --help · --config
 j --json · w --workspace · a --all-workspaces · d --doc <doc>[/<version>]
 name! required
 │
@@ -49,13 +49,13 @@ name! required
     └── completion     bash · zsh · fish · powershell
 ```
 
-- Run `docsmith start-here` first to find the command for a task and `docsmith skills list` for the skill that runs it; `docsmith <thing> man` for detail.
-- Run `docsmith vet <doc>` after every edit.
+- Run `smitten start-here` first to find the command for a task and `smitten skills list` for the skill that runs it; `smitten <thing> man` for detail.
+- Run `smitten vet <doc>` after every edit.
 - Never invent content. A fix never adds a fact the workspace did not supply (policy, a time, a number, a price, a date, a contact, safety wording): leave a `TODO:` line and ask.
 - With no `--out`, export writes to the workspace's `exports/` folder. `--out` can name any other folder, such as a temporary one for a check, but never the workspace folder or one of its source folders.
-- Headings and body text are never colored, and a section never writes a color literal (`rgb(`, `luma(`, `cmyk(`): the theme and `colors` in manuscript.smith.json own the colors.
+- Headings and body text are never colored, and a section never writes a color literal (`rgb(`, `luma(`, `cmyk(`): the theme and `colors` in manuscript.smit.json own the colors.
 - Author files are Typst. They never call `image(`, `read(`, `json(`, `yaml(`, `csv(`, `toml(`, `xml(`, `cbor(` or `plugin(`, and never `#import`. Pictures go through `#pic`, and a QR code is `#pic("qr:URL")` or `#qr(url)`. vet reports a breach as `unsafe-code`.
 - In Typst markup a `;` right after `#call(...)[...]` is swallowed. Write `\;`.
-<!-- docsmith:end -->
+<!-- smitten:end -->
 
 The development side of this repo lives in CLAUDE-DEV.md: the layout, running Go, the proof bar and the full repo rules. @CLAUDE-DEV.md

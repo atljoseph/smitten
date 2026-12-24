@@ -11,18 +11,18 @@ import (
 	"sort"
 	"strings"
 
-	"docsmith/internal/cli"
-	"docsmith/internal/pool"
-	"docsmith/internal/session"
-	"docsmith/internal/settings"
-	"docsmith/starters"
+	"smitten/internal/cli"
+	"smitten/internal/pool"
+	"smitten/internal/session"
+	"smitten/internal/settings"
+	"smitten/starters"
 )
 
 // Flags is the flag table of the three commands.
 var Flags = []cli.Flag{
 	{Name: "workspace", Type: "string", Default: "", Text: "workspace name or folder: after the built-ins, a blank line, ---, a blank line and that workspace's own, each with the docs that use it; with no --workspace and no --all-workspaces only the built-ins are listed (the current folder is never read)"},
-	{Name: "config", Type: "string", Default: "", Text: "path of the user's user.smith.json"},
-	{Name: "all-workspaces", Type: "bool", Default: "false", Text: "after the built-ins, every workspace the user's user.smith.json registers, in name order, each headed \"== workspace <name>\", blocks split by a blank line, --- and a blank line; cannot be used with --workspace"},
+	{Name: "config", Type: "string", Default: "", Text: "path of the user's user.smit.json"},
+	{Name: "all-workspaces", Type: "bool", Default: "false", Text: "after the built-ins, every workspace the user's user.smit.json registers, in name order, each headed \"== workspace <name>\", blocks split by a blank line, --- and a blank line; cannot be used with --workspace"},
 	{Name: "doc", Type: "string", Default: "", Text: "list only what this doc's version uses, by tier (built-in, global, workspace, doc, manuscript), each item with the file it comes from and what it replaced: <doc> (its current version) or <doc>/<version>; needs a workspace (--workspace or the current one) and cannot be used with --all-workspaces"},
 	{Name: "type", Type: "string", Default: "", Text: "list only roles of this type: reviewer, proofreader or iterator; roles list only"},
 	{Name: "json", Type: "bool", Default: "false", Text: "print one compact JSON object {builtIn: [items], workspaces: [{name, items}]}; an item is {name, type, source, description, composite, kind, doc, replacesBuiltIn, usedBy} with the keys that do not apply left out (doc is set for a role in a doc's own roles/ folder; type is set for roles only; composite is set for reviewers only: true for a file with members; with --doc: {doc, version, items: [{name, tier, from, value, replaces, via, kind}]}); usedBy is left out when no doc uses the item, and kind is set for proofreaders only"},
@@ -117,8 +117,8 @@ func Run(cmd, kind string, args []string, c cli.IO) int {
 		}
 		for _, n := range s.RegisteredNames() {
 			ws := settings.AbsFrom(c.HomeDir, c.WorkDir, s.User.Workspaces[n])
-			if _, err := os.Stat(filepath.Join(ws, "work.smith.json")); err != nil {
-				c.Errf("%s: workspace %q at %s holds no work.smith.json", cmd, n, ws)
+			if _, err := os.Stat(filepath.Join(ws, "work.smit.json")); err != nil {
+				c.Errf("%s: workspace %q at %s holds no work.smit.json", cmd, n, ws)
 				code = 1
 				continue
 			}
@@ -370,7 +370,7 @@ func usage(s *session.Session, ws, kind string) map[string][]string {
 	for _, d := range settings.ListDocs(ws) {
 		dir := settings.DocDir(ws, d)
 		for _, v := range settings.ListVersions(dir) {
-			ml, _ := settings.Read(filepath.Join(dir, v, "manuscript.smith.json"), settings.Manuscript, "manuscript.smith.json")
+			ml, _ := settings.Read(filepath.Join(dir, v, "manuscript.smit.json"), settings.Manuscript, "manuscript.smit.json")
 			var names []string
 			switch kind {
 			case starters.Themes:

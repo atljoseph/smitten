@@ -41,7 +41,7 @@ var (
 	BrokenLink      = register("broken-link", Error, "A link or image points at something that does not exist")
 	UnknownField    = register("unknown-field", Error, "A config file has a field its level does not take")
 	UnknownTheme    = register("unknown-theme", Error, "The theme is not in the themes folder")
-	UnknownTemplate = register("unknown-template", Error, "A page.header or page.footer names a header or footer that is neither in headers or footers of work.smith.json nor built in")
+	UnknownTemplate = register("unknown-template", Error, "A page.header or page.footer names a header or footer that is neither in headers or footers of work.smit.json nor built in")
 	UndeclaredAsset = register("undeclared-asset", Error, "An image source is a web address, an absolute path or skips a declared alias")
 	StrayDoc        = register("stray-doc", Error, "A doc folder sits at the top of the workspace, outside srcDir")
 	AliasClash      = register("alias-clash", Error, "One alias name is declared as two different folders")

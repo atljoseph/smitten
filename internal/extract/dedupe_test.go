@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"docsmith/internal/qr"
+	"smitten/internal/qr"
 )
 
 const formURL = "http://www.example.org/HealthandSafety/form.aspx"

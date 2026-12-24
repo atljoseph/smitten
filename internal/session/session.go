@@ -1,4 +1,4 @@
-// Package session is what the commands that read the settings share: the user's user.smith.json,
+// Package session is what the commands that read the settings share: the user's user.smit.json,
 // the built-in defaults and the workspace. Export keeps its own copy of this start.
 package session
 
@@ -9,10 +9,10 @@ import (
 	"sort"
 	"strings"
 
-	"docsmith/internal/cli"
-	"docsmith/internal/rules"
-	"docsmith/internal/settings"
-	"docsmith/internal/tools"
+	"smitten/internal/cli"
+	"smitten/internal/rules"
+	"smitten/internal/settings"
+	"smitten/internal/tools"
 )
 
 // Options says how Open behaves.
@@ -21,7 +21,7 @@ type Options struct {
 	Config        string // the --config flag
 	NeedWorkspace bool   // no workspace found is an error (exit 2); false lets config go on
 	FromWorkspace string // the --from-workspace flag: where --from looks first; "" is the workspace itself
-	Lenient       bool   // report errors in the user's user.smith.json as findings instead of stopping
+	Lenient       bool   // report errors in the user's user.smit.json as findings instead of stopping
 }
 
 // Session is one command's start.
@@ -47,7 +47,7 @@ func Open(c cli.IO, o Options) (*Session, error) {
 	var fs []rules.Finding
 	s.BuiltIn, fs = settings.LoadBuiltIn()
 	if rules.HasErrors(fs) {
-		return nil, fmt.Errorf("the built-in.smith.json has errors:\n%s", strings.TrimRight(rules.Lines(fs), "\n"))
+		return nil, fmt.Errorf("the built-in.smit.json has errors:\n%s", strings.TrimRight(rules.Lines(fs), "\n"))
 	}
 	s.User, s.UserFindings = settings.LoadUser(s.UserPath)
 	if !o.Lenient && rules.HasErrors(s.UserFindings) {
@@ -125,7 +125,7 @@ func (s *Session) RegisteredNames() []string {
 
 // PreviewDir is the folder, inside the temp folder, that preview and export --preview write to
 // and tidy removes.
-const PreviewDir = "docsmith-preview"
+const PreviewDir = "smitten-preview"
 
 // TmpParent is the operating system's temp folder, read from the run's own environment.
 func TmpParent(c cli.IO) string {

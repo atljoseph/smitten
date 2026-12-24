@@ -6,7 +6,7 @@ import (
 	"sort"
 	"strings"
 
-	"docsmith/internal/names"
+	"smitten/internal/names"
 )
 
 // Settings is the cascade's result: single values from the most local level that sets them,
@@ -186,12 +186,12 @@ func AbsFrom(home, dir, p string) string {
 	return filepath.Clean(p)
 }
 
-// ListDocs returns the docs in a workspace: folders of srcDir holding doc.smith.json, found
+// ListDocs returns the docs in a workspace: folders of srcDir holding doc.smit.json, found
 // by the marker and never by name. A folder starting with a dot is never a doc.
-func ListDocs(ws string) []string { return listMarked(SrcDir(ws), "doc.smith.json") }
+func ListDocs(ws string) []string { return listMarked(SrcDir(ws), "doc.smit.json") }
 
-// ListVersions returns the versions in a doc: folders holding manuscript.smith.json.
-func ListVersions(docDir string) []string { return listMarked(docDir, "manuscript.smith.json") }
+// ListVersions returns the versions in a doc: folders holding manuscript.smit.json.
+func ListVersions(docDir string) []string { return listMarked(docDir, "manuscript.smit.json") }
 
 func listMarked(dir, marker string) []string {
 	ents, _ := os.ReadDir(dir)

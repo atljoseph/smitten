@@ -6,9 +6,9 @@ import (
 	"path/filepath"
 	"strings"
 
-	"docsmith/internal/defaults"
-	"docsmith/internal/devpath"
-	"docsmith/internal/rules"
+	"smitten/internal/defaults"
+	"smitten/internal/devpath"
+	"smitten/internal/rules"
 )
 
 // CouldNotRun is an error that makes a command exit 2: the command could not run.
@@ -18,8 +18,8 @@ func (e *CouldNotRun) Error() string { return e.Msg }
 
 func couldNot(format string, a ...any) error { return &CouldNotRun{fmt.Sprintf(format, a...)} }
 
-// UserConfigPath is the user's user.smith.json: --config when given, else the operating
-// system's config folder plus docsmith/user.smith.json.
+// UserConfigPath is the user's user.smit.json: --config when given, else the operating
+// system's config folder plus smitten/user.smit.json.
 func UserConfigPath(flagValue, home, cwd, configDir string) (string, error) {
 	if flagValue != "" {
 		return AbsFrom(home, cwd, flagValue), nil
@@ -28,17 +28,17 @@ func UserConfigPath(flagValue, home, cwd, configDir string) (string, error) {
 	if d == "" {
 		return "", fmt.Errorf("no user config folder is known")
 	}
-	return filepath.Join(d, "docsmith", "user.smith.json"), nil
+	return filepath.Join(d, "smitten", "user.smit.json"), nil
 }
 
-// LoadBuiltIn reads the built-in.smith.json.
+// LoadBuiltIn reads the built-in.smit.json.
 func LoadBuiltIn() (*Layer, []rules.Finding) {
-	return ReadBytes(defaults.DocsmithJSON(), BuiltIn, "built-in:built-in.smith.json", "")
+	return ReadBytes(defaults.SmittenJSON(), BuiltIn, "built-in:built-in.smit.json", "")
 }
 
-// LoadUser reads the user's user.smith.json; a missing file reads as {"workspaces": {}}.
+// LoadUser reads the user's user.smit.json; a missing file reads as {"workspaces": {}}.
 func LoadUser(path string) (*Layer, []rules.Finding) {
-	l, fs := Read(path, User, "user:user.smith.json")
+	l, fs := Read(path, User, "user:user.smit.json")
 	if l.Workspaces == nil {
 		l.Workspaces = map[string]string{}
 	}
@@ -54,13 +54,13 @@ func DevWorkspaces() map[string]string {
 }
 
 func isWorkspace(dir string) bool {
-	st, err := os.Stat(filepath.Join(dir, "work.smith.json"))
+	st, err := os.Stat(filepath.Join(dir, "work.smit.json"))
 	return err == nil && !st.IsDir()
 }
 
 // FindWorkspace picks the workspace folder: --workspace with a registered name or a folder
-// path, then walking up from cwd to the first work.smith.json, then the default in the
-// user's user.smith.json. A name or folder that does not lead to a workspace is exit 2.
+// path, then walking up from cwd to the first work.smit.json, then the default in the
+// user's user.smit.json. A name or folder that does not lead to a workspace is exit 2.
 func FindWorkspace(flagValue string, user *Layer, cwd, home string) (string, error) {
 	if flagValue != "" {
 		dir, ok := user.Workspaces[flagValue]
@@ -73,7 +73,7 @@ func FindWorkspace(flagValue string, user *Layer, cwd, home string) (string, err
 			dir = AbsFrom(home, cwd, flagValue)
 		}
 		if !isWorkspace(dir) {
-			return "", couldNot("--workspace %q is not a workspace: no work.smith.json in %s", flagValue, dir)
+			return "", couldNot("--workspace %q is not a workspace: no work.smit.json in %s", flagValue, dir)
 		}
 		return dir, nil
 	}
@@ -91,10 +91,10 @@ func FindWorkspace(flagValue string, user *Layer, cwd, home string) (string, err
 			if isWorkspace(dir) {
 				return dir, nil
 			}
-			return "", couldNot("the default workspace %q points at %s, which holds no work.smith.json", user.Default, dir)
+			return "", couldNot("the default workspace %q points at %s, which holds no work.smit.json", user.Default, dir)
 		}
 	}
-	return "", couldNot("no workspace found: use --workspace <name or folder>, run from inside a workspace, or set a default in the user's user.smith.json")
+	return "", couldNot("no workspace found: use --workspace <name or folder>, run from inside a workspace, or set a default in the user's user.smit.json")
 }
 
 // Resolved is everything export needs to know about one doc version.
@@ -114,10 +114,10 @@ type Resolved struct {
 // version is exit 2. Problems inside the files are findings, not errors.
 func Resolve(ws, doc, version string, builtIn, user *Layer, userFindings []rules.Finding, assetsDir, home string) (*Resolved, error) {
 	r := &Resolved{Workspace: ws, Doc: doc, DocDir: DocDir(ws, doc)}
-	if _, err := os.Stat(filepath.Join(r.DocDir, "doc.smith.json")); err != nil || strings.HasPrefix(doc, ".") {
+	if _, err := os.Stat(filepath.Join(r.DocDir, "doc.smit.json")); err != nil || strings.HasPrefix(doc, ".") {
 		return nil, couldNot("the doc %q does not exist in %s", doc, ws)
 	}
-	docLayer, docFs := Read(filepath.Join(r.DocDir, "doc.smith.json"), Doc, "../doc.smith.json")
+	docLayer, docFs := Read(filepath.Join(r.DocDir, "doc.smit.json"), Doc, "../doc.smit.json")
 	fromCurrent := false
 	if version == "" {
 		version = docLayer.Current
@@ -125,21 +125,21 @@ func Resolve(ws, doc, version string, builtIn, user *Layer, userFindings []rules
 	}
 	if version == "" {
 		// A missing required field is a bad-option finding (exit 1), not a missing version.
-		docLayer.Label = "../doc.smith.json"
+		docLayer.Label = "../doc.smit.json"
 		r.Findings = append(r.Findings, userFindings...)
 		r.Findings = append(r.Findings, docFs...)
-		r.Findings = append(r.Findings, rules.Finding{Rule: rules.BadOption, File: "../doc.smith.json",
+		r.Findings = append(r.Findings, rules.Finding{Rule: rules.BadOption, File: "../doc.smit.json",
 			Message: "current is required and is missing; set it, or name a version on the command line"})
 		return r, nil
 	}
 	r.VersionDir = filepath.Join(r.DocDir, version)
-	if _, err := os.Stat(filepath.Join(r.VersionDir, "manuscript.smith.json")); err != nil {
+	if _, err := os.Stat(filepath.Join(r.VersionDir, "manuscript.smit.json")); err != nil {
 		if fromCurrent {
 			// A wrong current is a bad-option finding (exit 1), so export goes on to the next doc.
 			r.Findings = append(r.Findings, userFindings...)
 			r.Findings = append(r.Findings, docFs...)
-			r.Findings = append(r.Findings, rules.Finding{Rule: rules.BadOption, File: "../doc.smith.json",
-				Message: fmt.Sprintf("current names the version %q, which has no manuscript.smith.json in %s", version, r.DocDir)})
+			r.Findings = append(r.Findings, rules.Finding{Rule: rules.BadOption, File: "../doc.smit.json",
+				Message: fmt.Sprintf("current names the version %q, which has no manuscript.smit.json in %s", version, r.DocDir)})
 			return r, nil
 		}
 		return nil, couldNot("the version %q does not exist in the doc %q", version, doc)
@@ -152,12 +152,12 @@ func Resolve(ws, doc, version string, builtIn, user *Layer, userFindings []rules
 		}
 		return filepath.ToSlash(rel)
 	}
-	wsLayer, wsFs := Read(filepath.Join(ws, "work.smith.json"), Workspace, label(filepath.Join(ws, "work.smith.json")))
-	docLayer.Label = label(filepath.Join(r.DocDir, "doc.smith.json"))
+	wsLayer, wsFs := Read(filepath.Join(ws, "work.smit.json"), Workspace, label(filepath.Join(ws, "work.smit.json")))
+	docLayer.Label = label(filepath.Join(r.DocDir, "doc.smit.json"))
 	for i := range docFs {
 		docFs[i].File = docLayer.Label
 	}
-	msLayer, msFs := Read(filepath.Join(r.VersionDir, "manuscript.smith.json"), Manuscript, "manuscript.smith.json")
+	msLayer, msFs := Read(filepath.Join(r.VersionDir, "manuscript.smit.json"), Manuscript, "manuscript.smit.json")
 	r.Layers.BuiltIn, r.Layers.User, r.Layers.Workspace, r.Layers.Doc, r.Layers.Manuscript = builtIn, user, wsLayer, docLayer, msLayer
 	wsFs = append(wsFs, applyTemplates(wsLayer, wsLayer)...)
 	docFs = append(docFs, applyTemplates(wsLayer, docLayer)...)

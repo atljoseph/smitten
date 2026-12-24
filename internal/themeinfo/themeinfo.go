@@ -7,7 +7,7 @@ import (
 	"sort"
 	"strings"
 
-	"docsmith/internal/tools"
+	"smitten/internal/tools"
 )
 
 var (

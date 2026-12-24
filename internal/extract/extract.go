@@ -24,9 +24,9 @@ import (
 	_ "image/gif"  // image formats the images are read from
 	_ "image/jpeg" // image formats the images are read from
 
-	"docsmith/internal/pdf"
-	"docsmith/internal/qr"
-	"docsmith/internal/tools"
+	"smitten/internal/pdf"
+	"smitten/internal/qr"
+	"smitten/internal/tools"
 )
 
 // Types are the source types extract reads, with the dot, in lowercase.
@@ -345,7 +345,7 @@ func (b *builder) qrPage(n int) bool {
 	if err != nil {
 		return false
 	}
-	dir, err := os.MkdirTemp("", "docsmith-qrpage-")
+	dir, err := os.MkdirTemp("", "smitten-qrpage-")
 	if err != nil {
 		return false
 	}

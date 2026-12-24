@@ -11,10 +11,10 @@ import (
 	"path/filepath"
 	"strings"
 
-	"docsmith/internal/cli"
-	"docsmith/internal/fsutil"
-	"docsmith/internal/ordjson"
-	"docsmith/internal/settings"
+	"smitten/internal/cli"
+	"smitten/internal/fsutil"
+	"smitten/internal/ordjson"
+	"smitten/internal/settings"
 )
 
 // findFile finds file in dir, matching every letter's case, or "".

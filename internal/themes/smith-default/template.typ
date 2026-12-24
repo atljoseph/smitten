@@ -1,5 +1,5 @@
-// The default theme's layout, including the header and footer. docsmith's export hands conf
-// the settings it wrote to _docsmith/settings.json: title, version, header, footer, skip,
+// The default theme's layout, including the header and footer. smitten's export hands conf
+// the settings it wrote to _smitten/settings.json: title, version, header, footer, skip,
 // lang, paper, authors and date. {date} is already filled in the header and footer;
 // the placeholders {title}, {version}, {section}, {page}, {pages}, {top}, {prev}, {next} and {toc} are swapped
 // here in one pass, so a title or version that reads {page} is printed as typed. {section} is plain text;
@@ -16,7 +16,7 @@
 // colors only the header and footer rule: headings keep the text color, because a reader with
 // color blindness cannot rely on color. colors.named (name to "#rrggbb") is read by the lib's swatch(),
 // not here. A section never writes a color literal: the theme draws tables, the To-do note
-// (the lib's todo(), a block labeled <docsmith-todo>) and code blocks.
+// (the lib's todo(), a block labeled <smitten-todo>) and code blocks.
 
 #let conf(s, body) = {
   let page-header = s.at("header", default: none)
@@ -122,8 +122,8 @@
     let pg = here().page()
     if page-skip.contains("first") and pg == 1 { return true }
     if page-skip.contains("toc") {
-      let a = query(<docsmith-toc-start>)
-      let b = query(<docsmith-toc-end>)
+      let a = query(<smitten-toc-start>)
+      let b = query(<smitten-toc-end>)
       if a.len() > 0 and b.len() > 0 {
         return pg >= a.first().location().page() and pg <= b.first().location().page()
       }
@@ -160,7 +160,7 @@
   set table(stroke: 0.5pt + table-rule)
   // The To-do note: the lib's todo() labels its block, and the bar on the left is drawn here.
   // Only a block is drawn: the Pandoc variant of todo() puts the label on an empty sequence, which stays as it is.
-  show <docsmith-todo>: it => if it.func() == block { block(width: 100%, inset: (left: 10pt, y: 4pt), stroke: (left: 3pt + note-color), it.body) } else { it }
+  show <smitten-todo>: it => if it.func() == block { block(width: 100%, inset: (left: 10pt, y: 4pt), stroke: (left: 3pt + note-color), it.body) } else { it }
   // A code block gets the codeFill background when one is set.
   show raw.where(block: true): it => if code-fill == none { it } else { block(width: 100%, fill: code-fill, inset: 10pt, radius: 3pt, it) }
   // A table with a header row gets the header fill (tableHeader) and text (tableHeaderText). A table
@@ -182,9 +182,9 @@
   // theme sets no outline style: the author's own set and show rules in the contents section win.
   set outline(title: [Table of Contents])
   show outline: it => {
-    [#metadata(none) <docsmith-toc-start>]
+    [#metadata(none) <smitten-toc-start>]
     it
-    [#metadata(none) <docsmith-toc-end>]
+    [#metadata(none) <smitten-toc-end>]
   }
 
   body

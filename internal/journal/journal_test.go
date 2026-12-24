@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"docsmith/internal/cli"
-	"docsmith/internal/testutil"
+	"smitten/internal/cli"
+	"smitten/internal/testutil"
 )
 
 // versionDir is the dont-confuse-me v1 folder of the test workspace: Joseph's own review runs
@@ -301,9 +301,9 @@ func TestVersions(t *testing.T) {
 		}
 	}
 	for _, p := range []string{
-		"documents/a-doc/doc.smith.json", "documents/b-doc/doc.smith.json",
-		"documents/a-doc/v1/manuscript.smith.json", "documents/b-doc/v1/manuscript.smith.json",
-		"documents/b-doc/v2/manuscript.smith.json",
+		"documents/a-doc/doc.smit.json", "documents/b-doc/doc.smit.json",
+		"documents/a-doc/v1/manuscript.smit.json", "documents/b-doc/v1/manuscript.smit.json",
+		"documents/b-doc/v2/manuscript.smit.json",
 	} {
 		mk(filepath.Join(ws, p), `{}`)
 	}

@@ -12,8 +12,8 @@ import (
 	"strings"
 	"testing"
 
-	"docsmith/internal/settings"
-	"docsmith/internal/testutil"
+	"smitten/internal/settings"
+	"smitten/internal/testutil"
 )
 
 func TestLibMapsEverySourceForm(t *testing.T) {
@@ -21,7 +21,7 @@ func TestLibMapsEverySourceForm(t *testing.T) {
 	put(t, d, "logos/pot.png", "png")
 	put(t, d, "logos/sub/deep.png", "png")
 	put(t, d, "logos/notes.txt", "x")
-	put(t, d, "logos/assets.smith.json", `{"pot.png":{"alt":"A \"pot\"","caption":"Cap"}}`)
+	put(t, d, "logos/assets.smit.json", `{"pot.png":{"alt":"A \"pot\"","caption":"Cap"}}`)
 	put(t, d, "local/pot.png", "png")
 	al := []settings.AliasDecl{{Name: "logos", Dir: filepath.Join(d, "logos")}, {Name: "local", Dir: filepath.Join(d, "local")}}
 	lib := Lib(ImageFiles(al), nil, nil, "", "", Captions{}, true)
@@ -30,7 +30,7 @@ func TestLibMapsEverySourceForm(t *testing.T) {
 		`"pot.png": (path: "/logos/pot.png"`, // the first alias that holds a bare name wins
 		`"local/pot.png": (path: "/local/pot.png", alt: "", caption: "")`,
 		`"logos/sub/deep.png"`,
-		`"docsmith: no image " + src`,
+		`"smitten: no image " + src`,
 	} {
 		if !strings.Contains(lib, want) {
 			t.Errorf("lib lacks %s\n%s", want, lib)
@@ -55,7 +55,7 @@ func TestLibMapsEveryQRLink(t *testing.T) {
 	lib := Lib(nil, urls, nil, "", "", Captions{}, true)
 	for _, want := range []string{
 		`"https://a.org/x": "` + QRFile("https://a.org/x") + `"`,
-		`"docsmith: no qr " + src.slice(3)`,
+		`"smitten: no qr " + src.slice(3)`,
 	} {
 		if !strings.Contains(lib, want) {
 			t.Errorf("lib lacks %s\n%s", want, lib)
@@ -69,9 +69,9 @@ func TestLibMapsEveryQRLink(t *testing.T) {
 func TestLibHasTodoAndSwatch(t *testing.T) {
 	strict, lenient := Lib(nil, nil, nil, "", "", Captions{}, true), Lib(nil, nil, nil, "", "", Captions{}, false)
 	for _, want := range []string{
-		`#let todo(body) = [#block[*To do:* #body] <docsmith-todo>]`,
-		`json("/_docsmith/settings.json")`,
-		`panic("docsmith: unknown swatch " + name)`,
+		`#let todo(body) = [#block[*To do:* #body] <smitten-todo>]`,
+		`json("/_smitten/settings.json")`,
+		`panic("smitten: unknown swatch " + name)`,
 	} {
 		if !strings.Contains(strict, want) {
 			t.Errorf("the strict lib lacks %s\n%s", want, strict)
@@ -144,7 +144,7 @@ func TestLibQRLabelUnderTheCode(t *testing.T) {
 		`#let pic(src, alt: auto, caption: auto, caption-size: none, caption-wrap: none, caption-width: none, caption-align: none, label-size: none, label-wrap: none, label-width: none, label-align: none, ..args) = {`,
 		`let img = image(a.path, alt: alt-text, ..sizing, ..args)`,
 		`figure(body, caption: cap)`,
-		`<docsmith-pic>`,
+		`<smitten-pic>`,
 	} {
 		if !strings.Contains(strict, want) {
 			t.Errorf("strict lib lacks %s\n%s", want, strict)
@@ -157,7 +157,7 @@ func TestLibQRLabelUnderTheCode(t *testing.T) {
 	lenient := Lib(nil, urls, links, "", "", Captions{}, false)
 	for _, want := range []string{
 		`#let pic(src, alt: auto, caption: auto, caption-size: none, caption-wrap: none, caption-width: none, caption-align: none, label-size: none, label-wrap: none, label-width: none, label-align: none, ..args) = {`,
-		`<docsmith-pic>#if qr-label != none [`,
+		`<smitten-pic>#if qr-label != none [`,
 		"#qr-label]",
 	} {
 		if !strings.Contains(lenient, want) {
@@ -178,7 +178,7 @@ func TestLibCaptionSettings(t *testing.T) {
 			QR:    Caption{Size: "9pt", NoWrap: true},
 			Image: Caption{Width: "6cm", Align: "left"},
 		}, strict)
-		want := "#let docsmith-caption = (qr: (size: 9pt, wrap: false, width: auto, align: center), image: (size: auto, wrap: true, width: 6cm, align: left))"
+		want := "#let smitten-caption = (qr: (size: 9pt, wrap: false, width: auto, align: center), image: (size: auto, wrap: true, width: 6cm, align: left))"
 		if !strings.Contains(lib, want) {
 			t.Errorf("strict %v: the settings are not the defaults\n%s", strict, lib)
 		}
@@ -224,9 +224,9 @@ func qrDoc(t *testing.T, label Captions, body string) string {
 	long := "https://example.org/" + strings.Repeat("abcdefghij", 7)
 	put(t, dir, QRFile(u)[1:], buf.String())
 	put(t, dir, QRFile(long)[1:], buf.String())
-	put(t, dir, "_docsmith/lib.typ", Lib(nil, []string{u, long}, map[string]string{"mmmmmmmm": u}, "", "", label, true))
-	put(t, dir, "_docsmith/settings.json", "{}")
-	put(t, dir, "doc.typ", "#import \"/_docsmith/lib.typ\": *\n#set page(width: 14cm, height: auto, margin: 1cm)\n"+body)
+	put(t, dir, "_smitten/lib.typ", Lib(nil, []string{u, long}, map[string]string{"mmmmmmmm": u}, "", "", label, true))
+	put(t, dir, "_smitten/settings.json", "{}")
+	put(t, dir, "doc.typ", "#import \"/_smitten/lib.typ\": *\n#set page(width: 14cm, height: auto, margin: 1cm)\n"+body)
 	out := filepath.Join(dir, "doc.svg")
 	if o, err := exec.Command("typst", "compile", "--root", dir, filepath.Join(dir, "doc.typ"), out).CombinedOutput(); err != nil {
 		t.Fatalf("typst: %v\n%s", err, o)

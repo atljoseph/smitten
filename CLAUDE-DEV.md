@@ -1,32 +1,32 @@
-# docsmith development
+# smitten development
 
-The development side of the docsmith repo. CLAUDE.md points here and imports this file (@CLAUDE-DEV.md), so every session sees it. The block in CLAUDE.md between the docsmith markers is the sample `docsmith install agent claude <folder>` writes; this file is what the repo adds on top.
+The development side of the smitten repo. CLAUDE.md points here and imports this file (@CLAUDE-DEV.md), so every session sees it. The block in CLAUDE.md between the smitten markers is the sample `smitten install agent claude <folder>` writes; this file is what the repo adds on top.
 
 ## Layout
 
-- `main.go`: the thin root `main`; it calls `docsmith.Main` in `cmd/docsmith`, so `go install .` at the root installs `docsmith`.
-- `cmd/docsmith/`, `internal/`, `starters/`, `testdata/`: the Go code, the themes (`internal/themes/`: `smith-default`, `smith-program` and `smith-card`), the starters and the tests.
-- `skills/`: the product's skills (approve, export, feedback, intake, intake-pdf, iterate, preview, review), one flat file each: `skills/export.md`, `skills/review.md`. `skills/shared/rules.md` holds the rules they share and what "the old file" is, once; `skills show` prints it after the skill. The binary embeds them and `docsmith skills list` and `show` read them from here; nothing copies them into a workspace. `skills/README.md` is the folder's note to developers — part of the product story, not a skill: the embed carries it, `skills.All()` skips it. `docsmith install agent claude <folder>` writes `<folder>/CLAUDE.md`. `TestSkillLinks` in `cmd/docsmith/docs_test.go` checks each skill and its links into `docs/`.
+- `main.go`: the thin root `main`; it calls `smitten.Main` in `cmd/smitten`, so `go install .` at the root installs `smitten`.
+- `cmd/smitten/`, `internal/`, `starters/`, `testdata/`: the Go code, the themes (`internal/themes/`: `smith-default`, `smith-program` and `smith-card`), the starters and the tests.
+- `skills/`: the product's skills (approve, export, feedback, intake, intake-pdf, iterate, preview, review), one flat file each: `skills/export.md`, `skills/review.md`. `skills/shared/rules.md` holds the rules they share and what "the old file" is, once; `skills show` prints it after the skill. The binary embeds them and `smitten skills list` and `show` read them from here; nothing copies them into a workspace. `skills/README.md` is the folder's note to developers — part of the product story, not a skill: the embed carries it, `skills.All()` skips it. `smitten install agent claude <folder>` writes `<folder>/CLAUDE.md`. `TestSkillLinks` in `cmd/smitten/docs_test.go` checks each skill and its links into `docs/`.
 - `docs/`: the reference pages, generated with `go run -tags dev . gendocs --out docs` (run in the repo root). Never edit them by hand. Regenerate after a command, flag, rule, theme, starter, setting, author lib function, placeholder or folder name changes. `settings.md`, `authoring.md` and `folders.md` are built from tables kept beside the code (`internal/settings/keys.go`, `internal/assemble/libdoc.go`, `internal/layout/layout.go`), and a test fails when the code has a key, function or name the table lacks.
 - `workspaces/examples/`: example docs for people to look at. They can change or move at any time, so no test reads them. Every workspace keeps its docs in `documents/` (`srcDir`).
-- `workspaces/examples2/` and `workspaces/personal/`: Joseph's own documents, and docs kept out of the public examples. Gitignored; never committed. Run with `--workspace workspaces/examples2`; docsmith reads the workspace's own `work.smith.json`, no `--config` needed.
+- `workspaces/examples2/` and `workspaces/personal/`: Joseph's own documents, and docs kept out of the public examples. Gitignored; never committed. Run with `--workspace workspaces/examples2`; smitten reads the workspace's own `work.smit.json`, no `--config` needed.
 - `workspaces/imports/`: the source files Joseph brought in. Gitignored; never committed.
 - `scripts/test-all.sh`: the full test run (see "Running Go").
 
 ## How to work in this repo
 
-- Look here first. A command: `docs/commands.md` and its folder in `cmd/docsmith/`. A rule: `docs/rules.md` and `internal/rules/`. A setting: `docs/settings.md` and `internal/settings/keys.go`. A skill: `skills/<name>.md`.
-- Search the big files (`docs/commands.md`, `cmd/docsmith/main.go`), then read only the part you need. Never read them whole.
+- Look here first. A command: `docs/commands.md` and its folder in `cmd/smitten/`. A rule: `docs/rules.md` and `internal/rules/`. A setting: `docs/settings.md` and `internal/settings/keys.go`. A skill: `skills/<name>.md`.
+- Search the big files (`docs/commands.md`, `cmd/smitten/main.go`), then read only the part you need. Never read them whole.
 - One task per session. End with a short handoff note: what changed, what was tested, what is left.
 - There is no decision log. What the tool does goes in the man text, which gendocs turns into `docs/`. Why code is odd goes in a comment beside it. A rule that must hold gets a test. An idea not built goes in `TODO.md`, which Git ignores.
 
 ## Who reads what
 
 - This folder is the tool's source. It ships into someone else's workspace; a workspace is never this repo.
-- An end user's workspace is promised exactly one docsmith artifact: the agent block in their CLAUDE.md, written by `docsmith install agent`. Detail for their agent is on demand from the binary: `docsmith <thing> man`.
+- An end user's workspace is promised exactly one smitten artifact: the agent block in their CLAUDE.md, written by `smitten install agent`. Detail for their agent is on demand from the binary: `smitten <thing> man`.
 - The generated `docs/` folder is the dev-side reference of this repo. Never assume an end user, or an agent working in a user's workspace, looks at it, and never build a user-facing flow that depends on someone reading it.
 - The man pages are the only detail surface an end user is guaranteed to reach, because they ship inside the binary.
-- Nothing copies the skills folder or the generated `docs/` into a workspace, with any command: the skills are discovered through the CLI (`docsmith skills list`, `docsmith skills show <name>`, `docsmith <thing> man`), which the agent block points at. The one artifact an install writes is the agent block; the generated pages are written only by `docsmith gendocs`, into this repo's `docs/`.
+- Nothing copies the skills folder or the generated `docs/` into a workspace, with any command: the skills are discovered through the CLI (`smitten skills list`, `smitten skills show <name>`, `smitten <thing> man`), which the agent block points at. The one artifact an install writes is the agent block; the generated pages are written only by `smitten gendocs`, into this repo's `docs/`.
 
 ## Running Go
 
@@ -34,12 +34,12 @@ The development side of the docsmith repo. CLAUDE.md points here and imports thi
 
 ```
 # in the repo root
-export PATH="$HOME/.local/bin:$PATH" DOCSMITH_REQUIRE_TOOLS=1
+export PATH="$HOME/.local/bin:$PATH" SMITTEN_REQUIRE_TOOLS=1
 go run -tags dev . <command> ...
 ```
 
 - Typst and Pandoc live in `~/.local/bin`. poppler is not installed. To see a PDF page, render it with Typst (`#image("x.pdf", page: N)`, compiled to PNG).
-- A change is proven by a test that fails without it and passes with it. While working, test only the package you changed (`go test ./cmd/docsmith/export`), without `-count=1`. Once, at the end of the task, run `scripts/test-all.sh`: the full suite (`go test -count=1 ./...`) and `go vet ./...`, printing only failures, unexpected skips and a total. The only allowed skips are `TestMakeJPEG` and `TestMakeFixtures`.
+- A change is proven by a test that fails without it and passes with it. While working, test only the package you changed (`go test ./cmd/smitten/export`), without `-count=1`. Once, at the end of the task, run `scripts/test-all.sh`: the full suite (`go test -count=1 ./...`) and `go vet ./...`, printing only failures, unexpected skips and a total. The only allowed skips are `TestMakeJPEG` and `TestMakeFixtures`.
 
 ## Rules
 
@@ -48,7 +48,7 @@ go run -tags dev . <command> ...
 - No git. Joseph commits.
 - Exports go only to the workspace's `exports/` folder (or `$TMPDIR` for a check). A PDF never goes into a doc's own folder, review runs included.
 - The contents page is titled "Table of Contents".
-- Headings and body text are never colored. Color never carries meaning alone. A section never writes a color literal; the theme and `colors` in `manuscript.smith.json` own them.
+- Headings and body text are never colored. Color never carries meaning alone. A section never writes a color literal; the theme and `colors` in `manuscript.smit.json` own them.
 - Section navigation links ("Top", "Table of Contents") live in the page footer, never at the end of a section.
 - Author files are Typst. They never call `image(`, `read(`, `json(` or `plugin(` (or the other data readers), and never `#import`. Pictures go through `#pic`, and a QR code is `#pic("qr:URL")` or `#qr(url)`. vet reports a breach as `unsafe-code`.
 - In Typst markup a `;` right after `#call(...)[...]` is swallowed. Write `\;`. vet reports it as `typst-swallowed-semicolon`.

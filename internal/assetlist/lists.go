@@ -7,18 +7,18 @@ import (
 	"sort"
 	"strings"
 
-	"docsmith/internal/assemble"
-	"docsmith/internal/assetmeta"
-	"docsmith/internal/cli"
-	"docsmith/internal/settings"
+	"smitten/internal/assemble"
+	"smitten/internal/assetmeta"
+	"smitten/internal/cli"
+	"smitten/internal/settings"
 )
 
 var imageExt = map[string]bool{".png": true, ".jpg": true, ".jpeg": true, ".gif": true, ".svg": true, ".webp": true}
 
 // tiers are the tiers of an assets folder in the order they print, with their headings.
 var tiers = []struct{ name, heading string }{
-	{"built-in", "built-in"}, {"global", "global (user.smith.json)"}, {"workspace", "workspace (work.smith.json)"},
-	{"doc", "doc (doc.smith.json)"}, {"manuscript", "manuscript (manuscript.smith.json)"},
+	{"built-in", "built-in"}, {"global", "global (user.smit.json)"}, {"workspace", "workspace (work.smit.json)"},
+	{"doc", "doc (doc.smit.json)"}, {"manuscript", "manuscript (manuscript.smit.json)"},
 }
 
 func tierIndex(name string) int {
@@ -147,7 +147,7 @@ func RunAssets(args []string, c cli.IO) int {
 				c.Outf("  %s", line)
 			}
 		}
-	}, func() { c.Outf(""); c.Outf("Run docsmith image list for the pictures in them.") })
+	}, func() { c.Outf(""); c.Outf("Run smitten image list for the pictures in them.") })
 }
 
 func count(n int, one, many string) string {
@@ -170,7 +170,7 @@ type PictureRow struct {
 	Source      string `json:"source,omitempty"`
 	License     string `json:"license,omitempty"`
 	Comment     string `json:"comment,omitempty"`
-	// Entry is false for a picture with no entry in assets.smith.json.
+	// Entry is false for a picture with no entry in assets.smit.json.
 	Entry bool `json:"entry"`
 }
 
@@ -214,7 +214,7 @@ func RunImages(args []string, c cli.IO) int {
 		for _, r := range rs {
 			alt := r.Alt
 			if !r.Entry {
-				alt = "(no entry in assets.smith.json)"
+				alt = "(no entry in assets.smit.json)"
 			}
 			c.Outf("%s/%s  %s/%s  %s", r.Doc, r.Version, r.Alias, r.File, alt)
 		}

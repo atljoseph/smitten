@@ -6,13 +6,13 @@ import (
 	"path/filepath"
 	"strings"
 
-	"docsmith/internal/rules"
+	"smitten/internal/rules"
 )
 
-// DocsmithAlias is the reserved name of the built-in assets alias.
-const DocsmithAlias = "docsmith"
+// SmittenAlias is the reserved name of the built-in assets alias.
+const SmittenAlias = "smitten"
 
-// Reserved reports whether an alias name is kept for the folders docsmith puts in the stage
+// Reserved reports whether an alias name is kept for the folders smitten puts in the stage
 // folder of a PDF run: sections, and any name that starts with an underscore.
 func Reserved(name string) bool { return name == "sections" || strings.HasPrefix(name, "_") }
 
@@ -25,7 +25,7 @@ type AliasDecl struct {
 }
 
 // Aliases lists the declared aliases from the most local level outward: the manuscript's,
-// the doc's, the workspace's, the user's, then the built-in `docsmith` alias when an assets
+// the doc's, the workspace's, the user's, then the built-in `smitten` alias when an assets
 // folder was found. Within one level the declared order is kept. The same name at more than
 // one level is fine only when each declaration is the same folder, else alias-clash.
 // Layers are given most local first and may be nil.
@@ -58,7 +58,7 @@ func Aliases(home, assetsDir string, layers ...*Layer) ([]AliasDecl, []rules.Fin
 		if a, err := filepath.Abs(dir); err == nil {
 			dir = a
 		}
-		add(AliasDecl{Name: DocsmithAlias, Dir: dir, File: "built-in", Level: BuiltIn})
+		add(AliasDecl{Name: SmittenAlias, Dir: dir, File: "built-in", Level: BuiltIn})
 	}
 	return out, fs
 }

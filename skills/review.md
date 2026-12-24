@@ -1,25 +1,25 @@
 ---
-name: docsmith-review
-description: Check a document without changing it: AI readers look at it, and their findings are saved and reported. Use when the person says "check this", "review it", "what do you think of it", "have the readers look at it", "what would a parent think", "run the panel" or "continue" on a review. To fix something, use docsmith-iterate.
+name: smitten-review
+description: Check a document without changing it: AI readers look at it, and their findings are saved and reported. Use when the person says "check this", "review it", "what do you think of it", "have the readers look at it", "what would a parent think", "run the panel" or "continue" on a review. To fix something, use smitten-iterate.
 ---
 
-# docsmith-review
+# smitten-review
 
-The readers read, and you save what they found and report it. This is the checking half of the iterate loop, and it can be run by itself. It changes no document text: fixes are made with `docsmith skills show iterate`.
+The readers read, and you save what they found and report it. This is the checking half of the iterate loop, and it can be run by itself. It changes no document text: fixes are made with `smitten skills show iterate`.
 
 Use plain words: "the readers", "a finding", "must fix", "should fix", "nice to have". The readers are AI, not real people or professionals; say so.
 
 ## Before the readers
 
 1. **Read what is known:** `ABOUT.md`, any `TODO.md` of the doc and version, and `feedback/skill-review.json`. `reviews list --doc <doc>/<version> --open` names the runs still open and `reviews show <doc> <version> <run>` prints one. Say in one line what is still open. On "continue", pick up the newest open run. Read the `reject` decisions in this version and the one before: a rejected finding that is the same is not asked again.
-2. **Run `vet <doc> --json`.** An error stops the review: say what it is and offer to fix it with iterate. It lists each reader with its `prompt`, `weight` and `contextHash`, or a `skipped` reason; tell the person who was skipped. If it lists none, name the ones that fit who the document is for (`docsmith roles list --type reviewer`), and put those the person accepts in the manuscript's `reviewers`. Never report a review no reader ran. How a reader is made and chosen: `docsmith roles man`.
-3. **Say the size of the run:** each reader in a phrase, with its weight in plain words (`docsmith roles weights` maps each to a model). Offer to add or drop one. Say that if the chat closes, "continue" picks it up.
+2. **Run `vet <doc> --json`.** An error stops the review: say what it is and offer to fix it with iterate. It lists each reader with its `prompt`, `weight` and `contextHash`, or a `skipped` reason; tell the person who was skipped. If it lists none, name the ones that fit who the document is for (`smitten roles list --type reviewer`), and put those the person accepts in the manuscript's `reviewers`. Never report a review no reader ran. How a reader is made and chosen: `smitten roles man`.
+3. **Say the size of the run:** each reader in a phrase, with its weight in plain words (`smitten roles weights` maps each to a model). Offer to add or drop one. Say that if the chat closes, "continue" picks it up.
 
 ## Read
 
 1. **One agent per reader,** side by side where you can, each with its own `prompt` at its own `weight`. Fill `{{context}}` with the `context` from `vet`. For `{{export:pdf}}`, export the PDF and put in the text `extract` gives; for `{{export:png}}`, export png and give the page pictures. Delete those folders at the end. A composite reader is one agent wearing every hat, never one agent per member; keep the `hat` on each of its findings.
 2. Each agent returns only a JSON list of findings (`where`, `quote`, `issue`, `fix`, `severity`). A reply that is not valid JSON is run once more, then reported as a failed read, never as no findings.
-3. **Save each reader's findings:** `reviews save <doc> <version> --reviewer <reader> --file <path> --json` (every key is in `docsmith man show reviews`; `manuscriptHash` is the `contextHash` from `vet`). The first save has no `--run`; read `run` from its output and pass `--run <run>` for every other reader and every later edit. Never make up a run name. A file the command refuses is fixed and saved again, never written around. A reader with no findings is saved too, with an empty list and `"summary": "no issues found"`.
+3. **Save each reader's findings:** `reviews save <doc> <version> --reviewer <reader> --file <path> --json` (every key is in `smitten man show reviews`; `manuscriptHash` is the `contextHash` from `vet`). The first save has no `--run`; read `run` from its output and pass `--run <run>` for every other reader and every later edit. Never make up a run name. A file the command refuses is fixed and saved again, never written around. A reader with no findings is saved too, with an empty list and `"summary": "no issues found"`.
 4. **`human` is the person.** No agent runs for it: their own words are its findings, word for word, with the severity they give, else `must`. If the manuscript names `human` and they gave no words, save an empty list with `"summary": "the author gave no words this run"`.
 5. **When every reader returns nothing,** read once more, with a sentence added to each prompt: an empty list is a verdict, not a default, so reread what you skimmed. Say you did. Only then is the review clean.
 

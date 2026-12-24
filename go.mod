@@ -1,4 +1,4 @@
-module docsmith
+module smitten
 
 go 1.24.1
 

@@ -1,4 +1,4 @@
-// Package starters embeds the generic roles docsmith ships: reviewers, proofreaders and
+// Package starters embeds the generic roles smitten ships: reviewers, proofreaders and
 // iterators, one JSON file each in roles/. They are built in: a name no workspace file
 // takes is read from here (see pool.Read), and roles new copies one into a workspace,
 // which then owns the copy.

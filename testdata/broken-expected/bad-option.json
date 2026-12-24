@@ -7,7 +7,7 @@
   "errors": [
     {
       "rule": "bad-option",
-      "file": "manuscript.smith.json",
+      "file": "manuscript.smit.json",
       "message": "formats key \"gif\" is not pdf, png, svg, html, docx or pptx"
     }
   ],

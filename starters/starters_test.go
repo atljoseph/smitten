@@ -5,9 +5,9 @@ import (
 	"path/filepath"
 	"testing"
 
-	"docsmith/internal/pool"
-	"docsmith/internal/proofread"
-	"docsmith/starters"
+	"smitten/internal/pool"
+	"smitten/internal/proofread"
+	"smitten/starters"
 )
 
 // Every embedded role passes the checks vet runs on it, for the type it says.

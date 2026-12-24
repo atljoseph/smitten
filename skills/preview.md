@@ -1,9 +1,9 @@
 ---
-name: docsmith-preview
+name: smitten-preview
 description: Open a document so the person can look at it. Use when the person says "show me", "open it", "let me look at it" or "how does it look".
 ---
 
-# docsmith-preview
+# smitten-preview
 
 There are two ways: a live page that stays open while the person edits, or one PDF.
 

@@ -26,10 +26,10 @@
     if c.func() == pagebreak { chunks.push(()) } else { chunks.last().push(c) }
   }
   if chunks.len() != 4 {
-    panic("docsmith: the program theme wants 4 panels (front cover, inside left, inside right, back) separated by #pagebreak(); found " + str(chunks.len()))
+    panic("smitten: the program theme wants 4 panels (front cover, inside left, inside right, back) separated by #pagebreak(); found " + str(chunks.len()))
   }
   for (i, ch) in chunks.enumerate() {
-    if ch.all(is-blank) { panic("docsmith: the program theme's " + panel-names.at(i) + " panel is empty") }
+    if ch.all(is-blank) { panic("smitten: the program theme's " + panel-names.at(i) + " panel is empty") }
   }
   chunks.map(ch => ch.join())
 }
@@ -63,7 +63,7 @@
     place(top + left, dy: -0.3in, rect(width: 100%, height: 5pt, fill: bar, stroke: none))
     layout(size => context {
       let h = measure(width: size.width, panels.at(n)).height
-      assert(h <= size.height, message: "docsmith: the program's " + panel-names.at(n) + " panel is " + str(calc.round((h - size.height).pt(), digits: 1)) + "pt too tall for its 5.5in x 8.5in")
+      assert(h <= size.height, message: "smitten: the program's " + panel-names.at(n) + " panel is " + str(calc.round((h - size.height).pt(), digits: 1)) + "pt too tall for its 5.5in x 8.5in")
       panels.at(n)
     })
   })

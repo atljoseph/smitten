@@ -10,13 +10,13 @@ import (
 	"sort"
 	"strings"
 
-	"docsmith/internal/cli"
-	"docsmith/internal/fsutil"
-	"docsmith/internal/names"
-	"docsmith/internal/pool"
-	"docsmith/internal/session"
-	"docsmith/internal/settings"
-	"docsmith/starters"
+	"smitten/internal/cli"
+	"smitten/internal/fsutil"
+	"smitten/internal/names"
+	"smitten/internal/pool"
+	"smitten/internal/session"
+	"smitten/internal/settings"
+	"smitten/starters"
 )
 
 // NewUsage is the usage line of a new-<kind> command.
@@ -33,7 +33,7 @@ func NewUsage(cmd string) string {
 func NewFlags(what, builtIn string) []cli.Flag {
 	return []cli.Flag{
 		{Name: "workspace", Type: "string", Default: "", Text: "workspace name or folder"},
-		{Name: "config", Type: "string", Default: "", Text: "path of the user's user.smith.json"},
+		{Name: "config", Type: "string", Default: "", Text: "path of the user's user.smit.json"},
 		{Name: "name", Type: "string", Default: "", Text: "the name of the new " + what + ": lowercase letters, digits and hyphens; required"},
 		{Name: "from", Type: "string", Default: "", Text: "copy this " + what + "; required: one a manuscript or doc of the workspace uses, one in the workspace, else " + builtIn + "; left off, nothing is written and the donors are listed (name, source type, source name)"},
 		session.FromWorkspaceFlag,
@@ -109,7 +109,7 @@ func Donors(s *session.Session, kind string) []Donor {
 			}
 			switch it.Tier {
 			case "global":
-				add(it.Name, it.Tier, "user.smith.json")
+				add(it.Name, it.Tier, "user.smit.json")
 			case "doc":
 				add(it.Name, it.Tier, doc)
 			case "manuscript":
@@ -178,7 +178,7 @@ func ParseNew(c cli.IO, cmd string, flags []cli.Flag, reserved string, args []st
 		if len(pos) > 0 {
 			how = ", not as an argument"
 		}
-		c.Errf("%s: give the name with --name <name>%s\nusage: docsmith %s", cmd, how, NewUsage(cmd))
+		c.Errf("%s: give the name with --name <name>%s\nusage: smitten %s", cmd, how, NewUsage(cmd))
 		return p, 2, false
 	}
 	var ok bool
@@ -262,7 +262,7 @@ func RunNew(cmd, kind string, flags []cli.Flag, args []string, c cli.IO) int {
 			c.Errf("%s: --doc takes a doc, not a version: all versions of a doc share its roles", cmd)
 			return 2
 		}
-		if st, err := os.Stat(filepath.Join(settings.DocDir(s.Workspace, p.Doc), "doc.smith.json")); err != nil || st.IsDir() || !names.ValidName(p.Doc) {
+		if st, err := os.Stat(filepath.Join(settings.DocDir(s.Workspace, p.Doc), "doc.smit.json")); err != nil || st.IsDir() || !names.ValidName(p.Doc) {
 			c.Errf("%s: --doc %q is not a doc in %s", cmd, p.Doc, settings.SrcDir(s.Workspace))
 			return 2
 		}

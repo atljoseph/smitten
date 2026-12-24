@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"docsmith/internal/testutil"
+	"smitten/internal/testutil"
 )
 
 // Every item's owning source file still holds its name, so a rename in the code turns this red
@@ -35,14 +35,14 @@ func TestLayoutNamesAreInTheCode(t *testing.T) {
 	}
 }
 
-// Every *.smith.json name the code holds (outside this package) is a row of the smith files
+// Every *.smit.json name the code holds (outside this package) is a row of the smit files
 // table, so a new settings file turns this red until the page names it.
-func TestSmithFilesTableNamesEveryFileTheCodeKnows(t *testing.T) {
+func TestSmitFilesTableNamesEveryFileTheCodeKnows(t *testing.T) {
 	inTable := map[string]bool{}
-	for _, f := range SmithFiles() {
+	for _, f := range SmitFiles() {
 		inTable[f.Name] = true
 	}
-	name := regexp.MustCompile(`[a-z][a-z-]*\.smith\.json`)
+	name := regexp.MustCompile(`[a-z][a-z-]*\.smit\.json`)
 	src := testutil.Root()
 	found := map[string]bool{}
 	for _, top := range []string{"cmd", "internal"} {
@@ -58,11 +58,11 @@ func TestSmithFilesTableNamesEveryFileTheCodeKnows(t *testing.T) {
 		})
 	}
 	if len(found) == 0 {
-		t.Fatal("the code names no *.smith.json file; the scan is broken")
+		t.Fatal("the code names no *.smit.json file; the scan is broken")
 	}
 	for n := range found {
 		if !inTable[n] {
-			t.Errorf("the code names %s but the smith files table has no row for it", n)
+			t.Errorf("the code names %s but the smit files table has no row for it", n)
 		}
 	}
 }

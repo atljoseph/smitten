@@ -11,10 +11,10 @@ import (
 	"sort"
 	"strings"
 
-	"docsmith/internal/jsonc"
-	"docsmith/internal/rules"
-	"docsmith/internal/settings"
-	"docsmith/starters"
+	"smitten/internal/jsonc"
+	"smitten/internal/rules"
+	"smitten/internal/settings"
+	"smitten/starters"
 )
 
 // Rubric is the five rubric fields of a reviewer, and of a standard's own review.
@@ -397,7 +397,7 @@ func CheckUsed(ws, doc string, label func(string) string, reviewers []string) []
 	var want []string
 	for _, n := range reviewers {
 		if !haveReviewer(n) {
-			out = append(out, rules.Finding{Rule: rules.UnknownReviewer, File: "manuscript.smith.json",
+			out = append(out, rules.Finding{Rule: rules.UnknownReviewer, File: "manuscript.smit.json",
 				Message: fmt.Sprintf("the manuscript names the reviewer %q, which is neither a file in the doc's %s/ or the workspace's %s/ nor a built-in role", n, settings.DocRoles, dirs.Roles)})
 			continue
 		}

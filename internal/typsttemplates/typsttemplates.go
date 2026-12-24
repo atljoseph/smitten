@@ -1,7 +1,7 @@
-// Package typsttemplates holds the Typst starter documents docsmith carries: each one is a single
+// Package typsttemplates holds the Typst starter documents smitten carries: each one is a single
 // self-contained .typ file, so an author or an agent can read it, copy it, or start a doc from it with
 // no network. Two kinds: the Typst Universe templates (the package's own code, flattened, and its
-// starter) and the curated ones docsmith wrote (a bare skeleton of #todo placeholders).
+// starter) and the curated ones smitten wrote (a bare skeleton of #todo placeholders).
 package typsttemplates
 
 import (
@@ -26,11 +26,11 @@ type Info struct {
 	Theme   string `json:"theme"`
 }
 
-// curatedSource is the source of a template docsmith wrote itself: a bare skeleton of #todo
+// curatedSource is the source of a template smitten wrote itself: a bare skeleton of #todo
 // placeholders, with no version or license.
-const curatedSource = "docsmith"
+const curatedSource = "smitten"
 
-// Curated reports whether docsmith wrote the template, as against one taken from Typst Universe.
+// Curated reports whether smitten wrote the template, as against one taken from Typst Universe.
 func (i Info) Curated() bool { return i.Source == curatedSource }
 
 // List returns the templates in the order of sources.json.

@@ -32,7 +32,7 @@ func CheckImages(images []ImageRef) []Finding {
 	for _, im := range images {
 		switch im.Status {
 		case ImageWeb:
-			out = append(out, Finding{UndeclaredAsset, im.File, fmt.Sprintf("image %q is a web address; docsmith sends nothing anywhere, so save the file and use a declared alias", im.Src)})
+			out = append(out, Finding{UndeclaredAsset, im.File, fmt.Sprintf("image %q is a web address; smitten sends nothing anywhere, so save the file and use a declared alias", im.Src)})
 		case ImageAbsolute:
 			out = append(out, Finding{UndeclaredAsset, im.File, fmt.Sprintf("image %q is an absolute path; use a bare file name or a path that starts with a declared alias", im.Src)})
 		case ImageDotPath:

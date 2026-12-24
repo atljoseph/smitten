@@ -22,7 +22,7 @@ var (
 )
 
 // CheckUnsafe gives unsafe-code for one author file: a call to image, read, json, yaml, csv,
-// toml, xml, cbor or plugin, and any import. docsmith adds the lib import itself, and an
+// toml, xml, cbor or plugin, and any import. smitten adds the lib import itself, and an
 // @preview package would download over the network. It is a second wall: Pandoc's --sandbox
 // and Typst's --root are the boundary. file is the name findings use.
 func CheckUnsafe(text, file string) []Finding {

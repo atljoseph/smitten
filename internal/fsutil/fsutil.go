@@ -18,9 +18,9 @@ func Suffix() string {
 	return hex.EncodeToString(b[:])
 }
 
-// TmpName is ".smith-tmp-<random>" plus ext. It starts with a dot, so it is never taken for a
+// TmpName is ".smit-tmp-<random>" plus ext. It starts with a dot, so it is never taken for a
 // doc, a version or an export.
-func TmpName(ext string) string { return ".smith-tmp-" + Suffix() + ext }
+func TmpName(ext string) string { return ".smit-tmp-" + Suffix() + ext }
 
 // WriteAtomic writes data to a temporary file beside path and renames it into place, so a
 // crash never leaves a half-written file. The temporary name keeps path's extension.
@@ -36,7 +36,7 @@ func WriteAtomic(path string, data []byte) error {
 	return nil
 }
 
-// WriteVia writes data to a temporary file named .smith-tmp-<random> in tmpDir (the workspace
+// WriteVia writes data to a temporary file named .smit-tmp-<random> in tmpDir (the workspace
 // root, where tidy looks for a leftover) and renames it into place at path.
 func WriteVia(tmpDir, path string, data []byte) error {
 	tmp := filepath.Join(tmpDir, TmpName(""))

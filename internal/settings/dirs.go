@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"docsmith/internal/rules"
+	"smitten/internal/rules"
 )
 
 // Dirs are the workspace's folders, as slash paths relative to the workspace. Out is the
@@ -22,7 +22,7 @@ type Dirs struct {
 	Feedback string
 }
 
-// DefaultDirs are the folder names a workspace uses when work.smith.json names none.
+// DefaultDirs are the folder names a workspace uses when work.smit.json names none.
 // Feedback is always "feedback": no key renames it.
 var DefaultDirs = Dirs{Src: "documents", Out: "exports", Roles: "roles", Themes: "themes", Feedback: "feedback"}
 
@@ -46,11 +46,11 @@ func (d Dirs) Of(kind string) string {
 	return ""
 }
 
-// LoadDirs reads work.smith.json and returns its folders. A missing file, or a key that
+// LoadDirs reads work.smit.json and returns its folders. A missing file, or a key that
 // is not a good path (Read reports that), leaves the default in place.
 func LoadDirs(ws string) Dirs {
 	d := DefaultDirs
-	l, _ := Read(filepath.Join(ws, "work.smith.json"), Workspace, "work.smith.json")
+	l, _ := Read(filepath.Join(ws, "work.smit.json"), Workspace, "work.smit.json")
 	for _, x := range []struct {
 		dst *string
 		v   *string
@@ -71,15 +71,15 @@ func SrcDir(ws string) string { return Join(ws, LoadDirs(ws).Src) }
 // DocDir is the folder of one doc.
 func DocDir(ws, doc string) string { return filepath.Join(SrcDir(ws), doc) }
 
-// DocRoles is the folder of a doc's own role files, beside doc.smith.json. No key renames it.
+// DocRoles is the folder of a doc's own role files, beside doc.smit.json. No key renames it.
 const DocRoles = "roles"
 
 // DocRolesDir is the folder of one doc's own role files, shared by all its versions.
 func DocRolesDir(ws, doc string) string { return filepath.Join(DocDir(ws, doc), DocRoles) }
 
-// StrayDocs lists the folders at the top of the workspace that hold a doc.smith.json but sit
+// StrayDocs lists the folders at the top of the workspace that hold a doc.smit.json but sit
 // outside srcDir, so no command lists them.
-func StrayDocs(ws string) []string { return listMarked(ws, "doc.smith.json") }
+func StrayDocs(ws string) []string { return listMarked(ws, "doc.smit.json") }
 
 // dirProblem says why a folder setting is not a path inside the workspace, or "".
 func dirProblem(v string) string {

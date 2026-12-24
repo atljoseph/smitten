@@ -7,7 +7,7 @@
   "errors": [
     {
       "rule": "bad-json",
-      "file": "manuscript.smith.json",
+      "file": "manuscript.smit.json",
       "message": "invalid character '}' looking for beginning of object key string"
     }
   ],

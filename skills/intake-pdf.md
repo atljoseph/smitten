@@ -1,11 +1,11 @@
 ---
-name: docsmith-intake-pdf
-description: Bring an old PDF in. Use when the person says "bring in this PDF", "turn this PDF into something I can edit", "start from this old PDF" or hands over a .pdf. Runs the same steps as docsmith-intake, with the PDF read inside docsmith.
+name: smitten-intake-pdf
+description: Bring an old PDF in. Use when the person says "bring in this PDF", "turn this PDF into something I can edit", "start from this old PDF" or hands over a .pdf. Runs the same steps as smitten-intake, with the PDF read inside smitten.
 ---
 
-# docsmith-intake-pdf
+# smitten-intake-pdf
 
-Read `docsmith skills show intake` first and follow its steps. This is only what differs for a PDF.
+Read `smitten skills show intake` first and follow its steps. This is only what differs for a PDF.
 
 **Step 1, bring it in**
 
@@ -17,13 +17,13 @@ Read `docsmith skills show intake` first and follow its steps. This is only what
 
 - Take the words from the chunks. When you can read PDF pages yourself, open the ones each chunk covers from `sources/`, for headings, lists, tables and looks only. If you cannot, a table comes in as lines of text: name the pages with tables for a person to check.
 - **Tables** that run over several pages are joined into one, without the header row the PDF repeats at each page top. Cells are left-aligned unless the source centers them.
-- **Colors.** `extract.json` holds a `palette`: up to 8 colors the PDF paints, most used first, without black, white and grays. Set `colors` in `manuscript.smith.json` from it: `accent`, `tableHeader` and `tableHeaderText`, then `tableRule`, `note` and `codeFill` where the source shows them, and the rest under `named`. A pale table header is often missing from the palette: read it off the page. Leave a key out when the source has no such color, and name the colors you took in the summary.
+- **Colors.** `extract.json` holds a `palette`: up to 8 colors the PDF paints, most used first, without black, white and grays. Set `colors` in `manuscript.smit.json` from it: `accent`, `tableHeader` and `tableHeaderText`, then `tableRule`, `note` and `codeFill` where the source shows them, and the rest under `named`. A pale table header is often missing from the palette: read it off the page. Leave a key out when the source has no such color, and name the colors you took in the summary.
 - **Looks.** Rebuild what the page shows, not only its words: a cover with a banner, a big title or colored cards is made with `#block`, `#rect` and `#grid`, filled with `#swatch("name")`, never as a plain list. Every colored card keeps its text label. Text never shrinks to fit.
 - **QR codes drawn as shapes.** A page flagged for shapes may hold one. Look, and ask the person for its link; never guess it.
 
 **Step 4, the record**
 
-- **Links, QR codes and personal details.** Record each section's pages, and every link and QR code (`docsmith man show intake`). `extract.json` finds phone numbers and emails by pattern, but not faces or names: open each picture yourself, record those that show a face as `kind: face` with the file, and add the names you read in the text. Approval stops until a person checks each one.
+- **Links, QR codes and personal details.** Record each section's pages, and every link and QR code (`smitten man show intake`). `extract.json` finds phone numbers and emails by pattern, but not faces or names: open each picture yourself, record those that show a face as `kind: face` with the file, and add the names you read in the text. Approval stops until a person checks each one.
 - **Hidden text** has the kind `white-text`, `tiny-text` or `metadata`. If `flags` says "hidden text not checked" or "alt text not checked in PDF", say that in the summary.
 
 **After step 5, look before the person does**

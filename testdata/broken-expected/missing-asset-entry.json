@@ -1,7 +1,7 @@
 {
   "doc": "d",
   "version": "v1",
-  "contextHash": "944a114de01f6c5f0647558429452b17ae3d739f41444df5e301eceff127b2fa",
+  "contextHash": "b70b05517a33137b3147900ae8cc763c837b61e3f32846ffac17ae2e10d742c1",
   "context": "= T\n\n#pic(\"pic.png\")\n",
   "ok": true,
   "errors": [],
@@ -9,7 +9,7 @@
     {
       "rule": "missing-asset-entry",
       "file": "assets/pic.png",
-      "message": "this image has no entry in assets.smith.json"
+      "message": "this image has no entry in assets.smit.json"
     }
   ],
   "feedback": [],

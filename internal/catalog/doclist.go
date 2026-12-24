@@ -9,14 +9,14 @@ import (
 	"sort"
 	"strings"
 
-	"docsmith/internal/cli"
-	"docsmith/internal/pagetext"
-	"docsmith/internal/pool"
-	"docsmith/internal/proofread"
-	"docsmith/internal/session"
-	"docsmith/internal/settings"
-	"docsmith/internal/themeinfo"
-	"docsmith/starters"
+	"smitten/internal/cli"
+	"smitten/internal/pagetext"
+	"smitten/internal/pool"
+	"smitten/internal/proofread"
+	"smitten/internal/session"
+	"smitten/internal/settings"
+	"smitten/internal/themeinfo"
+	"smitten/starters"
 )
 
 // tierNames are the tiers in the order they print: where a setting is read from, least local first.
@@ -24,14 +24,14 @@ var tierNames = []string{"built-in", "global", "workspace", "doc", "manuscript"}
 
 // tierHeading is the line a tier's items are printed under.
 var tierHeading = map[string]string{
-	"built-in": "built-in", "global": "global (user.smith.json)", "workspace": "workspace (work.smith.json)",
-	"doc": "doc (doc.smith.json)", "manuscript": "manuscript (manuscript.smith.json)",
+	"built-in": "built-in", "global": "global (user.smit.json)", "workspace": "workspace (work.smit.json)",
+	"doc": "doc (doc.smit.json)", "manuscript": "manuscript (manuscript.smit.json)",
 }
 
 // tierFile is the file a tier reads.
 var tierFile = map[string]string{
-	"built-in": "built-in.smith.json", "global": "user.smith.json", "workspace": "work.smith.json",
-	"doc": "doc.smith.json", "manuscript": "manuscript.smith.json",
+	"built-in": "built-in.smit.json", "global": "user.smit.json", "workspace": "work.smit.json",
+	"doc": "doc.smit.json", "manuscript": "manuscript.smit.json",
 }
 
 // DocItem is one thing that applies to a version, with the tier that sets it and where it comes from.
@@ -206,7 +206,7 @@ func hint(c cli.IO, what string, any bool) {
 	case starters.Roles, starters.Themes:
 		if any {
 			c.Outf("")
-			c.Outf("Run docsmith %s show <name> for one in full.", what)
+			c.Outf("Run smitten %s show <name> for one in full.", what)
 		}
 	}
 }
@@ -416,7 +416,7 @@ func templateItems(res *settings.Resolved, what string) []DocItem {
 			it.Value = tpl.Compact()
 			it.From = "built-in"
 			if tpl.From == "workspace" {
-				it.From = "work.smith.json"
+				it.From = "work.smit.json"
 			}
 		}
 		if prev != "" {

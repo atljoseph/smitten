@@ -34,7 +34,7 @@ func (b *builder) pandoc(ext string) error {
 	}
 	var doc any
 	if err := json.Unmarshal(out, &doc); err != nil {
-		return fmt.Errorf("pandoc gave JSON docsmith cannot read: %v", err)
+		return fmt.Errorf("pandoc gave JSON smitten cannot read: %v", err)
 	}
 	var walkErr error
 	n := 0

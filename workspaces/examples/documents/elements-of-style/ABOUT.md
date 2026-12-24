@@ -2,7 +2,7 @@
 Chapter II of The Elements of Style, by William Strunk, Jr.: seven rules of usage. It shows how an old document is brought in.
 
 ## Who reads it
-Anyone who writes, and anyone who wants to see what docsmith does with a file made somewhere else.
+Anyone who writes, and anyone who wants to see what smitten does with a file made somewhere else.
 
 ## How they read it
 One rule at a time, looking up the one they need.

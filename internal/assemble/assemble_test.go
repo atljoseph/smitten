@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"docsmith/internal/rules"
-	"docsmith/internal/tools"
+	"smitten/internal/rules"
+	"smitten/internal/tools"
 )
 
 func put(t *testing.T, dir, name, body string) string {

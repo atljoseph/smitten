@@ -1,4 +1,4 @@
-// Package assetmeta reads assets.smith.json, the image metadata kept in each assets folder,
+// Package assetmeta reads assets.smit.json, the image metadata kept in each assets folder,
 // strictly, so vet and export find the same problems.
 package assetmeta
 
@@ -7,13 +7,13 @@ import (
 	"os"
 	"sort"
 
-	"docsmith/internal/jsonc"
-	"docsmith/internal/rules"
-	"docsmith/internal/settings"
+	"smitten/internal/jsonc"
+	"smitten/internal/rules"
+	"smitten/internal/settings"
 )
 
 // File is the name of the metadata file, the same in every assets folder.
-const File = "assets.smith.json"
+const File = "assets.smit.json"
 
 // Generated is the object a generated image carries.
 type Generated struct {

@@ -10,7 +10,7 @@ var (
 	// ColorLiteral is the warning for a colour written in a section instead of owned by the theme.
 	ColorLiteral = register("color-literal", Warning, "A section writes a colour (rgb, luma, cmyk or color.*) instead of using the theme's colors or #swatch")
 	// UnknownSwatch is the error for a swatch name colors.named does not define.
-	UnknownSwatch = register("unknown-swatch", Error, "A section calls swatch() with a name that colors.named (in manuscript.smith.json or work.smith.json) does not define")
+	UnknownSwatch = register("unknown-swatch", Error, "A section calls swatch() with a name that colors.named (in manuscript.smit.json or work.smit.json) does not define")
 )
 
 var (
@@ -39,7 +39,7 @@ func CheckColors(text, file string, named map[string]string) []Finding {
 	for i, line := range strings.Split(text, "\n") {
 		for _, m := range swatchCall.FindAllStringSubmatch(line, -1) {
 			if _, ok := named[m[1]]; !ok {
-				out = append(out, Finding{UnknownSwatch, file, fmt.Sprintf("line %d: swatch(%q) is not a name in colors.named of manuscript.smith.json or work.smith.json", i+1, m[1])})
+				out = append(out, Finding{UnknownSwatch, file, fmt.Sprintf("line %d: swatch(%q) is not a name in colors.named of manuscript.smit.json or work.smit.json", i+1, m[1])})
 			}
 		}
 		code := stringLit.ReplaceAllString(line, `""`)

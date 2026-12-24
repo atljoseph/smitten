@@ -39,17 +39,17 @@ func TestFindProgramOrder(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	env := []string{"DOCSMITH_HOME=" + home, "PATH=" + onPath}
-	got, _ := Home{Env: env, Executable: filepath.Join(t.TempDir(), "docsmith")}.FindProgram("pandoc")
+	env := []string{"SMITTEN_HOME=" + home, "PATH=" + onPath}
+	got, _ := Home{Env: env, Executable: filepath.Join(t.TempDir(), "smitten")}.FindProgram("pandoc")
 	if got != filepath.Join(home, Exe("pandoc")) {
-		t.Fatalf("DOCSMITH_HOME should win, got %s", got)
+		t.Fatalf("SMITTEN_HOME should win, got %s", got)
 	}
 	env = []string{"PATH=" + onPath}
-	got, _ = Home{Env: env, Executable: filepath.Join(t.TempDir(), "docsmith")}.FindProgram("pandoc")
+	got, _ = Home{Env: env, Executable: filepath.Join(t.TempDir(), "smitten")}.FindProgram("pandoc")
 	if got != filepath.Join(onPath, Exe("pandoc")) {
 		t.Fatalf("PATH should be found, got %s", got)
 	}
-	got, looked := Home{Env: []string{"PATH=" + t.TempDir()}, Executable: filepath.Join(t.TempDir(), "docsmith")}.FindProgram("typst")
+	got, looked := Home{Env: []string{"PATH=" + t.TempDir()}, Executable: filepath.Join(t.TempDir(), "smitten")}.FindProgram("typst")
 	if got != "" || len(looked) < 2 {
 		t.Fatalf("typst should be missing with every place named: %q %v", got, looked)
 	}
@@ -100,7 +100,7 @@ func TestEmbeddedThemesFallback(t *testing.T) {
 
 func TestFindItemThemesWithoutFolders(t *testing.T) {
 	isolateCache(t)
-	h := Home{Executable: filepath.Join(t.TempDir(), "docsmith")}
+	h := Home{Executable: filepath.Join(t.TempDir(), "smitten")}
 	p, looked := h.FindItem("themes")
 	if p == "" || !isFile(filepath.Join(p, "smith-default", "template.typ")) {
 		t.Fatalf("FindItem(themes) = %q, looked %v", p, looked)

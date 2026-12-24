@@ -1,6 +1,6 @@
-# docsmith
+# smitten
 
-docsmith turns the documents you already have into finished, publishable files, and checks word for word that nothing got lost.
+smitten turns the documents you already have into finished, publishable files, and checks word for word that nothing got lost.
 
 It works with an AI agent. The skills and the man pages are inside the program, and the agent loads one only when it needs it.
 
@@ -12,44 +12,44 @@ A document is a folder of versions. A version holds:
 
 - `manuscript.typ`, which starts with the title and includes each section with `#include "sections/<file>.typ"`.
 - `sections/*.typ`, one Typst file per section.
-- `manuscript.smith.json`, the settings for this version: title, theme, reviewers, proofreaders, page header and footer, colors, links and formats.
-- `assets/`, with `assets.smith.json` for the alt text and caption of each image.
+- `manuscript.smit.json`, the settings for this version: title, theme, reviewers, proofreaders, page header and footer, colors, links and formats.
+- `assets/`, with `assets.smit.json` for the alt text and caption of each image.
 
 Authors write pictures with `#pic("logos/pot.png", width: 40%)` and QR codes with `#pic("qr:https://...", width: 3cm)`. The theme owns the colors, so a section never writes one. What a version holds in full is in [folders.md](docs/folders.md); the functions an author calls are in [authoring.md](docs/authoring.md).
 
-## Installing docsmith
+## Installing smitten
 
 Building needs Go 1.24.1 or newer, the `go` line in `go.mod`. Get it from https://go.dev/dl/ and check it with `go version`. Running needs Pandoc and Typst too: see "Getting Pandoc and Typst" below.
 
-docsmith is not on your PATH until you build it once. Run this in a terminal:
+smitten is not on your PATH until you build it once. Run this in a terminal:
 
 ```
 go install .
 ```
 
-Then run `docsmith install deps` to check Pandoc and Typst and see how to get them. Run `docsmith install agent claude <dir>` to add docsmith's rules to `<dir>/CLAUDE.md`; the skills themselves stay inside the binary and `docsmith skills show <name>` prints them on demand. Without a system it lists the systems you can name. A reinstall asks `Overwrite? [y/N]` before it replaces the block; `--yes` skips the question.
+Then run `smitten install deps` to check Pandoc and Typst and see how to get them. Run `smitten install agent claude <dir>` to add smitten's rules to `<dir>/CLAUDE.md`; the skills themselves stay inside the binary and `smitten skills show <name>` prints them on demand. Without a system it lists the systems you can name. A reinstall asks `Overwrite? [y/N]` before it replaces the block; `--yes` skips the question.
 
-The themes are bundled in the binary, so nothing else is needed. `DOCSMITH_HOME` is optional: set it only to use your own themes folder.
+The themes are bundled in the binary, so nothing else is needed. `SMITTEN_HOME` is optional: set it only to use your own themes folder.
 
 Run `go install` again after the Go code changes. The binary does not update itself.
 
-The skills are in `skills/`, one flat file each (`skills/export.md`, `skills/review.md`). The binary embeds them; `docsmith skills list` and `docsmith skills show <name>` read them from there. Nothing is symlinked into `.claude/`.
+The skills are in `skills/`, one flat file each (`skills/export.md`, `skills/review.md`). The binary embeds them; `smitten skills list` and `smitten skills show <name>` read them from there. Nothing is symlinked into `.claude/`.
 
-docsmith finds the workspace by walking up from the current folder to the first `work.smith.json`. Run it from inside a workspace, or pass `--workspace`.
+smitten finds the workspace by walking up from the current folder to the first `work.smit.json`. Run it from inside a workspace, or pass `--workspace`.
 
-docsmith logs each command it runs to a file on your computer, one file per day. `docsmith man show logs` says where they are and how to turn that off.
+smitten logs each command it runs to a file on your computer, one file per day. `smitten man show logs` says where they are and how to turn that off.
 
 ## First steps
 
-- `docsmith workspaces new <folder>` makes a workspace.
-- `docsmith docs new <doc> --as v1` starts a document.
-- `docsmith vet` checks the documents.
-- `docsmith preview <doc>` shows the doc as a web page.
-- `docsmith export <doc>` makes the finished files.
+- `smitten workspaces new <folder>` makes a workspace.
+- `smitten docs new <doc> --as v1` starts a document.
+- `smitten vet` checks the documents.
+- `smitten preview <doc>` shows the doc as a web page.
+- `smitten export <doc>` makes the finished files.
 
 Each of these has more flags: see the reference below.
 
-**To bring in an old Word, PowerPoint, HTML or PDF file,** ask your agent: "bring in this document". `docsmith docs new <doc> --as v1 --source <file>` pulls the text and pictures out into the version's `extracted/` folder. The agent then writes the sections from them and compares the result with the original word for word, following the `intake` skill (`docsmith skills show intake`).
+**To bring in an old Word, PowerPoint, HTML or PDF file,** ask your agent: "bring in this document". `smitten docs new <doc> --as v1 --source <file>` pulls the text and pictures out into the version's `extracted/` folder. The agent then writes the sections from them and compares the result with the original word for word, following the `intake` skill (`smitten skills show intake`).
 
 ## Words used here
 
@@ -65,7 +65,7 @@ Rounds and review runs are files, so you can stop and pick up later: tell your a
 
 ## Reference
 
-These pages are generated from the code (`docsmith gendocs`), so they are current whenever `gendocs --check` passes. The README does not repeat them.
+These pages are generated from the code (`smitten gendocs`), so they are current whenever `gendocs --check` passes. The README does not repeat them.
 
 - [commands.md](docs/commands.md): every command and flag, on one page.
 - [skills.md](docs/skills.md): each skill Claude follows, and the words that start it.
@@ -78,15 +78,15 @@ These pages are generated from the code (`docsmith gendocs`), so they are curren
 - [roles.md](docs/roles.md): what a reviewer, a proofreader and an iterator are.
 - [starters.md](docs/starters.md): the built-in role starters, each a donor for `roles new --from`.
 
-From the terminal, `docsmith man` prints the whole manual and `docsmith man list` names its topics.
+From the terminal, `smitten man` prints the whole manual and `smitten man list` names its topics.
 
-The rules for working on docsmith itself are in [CLAUDE-DEV.md](CLAUDE-DEV.md).
+The rules for working on smitten itself are in [CLAUDE-DEV.md](CLAUDE-DEV.md).
 
 ## Getting Pandoc and Typst
 
-Run `docsmith install deps` for the official pages, search terms, commands per system and the version pairs.
+Run `smitten install deps` for the official pages, search terms, commands per system and the version pairs.
 
-docsmith needs both programs on PATH. The lowest versions it accepts are Pandoc 3.14 and Typst 0.15.1 (`internal/defaults/tools.json`). Those are the only versions tried. Install Typst from its GitHub release or Homebrew, never from npm or pip.
+smitten needs both programs on PATH. The lowest versions it accepts are Pandoc 3.14 and Typst 0.15.1 (`internal/defaults/tools.json`). Those are the only versions tried. Install Typst from its GitHub release or Homebrew, never from npm or pip.
 
 On a Mac where Homebrew has no prebuilt package, it builds 19 formulae from source and may complain about old Xcode. Download the prebuilt binaries instead. These steps are for Apple Silicon.
 
@@ -103,9 +103,9 @@ On a Mac where Homebrew has no prebuilt package, it builds 19 formulae from sour
    ```
 5. Add `export PATH="$HOME/.local/bin:$PATH"` to your shell profile.
 6. If macOS blocks the first run: `xattr -d com.apple.quarantine ~/.local/bin/typst ~/.local/bin/pandoc`.
-7. Check: `docsmith --version`. It prints one line for docsmith (its version, when it was built in UTC, and the system), then one for each program.
+7. Check: `smitten --version`. It prints one line for smitten (its version, when it was built in UTC, and the system), then one for each program.
 
-Without the programs, the tests that need them print a skip. `DOCSMITH_REQUIRE_TOOLS=1` turns a skip into a failure.
+Without the programs, the tests that need them print a skip. `SMITTEN_REQUIRE_TOOLS=1` turns a skip into a failure.
 
 ## License
 

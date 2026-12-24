@@ -1,5 +1,5 @@
 // Package skills embeds the product's skills, so a binary built with go install carries them:
-// docsmith skills list and show read them from here. The files beside this file are
+// smitten skills list and show read them from here. The files beside this file are
 // the only copy of each skill.
 package skills
 
@@ -66,11 +66,11 @@ func All() []Skill {
 	return out
 }
 
-// Find returns the skill called name: its front-matter name (docsmith-export) or the part after
-// "docsmith-" (export).
+// Find returns the skill called name: its front-matter name (smitten-export) or the part after
+// "smitten-" (export).
 func Find(name string) (Skill, bool) {
 	for _, s := range All() {
-		if name == s.Name || "docsmith-"+name == s.Name {
+		if name == s.Name || "smitten-"+name == s.Name {
 			return s, true
 		}
 	}

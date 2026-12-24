@@ -1,5 +1,5 @@
 extracted/
-# The PDFs ship so people can look without building; the rest is made with `docsmith export`.
+# The PDFs ship so people can look without building; the rest is made with `smitten export`.
 exports/**/*.html
 exports/**/*.docx
 exports/**/*.pptx

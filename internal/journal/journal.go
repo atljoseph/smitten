@@ -18,8 +18,8 @@ import (
 	"strings"
 	"time"
 
-	"docsmith/internal/cli"
-	"docsmith/internal/settings"
+	"smitten/internal/cli"
+	"smitten/internal/settings"
 )
 
 const (
@@ -438,7 +438,7 @@ func ReadStatus(runDir string) (Status, []Problem) {
 }
 
 // StatusJSON is what reviews close and reopen write to run.json: closed and closedOn, the day
-// docsmith acted. An open run keeps only "closed": false.
+// smitten acted. An open run keeps only "closed": false.
 func StatusJSON(c cli.IO, closed bool) []byte {
 	st := Status{Closed: closed}
 	if closed {
@@ -559,7 +559,7 @@ func orNone(names []string) string {
 	return strings.Join(names, ", ")
 }
 
-// Today is the day docsmith acts on: SOURCE_DATE_EPOCH when it is set, as the tests set it, and
+// Today is the day smitten acts on: SOURCE_DATE_EPOCH when it is set, as the tests set it, and
 // now in UTC when it is not.
 func Today(c cli.IO) time.Time {
 	t := time.Now().UTC()

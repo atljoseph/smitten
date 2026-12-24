@@ -38,7 +38,7 @@ func WindowsDevice(s string) bool {
 }
 
 // ReservedLabels are the names a doc folder holds or will hold, lowercase.
-var ReservedLabels = []string{"sources", "roles", "ABOUT.md", "changelog.md", "doc.smith.json"}
+var ReservedLabels = []string{"sources", "roles", "ABOUT.md", "changelog.md", "doc.smit.json"}
 
 // ReservedDocs are the names a doc may not take, because a command reads the word after its own
 // name as a verb: vet rules, export formats, and config list, show and man.

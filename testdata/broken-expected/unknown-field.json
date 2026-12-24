@@ -7,7 +7,7 @@
   "errors": [
     {
       "rule": "unknown-field",
-      "file": "manuscript.smith.json",
+      "file": "manuscript.smit.json",
       "message": "the key \"colour\" is not a setting at the manuscript level"
     }
   ],

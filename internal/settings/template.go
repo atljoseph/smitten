@@ -6,9 +6,9 @@ import (
 	"regexp"
 	"sort"
 
-	"docsmith/internal/names"
-	"docsmith/internal/pagetext"
-	"docsmith/internal/rules"
+	"smitten/internal/names"
+	"smitten/internal/pagetext"
+	"smitten/internal/rules"
 )
 
 // templateNameRe is what a page.header or page.footer string must look like to be read as the name
@@ -19,7 +19,7 @@ var templateNameRe = regexp.MustCompile(`^[a-z0-9][a-z0-9-]*$`)
 func IsTemplateName(s string) bool { return templateNameRe.MatchString(s) }
 
 // Template is one named header or footer: the text of page.header or page.footer, from the
-// built-ins or from the headers or footers of the workspace's work.smith.json.
+// built-ins or from the headers or footers of the workspace's work.smit.json.
 type Template struct {
 	Name string
 	Text Text
@@ -90,7 +90,7 @@ func Templates(ws *Layer, kind string) (builtIn, own []Template) {
 }
 
 // applyTemplates replaces a page.header or page.footer that is the name of a template with that
-// template's text. A name that is in neither the workspace's work.smith.json nor the built-ins is
+// template's text. A name that is in neither the workspace's work.smit.json nor the built-ins is
 // unknown-template.
 func applyTemplates(ws, l *Layer) []rules.Finding {
 	if l.Page == nil {
@@ -108,7 +108,7 @@ func applyTemplates(ws, l *Layer) []rules.Finding {
 		found, ok := FindTemplate(ws, k.kind, t.Value)
 		if !ok {
 			fs = append(fs, rules.Finding{Rule: rules.UnknownTemplate, File: l.Label,
-				Message: fmt.Sprintf("%s %q is neither in %s of work.smith.json nor built in", k.one, t.Value, k.kind)})
+				Message: fmt.Sprintf("%s %q is neither in %s of work.smit.json nor built in", k.one, t.Value, k.kind)})
 			continue
 		}
 		text := found.Text

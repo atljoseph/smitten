@@ -8,19 +8,19 @@ import (
 	"sort"
 	"strings"
 
-	"docsmith/internal/cli"
-	"docsmith/internal/names"
-	"docsmith/internal/pool"
-	"docsmith/internal/session"
-	"docsmith/internal/settings"
-	"docsmith/internal/themeinfo"
-	"docsmith/starters"
+	"smitten/internal/cli"
+	"smitten/internal/names"
+	"smitten/internal/pool"
+	"smitten/internal/session"
+	"smitten/internal/settings"
+	"smitten/internal/themeinfo"
+	"smitten/starters"
 )
 
 // ShowFlags is the flag table of the show commands.
 var ShowFlags = []cli.Flag{
 	{Name: "workspace", Type: "string", Default: "", Text: "workspace name or folder: its own file of that name is shown after the built-in, then for a role the file of each doc that holds its own, with the docs that use it; with no --workspace the workspace of the current folder is used when there is one"},
-	{Name: "config", Type: "string", Default: "", Text: "path of the user's user.smith.json"},
+	{Name: "config", Type: "string", Default: "", Text: "path of the user's user.smit.json"},
 	{Name: "json", Type: "bool", Default: "false", Text: "print one JSON object per name, {name, tiers: [{tier, from, replacesBuiltIn, content | files, formats, fonts, colors}], usedBy, tree}, one per line; tree is left out unless the name is a composite reviewer, then it is its members, each {reviewer, weight, share, effective, members}, share and effective as numbers from 0 to 1"},
 }
 
@@ -29,7 +29,7 @@ type Shown struct {
 	Name   string      `json:"name"`
 	Tiers  []ShownTier `json:"tiers"`
 	UsedBy []string    `json:"usedBy,omitempty"`
-	// Tree is a composite reviewer's members as docsmith resolves them, with each one's share and
+	// Tree is a composite reviewer's members as smitten resolves them, with each one's share and
 	// effective share (numbers 0..1); it is generated, never part of the file.
 	Tree []*pool.Node `json:"tree,omitempty"`
 }

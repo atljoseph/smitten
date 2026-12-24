@@ -30,5 +30,5 @@
     #line(length: 100%, stroke: rule)
   ]
   body
-  context assert(counter(page).final().first() <= 2, message: "docsmith: the card holds a front and a back; the text runs on to page " + str(counter(page).final().first()))
+  context assert(counter(page).final().first() <= 2, message: "smitten: the card holds a front and a back; the text runs on to page " + str(counter(page).final().first()))
 }

@@ -9,12 +9,12 @@ import (
 var letRe = regexp.MustCompile(`(?m)^#let ([A-Za-z][A-Za-z0-9-]*)`)
 
 // Every function the author lib defines, strict or lenient, has a row in LibFuncs, and every
-// row names one. The lib's own helpers, which start with docsmith-, are left out.
+// row names one. The lib's own helpers, which start with smitten-, are left out.
 func TestLibDocsCoverTheLib(t *testing.T) {
 	defined := map[string]bool{}
 	for _, strict := range []bool{true, false} {
 		for _, m := range letRe.FindAllStringSubmatch(Lib(nil, nil, nil, "", "", Captions{}, strict), -1) {
-			if !strings.HasPrefix(m[1], "docsmith-") {
+			if !strings.HasPrefix(m[1], "smitten-") {
 				defined[m[1]] = true
 			}
 		}

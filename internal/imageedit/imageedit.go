@@ -1,5 +1,5 @@
 // Package imageedit is image show, add, update and remove: they find a picture through an alias and
-// keep the picture file and its entry in the folder's assets.smith.json together.
+// keep the picture file and its entry in the folder's assets.smit.json together.
 package imageedit
 
 import (
@@ -11,23 +11,23 @@ import (
 	"path/filepath"
 	"strings"
 
-	"docsmith/internal/assemble"
-	"docsmith/internal/assetmeta"
-	"docsmith/internal/cli"
-	"docsmith/internal/fsutil"
-	"docsmith/internal/ordjson"
-	"docsmith/internal/rules"
-	"docsmith/internal/session"
-	"docsmith/internal/settings"
+	"smitten/internal/assemble"
+	"smitten/internal/assetmeta"
+	"smitten/internal/cli"
+	"smitten/internal/fsutil"
+	"smitten/internal/ordjson"
+	"smitten/internal/rules"
+	"smitten/internal/session"
+	"smitten/internal/settings"
 )
 
 var base = []cli.Flag{
 	{Name: "workspace", Type: "string", Default: "", Text: "workspace name or folder"},
-	{Name: "config", Type: "string", Default: "", Text: "path of the user's user.smith.json"},
+	{Name: "config", Type: "string", Default: "", Text: "path of the user's user.smit.json"},
 	{Name: "doc", Type: "string", Default: "", Text: "find the alias as this version sees it: <doc> (its current version) or <doc>/<version>, so an alias of the doc or manuscript counts; without it only the workspace's and the user's aliases are known"},
 }
 
-// fields are the entry fields the flags set, in the order assets.smith.json lists them: the flag
+// fields are the entry fields the flags set, in the order assets.smit.json lists them: the flag
 // and the key.
 var fields = [][2]string{{"alt", "alt"}, {"caption", "caption"}, {"caption-long", "captionLong"}, {"source", "source"}, {"license", "license"}, {"comment", "comment"}}
 
@@ -106,7 +106,7 @@ func (r *run) open(alias string) (string, int) {
 			return a.Dir, 0
 		}
 	}
-	r.c.Errf("%s: the alias %q is not declared; docsmith assets list shows them, and docsmith assets new declares one", r.cmd, alias)
+	r.c.Errf("%s: the alias %q is not declared; smitten assets list shows them, and smitten assets new declares one", r.cmd, alias)
 	return "", 2
 }
 
@@ -124,7 +124,7 @@ func (r *run) aliases() ([]settings.AliasDecl, int) {
 		}
 		return res.Aliases, 0
 	}
-	wl, _ := settings.Read(filepath.Join(r.s.Workspace, "work.smith.json"), settings.Workspace, "work.smith.json")
+	wl, _ := settings.Read(filepath.Join(r.s.Workspace, "work.smit.json"), settings.Workspace, "work.smit.json")
 	al, _ := settings.Aliases(r.c.HomeDir, assets, nil, nil, wl, r.s.User)
 	return al, 0
 }
@@ -147,7 +147,7 @@ func quote(v string) []byte {
 	return bytes.TrimSpace(b.Bytes())
 }
 
-// readMeta reads a folder's assets.smith.json as its entries in file order; a missing file is empty.
+// readMeta reads a folder's assets.smit.json as its entries in file order; a missing file is empty.
 func readMeta(path string) ([]ordjson.Member, error) {
 	b, err := os.ReadFile(path)
 	if err != nil {
@@ -215,5 +215,5 @@ func samePath(a, b string) bool {
 	return err1 == nil && err2 == nil && x == y
 }
 
-// metaPath is the assets.smith.json of a folder.
+// metaPath is the assets.smit.json of a folder.
 func metaPath(dir string) string { return filepath.Join(dir, assetmeta.File) }

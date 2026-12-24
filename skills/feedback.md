@@ -1,9 +1,9 @@
 ---
-name: docsmith-feedback
+name: smitten-feedback
 description: Save, list or delete a note for the developer. Use when something about a skill, a look, a kind of document or a reader did not work, or the person says "tell the developer", "note that" or "show the notes".
 ---
 
-# docsmith-feedback
+# smitten-feedback
 
 Notes live in the workspace's `feedback/` folder. Each target has one file, named `<kind>-<name>.json`. The kind is `skill`, `theme`, `reviewer` or `docs`, as in `skill-intake.json`. A file is a JSON list of entries. Each entry has `id` (unique in its file), `what`, `fix`, `evidence` and `seen`, and may have `scope` and `helped`. The only `scope` keys are `theme`, `format` and `reviewer`. Any skill or person can use this skill.
 

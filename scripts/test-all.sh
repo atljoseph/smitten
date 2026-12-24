@@ -2,7 +2,7 @@
 # The full test run: every test, then go vet. Prints only failures, unexpected skips and a
 # total. Exits 1 when a test, a build or vet fails, or when a test skips that should not.
 cd "$(dirname "$0")/.." || exit 1
-export PATH="$HOME/.local/bin:$PATH" DOCSMITH_REQUIRE_TOOLS=1
+export PATH="$HOME/.local/bin:$PATH" SMITTEN_REQUIRE_TOOLS=1
 log=$(mktemp) || exit 1
 trap 'rm -f "$log"' EXIT
 

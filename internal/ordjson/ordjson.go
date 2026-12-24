@@ -1,5 +1,5 @@
 // Package ordjson edits a JSON object without disturbing it: keys stay in file order with their
-// values as written. themes colors new and themes layouts new use it to add to work.smith.json.
+// values as written. themes colors new and themes layouts new use it to add to work.smit.json.
 package ordjson
 
 import (
@@ -7,7 +7,7 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"docsmith/internal/jsonc"
+	"smitten/internal/jsonc"
 )
 
 // Member is one key of a JSON object with its value as written.

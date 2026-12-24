@@ -1,4 +1,4 @@
-// The programs docsmith needs: the lowest version it accepts and how to get each one.
+// The programs smitten needs: the lowest version it accepts and how to get each one.
 // Install data is copied from the official pages, read 2026-12-17. "pairs" is the version
 // pairs table from eh/docsitter/README.md (read from Pandoc's changelog 2026-12-06).
 {

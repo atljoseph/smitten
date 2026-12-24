@@ -19,7 +19,7 @@ NEXT.md
 eh.md
 /TODO.md
 
-# Finished files. Only the PDFs ship: a clone makes the rest with `docsmith export`.
+# Finished files. Only the PDFs ship: a clone makes the rest with `smitten export`.
 # Scoped to exports folders so the themes' reference.docx and reference.pptx and the
 # testdata fixtures are never caught.
 **/exports/**/*.html

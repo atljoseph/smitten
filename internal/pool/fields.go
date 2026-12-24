@@ -25,10 +25,10 @@ var FieldDocs = []FieldDoc{
 			"It is not the model `weight` (light, standard or heavy): a larger share only tells the agent to spend more attention on that hat and never changes what is a must. " +
 			"A composite sets its own `description`, `weight`, `reads` and `references`; a member's own `weight` and `reads` are ignored inside it, never merged. " +
 			"A composite may set `who`, its own personality, which the prompt writes before the hats; it takes no `caresAbout`, `check`, `outOfScope` or `alwaysMust` (each member's role is its hat) and is `bad-option` when it sets one. " +
-			"Every finding of a composite names its hat. `docsmith roles show <name>` prints the file as written and then the tree with each member's share and effective share.",
+			"Every finding of a composite names its hat. `smitten roles show <name>` prints the file as written and then the tree with each member's share and effective share.",
 		Example: `"members": [{"reviewer": "smith-role-reviewer-fact-checker", "weight": 2}, {"reviewer": "your-reviewer", "weight": 1}]`},
 	{Name: "weight", Type: `"light", "standard" or "heavy"`,
-		Text:    "How large a model the reviewer needs. Left out, it is \"standard\". `docsmith roles weights` lists the weights and the model each maps to.",
+		Text:    "How large a model the reviewer needs. Left out, it is \"standard\". `smitten roles weights` lists the weights and the model each maps to.",
 		Example: `"weight": "light"`},
 	{Name: "reads", Type: `"manuscript", "export" or {"export": format}`,
 		Text:    "What the reviewer reads: the manuscript text (the default) or an export of the document, as a pdf unless a format (pdf, html, docx or pptx) is named. A reviewer that reads a format the doc does not export is listed as skipped.",

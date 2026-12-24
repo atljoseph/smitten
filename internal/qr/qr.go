@@ -17,7 +17,7 @@ import (
 )
 
 // ErrNotImage is returned when the bytes are not an image the decoder reads.
-var ErrNotImage = fmt.Errorf("not an image docsmith can read")
+var ErrNotImage = fmt.Errorf("not an image smitten can read")
 
 // Decode returns the text of the QR code in a PNG, JPEG or GIF image, or "" when the image
 // holds none. It returns ErrNotImage for bytes that are not an image. An image over maxPixels

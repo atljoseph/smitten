@@ -9,13 +9,13 @@ import (
 	"sort"
 	"strings"
 
-	"docsmith/internal/assemble"
-	"docsmith/internal/cli"
-	"docsmith/internal/pagetext"
-	"docsmith/internal/rules"
-	"docsmith/internal/session"
-	"docsmith/internal/settings"
-	"docsmith/internal/themeinfo"
+	"smitten/internal/assemble"
+	"smitten/internal/cli"
+	"smitten/internal/pagetext"
+	"smitten/internal/rules"
+	"smitten/internal/session"
+	"smitten/internal/settings"
+	"smitten/internal/themeinfo"
 )
 
 // Detail is one line of themes fonts list or themes colors list.
@@ -26,9 +26,9 @@ type Detail struct {
 	Themes  []string `json:"themes"`
 	// Where is where Typst finds a font.
 	Where string `json:"where,omitempty"`
-	// Manuscript is set for a color: whether colors in manuscript.smith.json can change it.
+	// Manuscript is set for a color: whether colors in manuscript.smit.json can change it.
 	Manuscript *bool `json:"manuscript,omitempty"`
-	// Value, Source and UsedBy describe a color a workspace's work.smith.json sets: its #rrggbb,
+	// Value, Source and UsedBy describe a color a workspace's work.smit.json sets: its #rrggbb,
 	// the file, and for a named color the <doc>/<version> entries that use it.
 	Value  string   `json:"value,omitempty"`
 	Source string   `json:"source,omitempty"`
@@ -108,7 +108,7 @@ func themeDetails(dir, what string, finder themeinfo.Finder) []Detail {
 	return out
 }
 
-// manuscriptColor says whether the colors key of manuscript.smith.json takes name.
+// manuscriptColor says whether the colors key of manuscript.smit.json takes name.
 func manuscriptColor(name string) bool {
 	kd, ok := settings.KeyDocFor("colors")
 	if !ok {
@@ -189,8 +189,8 @@ func RunDetail(cmd, what string, args []string, c cli.IO) int {
 		}
 		for _, n := range s.RegisteredNames() {
 			ws := settings.AbsFrom(c.HomeDir, c.WorkDir, s.User.Workspaces[n])
-			if _, err := os.Stat(filepath.Join(ws, "work.smith.json")); err != nil {
-				c.Errf("%s: workspace %q at %s holds no work.smith.json", cmd, n, ws)
+			if _, err := os.Stat(filepath.Join(ws, "work.smit.json")); err != nil {
+				c.Errf("%s: workspace %q at %s holds no work.smit.json", cmd, n, ws)
 				code = 1
 				continue
 			}
@@ -218,7 +218,7 @@ func RunDetail(cmd, what string, args []string, c cli.IO) int {
 		c.Outf("== workspace %s", w.Name)
 		none := "no " + what + " in this workspace's themes"
 		if isTemplate(what) {
-			none = "no " + what + " in this workspace's work.smith.json"
+			none = "no " + what + " in this workspace's work.smit.json"
 		}
 		printDetails(c, w.Items, what, none)
 	}
@@ -262,18 +262,18 @@ func printDetails(c cli.IO, items []Detail, what, none string) {
 		}
 		can := "no (only the theme sets it)"
 		if d.Manuscript != nil && *d.Manuscript {
-			can = fmt.Sprintf("yes (colors.%s in manuscript.smith.json)", d.Name)
+			can = fmt.Sprintf("yes (colors.%s in manuscript.smit.json)", d.Name)
 		}
 		c.Outf("%s  default %s  themes: %s  manuscript can change it: %s", d.Name, d.Default, strings.Join(d.Themes, ", "), can)
 	}
 }
 
-// workspaceColors lists the colors work.smith.json sets: the fixed keys (accent and the rest), each
+// workspaceColors lists the colors work.smit.json sets: the fixed keys (accent and the rest), each
 // with its value, then colors.named by name, each with its value and the docs that use it. A doc
 // version uses a named color when an author file it includes calls swatch("<name>") and its own
-// manuscript.smith.json does not define that name, so the workspace's value is the one drawn.
+// manuscript.smit.json does not define that name, so the workspace's value is the one drawn.
 func workspaceColors(ws string) []Detail {
-	l, _ := settings.Read(filepath.Join(ws, "work.smith.json"), settings.Workspace, "work.smith.json")
+	l, _ := settings.Read(filepath.Join(ws, "work.smit.json"), settings.Workspace, "work.smit.json")
 	out := []Detail{}
 	if l.Colors == nil {
 		return out
@@ -284,7 +284,7 @@ func workspaceColors(ws string) []Detail {
 	}{{"accent", l.Colors.Accent}, {"tableHeader", l.Colors.TableHeader}, {"tableHeaderText", l.Colors.TableHeaderText},
 		{"tableRule", l.Colors.TableRule}, {"note", l.Colors.Note}, {"codeFill", l.Colors.CodeFill}} {
 		if f.v != nil {
-			out = append(out, Detail{Name: f.name, Value: *f.v, Source: "work.smith.json", Themes: []string{}})
+			out = append(out, Detail{Name: f.name, Value: *f.v, Source: "work.smit.json", Themes: []string{}})
 		}
 	}
 	used := map[string][]string{}
@@ -292,7 +292,7 @@ func workspaceColors(ws string) []Detail {
 		dir := settings.DocDir(ws, d)
 		for _, v := range settings.ListVersions(dir) {
 			entry := filepath.Join(dir, v, assemble.Manuscript)
-			own, _ := settings.Read(filepath.Join(dir, v, "manuscript.smith.json"), settings.Manuscript, "manuscript.smith.json")
+			own, _ := settings.Read(filepath.Join(dir, v, "manuscript.smit.json"), settings.Manuscript, "manuscript.smit.json")
 			var ownNamed map[string]string
 			if own.Colors != nil {
 				ownNamed = own.Colors.Named
@@ -323,7 +323,7 @@ func workspaceColors(ws string) []Detail {
 		if u == nil {
 			u = []string{}
 		}
-		out = append(out, Detail{Name: n, Value: l.Colors.Named[n], Source: "work.smith.json", Themes: []string{}, UsedBy: u})
+		out = append(out, Detail{Name: n, Value: l.Colors.Named[n], Source: "work.smit.json", Themes: []string{}, UsedBy: u})
 	}
 	return out
 }
@@ -349,10 +349,10 @@ func templateDetails(ts []settings.Template, source string, used map[string][]st
 	return out
 }
 
-// workspaceTemplates lists the headers or footers of a workspace's work.smith.json, each with the
+// workspaceTemplates lists the headers or footers of a workspace's work.smit.json, each with the
 // doc versions that name it at the workspace, doc or manuscript level.
 func workspaceTemplates(ws, what string) []Detail {
-	wl, _ := settings.Read(filepath.Join(ws, "work.smith.json"), settings.Workspace, "work.smith.json")
+	wl, _ := settings.Read(filepath.Join(ws, "work.smit.json"), settings.Workspace, "work.smit.json")
 	_, own := settings.Templates(wl, what)
 	used := map[string][]string{}
 	named := func(l *settings.Layer) string {
@@ -370,9 +370,9 @@ func workspaceTemplates(ws, what string) []Detail {
 	}
 	for _, d := range settings.ListDocs(ws) {
 		dir := settings.DocDir(ws, d)
-		dl, _ := settings.Read(filepath.Join(dir, "doc.smith.json"), settings.Doc, "doc.smith.json")
+		dl, _ := settings.Read(filepath.Join(dir, "doc.smit.json"), settings.Doc, "doc.smit.json")
 		for _, v := range settings.ListVersions(dir) {
-			ml, _ := settings.Read(filepath.Join(dir, v, "manuscript.smith.json"), settings.Manuscript, "manuscript.smith.json")
+			ml, _ := settings.Read(filepath.Join(dir, v, "manuscript.smit.json"), settings.Manuscript, "manuscript.smit.json")
 			for _, l := range []*settings.Layer{ml, dl, wl} { // the most local level that sets one is the one that applies
 				if l.Page != nil && (what == pagetext.Headers && l.Page.Header != nil || what == pagetext.Footers && l.Page.Footer != nil) {
 					if n := named(l); n != "" {
@@ -383,5 +383,5 @@ func workspaceTemplates(ws, what string) []Detail {
 			}
 		}
 	}
-	return templateDetails(own, "work.smith.json", used)
+	return templateDetails(own, "work.smit.json", used)
 }

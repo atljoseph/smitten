@@ -55,37 +55,37 @@ func Home(t testing.TB) string {
 	return h
 }
 
-// Env builds the environment for one in-memory call: DOCSMITH_HOME, the real PATH (Pandoc and
+// Env builds the environment for one in-memory call: SMITTEN_HOME, the real PATH (Pandoc and
 // Typst come from it), a fixed SOURCE_DATE_EPOCH and a TMPDIR of its own.
 func Env(t testing.TB, home string) []string {
 	t.Helper()
 	tmp := t.TempDir()
 	return []string{
-		"DOCSMITH_HOME=" + home,
+		"SMITTEN_HOME=" + home,
 		"PATH=" + os.Getenv("PATH"),
 		"SOURCE_DATE_EPOCH=1767225600",
 		"TMPDIR=" + tmp, "TMP=" + tmp, "TEMP=" + tmp,
 	}
 }
 
-// Config is a temp user user.smith.json path, so the real one is never touched.
-func Config(t testing.TB) string { return filepath.Join(t.TempDir(), "user.smith.json") }
+// Config is a temp user user.smit.json path, so the real one is never touched.
+func Config(t testing.TB) string { return filepath.Join(t.TempDir(), "user.smit.json") }
 
 // RequireTools skips with a printed message when Pandoc or Typst is missing, and fails
-// instead when DOCSMITH_REQUIRE_TOOLS=1.
+// instead when SMITTEN_REQUIRE_TOOLS=1.
 func RequireTools(t testing.TB) {
 	t.Helper()
 	for _, n := range []string{"pandoc", "typst"} {
 		if _, err := exec.LookPath(n); err != nil {
-			if os.Getenv("DOCSMITH_REQUIRE_TOOLS") == "1" {
-				t.Fatalf("%s is not on PATH and DOCSMITH_REQUIRE_TOOLS=1", n)
+			if os.Getenv("SMITTEN_REQUIRE_TOOLS") == "1" {
+				t.Fatalf("%s is not on PATH and SMITTEN_REQUIRE_TOOLS=1", n)
 			}
-			t.Skipf("skipping: %s is not on PATH (set DOCSMITH_REQUIRE_TOOLS=1 to fail instead)", n)
+			t.Skipf("skipping: %s is not on PATH (set SMITTEN_REQUIRE_TOOLS=1 to fail instead)", n)
 		}
 	}
 }
 
-// Update is the -update flag: go test ./cmd/docsmith/export -update rewrites the saved outputs after an
+// Update is the -update flag: go test ./cmd/smitten/export -update rewrites the saved outputs after an
 // intended change. Only packages that import testutil define it, so name that package.
 var Update = flag.Bool("update", false, "rewrite saved test outputs")
 

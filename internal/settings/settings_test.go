@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"docsmith/internal/rules"
+	"smitten/internal/rules"
 )
 
 func write(t *testing.T, path, s string) {
@@ -135,9 +135,9 @@ func TestFindingsFromBadFiles(t *testing.T) {
 }
 
 func TestColorsReadAndCascade(t *testing.T) {
-	p := filepath.Join(t.TempDir(), "manuscript.smith.json")
+	p := filepath.Join(t.TempDir(), "manuscript.smit.json")
 	write(t, p, `{"title":"T","colors":{"accent":"#C0392B","tableHeader":"#d6eaf8"}}`)
-	l, fs := Read(p, Manuscript, "manuscript.smith.json")
+	l, fs := Read(p, Manuscript, "manuscript.smit.json")
 	if len(fs) != 0 {
 		t.Fatal(fs)
 	}
@@ -151,9 +151,9 @@ func TestColorsReadAndCascade(t *testing.T) {
 }
 
 func TestThemeAndNamedColorsReadAndCascade(t *testing.T) {
-	p := filepath.Join(t.TempDir(), "manuscript.smith.json")
+	p := filepath.Join(t.TempDir(), "manuscript.smit.json")
 	write(t, p, `{"title":"T","colors":{"tableRule":"#e2e2e2","note":"#CCCCCC","codeFill":"#f5f5f2","named":{"planning":"#1757ac","to-do-2":"#2e7d32"}}}`)
-	l, fs := Read(p, Manuscript, "manuscript.smith.json")
+	l, fs := Read(p, Manuscript, "manuscript.smit.json")
 	if len(fs) != 0 {
 		t.Fatal(fs)
 	}
@@ -170,7 +170,7 @@ func TestWorkspaceLookupOrder(t *testing.T) {
 	root := t.TempDir()
 	a, b, c := filepath.Join(root, "a"), filepath.Join(root, "b"), filepath.Join(root, "c")
 	for _, d := range []string{a, b, c} {
-		write(t, filepath.Join(d, "work.smith.json"), "{}")
+		write(t, filepath.Join(d, "work.smit.json"), "{}")
 	}
 	inner := filepath.Join(a, "doc", "v1")
 	os.MkdirAll(inner, 0o755)
@@ -208,8 +208,8 @@ func TestAliasesAndLookup(t *testing.T) {
 	write(t, filepath.Join(root, "ws", "shared", "logos", "club.png"), "x")
 	write(t, filepath.Join(root, "ws", "doc", "v1", "assets", "robot.png"), "x")
 	ver := filepath.Join(root, "ws", "doc", "v1")
-	ms := &Layer{Dir: ver, Label: "manuscript.smith.json", Assets: []Alias{{"local", "assets"}, {"logos", "../../shared/logos"}}}
-	wsl := &Layer{Dir: filepath.Join(root, "ws"), Label: "../../work.smith.json", Assets: []Alias{{"logos", "shared/logos"}}}
+	ms := &Layer{Dir: ver, Label: "manuscript.smit.json", Assets: []Alias{{"local", "assets"}, {"logos", "../../shared/logos"}}}
+	wsl := &Layer{Dir: filepath.Join(root, "ws"), Label: "../../work.smit.json", Assets: []Alias{{"logos", "shared/logos"}}}
 	al, fs := Aliases("", "", ms, nil, wsl, nil)
 	if len(fs) != 0 {
 		t.Fatalf("same folder made absolute does not clash: %v", fs)
@@ -244,9 +244,9 @@ func TestAliasesAndLookup(t *testing.T) {
 
 func TestListDocsByMarker(t *testing.T) {
 	ws := t.TempDir()
-	write(t, filepath.Join(ws, "documents", "b", "doc.smith.json"), "{}")
-	write(t, filepath.Join(ws, "documents", "a", "doc.smith.json"), "{}")
-	write(t, filepath.Join(ws, ".hidden", "doc.smith.json"), "{}")
+	write(t, filepath.Join(ws, "documents", "b", "doc.smit.json"), "{}")
+	write(t, filepath.Join(ws, "documents", "a", "doc.smit.json"), "{}")
+	write(t, filepath.Join(ws, ".hidden", "doc.smit.json"), "{}")
 	write(t, filepath.Join(ws, "shared", "x.txt"), "")
 	got := ListDocs(ws)
 	if len(got) != 2 || got[0] != "a" || got[1] != "b" {
@@ -280,11 +280,11 @@ func TestManuscriptWithoutTitleAndTocKeyAreFindings(t *testing.T) {
 
 func TestResolveCurrentMissingOrWrong(t *testing.T) {
 	ws := t.TempDir()
-	write(t, filepath.Join(ws, "work.smith.json"), `{}`)
-	write(t, filepath.Join(ws, "documents", "noc", "doc.smith.json"), `{}`)
-	write(t, filepath.Join(ws, "documents", "bad", "doc.smith.json"), `{"current":"v9"}`)
-	write(t, filepath.Join(ws, "documents", "ok", "doc.smith.json"), `{"current":"v1"}`)
-	write(t, filepath.Join(ws, "documents", "ok", "v1", "manuscript.smith.json"), `{"title":"T"}`)
+	write(t, filepath.Join(ws, "work.smit.json"), `{}`)
+	write(t, filepath.Join(ws, "documents", "noc", "doc.smit.json"), `{}`)
+	write(t, filepath.Join(ws, "documents", "bad", "doc.smit.json"), `{"current":"v9"}`)
+	write(t, filepath.Join(ws, "documents", "ok", "doc.smit.json"), `{"current":"v1"}`)
+	write(t, filepath.Join(ws, "documents", "ok", "v1", "manuscript.smit.json"), `{"title":"T"}`)
 	b, _ := LoadBuiltIn()
 	user := &Layer{Workspaces: map[string]string{}}
 
@@ -309,8 +309,8 @@ func TestResolveCurrentMissingOrWrong(t *testing.T) {
 			t.Errorf("%s: no finding says %q: %v", doc, want, r.Findings)
 		}
 		for _, f := range r.Findings {
-			if f.File != "../doc.smith.json" {
-				t.Errorf("%s: finding against %q, want ../doc.smith.json", doc, f.File)
+			if f.File != "../doc.smit.json" {
+				t.Errorf("%s: finding against %q, want ../doc.smit.json", doc, f.File)
 			}
 		}
 	}
@@ -344,12 +344,12 @@ func TestCascadeFormatKeyIsReplacedWhole(t *testing.T) {
 	}
 }
 
-// A relative built-in assets folder gives an absolute docsmith alias.
-func TestDocsmithAliasIsAbsolute(t *testing.T) {
+// A relative built-in assets folder gives an absolute smitten alias.
+func TestSmittenAliasIsAbsolute(t *testing.T) {
 	al, _ := Aliases("", filepath.Join(".", "dist", "assets"))
 	for _, a := range al {
-		if a.Name == DocsmithAlias && !filepath.IsAbs(a.Dir) {
-			t.Fatalf("docsmith alias is relative: %s", a.Dir)
+		if a.Name == SmittenAlias && !filepath.IsAbs(a.Dir) {
+			t.Fatalf("smitten alias is relative: %s", a.Dir)
 		}
 	}
 }
@@ -372,7 +372,7 @@ func TestAssetEntryNeedsAliasAndPath(t *testing.T) {
 func TestOutDirProblem(t *testing.T) {
 	ws := t.TempDir()
 	os.MkdirAll(filepath.Join(ws, "documents", "d"), 0o755)
-	os.WriteFile(filepath.Join(ws, "documents", "d", "doc.smith.json"), []byte(`{"current":"v1"}`), 0o644)
+	os.WriteFile(filepath.Join(ws, "documents", "d", "doc.smit.json"), []byte(`{"current":"v1"}`), 0o644)
 	for p, bad := range map[string]bool{
 		ws: true, filepath.Join(ws, "documents", "D"): true, filepath.Join(ws, "documents", "d", "v1"): true,
 		filepath.Join(ws, "feedback", "x"): true,
@@ -383,7 +383,7 @@ func TestOutDirProblem(t *testing.T) {
 		}
 	}
 	// the folders are the ones the workspace names
-	write(t, filepath.Join(ws, "work.smith.json"), `{"srcDir": "docs-here", "rolesDir": "readers"}`)
+	write(t, filepath.Join(ws, "work.smit.json"), `{"srcDir": "docs-here", "rolesDir": "readers"}`)
 	for p, bad := range map[string]bool{
 		filepath.Join(ws, "docs-here", "x"): true, filepath.Join(ws, "readers"): true,
 		filepath.Join(ws, "documents"): false, filepath.Join(ws, "reviewers"): false,
@@ -395,7 +395,7 @@ func TestOutDirProblem(t *testing.T) {
 }
 
 func TestReservedAliasNamesAreBadOption(t *testing.T) {
-	for _, name := range []string{"_docsmith", "_theme", "sections", "_anything"} {
+	for _, name := range []string{"_smitten", "_theme", "sections", "_anything"} {
 		body := `{"title":"x","assets":[{"alias":"` + name + `","path":"pics"}]}`
 		_, fs := ReadBytes([]byte(body), Manuscript, "f.json", "")
 		if !ruleSet(fs)[rules.BadOption] {
@@ -531,9 +531,9 @@ func TestTemplateSwapsTheListedPlaceholders(t *testing.T) {
 // (the lib fills in 2.5cm for a QR code and no width for a picture); a bad one names the key.
 func TestQRSizeAndImageWidthRead(t *testing.T) {
 	dir := t.TempDir()
-	ms := filepath.Join(dir, "manuscript.smith.json")
+	ms := filepath.Join(dir, "manuscript.smit.json")
 	write(t, ms, `{"title":"T","qr":{"size":"4cm","labelSize":"9pt","labelWrap":false,"labelWidth":"6cm","labelAlign":"left"},"image":{"width":"80%"}}`)
-	ml, fs := Read(ms, Manuscript, "manuscript.smith.json")
+	ml, fs := Read(ms, Manuscript, "manuscript.smit.json")
 	if len(fs) != 0 {
 		t.Fatal(fs)
 	}
@@ -548,7 +548,7 @@ func TestQRSizeAndImageWidthRead(t *testing.T) {
 		t.Errorf("qr.labelWidth and qr.labelAlign: %+v", s.QR)
 	}
 	write(t, ms, `{"title":"T","qr":{"captionSize":"10pt","captionWrap":false,"captionWidth":"7cm","captionAlign":"left"},"image":{"captionSize":"11pt","captionWrap":false,"captionWidth":"8cm","captionAlign":"left"}}`)
-	cl, fs := Read(ms, Manuscript, "manuscript.smith.json")
+	cl, fs := Read(ms, Manuscript, "manuscript.smit.json")
 	if len(fs) != 0 {
 		t.Fatal(fs)
 	}
@@ -565,8 +565,8 @@ func TestQRSizeAndImageWidthRead(t *testing.T) {
 	}
 	for key, body := range map[string]string{"qr.size": `{"title":"T","qr":{"size":"4 cm"}}`, "qr.labelSize": `{"title":"T","qr":{"labelSize":"big"}}`, "qr.labelWidth": `{"title":"T","qr":{"labelWidth":"big"}}`, "qr.labelAlign": `{"title":"T","qr":{"labelAlign":"right"}}`, "image.width": `{"title":"T","image":{"width":"wide"}}`} {
 		write(t, ms, body)
-		_, fs = Read(ms, Manuscript, "manuscript.smith.json")
-		if len(fs) != 1 || !strings.Contains(fs[0].Message, key) || fs[0].File != "manuscript.smith.json" {
+		_, fs = Read(ms, Manuscript, "manuscript.smit.json")
+		if len(fs) != 1 || !strings.Contains(fs[0].Message, key) || fs[0].File != "manuscript.smit.json" {
 			t.Errorf("want one bad-option naming the file and %s: %+v", key, fs)
 		}
 	}
@@ -576,9 +576,9 @@ func TestQRSizeAndImageWidthRead(t *testing.T) {
 // a bad one is a bad-option that names the file and the key, and any other level refuses the key.
 func TestLinksRead(t *testing.T) {
 	dir := t.TempDir()
-	ms := filepath.Join(dir, "manuscript.smith.json")
+	ms := filepath.Join(dir, "manuscript.smit.json")
 	write(t, ms, `{"title":"T","links":{"health-risk-factors":"https://example.org/risk","guide-2":"http://example.org/g"}}`)
-	ml, fs := Read(ms, Manuscript, "manuscript.smith.json")
+	ml, fs := Read(ms, Manuscript, "manuscript.smit.json")
 	if len(fs) != 0 {
 		t.Fatal(fs)
 	}
@@ -598,8 +598,8 @@ func TestLinksRead(t *testing.T) {
 		"links.mail-url": `{"title":"T","links":{"mail-url":"mailto:a@example.org"}}`,
 	} {
 		write(t, ms, body)
-		_, fs = Read(ms, Manuscript, "manuscript.smith.json")
-		if len(fs) != 1 || fs[0].Rule != rules.BadOption || !strings.Contains(fs[0].Message, key) || fs[0].File != "manuscript.smith.json" {
+		_, fs = Read(ms, Manuscript, "manuscript.smit.json")
+		if len(fs) != 1 || fs[0].Rule != rules.BadOption || !strings.Contains(fs[0].Message, key) || fs[0].File != "manuscript.smit.json" {
 			t.Errorf("want one bad-option naming the file and %s: %+v", key, fs)
 		}
 	}
@@ -615,10 +615,10 @@ func TestLinksRead(t *testing.T) {
 // manuscript's, and a manuscript's own value wins.
 func TestWorkspaceColorsFeedTheCascade(t *testing.T) {
 	dir := t.TempDir()
-	write(t, filepath.Join(dir, "work.smith.json"), `{"colors":{"accent":"#111111","named":{"blue":"#0000ff","red":"#ff0000"}}}`)
-	write(t, filepath.Join(dir, "manuscript.smith.json"), `{"title":"T","colors":{"named":{"red":"#aa0000"}}}`)
-	ws, fs := Read(filepath.Join(dir, "work.smith.json"), Workspace, "work.smith.json")
-	ms, fs2 := Read(filepath.Join(dir, "manuscript.smith.json"), Manuscript, "manuscript.smith.json")
+	write(t, filepath.Join(dir, "work.smit.json"), `{"colors":{"accent":"#111111","named":{"blue":"#0000ff","red":"#ff0000"}}}`)
+	write(t, filepath.Join(dir, "manuscript.smit.json"), `{"title":"T","colors":{"named":{"red":"#aa0000"}}}`)
+	ws, fs := Read(filepath.Join(dir, "work.smit.json"), Workspace, "work.smit.json")
+	ms, fs2 := Read(filepath.Join(dir, "manuscript.smit.json"), Manuscript, "manuscript.smit.json")
 	if len(fs)+len(fs2) != 0 {
 		t.Fatal(fs, fs2)
 	}
@@ -632,11 +632,11 @@ func TestWorkspaceColorsFeedTheCascade(t *testing.T) {
 // is not a name, a list and a level that names none are unchanged; an unknown name is
 // unknown-template.
 func TestTemplateNameActsAsItsText(t *testing.T) {
-	ws, _ := ReadBytes([]byte(`{"headers":{"mine":"H"},"footers":{"mine":["a","b"]}}`), Workspace, "work.smith.json", "")
+	ws, _ := ReadBytes([]byte(`{"headers":{"mine":"H"},"footers":{"mine":["a","b"]}}`), Workspace, "work.smit.json", "")
 	if len(ws.Headers) != 1 || len(ws.Footers) != 1 {
 		t.Fatalf("templates: %+v %+v", ws.Headers, ws.Footers)
 	}
-	ms, _ := ReadBytes([]byte(`{"title":"T","page":{"header":"mine","footer":"mine","skip":["toc"]}}`), Manuscript, "manuscript.smith.json", "")
+	ms, _ := ReadBytes([]byte(`{"title":"T","page":{"header":"mine","footer":"mine","skip":["toc"]}}`), Manuscript, "manuscript.smit.json", "")
 	if fs := applyTemplates(ws, ms); len(fs) != 0 {
 		t.Fatal(fs)
 	}
@@ -661,11 +661,11 @@ func TestTemplateNameActsAsItsText(t *testing.T) {
 	bad, _ := ReadBytes([]byte(`{"page":{"header":"nope","footer":"nope"}}`), Workspace, "x.json", "")
 	fs := applyTemplates(ws, bad)
 	if len(fs) != 2 || fs[0].Rule != rules.UnknownTemplate || fs[0].File != "x.json" ||
-		fs[0].Message != `header "nope" is neither in headers of work.smith.json nor built in` ||
-		fs[1].Message != `footer "nope" is neither in footers of work.smith.json nor built in` {
+		fs[0].Message != `header "nope" is neither in headers of work.smit.json nor built in` ||
+		fs[1].Message != `footer "nope" is neither in footers of work.smit.json nor built in` {
 		t.Errorf("unknown: %v", fs)
 	}
-	over, _ := ReadBytes([]byte(`{"headers":{"smith-navigation":"mine"}}`), Workspace, "work.smith.json", "")
+	over, _ := ReadBytes([]byte(`{"headers":{"smith-navigation":"mine"}}`), Workspace, "work.smit.json", "")
 	r, _ := ReadBytes([]byte(`{"page":{"header":"smith-navigation"}}`), Workspace, "w.json", "")
 	applyTemplates(over, r)
 	if r.Page.Header.Value != "mine" || r.Page.Header.Template != "smith-navigation" {
@@ -679,11 +679,11 @@ func TestTemplateNameActsAsItsText(t *testing.T) {
 // headers and footers are workspace-level keys: a name that is not a name, a template that is
 // false or is itself a name is bad-option, and no other level takes them.
 func TestTemplateKeysAreChecked(t *testing.T) {
-	_, fs := ReadBytes([]byte(`{"headers":{"Bad":"x","off":false,"chain":"smith-navigation"},"footers":{"ok":["a","b"]}}`), Workspace, "work.smith.json", "")
+	_, fs := ReadBytes([]byte(`{"headers":{"Bad":"x","off":false,"chain":"smith-navigation"},"footers":{"ok":["a","b"]}}`), Workspace, "work.smit.json", "")
 	if len(fs) != 3 || fs[0].Rule != rules.BadOption {
 		t.Errorf("bad templates: %v", fs)
 	}
-	_, fs = ReadBytes([]byte(`{"title":"T","headers":{}}`), Manuscript, "manuscript.smith.json", "")
+	_, fs = ReadBytes([]byte(`{"title":"T","headers":{}}`), Manuscript, "manuscript.smit.json", "")
 	if len(fs) != 1 || fs[0].Rule != rules.UnknownField {
 		t.Errorf("manuscript level: %v", fs)
 	}
@@ -698,7 +698,7 @@ func TestOldTemplateNameIsAnAliasUnlessTheWorkspaceHasIt(t *testing.T) {
 			t.Errorf("%s: %+v %v", kind, tpl, ok)
 		}
 	}
-	own, _ := ReadBytes([]byte(`{"headers":{"navigation":"mine"}}`), Workspace, "work.smith.json", "")
+	own, _ := ReadBytes([]byte(`{"headers":{"navigation":"mine"}}`), Workspace, "work.smit.json", "")
 	tpl, ok := FindTemplate(own, "headers", "navigation")
 	if !ok || tpl.From != "workspace" || tpl.Replaces || tpl.Text.Value != "mine" {
 		t.Errorf("a workspace template of an old name must win: %+v", tpl)

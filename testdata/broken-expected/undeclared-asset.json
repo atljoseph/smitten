@@ -8,7 +8,7 @@
     {
       "rule": "undeclared-asset",
       "file": "manuscript.typ",
-      "message": "image \"https://example.org/a.png\" is a web address; docsmith sends nothing anywhere, so save the file and use a declared alias"
+      "message": "image \"https://example.org/a.png\" is a web address; smitten sends nothing anywhere, so save the file and use a declared alias"
     }
   ],
   "warnings": [],

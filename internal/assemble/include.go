@@ -12,8 +12,8 @@ import (
 	"strconv"
 	"strings"
 
-	"docsmith/internal/rules"
-	"docsmith/internal/settings"
+	"smitten/internal/rules"
+	"smitten/internal/settings"
 )
 
 var (
@@ -300,7 +300,7 @@ func qrCalls(line string) (strs []string, nonLiteral int) {
 
 // QRFile is the stage path of the PNG that holds the QR code of a URL.
 func QRFile(url string) string {
-	return "/_docsmith/qr/" + Hash(url) + ".png"
+	return "/_smitten/qr/" + Hash(url) + ".png"
 }
 
 // LinkUse is one use of a link name: the name and the 1-based line of the call.

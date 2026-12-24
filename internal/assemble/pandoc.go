@@ -10,9 +10,9 @@ import (
 	"sort"
 	"strings"
 
-	"docsmith/internal/rules"
-	"docsmith/internal/settings"
-	"docsmith/internal/tools"
+	"smitten/internal/rules"
+	"smitten/internal/settings"
+	"smitten/internal/tools"
 )
 
 // Manuscript is the entry file of a version.
@@ -31,7 +31,7 @@ type Input struct {
 
 // OutlineMark is the text of the paragraph that stands for the author's #outline(...) call in the
 // read of an html export.
-const OutlineMark = "DOCSMITHOUTLINEMARK"
+const OutlineMark = "SMITTENOUTLINEMARK"
 
 var outlineCall = regexp.MustCompile(`#outline\(`)
 
@@ -100,13 +100,13 @@ func Scan(r *settings.Resolved) *Prepared {
 		_, bad := QRSources(text)
 		for _, n := range bad {
 			p.Findings = append(p.Findings, rules.Finding{Rule: rules.BadOption, File: label(f),
-				Message: fmt.Sprintf("line %d: qr() takes the link as a plain string, qr(\"https://...\") or pic(\"qr:https://...\"); docsmith draws the code from the text it can read, so a variable or a computed link cannot be used", n)})
+				Message: fmt.Sprintf("line %d: qr() takes the link as a plain string, qr(\"https://...\") or pic(\"qr:https://...\"); smitten draws the code from the text it can read, so a variable or a computed link cannot be used", n)})
 		}
 		for _, u := range LinkUses(text) {
 			usedLinks[u.Name] = true
 			if _, ok := r.Settings.Links[u.Name]; !ok {
 				p.Findings = append(p.Findings, rules.Finding{Rule: rules.UnknownLink, File: label(f),
-					Message: fmt.Sprintf("line %d: the link %q is not a name in links of manuscript.smith.json", u.Line, u.Name)})
+					Message: fmt.Sprintf("line %d: the link %q is not a name in links of manuscript.smit.json", u.Line, u.Name)})
 			}
 		}
 		for _, src := range PicSources(text) {
@@ -122,7 +122,7 @@ func Scan(r *settings.Resolved) *Prepared {
 	sort.Strings(names)
 	for _, n := range names {
 		if !usedLinks[n] {
-			p.Findings = append(p.Findings, rules.Finding{Rule: rules.UnusedLink, File: "manuscript.smith.json",
+			p.Findings = append(p.Findings, rules.Finding{Rule: rules.UnusedLink, File: "manuscript.smit.json",
 				Message: fmt.Sprintf("the link %q in links is not used by any #go, #qr or #pic(\"qr:...\")", n)})
 		}
 	}

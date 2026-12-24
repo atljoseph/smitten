@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"docsmith/internal/rules"
-	"docsmith/internal/settings"
+	"smitten/internal/rules"
+	"smitten/internal/settings"
 )
 
 var testLinks = map[string]string{"guide-online": "https://example.org/guide", "unused-page": "https://example.org/unused"}
@@ -36,7 +36,7 @@ func TestLibGoWithAndWithoutText(t *testing.T) {
 	for _, strict := range []bool{true, false} {
 		lib := Lib(nil, nil, testLinks, "", "", Captions{}, strict)
 		for _, want := range []string{
-			`#let docsmith-links = (`,
+			`#let smitten-links = (`,
 			`"guide-online": "https://example.org/guide"`,
 			`#let go(name, ..body)`,
 		} {
@@ -44,11 +44,11 @@ func TestLibGoWithAndWithoutText(t *testing.T) {
 				t.Errorf("strict %v: lib lacks %s\n%s", strict, want, lib)
 			}
 		}
-		if strings.Contains(lib, "panic(\"docsmith: no link") != strict {
+		if strings.Contains(lib, "panic(\"smitten: no link") != strict {
 			t.Errorf("strict %v: an unknown link panics only under strict", strict)
 		}
 	}
-	if !strings.Contains(Lib(nil, nil, nil, "", "", Captions{}, true), "#let docsmith-links = (:)") {
+	if !strings.Contains(Lib(nil, nil, nil, "", "", Captions{}, true), "#let smitten-links = (:)") {
 		t.Error("no links is (:)")
 	}
 }
@@ -59,7 +59,7 @@ func TestLibMapsTheQRCodeOfANamedLink(t *testing.T) {
 	if !strings.Contains(lib, `"https://example.org/guide": "`+QRFile("https://example.org/guide")+`"`) {
 		t.Errorf("the QR map must hold the real URL:\n%s", lib)
 	}
-	if !strings.Contains(lib, `docsmith-links.at(`) {
+	if !strings.Contains(lib, `smitten-links.at(`) {
 		t.Errorf("pic must resolve a name:\n%s", lib)
 	}
 }
@@ -89,7 +89,7 @@ func TestScanUnknownAndUnusedLinks(t *testing.T) {
 		!strings.Contains(unknown[1].Message, "line 5") || !strings.Contains(unknown[1].Message, `"nope"`) {
 		t.Errorf("unknown: %v", unknown)
 	}
-	if len(unused) != 1 || unused[0].Severity() != rules.Warning || unused[0].File != "manuscript.smith.json" || !strings.Contains(unused[0].Message, `"unused-page"`) {
+	if len(unused) != 1 || unused[0].Severity() != rules.Warning || unused[0].File != "manuscript.smit.json" || !strings.Contains(unused[0].Message, `"unused-page"`) {
 		t.Errorf("unused: %v", unused)
 	}
 	if p := scanVersion(t, "= T\n\n#go(\"guide-online\")\n#qr(\"unused-page\")\n", testLinks); len(p.Findings) != 0 {

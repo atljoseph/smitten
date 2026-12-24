@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"docsmith/internal/rules"
+	"smitten/internal/rules"
 )
 
 const weightBody = `{"type": "reviewer", "description": "d", "who": "w", "caresAbout": "c", "check": [], "outOfScope": "o", "alwaysMust": []WEIGHT}`

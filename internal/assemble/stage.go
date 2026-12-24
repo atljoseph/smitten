@@ -11,19 +11,19 @@ import (
 	"strconv"
 	"strings"
 
-	"docsmith/internal/qr"
-	"docsmith/internal/settings"
+	"smitten/internal/qr"
+	"smitten/internal/settings"
 )
 
 // MainTyp is the generated _main.typ of the stage folder.
 const MainTyp = `#import "/_theme/template.typ": conf
-#show: conf.with(json("/_docsmith/settings.json"))
+#show: conf.with(json("/_smitten/settings.json"))
 #include "/manuscript.typ"
 `
 
 // Stage builds the folder Typst compiles in, at dir. It holds copies of the author files
 // (each with the lib import added as line 1), every image of the declared aliases under
-// /<alias>/, _docsmith/lib.typ and settings.json (the theme's argument), the theme under
+// /<alias>/, _smitten/lib.typ and settings.json (the theme's argument), the theme under
 // /_theme/, and _main.typ. Typst is run with --root on it, so nothing outside it can be read.
 // files are the absolute author files, as Scan lists them. The lib panics on an unknown pic.
 func Stage(dir string, res *settings.Resolved, files []string, themeDir string, themeSettings any) error {
@@ -59,14 +59,14 @@ func Stage(dir string, res *settings.Resolved, files []string, themeDir string, 
 			return fmt.Errorf("cannot copy the image %s/%s: %w", im.Alias, im.Rel, err)
 		}
 	}
-	if err := writeFile(filepath.Join(dir, "_docsmith", "lib.typ"), Lib(imgs, qrs, res.Settings.Links, qrSizeOf(res), imageWidthOf(res), captionsOf(res), true)); err != nil {
+	if err := writeFile(filepath.Join(dir, "_smitten", "lib.typ"), Lib(imgs, qrs, res.Settings.Links, qrSizeOf(res), imageWidthOf(res), captionsOf(res), true)); err != nil {
 		return err
 	}
 	sb, err := json.MarshalIndent(themeSettings, "", "  ")
 	if err != nil {
 		return err
 	}
-	if err := writeFile(filepath.Join(dir, "_docsmith", "settings.json"), string(sb)); err != nil {
+	if err := writeFile(filepath.Join(dir, "_smitten", "settings.json"), string(sb)); err != nil {
 		return err
 	}
 	if err := copyTree(themeDir, filepath.Join(dir, "_theme")); err != nil {

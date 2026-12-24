@@ -16,7 +16,7 @@ import (
 //go:embed all:smith-default all:smith-card all:smith-program
 var files embed.FS
 
-// Extract writes the embedded themes to <cacheRoot>/docsmith/themes-<hash>/themes and returns
+// Extract writes the embedded themes to <cacheRoot>/smitten/themes-<hash>/themes and returns
 // that folder. The hash covers every embedded path and byte, so a new build never reuses stale
 // files. The files go to a temp folder first and are renamed into place, so two runs at once
 // never see a half-written folder.
@@ -37,7 +37,7 @@ func Extract(cacheRoot string) (string, error) {
 	if err != nil {
 		return "", fmt.Errorf("themes: hash: %w", err)
 	}
-	base := filepath.Join(cacheRoot, "docsmith", "themes-"+hex.EncodeToString(sum.Sum(nil))[:12])
+	base := filepath.Join(cacheRoot, "smitten", "themes-"+hex.EncodeToString(sum.Sum(nil))[:12])
 	final := filepath.Join(base, "themes")
 	if st, err := os.Stat(final); err == nil && st.IsDir() {
 		return final, nil

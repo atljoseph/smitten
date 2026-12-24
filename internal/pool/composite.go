@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"strings"
 
-	"docsmith/internal/rules"
+	"smitten/internal/rules"
 )
 
 // Member is one entry of a composite's members list: a reviewer (or another composite) and its

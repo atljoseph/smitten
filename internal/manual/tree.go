@@ -9,7 +9,7 @@ func CommandTree() string {
 	return tree
 }
 
-const tree = `docsmith               every command takes --help · --config
+const tree = `smitten               every command takes --help · --config
 j --json · w --workspace · a --all-workspaces · d --doc <doc>[/<version>]
 name! required
 │

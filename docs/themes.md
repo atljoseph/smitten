@@ -1,20 +1,20 @@
 # Themes
 
-docsmith 0.0.8
+smitten 0.0.8
 
-A theme is how a document looks: the page, the fonts, the header and footer, the tables. It is not an agent: roles read a document (see `docsmith man show roles`), a theme only lays it out.
+A theme is how a document looks: the page, the fonts, the header and footer, the tables. It is not an agent: roles read a document (see `smitten man show roles`), a theme only lays it out.
 
 ## Which theme a version uses
 
-The `theme` key of the version's `manuscript.smith.json`, else the doc, workspace or user level, else `smith-default`. A name is a folder in the workspace's `themes/` folder (`themesDir`), else a built-in theme of that name (`smith-default`, `smith-program` or `smith-card`), so a built-in needs no copy; a folder with a built-in's name replaces it for that workspace. A name that is neither is `unknown-theme`.
+The `theme` key of the version's `manuscript.smit.json`, else the doc, workspace or user level, else `smith-default`. A name is a folder in the workspace's `themes/` folder (`themesDir`), else a built-in theme of that name (`smith-default`, `smith-program` or `smith-card`), so a built-in needs no copy; a folder with a built-in's name replaces it for that workspace. A name that is neither is `unknown-theme`.
 
 ## Making your own theme
 
-`docsmith themes new --name <name> --from <donor>` copies a theme a manuscript or doc uses, one in the workspace, or a built-in one (`smith-default`, `smith-program` or `smith-card`) to `themes/<name>/`; both flags are required, and with no `--from` nothing is written and the valid donors are listed with their source type and source name; set `"theme": "<name>"` in the manuscript and edit the copy. `docsmith themes list --workspace <name>` shows the built-ins and the workspace's own, each with its files, the formats it can make and the docs that use it. The fonts, colors, headers and footers the themes name or read have their own pages: `docsmith themes fonts man`, `docsmith themes colors man`, `docsmith themes headers man` and `docsmith themes footers man`. `docsmith themes show <name>` prints one in full by tier (the built-in, then the workspace's own file of that name, marked when it replaces the built-in), then the versions that use it. `themes list --doc <doc>[/<version>]` lists only what that version uses (a doc alone means its current version), by tier (built-in, global, workspace, doc, manuscript), each item with the file it comes from and what it replaced; it needs a workspace and cannot be used with `--all-workspaces`. The same `--doc` is on `themes fonts list`, `themes colors list`, `themes headers list` and `themes footers list`.
+`smitten themes new --name <name> --from <donor>` copies a theme a manuscript or doc uses, one in the workspace, or a built-in one (`smith-default`, `smith-program` or `smith-card`) to `themes/<name>/`; both flags are required, and with no `--from` nothing is written and the valid donors are listed with their source type and source name; set `"theme": "<name>"` in the manuscript and edit the copy. `smitten themes list --workspace <name>` shows the built-ins and the workspace's own, each with its files, the formats it can make and the docs that use it. The fonts, colors, headers and footers the themes name or read have their own pages: `smitten themes fonts man`, `smitten themes colors man`, `smitten themes headers man` and `smitten themes footers man`. `smitten themes show <name>` prints one in full by tier (the built-in, then the workspace's own file of that name, marked when it replaces the built-in), then the versions that use it. `themes list --doc <doc>[/<version>]` lists only what that version uses (a doc alone means its current version), by tier (built-in, global, workspace, doc, manuscript), each item with the file it comes from and what it replaced; it needs a workspace and cannot be used with `--all-workspaces`. The same `--doc` is on `themes fonts list`, `themes colors list`, `themes headers list` and `themes footers list`.
 
 ### What a theme folder holds
 
-A theme makes a format only when the folder holds that format's file; a doc that exports a format the theme has no file for is `unknown-theme`. With no `--format`, export makes the formats the settings name (pdf and html unless a level sets others), so a theme needs the files for those: a theme with no `style.css` cannot make html, and `preview` (which makes html) refuses it. `docsmith themes list` shows what each theme makes, and the built-in themes are listed below with the same rule.
+A theme makes a format only when the folder holds that format's file; a doc that exports a format the theme has no file for is `unknown-theme`. With no `--format`, export makes the formats the settings name (pdf and html unless a level sets others), so a theme needs the files for those: a theme with no `style.css` cannot make html, and `preview` (which makes html) refuses it. `smitten themes list` shows what each theme makes, and the built-in themes are listed below with the same rule.
 
 | File | Makes | What it is |
 | --- | --- | --- |
@@ -27,7 +27,7 @@ Other files in the folder are copied beside the template, so the template can us
 
 ### The `conf(s, body)` contract
 
-`template.typ` must define one function, `#let conf(s, body) = { ... body }`. docsmith's generated main file does `#import "/_theme/template.typ": conf` and `#show: conf.with(json("/_docsmith/settings.json"))`, so `conf` is called once with the settings dictionary `s` and the whole document as `body`, and it must return `body` (set and show rules around it). Read a key with `s.at("key", default: ...)`: a key may be missing. Start from a copy of the default theme, which draws the header and footer, the contents page, tables, notes and code blocks.
+`template.typ` must define one function, `#let conf(s, body) = { ... body }`. smitten's generated main file does `#import "/_theme/template.typ": conf` and `#show: conf.with(json("/_smitten/settings.json"))`, so `conf` is called once with the settings dictionary `s` and the whole document as `body`, and it must return `body` (set and show rules around it). Read a key with `s.at("key", default: ...)`: a key may be missing. Start from a copy of the default theme, which draws the header and footer, the contents page, tables, notes and code blocks.
 
 The keys of `s`:
 
@@ -50,7 +50,7 @@ The template is Typst you write, so vet and export hold it to the rules for auth
 
 ## Built-in themes
 
-Generated by `docsmith gendocs` from the themes folder and the same text `docsmith themes man` prints. Do not edit.
+Generated by `smitten gendocs` from the themes folder and the same text `smitten themes man` prints. Do not edit.
 
 ## smith-card
 

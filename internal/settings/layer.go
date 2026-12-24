@@ -14,8 +14,8 @@ import (
 	"strings"
 	"time"
 
-	"docsmith/internal/jsonc"
-	"docsmith/internal/rules"
+	"smitten/internal/jsonc"
+	"smitten/internal/rules"
 )
 
 // Level is one place a config file can sit in the cascade.
@@ -42,7 +42,7 @@ var allowed = map[Level][]string{
 	Manuscript: {"title", "theme", "reviewers", "proofreaders", "iterator", "authors", "date", "assets", "page", "colors", "qr", "image", "links", "formats"},
 }
 
-// System is one agent tool a user adds to docsmith install: Agent the file name of its agent file.
+// System is one agent tool a user adds to smitten install: Agent the file name of its agent file.
 type System struct {
 	Agent string `json:"agent"`
 }
@@ -176,7 +176,7 @@ type Layer struct {
 	ThemesDir *string `json:"themesDir,omitempty"`
 	// user
 	Workspaces map[string]string `json:"workspaces,omitempty"`
-	// Systems adds agent tools to docsmith install: a name, its skills folder and its agent file name.
+	// Systems adds agent tools to smitten install: a name, its skills folder and its agent file name.
 	Systems map[string]System `json:"systems,omitempty"`
 	Default string            `json:"default,omitempty"`
 	Install string            `json:"install,omitempty"`
@@ -318,7 +318,7 @@ func validate(l *Layer, level Level, label string) []rules.Finding {
 		if a.Alias == "" {
 			bad("assets entry %d has no alias", i+1)
 		} else if Reserved(a.Alias) {
-			bad("the alias %q is reserved: docsmith keeps sections and every name that starts with _ for its own folders", a.Alias)
+			bad("the alias %q is reserved: smitten keeps sections and every name that starts with _ for its own folders", a.Alias)
 		}
 		if a.Path == "" {
 			bad("assets entry %d has no path", i+1)

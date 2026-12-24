@@ -1,6 +1,6 @@
 // Package proofread is the proofreader that iterate runs after each round: it compares an
 // export with the old file, word for word. A proofreader is a role file (type "proofreader")
-// with a kind that says which iterate run it is for. docsmith ships one built-in proofreader
+// with a kind that says which iterate run it is for. smitten ships one built-in proofreader
 // per kind (starters/roles); a workspace may add its own in rolesDir, and a doc in its roles/.
 package proofread
 
@@ -10,11 +10,11 @@ import (
 	"path/filepath"
 	"strings"
 
-	"docsmith/internal/jsonc"
-	"docsmith/internal/pool"
-	"docsmith/internal/rules"
-	"docsmith/internal/settings"
-	"docsmith/starters"
+	"smitten/internal/jsonc"
+	"smitten/internal/pool"
+	"smitten/internal/rules"
+	"smitten/internal/settings"
+	"smitten/starters"
 )
 
 // Kinds are the kinds of iterate run, in the order the skill meets them.

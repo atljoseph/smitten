@@ -68,8 +68,8 @@ func TestRegistryAndLines(t *testing.T) {
 			t.Errorf("rule %s is not registered", n)
 		}
 	}
-	f := Finding{BadOption, "manuscript.smith.json", "x"}
-	if !strings.HasPrefix(Lines([]Finding{f}), "error bad-option manuscript.smith.json: x") {
+	f := Finding{BadOption, "manuscript.smit.json", "x"}
+	if !strings.HasPrefix(Lines([]Finding{f}), "error bad-option manuscript.smit.json: x") {
 		t.Fatal(Lines([]Finding{f}))
 	}
 }
@@ -83,7 +83,7 @@ func TestCheckUnsafe(t *testing.T) {
 		`#yaml("a.yml")`, `#csv("a.csv")`, `#toml("a.toml")`, `#xml("a.xml")`, `#cbor("a.cbor")`,
 		`#plugin("a.wasm")`,
 		`#import "@preview/cetz:0.2.0"`,
-		`#import "/_docsmith/lib.typ": pic`,
+		`#import "/_smitten/lib.typ": pic`,
 		`#{ import "x.typ" }`,
 		`#{ include "x.typ" }`,
 	}

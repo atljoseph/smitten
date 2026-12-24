@@ -12,14 +12,14 @@ import (
 	"strings"
 	"testing"
 
-	"docsmith/internal/testutil"
 	"github.com/makiuchi-d/gozxing"
 	zqr "github.com/makiuchi-d/gozxing/qrcode"
+	"smitten/internal/testutil"
 )
 
-// TestMakeFixtures writes the QR and blank fixtures once when DOCSMITH_MAKE_FIXTURES=1.
+// TestMakeFixtures writes the QR and blank fixtures once when SMITTEN_MAKE_FIXTURES=1.
 func TestMakeFixtures(t *testing.T) {
-	if os.Getenv("DOCSMITH_MAKE_FIXTURES") != "1" {
+	if os.Getenv("SMITTEN_MAKE_FIXTURES") != "1" {
 		t.Skip("fixtures are kept in testdata/")
 	}
 	dir := filepath.Join(testutil.Root(), "testdata", "extract")

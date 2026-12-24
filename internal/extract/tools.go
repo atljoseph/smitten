@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"path/filepath"
 
-	"docsmith/internal/cli"
-	"docsmith/internal/tools"
+	"smitten/internal/cli"
+	"smitten/internal/tools"
 )
 
 // ToolsFor finds Pandoc when the type needs it. A PDF needs no program, so it never fails for a

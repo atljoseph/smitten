@@ -1,4 +1,4 @@
-// Package intake reads intake.smith.json, the record the intake skill writes into a version
+// Package intake reads intake.smit.json, the record the intake skill writes into a version
 // it brought in, and finds the items a person has not checked yet.
 package intake
 
@@ -6,15 +6,15 @@ import (
 	"fmt"
 	"os"
 
-	"docsmith/internal/jsonc"
-	"docsmith/internal/rules"
-	"docsmith/internal/settings"
+	"smitten/internal/jsonc"
+	"smitten/internal/rules"
+	"smitten/internal/settings"
 )
 
 // File is the name of the record in a version folder.
-const File = "intake.smith.json"
+const File = "intake.smit.json"
 
-// Record is intake.smith.json.
+// Record is intake.smit.json.
 type Record struct {
 	Source *string `json:"source"`
 	Proven *struct {

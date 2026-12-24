@@ -18,32 +18,32 @@
   {
     "name": "plain-sheet",
     "kind": "sheet",
-    "source": "docsmith",
+    "source": "smitten",
     "lines": 3
   },
   {
     "name": "flyer",
     "kind": "flyer",
-    "source": "docsmith",
+    "source": "smitten",
     "lines": 5
   },
   {
     "name": "checklist",
     "kind": "checklist",
-    "source": "docsmith",
+    "source": "smitten",
     "lines": 11
   },
   {
     "name": "program",
     "kind": "program",
-    "source": "docsmith",
+    "source": "smitten",
     "lines": 21,
     "theme": "smith-program"
   },
   {
     "name": "study-card",
     "kind": "card",
-    "source": "docsmith",
+    "source": "smitten",
     "lines": 17,
     "theme": "smith-card"
   }

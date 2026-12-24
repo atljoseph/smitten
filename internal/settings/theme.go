@@ -5,7 +5,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"docsmith/internal/rules"
+	"smitten/internal/rules"
 )
 
 // CheckTheme finds the theme a version uses and gives its findings: unknown-theme when the folder
@@ -16,7 +16,7 @@ import (
 func CheckTheme(ws, builtIn, name string, formats []string) (dir, from string, out []rules.Finding) {
 	dir, from = ThemeDir(ws, builtIn, name)
 	bad := func(format string, a ...any) {
-		out = append(out, rules.Finding{Rule: rules.UnknownTheme, File: "manuscript.smith.json", Message: fmt.Sprintf(format, a...)})
+		out = append(out, rules.Finding{Rule: rules.UnknownTheme, File: "manuscript.smit.json", Message: fmt.Sprintf(format, a...)})
 	}
 	if st, err := os.Stat(dir); err != nil || !st.IsDir() {
 		bad("the theme %q is not in the themes folder or in the workspace's %s/", name, LoadDirs(ws).Themes)

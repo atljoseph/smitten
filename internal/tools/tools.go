@@ -12,14 +12,14 @@ import (
 	"strconv"
 	"strings"
 
-	"docsmith/internal/cli"
-	"docsmith/internal/defaults"
-	"docsmith/internal/devpath"
-	"docsmith/internal/jsonc"
-	"docsmith/internal/themes"
+	"smitten/internal/cli"
+	"smitten/internal/defaults"
+	"smitten/internal/devpath"
+	"smitten/internal/jsonc"
+	"smitten/internal/themes"
 )
 
-// Spec is one program in tools.json: the lowest version docsmith accepts, the short install
+// Spec is one program in tools.json: the lowest version smitten accepts, the short install
 // hint and the install data copied from the official pages.
 type Spec struct {
 	Version  string   `json:"version"`
@@ -74,7 +74,7 @@ func Exe(name string) string {
 	return name
 }
 
-// Home is where the lookup order starts: DOCSMITH_HOME, then the folder beside the binary.
+// Home is where the lookup order starts: SMITTEN_HOME, then the folder beside the binary.
 // Both are folders shaped like the download. Executable is the binary's path, which main reads.
 type Home struct {
 	Env        []string
@@ -84,9 +84,9 @@ type Home struct {
 // Dirs returns the download-shaped folders in lookup order, with a label for each, whether
 // or not they exist.
 func (h Home) Dirs() (dirs, labels []string) {
-	if v, ok := (cli.IO{Env: h.Env}).Lookup("DOCSMITH_HOME"); ok && v != "" {
+	if v, ok := (cli.IO{Env: h.Env}).Lookup("SMITTEN_HOME"); ok && v != "" {
 		dirs = append(dirs, v)
-		labels = append(labels, "DOCSMITH_HOME "+v)
+		labels = append(labels, "SMITTEN_HOME "+v)
 	}
 	exe := h.Executable
 	if exe != "" {
@@ -100,7 +100,7 @@ func (h Home) Dirs() (dirs, labels []string) {
 	return
 }
 
-// FindItem looks for a themes, fonts or assets folder: DOCSMITH_HOME, beside the binary, then
+// FindItem looks for a themes, fonts or assets folder: SMITTEN_HOME, beside the binary, then
 // (dev build only) internal. It returns the folder, or "" and every place it looked.
 func (h Home) FindItem(name string) (string, []string) {
 	dirs, labels := h.Dirs()
@@ -141,7 +141,7 @@ func embeddedThemes() (string, string) {
 	return p, "the themes bundled in the binary (" + p + ")"
 }
 
-// FindProgram looks for pandoc or typst: DOCSMITH_HOME, beside the binary, then PATH.
+// FindProgram looks for pandoc or typst: SMITTEN_HOME, beside the binary, then PATH.
 func (h Home) FindProgram(name string) (string, []string) {
 	dirs, labels := h.Dirs()
 	var looked []string
@@ -209,7 +209,7 @@ func Compare(a, b string) int {
 	return 0
 }
 
-// Info is what docsmith knows about one program.
+// Info is what smitten knows about one program.
 type Info struct {
 	Name    string
 	Path    string // "" when not found
@@ -249,18 +249,18 @@ func (i Info) Old() bool {
 func isNumeric(s string) bool { return versionRe.FindString(s) == s }
 
 // Problem returns the message for a missing or too old program, or "" when it is fine.
-// It names the program, the lowest version docsmith accepts and how to install it.
+// It names the program, the lowest version smitten accepts and how to install it.
 func (i Info) Problem() string {
 	switch {
 	case i.Path == "":
-		return fmt.Sprintf("%s was not found. docsmith needs %s, version %s or newer. To install it: %s. Looked in: %s.",
+		return fmt.Sprintf("%s was not found. smitten needs %s, version %s or newer. To install it: %s. Looked in: %s.",
 			i.Name, i.Name, i.Lowest, i.Install, strings.Join(i.Looked, "; "))
 	case i.Old():
 		have := i.Version
 		if have == "" {
 			have = "(version not readable)"
 		}
-		return fmt.Sprintf("%s %s is older than %s, the lowest version docsmith accepts (%s). To install it: %s.",
+		return fmt.Sprintf("%s %s is older than %s, the lowest version smitten accepts (%s). To install it: %s.",
 			i.Name, have, i.Lowest, i.Path, i.Install)
 	}
 	return ""

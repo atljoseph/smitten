@@ -1,6 +1,6 @@
-// Command docsmith is the docsmith binary; the commands live in cmd/docsmith.
+// Command smitten is the smitten binary; the commands live in cmd/smitten.
 package main
 
-import "docsmith/cmd/docsmith"
+import "smitten/cmd/smitten"
 
-func main() { docsmith.Main() }
+func main() { smitten.Main() }

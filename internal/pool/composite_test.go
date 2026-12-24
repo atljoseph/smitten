@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"docsmith/internal/rules"
+	"smitten/internal/rules"
 )
 
 const roleFields = `"type": "reviewer", "who": "w", "caresAbout": "c", "check": [], "outOfScope": "o", "alwaysMust": []`

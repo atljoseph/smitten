@@ -6,9 +6,9 @@ import (
 	"path/filepath"
 	"sort"
 
-	"docsmith/internal/names"
-	"docsmith/internal/settings"
-	"docsmith/starters"
+	"smitten/internal/names"
+	"smitten/internal/settings"
+	"smitten/starters"
 )
 
 // Where an item of the pool came from.

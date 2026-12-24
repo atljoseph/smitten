@@ -27,7 +27,7 @@ func TestTheTemplatesAreCarried(t *testing.T) {
 			t.Errorf("%+v", i)
 		}
 		if i.Curated() {
-			if i.Source != "docsmith" || i.Version != "" || i.License != "" {
+			if i.Source != "smitten" || i.Version != "" || i.License != "" {
 				t.Errorf("curated row %+v", i)
 			}
 		} else if i.Source != "https://typst.app/universe/package/"+i.Name || i.Version == "" {
@@ -111,13 +111,13 @@ func TestBibliographyIsInlined(t *testing.T) {
 func TestEmbeddedTemplatesCompile(t *testing.T) {
 	typst, err := exec.LookPath("typst")
 	if err != nil {
-		if os.Getenv("DOCSMITH_REQUIRE_TOOLS") == "1" {
-			t.Fatal("typst is not on PATH and DOCSMITH_REQUIRE_TOOLS=1")
+		if os.Getenv("SMITTEN_REQUIRE_TOOLS") == "1" {
+			t.Fatal("typst is not on PATH and SMITTEN_REQUIRE_TOOLS=1")
 		}
 		t.Skip("typst is not on PATH")
 	}
 	for _, i := range List() {
-		if i.Curated() { // #todo comes from the docsmith author lib, not plain Typst
+		if i.Curated() { // #todo comes from the smitten author lib, not plain Typst
 			continue
 		}
 		n := i.Name

@@ -5,20 +5,20 @@ import (
 	"strings"
 	"testing"
 
-	"docsmith/internal/rules"
+	"smitten/internal/rules"
 )
 
 func wsWith(t *testing.T, workspaceJSON string) string {
 	ws := t.TempDir()
-	write(t, filepath.Join(ws, "work.smith.json"), workspaceJSON)
+	write(t, filepath.Join(ws, "work.smit.json"), workspaceJSON)
 	return ws
 }
 
 // srcDir moves the docs: ListDocs reads the configured folder and no other.
 func TestSrcDirIsHonouredByListDocs(t *testing.T) {
 	ws := wsWith(t, `{"srcDir": "docs-here"}`)
-	write(t, filepath.Join(ws, "docs-here", "a", "doc.smith.json"), "{}")
-	write(t, filepath.Join(ws, "documents", "not-listed", "doc.smith.json"), "{}")
+	write(t, filepath.Join(ws, "docs-here", "a", "doc.smit.json"), "{}")
+	write(t, filepath.Join(ws, "documents", "not-listed", "doc.smit.json"), "{}")
 	if got := ListDocs(ws); len(got) != 1 || got[0] != "a" {
 		t.Fatalf("ListDocs: %v", got)
 	}
@@ -58,20 +58,20 @@ func TestDirKeysThatAreNotAWorkspacePathAreBadOption(t *testing.T) {
 		"outDir is a dir key":  `{"outDir": "documents"}`,
 	} {
 		ws := wsWith(t, body)
-		_, fs := Read(filepath.Join(ws, "work.smith.json"), Workspace, "w")
+		_, fs := Read(filepath.Join(ws, "work.smit.json"), Workspace, "w")
 		if len(fs) == 0 || fs[0].Rule != rules.BadOption {
 			t.Errorf("%s: %+v", name, fs)
 		}
 	}
 	ws := wsWith(t, `{"srcDir": "a", "outDir": "~/pubs", "rolesDir": "c"}`)
-	if _, fs := Read(filepath.Join(ws, "work.smith.json"), Workspace, "w"); len(fs) != 0 {
+	if _, fs := Read(filepath.Join(ws, "work.smit.json"), Workspace, "w"); len(fs) != 0 {
 		t.Errorf("a good set: %+v", fs)
 	}
 }
 
 func TestFeedbackKeyIsUnknownField(t *testing.T) {
-	ws := wsWith(t, `{"feedbackDir": "docsmith-feedback"}`)
-	_, fs := Read(filepath.Join(ws, "work.smith.json"), Workspace, "w")
+	ws := wsWith(t, `{"feedbackDir": "smitten-feedback"}`)
+	_, fs := Read(filepath.Join(ws, "work.smit.json"), Workspace, "w")
 	if len(fs) == 0 || fs[0].Rule != rules.UnknownField || !strings.Contains(fs[0].Message, "feedbackDir") {
 		t.Errorf("%+v", fs)
 	}
@@ -96,8 +96,8 @@ func TestDirKeysAreUnknownFieldBelowTheWorkspace(t *testing.T) {
 
 func TestStrayDocsAreTheTopLevelFoldersWithTheDocMarker(t *testing.T) {
 	ws := wsWith(t, `{}`)
-	write(t, filepath.Join(ws, "reading-list", "doc.smith.json"), "{}")
-	write(t, filepath.Join(ws, "documents", "fine", "doc.smith.json"), "{}")
+	write(t, filepath.Join(ws, "reading-list", "doc.smit.json"), "{}")
+	write(t, filepath.Join(ws, "documents", "fine", "doc.smit.json"), "{}")
 	if got := StrayDocs(ws); len(got) != 1 || got[0] != "reading-list" {
 		t.Fatalf("%v", got)
 	}

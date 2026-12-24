@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"docsmith/internal/testutil"
+	"smitten/internal/testutil"
 )
 
 const capURL = "https://a.org/x"
@@ -33,9 +33,9 @@ func captionDoc(t *testing.T, caps Captions, body, format string) string {
 	put(t, dir, "a/c.png", buf.String())
 	put(t, dir, QRFile(capURL)[1:], buf.String())
 	files := []ImageFile{{Alias: "a", Rel: "p.png"}, {Alias: "a", Rel: "c.png", Caption: "Entry caption words"}}
-	put(t, dir, "_docsmith/lib.typ", Lib(files, []string{capURL}, nil, "", "", caps, true))
-	put(t, dir, "_docsmith/settings.json", "{}")
-	put(t, dir, "doc.typ", "#import \"/_docsmith/lib.typ\": *\n#set page(width: 14cm, height: auto, margin: 1cm)\n"+body)
+	put(t, dir, "_smitten/lib.typ", Lib(files, []string{capURL}, nil, "", "", caps, true))
+	put(t, dir, "_smitten/settings.json", "{}")
+	put(t, dir, "doc.typ", "#import \"/_smitten/lib.typ\": *\n#set page(width: 14cm, height: auto, margin: 1cm)\n"+body)
 	out := filepath.Join(dir, "doc."+format)
 	if o, err := exec.Command("typst", "compile", "--root", dir, filepath.Join(dir, "doc.typ"), out).CombinedOutput(); err != nil {
 		t.Fatalf("typst: %v\n%s", err, o)
@@ -138,9 +138,9 @@ func TestLibCaptionNoneShowsNothing(t *testing.T) {
 	}
 }
 
-// With DOCSMITH_CAPTION_PDF set to a path, writes a sample page there to look at; otherwise skipped quietly.
+// With SMITTEN_CAPTION_PDF set to a path, writes a sample page there to look at; otherwise skipped quietly.
 func TestCaptionSamplePDF(t *testing.T) {
-	out := os.Getenv("DOCSMITH_CAPTION_PDF")
+	out := os.Getenv("SMITTEN_CAPTION_PDF")
 	if out == "" {
 		return
 	}

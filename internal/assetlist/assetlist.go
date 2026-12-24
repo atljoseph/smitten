@@ -10,16 +10,16 @@ import (
 	"path/filepath"
 	"strings"
 
-	"docsmith/internal/cli"
-	"docsmith/internal/session"
-	"docsmith/internal/settings"
+	"smitten/internal/cli"
+	"smitten/internal/session"
+	"smitten/internal/settings"
 )
 
 // Flags is the flag table of the three commands.
 var Flags = []cli.Flag{
 	{Name: "workspace", Type: "string", Default: "", Text: "workspace name or folder"},
-	{Name: "config", Type: "string", Default: "", Text: "path of the user's user.smith.json"},
-	{Name: "all-workspaces", Type: "bool", Default: "false", Text: "every workspace the user's user.smith.json registers, in name order, each headed \"== workspace <name>\", blocks split by a blank line, --- and a blank line; with --json each entry gains a workspace field; cannot be used with --workspace or --doc"},
+	{Name: "config", Type: "string", Default: "", Text: "path of the user's user.smit.json"},
+	{Name: "all-workspaces", Type: "bool", Default: "false", Text: "every workspace the user's user.smit.json registers, in name order, each headed \"== workspace <name>\", blocks split by a blank line, --- and a blank line; with --json each entry gains a workspace field; cannot be used with --workspace or --doc"},
 	{Name: "doc", Type: "string", Default: "", Text: "only this doc's version: <doc> (its current version) or <doc>/<version>; without it every version of every doc is read"},
 	{Name: "json", Type: "bool", Default: "false", Text: "print the rows as one compact JSON array"},
 }
@@ -69,7 +69,7 @@ func open(cmd string, args []string, c cli.IO, words bool) (*scan, int) {
 type block struct{ name, path string }
 
 // blocks lists the workspaces the command reads. code is 1 when a registered workspace holds no
-// work.smith.json (the rest are still read) or none is registered.
+// work.smit.json (the rest are still read) or none is registered.
 func (sc *scan) blocks() (out []block, code int) {
 	if !sc.all {
 		return []block{{sc.s.WorkspaceName(), sc.s.Workspace}}, 0
@@ -80,8 +80,8 @@ func (sc *scan) blocks() (out []block, code int) {
 	}
 	for _, n := range sc.s.RegisteredNames() {
 		ws := settings.AbsFrom(sc.c.HomeDir, sc.c.WorkDir, sc.s.User.Workspaces[n])
-		if _, err := os.Stat(filepath.Join(ws, "work.smith.json")); err != nil {
-			sc.c.Errf("%s: workspace %q at %s holds no work.smith.json", sc.cmd, n, ws)
+		if _, err := os.Stat(filepath.Join(ws, "work.smit.json")); err != nil {
+			sc.c.Errf("%s: workspace %q at %s holds no work.smit.json", sc.cmd, n, ws)
 			code = 1
 			continue
 		}

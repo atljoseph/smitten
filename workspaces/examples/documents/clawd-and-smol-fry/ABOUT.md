@@ -2,7 +2,7 @@
 Clawd and Smol Fry, by Joseph Gill. Seven short stories about working with an AI.
 
 ## Who reads it
-Developers who work with an AI every day.
+Anyone who works with an AI, developer or not.
 
 ## How they read it
 On a screen, one chapter at a time.
@@ -12,3 +12,4 @@ On a screen, one chapter at a time.
 - The narrator is fry, the developer clawd fried.
 - The goat never talks.
 - The book has its own roles: `fry` edits it, and `clawd` and `goat` review it.
+- The one saved review and its round are samples, made up to show how they look.

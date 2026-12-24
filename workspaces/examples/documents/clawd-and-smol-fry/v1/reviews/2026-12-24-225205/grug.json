@@ -1,0 +1,27 @@
+{
+  "reviewer": "grug",
+  "manuscriptHash": "0112f07a5c0fa4d6b2d2394c103a8ccbe64c04fc6dfe616d4f0ef773534b05f6",
+  "from": "manuscript",
+  "reads": "manuscript",
+  "summary": "Sample review, made up to show what a review looks like. grug read whole book. grug laugh, then grug nervous. fry have two barn, no door. grug have three barn. grug no talk about it.",
+  "findings": [
+    {
+      "where": "fry learn count",
+      "quote": "clawd fix one cave. clawd bad.",
+      "issue": "grug read. fry only say \"fix hole\". fry no say how many. why only clawd bad? grug do same thing last week. grug think fry bad too.",
+      "fix": "fry take blame too. say fry never tell clawd how many.",
+      "severity": "must",
+      "decision": "accept",
+      "result": "done"
+    },
+    {
+      "where": "ten rule, goat no read",
+      "quote": "forty rule",
+      "issue": "grug make forty rule once. nobody read. forty too many. grug head hurt at rule six.",
+      "fix": "ten rule. maybe goat read ten. goat no read ten.",
+      "severity": "should",
+      "decision": "accept",
+      "result": "done"
+    }
+  ]
+}

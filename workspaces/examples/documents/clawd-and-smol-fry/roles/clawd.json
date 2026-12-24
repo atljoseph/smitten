@@ -8,10 +8,10 @@
   "check": [
     "Narration that is long, polished or hedged where fry would be plain and short.",
     "Office words such as \"leverage\", \"seamless\" or \"robust\" anywhere but in clawd's own mouth or clawd's burned chapter.",
-    "A story that explains its joke, or says the same thing twice.",
+    "A story that says the same thing twice.",
     "A count the book gets wrong: the caves, the rungs of the ladder, the stories \"who fry, who clawd\" promises."
   ],
-  "outOfScope": "The goat and the cave world (goat reads those), outside facts, and layout.",
+  "outOfScope": "The goat and the cave world (goat reads those), how a joke lands (deadpan reads that), outside facts, and layout.",
   "alwaysMust": [
     "A line of fry's narration that clawd clearly wrote.",
     "A count that disagrees with another place in the book."

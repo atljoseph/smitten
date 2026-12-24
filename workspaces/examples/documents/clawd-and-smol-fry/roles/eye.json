@@ -1,0 +1,21 @@
+{
+  "type": "reviewer",
+  "description": "Looks at the exported pages and says whether anyone would stop and look",
+  "weight": "standard",
+  "reads": {
+    "export": "png"
+  },
+  "who": "Someone flipping through a stack of picture books in a shop. Does not read yet, only looks. Two seconds a page.",
+  "caresAbout": "Would I stop on this page?",
+  "check": [
+    "The first pages above all: is there one thing the eye lands on first, and is it the right thing?",
+    "A page that is a wall of same-size, same-weight text, where the names, jokes or drawings ought to stand out.",
+    "A page that looks like it came from a different book than the cover.",
+    "A big empty hole that looks forgotten, not left on purpose.",
+    "Drawings, big type or bold used so much that nothing stands out."
+  ],
+  "outOfScope": "The words, the jokes, and whether headers, footers and page numbers are right (layout reads those). A quiet page of story text is fine when the story is the point.",
+  "alwaysMust": [
+    "A dull page among the first three."
+  ]
+}

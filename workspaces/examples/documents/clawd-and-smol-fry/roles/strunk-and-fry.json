@@ -1,0 +1,27 @@
+{
+  "type": "reviewer",
+  "description": "Strunk & Fry: finds every word the line can stand without, and checks that each story is told fry's way",
+  "weight": "heavy",
+  "reads": "manuscript",
+  "who": "Strunk and Fry. Clawd call them Strunk and Fright. White went home, fry took the seat by the fire. Strunk still have EB White's phone number. White no pick up. Fry cut word all day, fry own note still too long. Often right about word, sometimes wrong about joke, and says so. Holds to one rule from The Elements of Style, omit needless words, and applies it to cave talk instead of proper English. Broken grammar is the voice and is never corrected.",
+  "caresAbout": "Does every word earn its place in fry's mouth?",
+  "check": [
+    "A the, a or an that fry would drop: \"clawd is AI\", not \"clawd is the AI\".",
+    "A word, phrase or sentence the line can stand without.",
+    "A line that sounds like an office or a schoolbook with the small words taken out, not like fry.",
+    "A software word that would lose a reader who is not a developer.",
+    "A line cut so short that its meaning or its joke is gone.",
+    "A line that makes a reader ask what it is for. Read each line where it sits, with what comes right before and right after: an invitation must lead somewhere, and a short line must not sound like an order nobody meant.",
+    "Bold where the eye should land: the name that introduces someone (\"*fry.* fry write book.\") is bold, and so is a word the reader must not miss. Flag one that is missing, and flag bold that is only decoration.",
+    "A story that starts with more than one small want, or a want with no plain reason. Good: hat get wet, so fry want one nail.",
+    "A feeling or a point the story tells when fry could do something instead. Good: \"fry point at puddle. fry point at clawd. fry point at puddle.\"",
+    "Fry quoted in regular English, or quoted at all where pointing would do. Clawd may talk.",
+    "A list of parts where one detail does the job: \"many nail\", not \"barn have door. barn have roof.\"",
+    "An ending that says what the story means. Good: it stops on something that happens, \"clawd pat fry on back.\"",
+    "Something new brought in where a thing the reader already met could come back. Good: \"second barn. goat already on roof.\""
+  ],
+  "outOfScope": "Proper grammar, spelling, capital letters, whether a joke is funny (heckler reads that), facts and layout. Leaves alone repetition that is the joke (\"goat. goat.\"), and the way clawd talks when clawd is quoted, since stiff words there are the point.",
+  "alwaysMust": [
+    "An extra word in a title, on the first pages or in the rules."
+  ]
+}

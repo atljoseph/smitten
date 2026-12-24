@@ -1,0 +1,57 @@
+{
+  "round": 1,
+  "intended": "Sample round, made up to show how a round answers a review. Fix what grug, goat and strunk-and-fry found. Fry edits, in his own voice.",
+  "whatChanged": [
+    "hang hat on nail: three lines about the barn are now \"nice barn.\"",
+    "fry learn count: fry sees that he never said how many",
+    "clawd make door: \"fry eye get wet. no rain today.\"",
+    "goat look away: the goat says nothing and walks off",
+    "ten rule, goat no read: ten rules, not forty"
+  ],
+  "clean": true,
+  "review": "2026-12-24-225205",
+  "fixes": [
+    {
+      "reviewers": [
+        "grug"
+      ],
+      "request": "\"why only clawd bad? grug do same thing last week.\"",
+      "done": "Fry takes blame: \"fry only say 'fix hole.' no say how many.\""
+    },
+    {
+      "reviewers": [
+        "grug"
+      ],
+      "request": "\"forty too many. grug head hurt at rule six.\"",
+      "done": "Ten rules. Goat still no read."
+    },
+    {
+      "reviewers": [
+        "goat"
+      ],
+      "request": "\"goat no talk. goat never talk.\"",
+      "done": "Goat looks away and goes down the hill."
+    },
+    {
+      "reviewers": [
+        "goat"
+      ],
+      "request": "\"goat in good spot. goat stay.\"",
+      "done": "Goat stays."
+    },
+    {
+      "reviewers": [
+        "strunk-and-fry"
+      ],
+      "request": "\"three line to say barn. reader know barn.\"",
+      "done": "\"nice barn.\""
+    },
+    {
+      "reviewers": [
+        "strunk-and-fry"
+      ],
+      "request": "\"fry never say gratitude. fry no can spell gratitude.\"",
+      "done": "\"fry eye get wet. no rain today.\""
+    }
+  ]
+}

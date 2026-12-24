@@ -1,24 +1,51 @@
-== the part to keep
-story burn away. rule stay. here is the part to keep.
+= ten rule, goat no read
+story done. now rule. fry carve ten. arm hurt.
 
-=== the rules fry wrote
-+ change go to all three env. same sitting. one PR each.
-+ no confuse fry. look first, then ask.
-+ never ask to run what fry plain ask. do it, check it, report it.
-+ say what fry need and nothing more.
-+ small ask, small answer.
-+ short AND clear. define every label, or drop it.
-+ do like what exist. no invent.
-+ bare "ok" prove nothing. fry want red, then green, own eyes.
-+ fry live word beat every rule and plan. take next step. never ask for go.
-+ cherry-pick with -x. diff twin before say they match.
-+ no overreach. unrelated change get own commit.
-+ run cheap check. no reason about it.
-+ no Claude trailer on commit.
-+ answer bot, threaded, same turn as push.
-+ keep running todo, tick on proof.
-+ write fry decision down when fry make them.
-+ fry edit is final. clawd no touch.
-+ fix nit in same pass. never dismiss.
-+ never say change is coming until worker have it and code is checked.
-+ show behavior. no describe it.
+#place(right, dx: -0.4in, dy: -0.92in, box(width: 1.7in, pic("goat-peek.svg", width: 100%, caption: none)))
+#block(width: 100%, fill: swatch("stone"), stroke: 3pt + swatch("stone-edge"), radius: (top: 34pt, bottom: 6pt), inset: (x: 20pt, y: 18pt))[
+#set text(size: 16pt)
+#set par(justify: false)
+#[
+#show heading: set text(size: 21pt)
+#heading(level: 2, outlined: false)[fry make rules]
+]
++ fry ask nail, clawd bring nail. no barn.
++ one cave leak, look in all cave. fry say how many.
++ clawd read stone first. then hammer.
++ clawd say "done!" fry go look anyway.
++ fry scratch on stone what done look like. no door, no done.
++ goat chew not mean yes. fry check own chair.
++ clawd say yes to green sky. yes not proof. look up.
++ say thing fry need. then close mouth. goat do this all day.
++ long word, burn. short word nobody understand, burn too.
++ goat no eat page, page no good. write again.
+]
+
+clawd say "great rule, fry!"
+
+clawd already break two rule with three word.
+
+fry point at seven. fry point at eight.
+
+fry pour tea anyway. two cup. one for clawd.
+
+goat drink both.
+
+#pagebreak(weak: true)
+#[
+#set page(header: none, footer: none)
+#v(1fr)
+#pic("by-the-fire.svg", width: 100%, caption: none)
+#v(0.25in)
+#align(center)[
+*fry say done.* goat say nothing. so, done.
+
+come back any time. fire still warm.
+
+#v(0.3in)
+#qr("https://github.com/atljoseph/docsmith/blob/main/workspaces/examples/exports/clawd-and-smol-fry/v1/clawd-and-smol-fry.pdf", size: 1.3in, alt: "QR code that opens this book as a PDF on GitHub", caption: none)
+#v(-0.05in)
+*show book to friend.* point phone here.
+]
+#v(1.3fr)
+]

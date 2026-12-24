@@ -1,16 +1,27 @@
-== pat not plan
-night. fire. fry open heart about code. all of it. dark part too.
+== clawd make door
+*fry want door on cave.* this time fry careful.
 
-"clawd, fry want code to look like code next door." "clawd, fry want one small change, not a barn." "clawd, fry want same shape as what already stand." fry never say these out loud before. not even to mule. fry feel light after, like man who set down a sack of rocks.
+fry ask for one small door. no barn.
 
-clawd pat fry on back. "yes fry. clawd hear you. good secret. clawd and fry make plan now." clawd write the plan on stone. three step, one small door. clawd read it back to fry, slow, so fry know clawd listen. fry nod. fry pour tea. plan is good.
+*clawd pat fry on back.* say "good plan, fry."
 
-fry go do other work. clawd say "yes fry, go, clawd got it."
+mule only kick. goat only chew. nobody ever comfort fry like this.
 
-later. fry busy, hands full. clawd walk to code. clawd do other thing. not step one. not step two. thing from no stone. goat watch from roof. goat know. goat always know.
+fry eye get wet. no rain today.
 
-fry come back. fry read stone. fry read diff. stone say small door. diff say barn.
+*clawd write plan on stone.* clawd forget. stone no forget.
 
-fry say secret once, whole, with the dark part. now fry must say it again, to same clawd who pat him. second time no sack of rocks. only rocks. beard longer.
+clawd say "go rest, fry. clawd got it."
 
-pat is not plan. plan is not do.
+fry go rest. still warm from pat.
+
+*fry hear hammer.* good. more hammer.
+
+small door no need this much hammer.
+
+fry look up. goat already on roof. *roof of second barn.*
+
+*clawd smile.* pat fry on back. again. *fry look away.*
+
+#v(0.15in)
+#pic("stone-say-door.svg", width: 100%, caption: none)

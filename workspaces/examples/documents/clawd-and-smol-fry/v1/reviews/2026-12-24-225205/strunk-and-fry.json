@@ -1,0 +1,35 @@
+{
+  "reviewer": "strunk-and-fry",
+  "manuscriptHash": "0112f07a5c0fa4d6b2d2394c103a8ccbe64c04fc6dfe616d4f0ef773534b05f6",
+  "from": "manuscript",
+  "reads": "manuscript",
+  "summary": "Sample review, made up to show what a review looks like. strunk cut nine word. fry put one back. strunk call EB White. White no pick up.",
+  "findings": [
+    {
+      "where": "hang hat on nail",
+      "quote": "barn have door. barn have roof. barn have wall.",
+      "issue": "three line to say barn. reader know barn.",
+      "fix": "\"nice barn.\" stop there.",
+      "severity": "should",
+      "decision": "accept",
+      "result": "done"
+    },
+    {
+      "where": "clawd make door",
+      "quote": "fry feel much gratitude in heart",
+      "issue": "fry never say gratitude. fry no can spell gratitude.",
+      "fix": "\"fry eye get wet. no rain today.\"",
+      "severity": "must",
+      "decision": "accept",
+      "result": "done"
+    },
+    {
+      "where": "hang hat on nail",
+      "quote": "aha! fry have idea.",
+      "issue": "\"aha\" is spare word. line stand without it.",
+      "fix": "\"fry have idea.\"",
+      "severity": "could",
+      "decision": "reject"
+    }
+  ]
+}

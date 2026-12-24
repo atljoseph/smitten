@@ -8,9 +8,15 @@
   "date": "2026-12-24",
   "title": "Clawd and Smol Fry",
   "reviewers": [
+    "first-timer",
     "clawd",
     "goat",
+    "grug",
+    "heckler",
+    "strunk-and-fry",
+    "deadpan",
     "fact-checker",
+    "eye",
     "layout"
   ],
   "authors": [
@@ -30,5 +36,14 @@
       "papersize": "us-letter"
     },
     "html": {}
+  },
+  "colors": {
+    "named": {
+      "paper": "#f4f4f2",
+      "paper-edge": "#b9b9b4",
+      "clawd-ink": "#444444",
+      "stone": "#d9d0c4",
+      "stone-edge": "#8a7a6c"
+    }
   }
 }

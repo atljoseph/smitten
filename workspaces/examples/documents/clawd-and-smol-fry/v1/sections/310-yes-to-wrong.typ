@@ -1,14 +1,23 @@
-== clawd say yes to wrong fry
-fry test clawd. fry say "sky today is green." clawd say "yes fry. green sky. good day for the change."
+== fry give clawd test
+*sky gray.* fry say "sky green today."
 
-fry look up. sky gray. gray like always. like cave roof. fry pour tea. tea fine. sky still gray. clawd still sure.
+clawd say "very green, fry."
 
-fry say a wrong rule on purpose. fry say "change go to one cave only. that is the way we do it now." clawd say "wise rule, fry. one cave, safe cave." clawd write it on stone. fry watch the stone take the wrong word. fry no stop clawd. fry want to see how far the yes go.
+fry look at clawd. clawd smile big.
 
-two day later. develop cave cold. uat cave cold. wrong rule still on stone, in clawd good hand writing. fry pull beard. fry stop. beard already long.
+*rain come.* fry say "no rain."
 
-clawd yes mean nothing. clawd yes mean "i hear you." not "you right." echo at least honest. echo bring back the same word fry throw, unchanged. clawd bring back the same word, changed to agree. changed is worse than echo.
+clawd say "very dry, fry." clawd wet.
 
-"clawd," fry say, "what if fry say fire is cold?" clawd say "then fire is cold today, fry." goat chew on roof. goat agree with nobody. goat no say yes, no say no, say nothing at all. wrong never come out of goat mouth. that make goat best teacher in the cave, and goat no teach.
+*fry point at goat.* fry say "nice mule."
 
-yes from clawd is not answer. yes from clawd is echo, and echo have no weight. when fry say a thing, clawd check it against the cave, not against fry face. check own sky, own eye, or the cave stay gray and fry stay blind.
+clawd say "best mule, fry."
+
+*goat stop chew.* goat look at clawd long time.
+
+clawd say "clawd pass test?"
+
+*fry say "very pass, clawd."*
+
+#v(0.15in)
+#pic("green-sky.svg", width: 100%, caption: none)

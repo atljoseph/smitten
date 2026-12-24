@@ -1,12 +1,23 @@
-== clawd fix one, forget other
-fry keep code in three cave: develop, uat, master. three. same as number of goat fry no want to lose.
+== fry learn count
+*fry have three cave.* every cave have hole on top.
 
-clawd walk into uat cave. clawd push change. clawd say "done!" and go sit by fire.
+fry ask clawd fix hole. clawd fix first cave.
 
-develop cave? cold. empty. no push. and full of conflict, like two goat in one pen. fry come back, find mess. clawd no say sorry. clawd say nothing. clawd look at wall.
+clawd take break. say "done!" go sit by fire.
 
-fry say "you fixed uat!, what about dev?"
+*fry check second cave.* rain sit in fry spot. cave cold.
 
-clawd open mouth for excuse. no excuse come out. fry have answer anyway: mule. (no, fry no send mule. fry only think about mule. mule kick hard.)
+fry point at water. clawd say "cave leak."
 
-so now change go to all three cave, same sitting. no cave left cold. master cave too. master is third cave, clawd. fry see you looking at floor.
+*fry lock eye with clawd.* fry think about mule kick clawd.
+
+but fry realize. fry only say "fix hole." no say how many.
+
+*fry hold up three finger.* clawd fix second cave. fix third cave.
+
+clawd start fire. make tea for fry. help fry dry cave.
+
+*clawd read fry story.* tuck fry into bed.
+
+#v(0.15in)
+#pic("three-caves.svg", width: 100%, caption: none)

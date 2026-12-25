@@ -100,7 +100,7 @@ func TestFromWorkspaceNamesW(t *testing.T) {
 			t.Errorf("%v: %d %q %q", args, code, out, errOut)
 		}
 	}
-	if code, _, errOut := e.run(append([]string{"themes", "headers", "new", "x", "--from", "smit-navigation", "--from-workspace", "nowhere"}, to...)...); code != 2 || !strings.Contains(errOut, "--from-workspace") {
+	if code, _, errOut := e.run(append([]string{"themes", "headers", "new", "x", "--from", "smit-header-nav", "--from-workspace", "nowhere"}, to...)...); code != 2 || !strings.Contains(errOut, "--from-workspace") {
 		t.Errorf("a workspace that is not one: %d %q", code, errOut)
 	}
 	for _, args := range [][]string{{"roles", "new", "--name", "x"}, {"themes", "headers", "new", "x"}, {"themes", "new", "--name", "x"}, {"docs", "new", "x", "--as", "v1"}} {
@@ -120,7 +120,7 @@ func TestFromWorkspaceSameFolderAndDefaultOrder(t *testing.T) {
 	_, dst := twoWorkspaces(t, e)
 	to := []string{"--workspace", dst, "--config", e.config}
 	put(t, filepath.Join(dst, "roles", "smit-reviewer-fact-checker.json"), reviewerJSON) // shadows the built-in
-	put(t, filepath.Join(dst, "work.smit.json"), `{"headers":{"smit-navigation":"MINE"}}`)
+	put(t, filepath.Join(dst, "work.smit.json"), `{"headers":{"smit-header-nav":"MINE"}}`)
 	put(t, filepath.Join(dst, "themes", "default", "template.typ"), "mine")
 	for _, c := range []struct {
 		args       []string
@@ -145,9 +145,9 @@ func TestFromWorkspaceSameFolderAndDefaultOrder(t *testing.T) {
 		}
 	}
 	for _, same := range []bool{false, true} {
-		args := []string{"themes", "headers", "new", "l1", "--from", "smit-navigation"}
+		args := []string{"themes", "headers", "new", "l1", "--from", "smit-header-nav"}
 		if same {
-			args = []string{"themes", "headers", "new", "l2", "--from", "smit-navigation", "--from-workspace", dst}
+			args = []string{"themes", "headers", "new", "l2", "--from", "smit-header-nav", "--from-workspace", dst}
 		}
 		if code, _, errOut := e.run(append(args, to...)...); code != 0 {
 			t.Fatalf("%v: %d %s", args, code, errOut)

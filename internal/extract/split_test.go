@@ -27,7 +27,11 @@ func cut(t *testing.T, src string) (names []string, text map[string]string) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	text = map[string]string{}
+	draft, err := os.ReadFile(filepath.Join(dst, "draft.typ"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	text = map[string]string{"draft.typ": string(draft)}
 	for _, s := range m.Sections {
 		b, err := os.ReadFile(filepath.Join(dst, s.File))
 		if err != nil {
@@ -98,6 +102,9 @@ func TestAnchorInsideAHeading(t *testing.T) {
 	for i, s := range []string{"#link(<r1>)[one], #link(<x2>)[two] and #link(<x2>)[too]. End", "== 1. Use a comma\n<r1>\n", "== 2. Use a #emph[period]\n<x2>\n"} {
 		if got := strings.ReplaceAll(text[names[i]], "\u200b", ""); !strings.Contains(got, s) {
 			t.Errorf("no %q in:\n%s", s, got)
+		}
+		if got := strings.ReplaceAll(text["draft.typ"], "\u200b", ""); i > 0 && !strings.Contains(got, s) {
+			t.Errorf("no %q in draft.typ:\n%s", s, got)
 		}
 	}
 }

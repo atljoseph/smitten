@@ -3,7 +3,6 @@ package catalog
 import (
 	"bytes"
 	"encoding/json"
-	"fmt"
 	"os"
 	"path/filepath"
 	"slices"
@@ -207,6 +206,7 @@ func RunDetail(cmd, what string, args []string, c cli.IO) int {
 	if what == "fonts" {
 		finder = themeinfo.NewFinder(s.Home, "")
 	}
+	themes, _ := themeFolders(builtDir)
 	out := detailListing{Workspaces: []detailBlock{}}
 	if isTemplate(what) {
 		bl, _ := settings.Templates(nil, what)
@@ -274,26 +274,30 @@ func RunDetail(cmd, what string, args []string, c cli.IO) int {
 		c.Stdout.Write(b.Bytes())
 		return code
 	}
-	printDetails(c, out.BuiltIn, what, "no "+what+" in the built-in themes")
+	printDetails(c, out.BuiltIn, what, "no "+what+" in the built-in themes", themes)
 	if what == "fonts" {
 		c.Outf("")
 		c.Outf("== the basic set (smitten install fonts downloads all five)")
+		basic := cli.Table{Head: []string{"NAME", "FONT", "GOOD FOR", "ON THIS COMPUTER"}}
 		for _, f := range out.Basic {
 			state := "downloaded"
 			if !f.Downloaded {
 				state = "not downloaded: " + fonts.GetCommand(f.Name)
 			}
-			c.Outf("%s  %s  for %s  %s", f.Name, f.Font, f.Use, state)
+			basic.Rows = append(basic.Rows, []string{f.Name, f.Font, f.Use, state})
 		}
+		c.Table(basic)
 		c.Outf("")
 		c.Outf("== the extra fonts (smitten install fonts --extra downloads these too)")
+		extra := cli.Table{Head: []string{"FONT", "GOOD FOR", "ON THIS COMPUTER"}}
 		for _, f := range out.Extra {
 			state := "downloaded"
 			if !f.Downloaded {
 				state = "not downloaded: " + fonts.GetCommand(f.Font)
 			}
-			c.Outf("%s  for %s  %s", f.Font, f.Use, state)
+			extra.Rows = append(extra.Rows, []string{f.Font, f.Use, state})
 		}
+		c.Table(extra)
 	}
 	for _, w := range out.Workspaces {
 		c.Outf("")
@@ -304,7 +308,7 @@ func RunDetail(cmd, what string, args []string, c cli.IO) int {
 		if isTemplate(what) {
 			none = "no " + what + " in this workspace's work.smit.json"
 		}
-		printDetails(c, w.Items, what, none)
+		printDetails(c, w.Items, what, none, nil)
 	}
 	if what == "fonts" {
 		if computer {
@@ -320,55 +324,72 @@ func RunDetail(cmd, what string, args []string, c cli.IO) int {
 		if n := len(finder.Computer()); n > 0 && !computer {
 			c.Outf("This computer has %d more: add --computer to list them.", n)
 		}
-		c.Outf("To use one: \"text\": {\"font\": \"smit-modern\"} in a settings file. To get more from Google Fonts: smitten install fonts \"Lato\". To add your own, put the font file in the workspace's fonts/ folder, or in %s for every workspace. A font of this computer works too, but the document may look different on another one.", filepath.ToSlash(s.Home.Fonts))
+		c.Outf("To use one, put \"text\": {\"font\": \"smit-modern\"} in a settings file.")
+		c.Outf("To get more from Google Fonts: smitten install fonts \"Lato\".")
+		c.Outf("To add your own, put the font file in the workspace's fonts/ folder, or for every workspace in")
+		c.Outf("%s.", filepath.ToSlash(s.Home.Fonts))
+		c.Outf("A font of this computer works too, but the document may look different on another one.")
+	}
+	if what == "colors" {
+		c.Outf("")
+		c.Outf("To set one, put \"colors\": {\"<name>\": \"#rrggbb\"} in manuscript.smit.json.")
 	}
 	return code
 }
 
-func printDetails(c cli.IO, items []Detail, what, none string) {
+// printDetails prints one block of fonts, colors, headers or footers. all is every built-in theme: an item
+// they all have says "all".
+func printDetails(c cli.IO, items []Detail, what, none string, all []string) {
 	if len(items) == 0 {
 		c.Outf("%s", none)
 		return
 	}
-	for _, d := range items {
-		if what == "fonts" {
-			if len(d.Themes) == 0 {
-				c.Outf("%s  %s", d.Name, d.Where)
-			} else {
-				c.Outf("%s  themes: %s  %s", d.Name, strings.Join(d.Themes, ", "), d.Where)
-			}
-			continue
+	themes := func(d Detail) string {
+		if len(all) > 1 && len(d.Themes) == len(all) {
+			return "all"
 		}
-		if isTemplate(what) {
-			line := d.Name + "  " + string(d.Text) + "  " + d.Source
+		return strings.Join(d.Themes, ", ")
+	}
+	switch {
+	case what == "fonts":
+		t := cli.Table{Head: []string{"FONT", "WHERE IT IS", "THEMES"}}
+		for _, d := range items {
+			t.Rows = append(t.Rows, []string{d.Name, d.Where, themes(d)})
+		}
+		c.Table(t)
+	case isTemplate(what):
+		t := cli.Table{Head: []string{"NAME", "FROM", "USED BY", "TEXT"}}
+		for _, d := range items {
+			from := d.Source
 			if d.ReplacesBuiltIn {
-				line += " (replaces the built-in)"
+				from += " (replaces the built-in)"
 			}
-			c.Outf("%s", line)
-			if d.UsedBy != nil {
-				if len(d.UsedBy) == 0 {
-					c.Outf("    used by: no doc")
-				} else {
-					c.Outf("    used by: %s", strings.Join(d.UsedBy, ", "))
+			t.Rows = append(t.Rows, []string{d.Name, from, usedBy(c, d.UsedBy), string(d.Text)})
+		}
+		c.Table(t)
+	default:
+		set := cli.Table{Head: []string{"COLOR", "VALUE", "SET IN", "USED BY"}} // by the workspace itself
+		read := cli.Table{Head: []string{"COLOR", "DEFAULT", "A MANUSCRIPT CAN SET IT", "THEMES"}}
+		for _, d := range items {
+			if d.Source != "" {
+				by := "every doc that does not set it"
+				if d.UsedBy != nil {
+					by = usedBy(c, d.UsedBy)
 				}
+				set.Rows = append(set.Rows, []string{d.Name, d.Value, d.Source, by})
+				continue
 			}
-			continue
-		}
-		if d.Source != "" {
-			if d.UsedBy == nil {
-				c.Outf("%s  %s  %s  applies to every doc whose manuscript does not set it", d.Name, d.Value, d.Source)
-			} else if len(d.UsedBy) == 0 {
-				c.Outf("%s  %s  %s  used by: no doc", d.Name, d.Value, d.Source)
-			} else {
-				c.Outf("%s  %s  %s  used by: %s", d.Name, d.Value, d.Source, strings.Join(d.UsedBy, ", "))
+			can := "no, only the theme"
+			if d.Manuscript != nil && *d.Manuscript {
+				can = "yes"
 			}
-			continue
+			read.Rows = append(read.Rows, []string{d.Name, d.Default, can, themes(d)})
 		}
-		can := "no (only the theme sets it)"
-		if d.Manuscript != nil && *d.Manuscript {
-			can = fmt.Sprintf("yes (colors.%s in manuscript.smit.json)", d.Name)
+		c.Table(set)
+		if len(set.Rows) > 0 && len(read.Rows) > 0 {
+			c.Outf("")
 		}
-		c.Outf("%s  default %s  themes: %s  manuscript can change it: %s", d.Name, d.Default, strings.Join(d.Themes, ", "), can)
+		c.Table(read)
 	}
 }
 

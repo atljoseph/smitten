@@ -1,14 +1,15 @@
 = ten rule, goat no read
-story done. now rule. fry carve ten. arm hurt.
+*story done.* now rule. fry carve ten. arm hurt.
 
-#box(width: 100%)[
+#v(-0.33in)
+#pad(x: -0.23in, box(width: 100%)[
   #pic("rule-stone-wide.svg", width: 100%, caption: none)
-  #place(top + left, dx: 0.7in, dy: 1.22in, block(width: 5.4in)[
+  #place(top + left, dx: 0.63in, dy: 1.3in, block(width: 5.75in)[
     #set align(left)
-    #set text(size: 14.5pt)
+    #set text(size: 16pt)
     #set par(justify: false)
     #[
-      #show heading: set text(size: 21pt)
+      #show heading: set text(size: 22.5pt)
       #align(center, heading(level: 2, outlined: false)[fry make rules])
     ]
     #v(0.02in)
@@ -23,17 +24,18 @@ story done. now rule. fry carve ten. arm hurt.
     + long word, burn. short word nobody understand, burn too.
     + goat no eat page, page no good. write again.
   ])
-]
+])
+#v(-0.13in)
 
 clawd say "great rule, fry!"
 
-clawd already break two rule with three word.
+*clawd already break two rule with three word.*
 
 fry point at seven. fry point at eight.
 
-fry pour tea anyway. two cup. one for clawd.
+*fry pour tea anyway.* two cup. one for clawd.
 
-goat drink both.
+#text(size: 20pt)[*_goat drink both._*]
 
 #pagebreak(weak: true)
 #[

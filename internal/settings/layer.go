@@ -36,8 +36,8 @@ func (l Level) String() string {
 // allowed lists the top-level fields each level takes. Any other field is unknown-field.
 var allowed = map[Level][]string{
 	BuiltIn:    {"theme", "outDir", "formats"},
-	User:       {"workspaces", "systems", "default", "preview", "assets", "install", "theme", "page", "text", "web", "formats"},
-	Workspace:  {"theme", "srcDir", "outDir", "rolesDir", "themesDir", "headers", "footers", "assets", "preview", "page", "colors", "text", "iterator", "web", "formats"},
+	User:       {"workspaces", "systems", "default", "open", "preview", "assets", "install", "theme", "page", "text", "web", "formats"},
+	Workspace:  {"theme", "srcDir", "outDir", "rolesDir", "themesDir", "headers", "footers", "assets", "page", "colors", "text", "iterator", "web", "formats"},
 	Doc:        {"current", "assets", "theme", "page", "text", "iterator", "formats"},
 	Manuscript: {"title", "theme", "reviewers", "proofreaders", "iterator", "authors", "date", "assets", "page", "colors", "text", "qr", "image", "links", "formats"},
 }
@@ -241,7 +241,9 @@ type Layer struct {
 	// Systems adds agent tools to smitten install: a name, its skills folder and its agent file name.
 	Systems map[string]System `json:"systems,omitempty"`
 	Default string            `json:"default,omitempty"`
-	Install string            `json:"install,omitempty"`
+	// Open is the command that open runs for every file, with {file} for its path; "" is the default.
+	Open    string `json:"open,omitempty"`
+	Install string `json:"install,omitempty"`
 	// doc
 	Current string `json:"current,omitempty"`
 	// manuscript
@@ -284,7 +286,7 @@ func ReadBytes(b []byte, level Level, label, dir string) (*Layer, []rules.Findin
 }
 
 func decode(b []byte, level Level, label string, l *Layer) []rules.Finding {
-	var fs []rules.Finding
+	var fs, moved []rules.Finding
 	var top map[string]json.RawMessage
 	if err := json.Unmarshal(jsonc.Clean(b), &top); err != nil {
 		return []rules.Finding{{Rule: rules.BadJSON, File: label, Message: err.Error()}}
@@ -299,6 +301,11 @@ func decode(b []byte, level Level, label string, l *Layer) []rules.Finding {
 	}
 	sort.Strings(keys)
 	for _, k := range keys {
+		if k == "preview" && level == Workspace { // a workspace could set it until 0.0.16
+			moved = append(moved, rules.Finding{Rule: rules.MovedSetting, File: label,
+				Message: "preview is not used here any more, so a workspace cannot pick the programs that run; move it to your own user.smit.json"})
+			continue
+		}
 		if !ok[k] {
 			fs = append(fs, rules.Finding{Rule: rules.UnknownField, File: label,
 				Message: fmt.Sprintf("the key %q is not a setting at the %s level", k, level)})
@@ -310,7 +317,10 @@ func decode(b []byte, level Level, label string, l *Layer) []rules.Finding {
 	if err := jsonc.Unmarshal(b, l); err != nil {
 		return []rules.Finding{DecodeFinding(err, label)}
 	}
-	return validate(l, level, label)
+	if level == Workspace {
+		l.Preview = nil
+	}
+	return append(moved, validate(l, level, label)...)
 }
 
 // DecodeFinding turns a strict decode error into the finding the plan sets: a key the struct

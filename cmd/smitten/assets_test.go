@@ -9,6 +9,8 @@ import (
 	"strconv"
 	"strings"
 	"testing"
+
+	"smitten/internal/testutil"
 )
 
 // assetWorkspace is a workspace with the doc guide in two versions. v1 has its own assets folder
@@ -47,14 +49,15 @@ func TestAssetsList(t *testing.T) {
 		}
 		return out
 	}
-	want := "workspace (work.smit.json)\n  shared  shared  1 image  1 entry\n\n" +
-		"doc (doc.smit.json)\n  docpics  documents/guide/pics  0 images  0 entries  guide\n\n" +
-		"manuscript (manuscript.smit.json)\n  local  documents/guide/v1/assets  2 images  1 entry  guide/v1\n\n" +
+	want := "ALIAS  SET BY  SET IN  IMAGES  ENTRIES  FOLDER\n" +
+		"shared  work.smit.json  1  1  shared\n" +
+		"docpics  guide  doc.smit.json  0  0  documents/guide/pics\n" +
+		"local  guide/v1  manuscript.smit.json  2  1  documents/guide/v1/assets\n\n" +
 		"Run smitten image list for the pictures in them.\n"
-	if got := run("assets", "list"); got != want {
+	if got := testutil.Cells(run("assets", "list")); got != want {
 		t.Errorf("assets list:\n%s\nwant\n%s", got, want)
 	}
-	if got := run("assets", "list", "--doc", "guide/v2"); strings.Contains(got, "local") || strings.Contains(got, "manuscript (") || !strings.Contains(got, "shared") {
+	if got := run("assets", "list", "--doc", "guide/v2"); strings.Contains(got, "local") || strings.Contains(got, "manuscript.smit.json") || !strings.Contains(got, "shared") {
 		t.Errorf("--doc guide/v2 reads only that version, which has no folder of its own:\n%s", got)
 	}
 	if got := run("assets", "list", "--doc", "guide"); !strings.Contains(got, "guide/v1") {
@@ -67,7 +70,7 @@ func TestAssetsList(t *testing.T) {
 	if err := json.Unmarshal([]byte(run("assets", "list", "--json")), &rows); err != nil || len(rows) != 3 || rows[2].Alias != "local" || rows[2].Tier != "manuscript" || rows[2].Images != 2 || rows[2].Entries != 1 || rows[2].Version != "v1" {
 		t.Errorf("json: %v %+v", err, rows)
 	}
-	if code, out, _ := e.run("assets", "list", "--all-workspaces", "--config", e.config); code != 0 || !strings.HasPrefix(out, "== workspace pic\nworkspace (work.smit.json)") {
+	if code, out, _ := e.run("assets", "list", "--all-workspaces", "--config", e.config); code != 0 || !strings.HasPrefix(out, "== workspace pic\nALIAS ") {
 		t.Errorf("--all-workspaces: %d %q", code, out)
 	}
 	if code, out, _ := e.run("assets", "list", "--all-workspaces", "--json", "--config", e.config); code != 0 || !strings.Contains(out, `"workspace":"pic"`) {
@@ -117,7 +120,7 @@ func TestAssetsNew(t *testing.T) {
 		t.Errorf("doc.smit.json: %s", got)
 	}
 	// the new alias is listed, and a refusal changes nothing
-	if code, out, _ := run("assets", "list"); code != 0 || !strings.Contains(out, "brand  brand  0 images  0 entries") {
+	if code, out, _ := run("assets", "list"); code != 0 || !strings.Contains(testutil.Cells(out), "brand  work.smit.json  0  0  brand\n") {
 		t.Errorf("list after new: %d %s", code, out)
 	}
 	before := readFile(t, ws, "work.smit.json")
@@ -150,24 +153,27 @@ func TestImageList(t *testing.T) {
 		}
 		return out
 	}
-	all := run("image", "list", "--doc", "guide/v1")
-	want := "guide/v1  local/cat.png  A cat on a mat\nguide/v1  local/dog.png  (no entry in assets.smit.json)\nguide/v1  shared/logo.png  The club logo\n"
+	all := testutil.Cells(run("image", "list", "--doc", "guide/v1"))
+	want := "DOC  PICTURE  ALT TEXT\nguide/v1  local/cat.png  A cat on a mat\nguide/v1  local/dog.png  (no entry in assets.smit.json)\nguide/v1  shared/logo.png  The club logo\n"
 	if all != want {
 		t.Errorf("image list:\n%s\nwant\n%s", all, want)
 	}
 	for words, wantLine := range map[string]string{"MAT": "local/cat.png", "own photo": "local/cat.png", "cc-by": "shared/logo.png", "sleepy": "local/cat.png", "dog.png": "local/dog.png"} {
 		args := append([]string{"image", "list", "--doc", "guide/v1"}, strings.Fields(words)...)
-		if got := run(args...); strings.Count(got, "\n") != 1 || !strings.Contains(got, wantLine) {
+		if got := run(args...); strings.Count(got, "\n") != 2 || !strings.Contains(got, wantLine) {
 			t.Errorf("words %q:\n%s", words, got)
 		}
 	}
-	if got := run("image", "list", "cat", "dog"); got != "" {
-		t.Errorf("every word must match one picture, got %q", got)
+	if code, out, se := e.run("image", "list", "cat", "dog", "--workspace", ws, "--config", e.config); code != 0 || out != "" || se != "image list: no pictures with \"cat dog\"\n" {
+		t.Errorf("every word must match one picture: %d %q %q", code, out, se)
+	}
+	if code, out, se := e.run("image", "list", "cat", "dog", "--json", "--workspace", ws, "--config", e.config); code != 0 || out != "[]\n" || se != "" {
+		t.Errorf("no match with --json: %d %q %q", code, out, se)
 	}
 	if got := run("image", "list", "--json", "club"); !strings.Contains(got, `"alias":"shared","file":"logo.png","alt":"The club logo"`) || !strings.Contains(got, `"license":"CC-BY"`) || !strings.HasPrefix(got, "[") {
 		t.Errorf("json: %s", got)
 	}
-	if got := run("image", "list", "logo"); strings.Count(got, "\n") != 2 {
+	if got := run("image", "list", "logo"); strings.Count(got, "\n") != 3 {
 		t.Errorf("the workspace alias is in each version: %q", got)
 	}
 }
@@ -247,7 +253,7 @@ func TestImageAdd(t *testing.T) {
 	if err := json.Unmarshal([]byte(readFile(t, meta)), &m); err != nil || m["photo.png"]["alt"] != "A photo" || m["photo.png"]["caption"] != "Nice" || m["photo.png"]["license"] != "CC0" || m["logo.png"]["alt"] != "The club logo" || len(m["photo.png"]) != 3 {
 		t.Errorf("assets.smit.json: %v %v", err, m)
 	}
-	if code, out, _ := run("image", "list", "--doc", "guide/v1", "nice"); code != 0 || out != "guide/v1  shared/photo.png  A photo\n" {
+	if code, out, _ := run("image", "list", "--doc", "guide/v1", "nice"); code != 0 || !strings.HasSuffix(out, "\nguide/v1  shared/photo.png  A photo\n") {
 		t.Errorf("the added picture is listed: %d %q", code, out)
 	}
 	// the version's own folder, through --doc, and an empty alt is legal
@@ -393,20 +399,20 @@ func TestQRList(t *testing.T) {
 		}
 		return out
 	}
-	want := "guide/v1  site  https://example.org/a  manuscript.typ:3\n" +
-		"guide/v1  https://x.org/lit  sections/one.typ:5\n" +
-		"guide/v1  nolink  (not in links)  sections/one.typ:6\n" +
-		"guide/v2  https://y.org  manuscript.typ:3\n"
-	if got := run("qr", "list"); got != want {
+	want := "DOC  WHERE  NAME  LINK\n" +
+		"guide/v1  manuscript.typ:3  site  https://example.org/a\n" +
+		"guide/v1  sections/one.typ:5  https://x.org/lit\n" +
+		"guide/v1  sections/one.typ:6  nolink  (not in links)\n" +
+		"guide/v2  manuscript.typ:3  https://y.org\n"
+	if got := testutil.Cells(run("qr", "list")); got != want {
 		t.Errorf("qr list:\n%s\nwant\n%s", got, want)
 	}
-	if got := run("qr", "list", "EXAMPLE.org"); got != "guide/v1  site  https://example.org/a  manuscript.typ:3\n" {
-		t.Errorf("a word in the URL: %q", got)
+	for _, word := range []string{"EXAMPLE.org", "site"} { // in the URL, in the name
+		if got := testutil.Cells(run("qr", "list", word)); got != "DOC  WHERE  NAME  LINK\nguide/v1  manuscript.typ:3  site  https://example.org/a\n" {
+			t.Errorf("%s: %q", word, got)
+		}
 	}
-	if got := run("qr", "list", "site"); !strings.Contains(got, "manuscript.typ:3") || strings.Count(got, "\n") != 1 {
-		t.Errorf("a word in the name: %q", got)
-	}
-	if got := run("qr", "list", "--doc", "guide/v2"); got != "guide/v2  https://y.org  manuscript.typ:3\n" {
+	if got := testutil.Cells(run("qr", "list", "--doc", "guide/v2")); got != "DOC  WHERE  LINK\nguide/v2  manuscript.typ:3  https://y.org\n" {
 		t.Errorf("--doc: %q", got)
 	}
 	var rows []struct {
@@ -436,7 +442,7 @@ func TestAssetsManpageNamesImageAndQR(t *testing.T) {
 
 func TestImageIsAGroupWithFiveVerbs(t *testing.T) {
 	e := newEnv(t)
-	if tree := commandsTree(t); !strings.Contains(tree, "├── image          list{jwad} · show{jwd} · add{alt! dw} · update{dw} · remove{dw}\n    ├── qr             list{jwad} · encode{out!} · decode{j}\n") {
+	if tree := commandsTree(t); !strings.Contains(tree, "├── image          list{jwad} · show{jwd} · add{alt! dw} · update{dw} · remove{dw}\n│   ├── qr             list{jwad} · encode{out!} · decode{j}\n") {
 		t.Errorf("the tree lacks the image line above qr:\n%s", tree)
 	}
 	if code, _, se := e.run("image"); code != 2 || !strings.Contains(se, "usage: smitten image <list|show|add|update|remove|man>") {

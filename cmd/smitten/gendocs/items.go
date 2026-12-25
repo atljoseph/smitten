@@ -17,19 +17,21 @@ type Item struct {
 }
 
 // Kind is a reference the pages and the commands read from one table: the settings (config), the
-// vet rules and the syntax smitten adds to Typst. Cmd is the command the
+// vet rules and the syntax an author can use. Cmd is the command the
 // verbs hang on: "config list", "vet rules list", "syntax list".
 type Kind struct {
 	Name, Cmd string
-	Items     func() []Item
+	// Head is the headings of the list. With three, Line starts with the second column and two spaces.
+	Head  []string
+	Items func() []Item
 }
 
 // Kinds returns the reference kinds.
 func Kinds() []Kind {
 	return []Kind{
-		{"settings", "config", settingsItems},
-		{"rules", "vet rules", rulesItems},
-		{"syntax", "syntax", functionsItems},
+		{"settings", "config", []string{"SETTING", "HOLDS", "WHAT IT IS"}, settingsItems},
+		{"rules", "vet rules", []string{"RULE", "LEVEL", "WHAT IT FINDS"}, rulesItems},
+		{"syntax", "syntax", []string{"NAME", "WHAT IT IS"}, functionsItems},
 	}
 }
 
@@ -114,11 +116,11 @@ func SettingsMan() string {
 // it (intake.Load, journal.ValidateFindings, journal.ValidateRound).
 //
 //   - intakeExample: the elements-of-style doc, v1/intake.smit.json
-//   - findingsExample: testdata/workspace/documents/dont-confuse-me/v1/reviews/2026-12-21-081113/jack-of-all-trades.json
-//   - roundExample: testdata/workspace/documents/dont-confuse-me/v1/iterations/2026-12-21-093554.json
+//   - findingsExample: testdata/journal/reviews/2026-12-24-225205/goat.json
+//   - roundExample: testdata/journal/iterations/2026-12-24-225206.json
 //
-// The two dont-confuse-me files are the same doc and the same review: the round's "review" names the
-// run folder the findings file sits in, and its fixes answer those two findings.
+// Both are the samples of clawd-and-smol-fry v1 in examples/: the round's "review" names the run
+// folder the findings file sits in, and its fixes answer those findings.
 const (
 	intakeExample = `{
   "source": "elements-of-style-rules-of-usage.html",
@@ -145,67 +147,87 @@ const (
 }`
 
 	findingsExample = `{
+  "reviewer": "goat",
+  "manuscriptHash": "0112f07a5c0fa4d6b2d2394c103a8ccbe64c04fc6dfe616d4f0ef773534b05f6",
+  "from": "manuscript",
+  "reads": "manuscript",
+  "summary": "Sample review, made up to show what a review looks like. goat read book. goat eat page nine. page nine good.",
   "findings": [
     {
-      "fix": "Tie the line to the place the six rules really do fit in one spot, for example \"Six rules in one table, no filler: that is the whole book.\", or drop \"one page\": \"Six rules, no filler: that is the whole book.\"",
-      "hat": "first-timer",
-      "issue": "A first-timer on page 1 is told the whole book is one page, but the export runs 7 pages and the Table of Contents right above the line lists 20 headings across pages 1 to 7. There is no single page that holds the whole book, so the promise has no target until the reader stumbles on \"The rules at a glance\" by chance.",
-      "quote": "Six rules, one page, no filler: that is the whole book.",
-      "result": "done",
-      "severity": "could",
-      "where": "Don't Confuse Me, contents page (the one-line paragraph under the Table of Contents)"
+      "where": "goat look away",
+      "quote": "goat say \"chair bad.\"",
+      "issue": "goat no talk. goat never talk. goat look away. that is whole review.",
+      "fix": "goat look away. goat go down hill. fry find out about chair alone.",
+      "severity": "must",
+      "decision": "accept",
+      "result": "done"
     },
     {
-      "fix": "Move the one-sentence definition ahead of the \"Two ways to get back on mission\" list (it also sets up the template that follows), or gloss the term inside the list item itself.",
-      "hat": "first-timer",
-      "issue": "\"bootstrap context\" is a term a first-timer does not know. It is used in the \"Two ways to get back on mission\" list, and the definition (\"A bootstrap context is a short note that gets a new session up to speed.\") arrives only in the next paragraph, on the following page, so the term is not explained the first time it is used.",
-      "quote": "Start a new session. Paste in a bootstrap context and let the AI pick up at what is next.",
-      "result": "done",
+      "where": "this fry book",
+      "quote": "fry ask goat move over. goat no move.",
+      "issue": "goat in good spot. goat stay.",
+      "fix": "change nothing. goat not moving.",
       "severity": "could",
-      "where": "Rule 6: Stay on mission"
+      "decision": "accept",
+      "result": "done"
     }
-  ],
-  "from": "manuscript",
-  "manuscriptHash": "a15a40010787e3b775a36f75ccf6d32dfdaf0c4990ebbd31407ebd3a158582dc",
-  "reads": "manuscript",
-  "reviewer": "jack-of-all-trades"
+  ]
 }`
 
 	roundExample = `{
   "round": 1,
-  "oldFile": "/tmp/claude-501/dcm-check/dont-confuse-me/v1/dont-confuse-me.pdf",
-  "oldFileNote": "temporary export folder; PDFs stay out of the manuscript and the documents tree",
-  "intended": "Two fixes from review round 1 (reviews/2026-12-21-081113): the contents line says \"Six rules in one table\" instead of \"one page\" (the book runs seven pages), and Rule 6 glosses \"bootstrap context\" at its first use instead of defining it a page later.",
-  "vet": "clean, exit 0",
-  "compare": {
-    "oldFile": "/tmp/claude-501/dcm-check/dont-confuse-me/v1/dont-confuse-me.pdf",
-    "newFile": "$TMPDIR/dcm-round2/dont-confuse-me/v1/dont-confuse-me.pdf",
-    "lostPercent": 0.4,
-    "lostWords": ["rules,", "speed."],
-    "note": "both lost words are punctuation artifacts of the two intended edits (the contents comma after \"rules\"; the definition sentence's period, which the new gloss ends with a parenthesis); the rest of the diffs are the intended text and the one-line reflow it caused"
-  },
-  "proofreader": {
-    "name": "smit-proofreader-edit",
-    "from": "built-in",
-    "findings": 0
-  },
+  "intended": "Sample round, made up to show how a round answers a review. Fix what grug, goat and strunk-and-fry found. Fry edits, in his own voice.",
   "whatChanged": [
-    "sections/010-contents.typ: \"Six rules, one page, no filler:\" -> \"Six rules in one table, no filler:\"",
-    "sections/080-rule-6-stay-on-mission.typ: the list item gains \"(a short note that gets a new session up to speed)\" and the sentence after the list becomes \"A bootstrap context has four lines.\""
+    "hang hat on nail: three lines about the barn are now \"nice barn.\"",
+    "fry learn count: fry sees that he never said how many",
+    "clawd make door: \"fry eye get wet. no rain today.\"",
+    "goat look away: the goat says nothing and walks off",
+    "ten rule, goat no read: ten rules, not forty"
   ],
-  "feedbackEntriesUsed": [],
   "clean": true,
-  "review": "2026-12-21-081113",
+  "review": "2026-12-24-225205",
   "fixes": [
     {
-      "reviewers": ["jack-of-all-trades"],
-      "request": "\"A first-timer on page 1 is told the whole book is one page, but the export runs 7 pages\"",
-      "done": "The contents line now ties the promise to the one-table summary of the six rules."
+      "reviewers": [
+        "grug"
+      ],
+      "request": "\"why only clawd bad? grug do same thing last week.\"",
+      "done": "Fry takes blame: \"fry only say 'fix hole.' no say how many.\""
     },
     {
-      "reviewers": ["jack-of-all-trades"],
-      "request": "\"the definition arrives only in the next paragraph, on the following page\"",
-      "done": "Rule 6 glosses \"bootstrap context\" inside the list item that first uses it; the following sentence keeps only what the gloss does not say."
+      "reviewers": [
+        "grug"
+      ],
+      "request": "\"forty too many. grug head hurt at rule six.\"",
+      "done": "Ten rules. Goat still no read."
+    },
+    {
+      "reviewers": [
+        "goat"
+      ],
+      "request": "\"goat no talk. goat never talk.\"",
+      "done": "Goat looks away and goes down the hill."
+    },
+    {
+      "reviewers": [
+        "goat"
+      ],
+      "request": "\"goat in good spot. goat stay.\"",
+      "done": "Goat stays."
+    },
+    {
+      "reviewers": [
+        "strunk-and-fry"
+      ],
+      "request": "\"three line to say barn. reader know barn.\"",
+      "done": "\"nice barn.\""
+    },
+    {
+      "reviewers": [
+        "strunk-and-fry"
+      ],
+      "request": "\"fry never say gratitude. fry no can spell gratitude.\"",
+      "done": "\"fry eye get wet. no rain today.\""
     }
   ]
 }`
@@ -234,7 +256,7 @@ func IntakeMan() string {
 // rather than guessed from what `reviews save` refuses.
 func FindingsExample() string {
 	return "\n## A whole findings file\n\n" +
-		"`reviews save <doc> <version> --reviewer <name> --file <path>` checks the file against the findings schema before it writes anything, and lists every way it does not fit. This one fits; it is the file the run `2026-12-21-081113` of `dont-confuse-me` v1 holds for the reviewer `jack-of-all-trades`:\n\n" +
+		"`reviews save <doc> <version> --reviewer <name> --file <path>` checks the file against the findings schema before it writes anything, and lists every way it does not fit. This one fits; it is the file the run `2026-12-24-225205` of the example `clawd-and-smol-fry` v1 holds for the reviewer `goat`:\n\n" +
 		"```json\n" + findingsExample + "\n```\n\n" +
 		"`reviewer` is its name, `manuscriptHash` the `contextHash` vet printed for the version it read, `from` where the reviewer came from (`manuscript`, `workspace` or `iterate`) and `reads` what it read. Every finding needs `where`, `quote`, `issue`, `fix` and `severity` (`must`, `should` or `could`). `summary` is optional, and a reviewer that found nothing says so in it, because an empty list alone reads as a reader that never ran. `hat`, `result` (`done` or `failed`) and `decision` (`accept`, `reject` or `later`) are filled in later, by saving the same file again with `reviews save --run <run>`.\n"
 }
@@ -242,14 +264,14 @@ func FindingsExample() string {
 // RoundExample is the tail of the man of iterations: one whole round file.
 func RoundExample() string {
 	return "\n## A whole round file\n\n" +
-		"`iterations save <doc> <version> --file <path>` checks the file against the round schema and lists every way it does not fit. This one fits; it is round 1 of `dont-confuse-me` v1, the round that answered the review whose findings file is in the reviews man above:\n\n" +
+		"`iterations save <doc> <version> --file <path>` checks the file against the round schema and lists every way it does not fit. This one fits; it is round 1 of the example `clawd-and-smol-fry` v1, the round that answered the review whose findings file is in the reviews man above:\n\n" +
 		"```json\n" + roundExample + "\n```\n\n" +
 		"Only `round`, `intended` (one string or a list of strings) and `clean` are required, because a round says what it did. The rest record how: `oldFile` with `oldFileNote` when it is a temporary export, `vet` the result in words, `compare` the word check, `proofreader` its result, `whatChanged` or `changed` the edits, `feedbackEntriesUsed` the feedback the round spent, and `whyNotClean` when `clean` is false. `review` names the run under `reviews/` the round answered, and `fixes` says what was done for each reviewer: `reviewers`, `request` in their quoted words, `done`.\n"
 }
 
 // SyntaxMan is the man text of syntax: the functions an author calls in a section.
 func SyntaxMan() string {
-	return "# Syntax\n\nEvery section file is Typst and can call the functions smitten adds with no import (`#pic`, `#go`, `#qr`, `#todo`, `#swatch`); an author's own `#import` is `unsafe-code`. smitten also names the `<contents>` label and the assets.smit.json file that holds each image's alt text.\n\nThe Typst templates smitten carries (a letter, a paper) are starter documents, not themes: `smitten syntax templates list [--json]` lists them, `smitten syntax templates show <name>` prints one in full, `--out <file.typ>` writes it to a file that does not exist yet, and `smitten docs new <doc> --as <label> --template <name>` starts a doc whose manuscript.typ is that template. More Typst templates are at https://typst.app/universe/search/?kind=templates; smitten carries only the ones that pass vet and export." + pointer("syntax", "entry")
+	return "# Syntax\n\nEvery section file is Typst and can call the functions smitten adds with no import (`#pic`, `#go`, `#qr`, `#todo`, `#swatch`); an author's own `#import` is `unsafe-code`. smitten also names the `<contents>` label and the assets.smit.json file that holds each image's alt text.\n\nThe list has two branches, kept apart. `smitten` is what only works in smitten. `typst` is snippets of plain Typst, which work with or without it, by type: tables, layout, forms, links and styling.\n\n- `smitten syntax list` prints the branches; `list smitten`, `list typst`, `list typst tables` and `list all` go down from there.\n- `smitten syntax find <words>` searches both, also by words the list does not show.\n- `smitten syntax show <name>...` prints the code.\n- `smitten syntax try <name>` renders one to PNG in the temp folder and prints the path.\n- `smitten syntax gallery [typst|smitten|all] [--out <file.pdf>]` makes a PDF with the code at the left and what it gives at the right.\n\nThe Typst templates smitten carries (a letter, a paper) are starter documents, not themes: `smitten syntax templates list [--json]` lists them, `smitten syntax templates show <name>` prints one in full, `--out <file.typ>` writes it to a file that does not exist yet, `smitten syntax templates gallery` makes a PDF with every page of each, and `smitten docs new <doc> --as <label> --template <name>` starts a doc whose manuscript.typ is that template. More Typst templates are at https://typst.app/universe/search/?kind=templates; smitten carries only the ones that pass vet and export.\n"
 }
 
 // RunList prints one line per entry of a kind, or a JSON array of {name, summary}.
@@ -281,9 +303,18 @@ func RunList(kind Kind, flags []cli.Flag, args []string, c cli.IO) int {
 		c.Stdout.Write(b.Bytes())
 		return 0
 	}
+	t := cli.Table{Head: kind.Head, Cut: true}
 	for _, it := range items {
-		c.Outf("%s  %s", it.Name, it.Line)
+		row := []string{it.Name, it.Line}
+		if len(kind.Head) == 3 {
+			second, text, _ := strings.Cut(it.Line, "  ")
+			row = []string{it.Name, second, text}
+		}
+		t.Rows = append(t.Rows, row)
 	}
+	c.Table(t)
+	c.Outf("")
+	c.Outf("Run smitten %s show <name> for one in full.", kind.Cmd)
 	return 0
 }
 

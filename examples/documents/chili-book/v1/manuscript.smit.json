@@ -14,21 +14,11 @@
     {
       "alias": "local",
       "path": "assets"
-    },
-    {
-      "alias": "logos",
-      "path": "../../../shared/logos"
     }
   ],
   "page": {
-    "header": [
-      "{title}",
-      "{section}"
-    ],
-    "footer": [
-      "{prev} · {top} · {next} · {toc}",
-      "{version} · {date} · Page {page} of {pages}"
-    ],
+    "header": "smit-header-nav-alt",
+    "footer": "smit-footer-nav-alt",
     "skip": [
       "first",
       "toc"

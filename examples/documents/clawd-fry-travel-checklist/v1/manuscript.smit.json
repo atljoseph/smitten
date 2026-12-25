@@ -1,0 +1,24 @@
+{
+  "assets": [
+    {
+      "alias": "clawd",
+      "path": "../../../clawd-assets"
+    }
+  ],
+  "date": "2026-12-25",
+  "formats": {
+    "pdf": {},
+    "html": false
+  },
+  "title": "Clawd and Smol Fry Travel Checklist",
+  "page": {
+    "header": false,
+    "footer": false
+  },
+  "colors": {
+    "named": {
+      "bubble": "#ffffff",
+      "bubble-edge": "#4a4038"
+    }
+  }
+}

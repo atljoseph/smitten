@@ -8,43 +8,42 @@ import (
 	"strings"
 )
 
-// Clean removes comments from b and drops a leading byte-order mark.
+// Clean blanks the comments in b and a leading byte-order mark with spaces, so every other byte
+// stays where it was.
 func Clean(b []byte) []byte {
-	b = bytes.TrimPrefix(b, []byte("\xef\xbb\xbf"))
-	out := make([]byte, 0, len(b))
+	out := bytes.Clone(b)
+	blank := func(from, to int) {
+		for i := from; i < min(to, len(out)); i++ {
+			if out[i] != '\n' && out[i] != '\r' {
+				out[i] = ' '
+			}
+		}
+	}
+	if bytes.HasPrefix(b, []byte("\xef\xbb\xbf")) {
+		blank(0, 3)
+	}
 	inStr := false
 	for i := 0; i < len(b); i++ {
-		c := b[i]
-		if inStr {
-			out = append(out, c)
-			if c == '\\' && i+1 < len(b) {
-				i++
-				out = append(out, b[i])
-			} else if c == '"' {
-				inStr = false
-			}
-			continue
-		}
 		switch {
-		case c == '"':
-			inStr = true
-			out = append(out, c)
-		case c == '/' && i+1 < len(b) && b[i+1] == '/':
-			for i < len(b) && b[i] != '\n' {
-				i++
-			}
-			if i < len(b) {
-				out = append(out, '\n')
-			}
-		case c == '/' && i+1 < len(b) && b[i+1] == '*':
-			i += 2
-			for i+1 < len(b) && !(b[i] == '*' && b[i+1] == '/') {
-				i++
-			}
+		case inStr && b[i] == '\\':
 			i++
-			out = append(out, ' ')
-		default:
-			out = append(out, c)
+		case b[i] == '"':
+			inStr = !inStr
+		case inStr:
+		case bytes.HasPrefix(b[i:], []byte("//")):
+			end := len(b)
+			if n := bytes.IndexByte(b[i:], '\n'); n >= 0 {
+				end = i + n
+			}
+			blank(i, end)
+			i = end
+		case bytes.HasPrefix(b[i:], []byte("/*")):
+			end := len(b)
+			if n := bytes.Index(b[i+2:], []byte("*/")); n >= 0 {
+				end = i + n + 4
+			}
+			blank(i, end)
+			i = end - 1
 		}
 	}
 	return out

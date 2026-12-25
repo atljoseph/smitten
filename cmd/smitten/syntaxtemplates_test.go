@@ -18,13 +18,13 @@ func TestSyntaxTemplatesList(t *testing.T) {
 	}
 	lines := strings.Split(strings.TrimRight(out, "\n"), "\n")
 	all := typsttemplates.List()
-	if len(lines) != len(all)+1 {
-		t.Fatalf("%d lines, want %d:\n%s", len(lines), len(all)+1, out)
+	if len(lines) != len(all)+3 { // the headings, the hint and the line before it
+		t.Fatalf("%d lines, want %d:\n%s", len(lines), len(all)+3, out)
 	}
 	for i, in := range all {
 		for _, want := range []string{in.Name, in.Kind, in.Source} {
-			if !strings.Contains(lines[i], want) {
-				t.Errorf("line %q lacks %q", lines[i], want)
+			if !strings.Contains(lines[i+1], want) {
+				t.Errorf("line %q lacks %q", lines[i+1], want)
 			}
 		}
 	}

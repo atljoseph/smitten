@@ -535,7 +535,7 @@ func TestSrcDirIsHonouredByExport(t *testing.T) {
 	if r := call(t, env, cfg, "--workspace", ws, "--out", all, "--format", "pdf"); r.code != 0 {
 		t.Fatalf("every doc: exit %d\n%s", r.code, r.errOut)
 	}
-	for _, d := range []string{"chili-book", "motivational-ai"} {
+	for _, d := range []string{"chili-book", "chili-card"} {
 		if _, err := os.Stat(filepath.Join(all, d)); err != nil {
 			t.Errorf("%s was not exported: %v", d, err)
 		}

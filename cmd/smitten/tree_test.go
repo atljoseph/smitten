@@ -83,12 +83,10 @@ func TestTreeShowsEveryCommand(t *testing.T) {
 func TestTreeShape(t *testing.T) {
 	tree := commandsTree(t)
 	for _, want := range []string{
-		"smitten" + strings.Repeat(" ", 15) + "every command takes --help · --config\nj --json · w --workspace · a --all-workspaces · d --doc <doc>[/<version>]\nname! required\n│\n├── Library\n│   ├── docs           list{jw} · new{as! w}\n",
-		"│   ├── roles          list{jwad} · show{jw} · new{name! from! w d j} · weights{j}\n│   ├── themes         list{jwad} · show{jw} · new{name! from! w j}\n│   │   ├── fonts      list{jwad}\n│   │   ├── colors     list{jwad} · new{w}\n│   │   ├── headers    list{jwad} · new{w}\n│   │   └── footers    list{jwad} · new{w}\n│   └── workspaces     list{j} · show{j} · new\n│\n├── Workbench\n",
-		"│   ├── export{w}\n│   │   └── formats    list{j}\n│   ├── preview{w}\n│   ├── vet{jw}\n│   │   └── rules      list{j} · show\n",
-		"│   ├── config{jw}\n│   └── syntax         list{j} · show\n│       └── templates  list{j} · show\n│\n└── Utilities\n    ├── start-here\n",
-		"    ├── install        agent · fonts{w} · deps{j}\n",
-		"    ├── image          list{jwad} · show{jwd} · add{alt! dw} · update{dw} · remove{dw}\n    ├── qr             list{jwad} · encode{out!} · decode{j}\n    ├── tidy{jw}\n    ├── version{j}\n    └── completion     bash · zsh · fish · powershell\n",
+		"smitten" + strings.Repeat(" ", 15) + "every command takes --help · --config\nj --json · w --workspace · a --all-workspaces · d --doc <doc>[/<version>]\nname! required\n│\n",
+		"├── Library            what your docs use\n│   ├── docs           list{jw} · new{as! w}\n│   ├── search{jwad}\n│   ├── workspaces     list{j} · show{j} · new\n│   ├── assets         list{jwad} · new{dw}\n│   ├── image          list{jwad} · show{jwd} · add{alt! dw} · update{dw} · remove{dw}\n│   ├── qr             list{jwad} · encode{out!} · decode{j}\n│   ├── themes         list{jwad} · show{jw} · gallery{w} · new{name! from! w j}\n│   │   ├── fonts      list{jwad} · gallery{w}\n│   │   ├── colors     list{jwad} · new{w}\n│   │   ├── headers    list{jwad} · gallery{w} · new{w}\n│   │   └── footers    list{jwad} · gallery{w} · new{w}\n│   ├── roles          list{jwad} · show{jw} · new{name! from! w d j} · weights{j}\n│   └── syntax         list{j} · show · find{j} · try · gallery\n│       └── templates  list{j} · show · gallery\n│\n",
+		"├── Workbench          working on a doc, in order\n│   ├── extract\n│   ├── config{jw}\n│   ├── preview{w}\n│   ├── open{w}        list{j}\n│   ├── vet{jw}\n│   │   └── rules      list{j} · show\n│   ├── reviews        list{jwd} · show{jw} · save{reviewer! file! jw} · close{jw} · reopen{jw}\n│   ├── iterations     list{jwd} · show{jw} · save{file! jw}\n│   ├── compare\n│   └── export{w}\n│       └── formats    list{j}\n│\n",
+		"└── Utilities          help and setup\n    ├── start-here\n    ├── man            list{j} · show\n    ├── skills         list{j} · show\n    ├── install        agent · fonts{w} · deps{j}\n    ├── tidy{jw}\n    ├── version{j}\n    └── completion     bash · zsh · fish · powershell\n",
 	} {
 		if !strings.Contains(tree, want) {
 			t.Errorf("the tree lacks:\n%s\nin:\n%s", want, tree)

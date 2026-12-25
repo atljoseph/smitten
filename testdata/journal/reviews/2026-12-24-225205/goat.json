@@ -1,0 +1,27 @@
+{
+  "reviewer": "goat",
+  "manuscriptHash": "0112f07a5c0fa4d6b2d2394c103a8ccbe64c04fc6dfe616d4f0ef773534b05f6",
+  "from": "manuscript",
+  "reads": "manuscript",
+  "summary": "Sample review, made up to show what a review looks like. goat read book. goat eat page nine. page nine good.",
+  "findings": [
+    {
+      "where": "goat look away",
+      "quote": "goat say \"chair bad.\"",
+      "issue": "goat no talk. goat never talk. goat look away. that is whole review.",
+      "fix": "goat look away. goat go down hill. fry find out about chair alone.",
+      "severity": "must",
+      "decision": "accept",
+      "result": "done"
+    },
+    {
+      "where": "this fry book",
+      "quote": "fry ask goat move over. goat no move.",
+      "issue": "goat in good spot. goat stay.",
+      "fix": "change nothing. goat not moving.",
+      "severity": "could",
+      "decision": "accept",
+      "result": "done"
+    }
+  ]
+}

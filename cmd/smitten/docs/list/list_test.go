@@ -46,21 +46,15 @@ func workspace(t *testing.T, srcDir string) string {
 	return ws
 }
 
-// tree is the text output for the workspace fixture; base is the built-in formats.
-func tree(ws, srcDir, base string) string {
-	return "Workspace: " + filepath.Base(ws) + "\n" +
-		"Config:    " + filepath.Join(ws, "work.smit.json") + "\n" +
-		"\nSafe Cooking, second\n" +
-		"└── " + filepath.Join(ws, srcDir, "guide") + "\n" +
-		"    ├── v1   (no date)    " + base + "\n" +
-		"    │   ├── title: Safe Cooking\n" +
-		"    │   └── (not exported)\n" +
-		"    └── *v2  2027-01-01   " + base + ", docx\n" +
-		"        └── " + filepath.Join(ws, "exports", "guide", "v2") + "\n" +
-		"\nReading List\n" +
-		"└── " + filepath.Join(ws, srcDir, "reading-list") + "\n" +
-		"    └── *v1  (no date)    " + base + "\n" +
-		"        └── (not exported)\n"
+// table is the text output for the workspace fixture, two spaces between cells; base is the built-in
+// formats.
+func table(name, ws, base string) string {
+	return name + "  " + ws + "\n\n" +
+		"DOC  VERSION  DATE  MAKES  TITLE\n" +
+		"guide  v1  -  " + base + "  Safe Cooking\n" +
+		"guide  v2 *  2027-01-01  " + base + ", docx  Safe Cooking, second\n" +
+		"reading-list  v1  -  " + base + "  Reading List\n\n" +
+		"* is the current version.\n"
 }
 
 // builtIn returns the formats export makes with nothing set, so the tests follow the built-in default.
@@ -73,24 +67,30 @@ func builtIn(t *testing.T) []string {
 	return settings.Merge(l).FormatNames()
 }
 
-func TestListTree(t *testing.T) {
+func TestListTable(t *testing.T) {
 	ws := workspace(t, "documents")
 	code, out, e := runList(t, ws)
-	want := tree(ws, "documents", strings.Join(builtIn(t), ", "))
-	if code != 0 || out != want {
+	want := table(filepath.Base(ws), ws, strings.Join(builtIn(t), ", "))
+	if code != 0 || testutil.Cells(out) != want {
 		t.Fatalf("exit %d, stderr %q\n got:\n%s\nwant:\n%s", code, e, out, want)
+	}
+	// --paths prints the folders instead
+	d := filepath.Join(ws, "documents")
+	want = filepath.Base(ws) + "  " + ws + "\n\nDOC  VERSION  FOLDER  EXPORTS\n" +
+		"guide  v1  " + filepath.Join(d, "guide") + "  (not exported)\n" +
+		"guide  v2 *  " + filepath.Join(d, "guide") + "  " + filepath.Join(ws, "exports", "guide", "v2") + "\n" +
+		"reading-list  v1  " + filepath.Join(d, "reading-list") + "  (not exported)\n\n* is the current version.\n"
+	if code, out, e = runList(t, ws, "--paths"); code != 0 || testutil.Cells(out) != want {
+		t.Errorf("--paths: exit %d, stderr %q\n got:\n%s\nwant:\n%s", code, e, out, want)
 	}
 }
 
 func TestListWords(t *testing.T) {
-	base := strings.Join(builtIn(t), ", ")
 	ws := workspace(t, "documents")
-	_, reading, _ := runList(t, ws, "READING") // doc name, any case
-	wantReading := "Workspace: " + filepath.Base(ws) + "\nConfig:    " + filepath.Join(ws, "work.smit.json") +
-		"\n\nReading List\n└── " + filepath.Join(ws, "documents", "reading-list") +
-		"\n    └── *v1  (no date)    " + base + "\n        └── (not exported)\n"
-	if reading != wantReading {
-		t.Errorf("READING: got %q, want %q", reading, wantReading)
+	_, reading, _ := runList(t, ws, "READING") // doc name, any case; one version, so no mark for the current one
+	want := filepath.Base(ws) + "  " + ws + "\n\nDOC  VERSION  DATE  MAKES  TITLE\nreading-list  v1  -  " + strings.Join(builtIn(t), ", ") + "  Reading List\n"
+	if testutil.Cells(reading) != want {
+		t.Errorf("READING: got %q, want %q", reading, want)
 	}
 	for _, words := range [][]string{{"second"}, {"safe", "SECOND"}} { // title only; every word must match
 		_, out, _ := runList(t, ws, words...)
@@ -99,7 +99,7 @@ func TestListWords(t *testing.T) {
 		}
 	}
 	code, out, e := runList(t, ws, "reading", "cooking") // one word misses
-	if code != 0 || out != "" || e != "" {
+	if code != 0 || out != "" || !strings.HasPrefix(e, `no doc in this workspace has "reading cooking"`) {
 		t.Errorf("no match: exit %d, stdout %q, stderr %q", code, out, e)
 	}
 }
@@ -128,14 +128,17 @@ func TestListJSON(t *testing.T) {
 
 func TestListCustomSrcDir(t *testing.T) {
 	code, out, e := runList(t, workspace(t, "manuscripts"), "reading")
-	if code != 0 || !strings.Contains(out, "└── *v1  (no date)    "+strings.Join(builtIn(t), ", ")+"\n") {
+	if code != 0 || !strings.Contains(testutil.Cells(out), "\nreading-list  v1  -  "+strings.Join(builtIn(t), ", ")+"  Reading List\n") {
 		t.Fatalf("exit %d, stderr %q, stdout %q", code, e, out)
 	}
 }
 
-func TestListNoMatchIsSilent(t *testing.T) {
-	code, out, e := runList(t, workspace(t, "documents"), "zzz")
-	if code != 0 || out != "" || e != "" {
+// An empty workspace says so on stderr, and stdout stays empty.
+func TestListNoDocs(t *testing.T) {
+	ws := t.TempDir()
+	put(t, filepath.Join(ws, "work.smit.json"), `{}`)
+	code, out, e := runList(t, ws)
+	if code != 0 || out != "" || !strings.Contains(e, "no docs in this workspace yet") {
 		t.Fatalf("exit %d, stdout %q, stderr %q", code, out, e)
 	}
 }
@@ -163,11 +166,8 @@ func TestListAllWorkspaces(t *testing.T) {
 	// registered out of order; the names, not the folders, set the order
 	cfg := registry(t, map[string]string{"zeta": wa, "alpha": wb})
 	code, out, e := runAll(t, cfg, "--all-workspaces")
-	one := func(name, ws string) string {
-		return strings.Replace(tree(ws, "documents", base), "Workspace: "+filepath.Base(ws), "Workspace: "+name, 1)
-	}
-	want := one("alpha", wb) + "\n---\n\n" + one("zeta", wa)
-	if code != 0 || out != want || e != "" {
+	want := table("alpha", wb, base) + "\n---\n\n" + table("zeta", wa, base)
+	if code != 0 || testutil.Cells(out) != want || e != "" {
 		t.Fatalf("exit %d, stderr %q\n got:\n%s\nwant:\n%s", code, e, out, want)
 	}
 	// a workspace with no matching doc is left out, with no separator
@@ -177,11 +177,11 @@ func TestListAllWorkspaces(t *testing.T) {
 	}
 	cfg = registry(t, map[string]string{"a": only, "b": wb})
 	code, out, e = runAll(t, cfg, "--all-workspaces", "reading")
-	if code != 0 || e != "" || strings.Count(out, "Workspace:") != 1 || strings.Contains(out, "---") || !strings.HasPrefix(out, "Workspace: b\n") {
+	if code != 0 || e != "" || strings.Contains(out, "---") || !strings.HasPrefix(out, "b   "+wb+"\n") {
 		t.Fatalf("filtered: exit %d, stderr %q, stdout %q", code, e, out)
 	}
 	code, out, e = runAll(t, cfg, "--all-workspaces", "zzz")
-	if code != 0 || out != "" || e != "" {
+	if code != 0 || out != "" || strings.Count(e, "\n") != 1 || !strings.HasPrefix(e, `no doc in these workspaces has "zzz"`) {
 		t.Fatalf("no match: exit %d, stdout %q, stderr %q", code, out, e)
 	}
 }
@@ -190,7 +190,7 @@ func TestListAllWorkspacesMissingFolder(t *testing.T) {
 	ws, gone := workspace(t, "documents"), filepath.Join(t.TempDir(), "gone")
 	cfg := registry(t, map[string]string{"a": gone, "b": ws})
 	code, out, e := runAll(t, cfg, "--all-workspaces")
-	if code != 1 || !strings.HasPrefix(out, "Workspace: b\n") ||
+	if code != 1 || !strings.HasPrefix(out, "b   "+ws+"\n") ||
 		e != "docs list: workspace \"a\" at "+gone+" holds no work.smit.json\n" {
 		t.Fatalf("exit %d, stderr %q, stdout %q", code, e, out)
 	}

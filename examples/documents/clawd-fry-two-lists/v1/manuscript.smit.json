@@ -1,0 +1,18 @@
+{
+  "assets": [
+    {
+      "alias": "clawd",
+      "path": "../../../clawd-assets"
+    }
+  ],
+  "date": "2026-12-25",
+  "formats": {
+    "pdf": {},
+    "html": false
+  },
+  "title": "Clawd and Smol Fry, Two Lists",
+  "page": {
+    "header": false,
+    "footer": false
+  }
+}

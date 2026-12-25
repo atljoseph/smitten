@@ -5,7 +5,7 @@
     = Chili Recipe Book
   ]
   #v(0.5in)
-  #pic("logos/pot.png", width: 80%, caption: none)
+  #pic("pot.png", width: 80%, caption: none)
 ]
 
 #pagebreak()

@@ -52,9 +52,13 @@ func RunList(args []string, c cli.IO) int {
 		c.Stdout.Write(b.Bytes())
 		return 0
 	}
+	t := cli.Table{Head: []string{"SKILL", "WHAT IT DOES"}, Cut: true}
 	for _, s := range all {
-		c.Outf("%s  %s", s.Name, s.Description)
+		t.Rows = append(t.Rows, []string{s.Name, s.Description})
 	}
+	c.Table(t)
+	c.Outf("")
+	c.Outf("Run smitten skills show <name> for one in full.")
 	return 0
 }
 

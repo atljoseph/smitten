@@ -1,12 +1,8 @@
 {
   "assets": [
     {
-      "alias": "book",
-      "path": "../../clawd-and-smol-fry/v1/assets"
-    },
-    {
-      "alias": "local",
-      "path": "assets"
+      "alias": "clawd",
+      "path": "../../../clawd-assets"
     }
   ],
   "date": "2026-12-25",

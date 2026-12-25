@@ -91,9 +91,9 @@ func TestLongSummariesMovedToDetail(t *testing.T) {
 			"cannot make html and exits 2",
 		},
 		"docs list": {
-			"its date as written (or (no date))",
+			"its date as written (or -)",
 			"its export folder (or (not exported))",
-			"no match prints nothing",
+			"no match prints a note on stderr",
 		},
 		"themes headers list": {
 			"named once and used by many docs",

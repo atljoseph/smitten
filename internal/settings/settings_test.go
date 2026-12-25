@@ -9,6 +9,7 @@ import (
 	"strings"
 	"testing"
 
+	"smitten/internal/pagetext"
 	"smitten/internal/rules"
 )
 
@@ -689,9 +690,9 @@ func TestTemplateNameActsAsItsText(t *testing.T) {
 			t.Errorf("%s changed: %s", text, after)
 		}
 	}
-	nav, _ := ReadBytes([]byte(`{"page":{"header":"smit-navigation","footer":"smit-navigation"}}`), Workspace, "w.json", "")
+	nav, _ := ReadBytes([]byte(`{"page":{"header":"smit-header-nav","footer":"smit-footer-nav"}}`), Workspace, "w.json", "")
 	if fs := applyTemplates(&Layer{}, nav); len(fs) != 0 || len(nav.Page.Header.Parts) != 2 || len(nav.Page.Footer.Parts) != 2 {
-		t.Errorf("built-in smit-navigation: %v %+v", fs, nav.Page)
+		t.Errorf("built-in navigation: %v %+v", fs, nav.Page)
 	}
 	bad, _ := ReadBytes([]byte(`{"page":{"header":"nope","footer":"nope"}}`), Workspace, "x.json", "")
 	fs := applyTemplates(ws, bad)
@@ -700,13 +701,13 @@ func TestTemplateNameActsAsItsText(t *testing.T) {
 		fs[1].Message != `footer "nope" is neither in footers of work.smit.json nor built in` {
 		t.Errorf("unknown: %v", fs)
 	}
-	over, _ := ReadBytes([]byte(`{"headers":{"smit-navigation":"mine"}}`), Workspace, "work.smit.json", "")
-	r, _ := ReadBytes([]byte(`{"page":{"header":"smit-navigation"}}`), Workspace, "w.json", "")
+	over, _ := ReadBytes([]byte(`{"headers":{"smit-header-nav":"mine"}}`), Workspace, "work.smit.json", "")
+	r, _ := ReadBytes([]byte(`{"page":{"header":"smit-header-nav"}}`), Workspace, "w.json", "")
 	applyTemplates(over, r)
-	if r.Page.Header.Value != "mine" || r.Page.Header.Template != "smit-navigation" {
+	if r.Page.Header.Value != "mine" || r.Page.Header.Template != "smit-header-nav" {
 		t.Errorf("replace: %+v", r.Page.Header)
 	}
-	if tpl, _ := FindTemplate(over, "headers", "smit-navigation"); !tpl.Replaces || tpl.From != "workspace" {
+	if tpl, _ := FindTemplate(over, "headers", "smit-header-nav"); !tpl.Replaces || tpl.From != "workspace" {
 		t.Errorf("%+v", tpl)
 	}
 }
@@ -714,7 +715,7 @@ func TestTemplateNameActsAsItsText(t *testing.T) {
 // headers and footers are workspace-level keys: a name that is not a name, a template that is
 // false or is itself a name is bad-option, and no other level takes them.
 func TestTemplateKeysAreChecked(t *testing.T) {
-	_, fs := ReadBytes([]byte(`{"headers":{"Bad":"x","off":false,"chain":"smit-navigation"},"footers":{"ok":["a","b"]}}`), Workspace, "work.smit.json", "")
+	_, fs := ReadBytes([]byte(`{"headers":{"Bad":"x","off":false,"chain":"smit-header-nav"},"footers":{"ok":["a","b"]}}`), Workspace, "work.smit.json", "")
 	if len(fs) != 3 || fs[0].Rule != rules.BadOption {
 		t.Errorf("bad templates: %v", fs)
 	}
@@ -724,18 +725,28 @@ func TestTemplateKeysAreChecked(t *testing.T) {
 	}
 }
 
-// The old name navigation still finds the built-in smit-navigation, and a workspace
+// The old names navigation and smit-navigation still find the built-ins, and a workspace
 // template called navigation wins over the alias.
 func TestOldTemplateNameIsAnAliasUnlessTheWorkspaceHasIt(t *testing.T) {
 	for _, kind := range []string{"headers", "footers"} {
-		tpl, ok := FindTemplate(&Layer{}, kind, "navigation")
-		if !ok || tpl.From != "built-in" || tpl.Name != "smit-navigation" {
-			t.Errorf("%s: %+v %v", kind, tpl, ok)
+		for _, old := range []string{"navigation", "smit-navigation"} {
+			tpl, ok := FindTemplate(&Layer{}, kind, old)
+			if !ok || tpl.From != "built-in" || tpl.Name != pagetext.Default(kind) {
+				t.Errorf("%s %s: %+v %v", kind, old, tpl, ok)
+			}
 		}
 	}
 	own, _ := ReadBytes([]byte(`{"headers":{"navigation":"mine"}}`), Workspace, "work.smit.json", "")
 	tpl, ok := FindTemplate(own, "headers", "navigation")
 	if !ok || tpl.From != "workspace" || tpl.Replaces || tpl.Text.Value != "mine" {
 		t.Errorf("a workspace template of an old name must win: %+v", tpl)
+	}
+}
+
+// A workspace that still sets preview works; the setting is left out and a warning says where it goes.
+func TestWorkspacePreviewIsMoved(t *testing.T) {
+	l, fs := ReadBytes([]byte(`{"preview": {"pdf": "evil"}, "outDir": "out"}`), Workspace, "work.smit.json", "")
+	if rules.HasErrors(fs) || len(fs) != 1 || fs[0].Rule != rules.MovedSetting || l.Preview != nil || l.OutDir == nil {
+		t.Errorf("%v, preview %v, outDir %v", fs, l.Preview, l.OutDir)
 	}
 }

@@ -3,7 +3,6 @@ package export
 import (
 	"bytes"
 	"encoding/json"
-	"fmt"
 	"os"
 	"path/filepath"
 	"sort"
@@ -42,11 +41,13 @@ func RunFormats(args []string, c cli.IO) int {
 		return 2
 	}
 	made := map[string][]string{} // format to the built-in themes that make it
+	themes := 0
 	ents, _ := os.ReadDir(dir)
 	for _, e := range ents {
 		if !e.IsDir() || strings.HasPrefix(e.Name(), ".") {
 			continue
 		}
+		themes++
 		for _, f := range settings.ThemeFormats(filepath.Join(dir, e.Name())) {
 			made[f] = append(made[f], e.Name())
 		}
@@ -75,12 +76,17 @@ func RunFormats(args []string, c cli.IO) int {
 		c.Stdout.Write(b.Bytes())
 		return 0
 	}
+	t := cli.Table{Head: []string{"FORMAT", "MADE BY", "THEME FILE", "THEMES"}}
 	for _, r := range rows {
-		file := r.ThemeFile
+		file, in := r.ThemeFile, strings.Join(r.Themes, ", ")
+		if len(r.Themes) > 1 && len(r.Themes) == themes {
+			in = "all"
+		}
 		if file == "" {
 			file = "none"
 		}
-		c.Outf("%s", fmt.Sprintf("%-5s %-7s %-14s %s", r.Format, r.Program, file, strings.Join(r.Themes, ", ")))
+		t.Rows = append(t.Rows, []string{r.Format, r.Program, file, in})
 	}
+	c.Table(t)
 	return 0
 }

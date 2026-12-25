@@ -7,6 +7,8 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"smitten/internal/testutil"
 )
 
 // compositeWS has two plain reviewers, crew (hat-a 2, hat-b 1) and nest (crew 1, hat-b 1).
@@ -130,7 +132,7 @@ func TestReviewersListMarksTheComposite(t *testing.T) {
 		}
 	}
 	_, text, _ := e.run("roles", "list", "--workspace", ws, "--config", e.config)
-	if !strings.Contains(text, "crew (reviewer) (composite)  roles/crew.json") || strings.Contains(text, "hat-a (composite)") {
+	if !strings.Contains(testutil.Cells(text), "crew  reviewer (composite)  roles/  ") || !strings.Contains(testutil.Cells(text), "\nhat-a  reviewer  roles/  ") {
 		t.Errorf("only a composite is tagged:\n%s", text)
 	}
 }

@@ -1,7 +1,7 @@
 {
   "doc": "d",
   "version": "v1",
-  "contextHash": "b70b05517a33137b3147900ae8cc763c837b61e3f32846ffac17ae2e10d742c1",
+  "contextHash": "e678c6ba04b3b442c18871e539ddf3d5813d6aeec32a4729266b02b9c4657b69",
   "context": "= T\n\n#pic(\"pic.png\")\n",
   "ok": true,
   "errors": [],

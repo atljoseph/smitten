@@ -2,18 +2,66 @@
 
 What changed for people who use smitten, newest first. Until 0.0.8 it was called docsmith.
 
-## 0.0.12 (2026-12-25)
+## 0.0.16
 
-- Bringing in a Word, PowerPoint or HTML file now also cuts it into sections: `extracted/sections/` holds one Typst file per part, cut at the headings and numbered in reading order. The agent copies and fixes those files instead of typing the text again. PDFs work as before.
-  - A heading with a link target inside it stays whole, and links to it work.
-  - An icon that is only empty italic or bold leaves nothing behind.
-- Bring in a website: `docs new <doc> --as v1 --source https://...` follows the links under that address and makes one section of each page, with its pictures. Links between the pages become links inside the document.
-  - It reads one page a second, at most 500 pages and 10 links deep, and leaves out menus, headers and footers, also a menu above the title that the page does not mark as one, the "Skip to main content" link and the chat window.
-  - `website.json` lists every page: brought in, failed, skipped or undecided, and why. It also lists links in the text to pages that were not brought in. A run that stops goes on where it left off.
-  - `extract <address>` does the same without making a document. `--add` brings in more pages and `--skip` leaves some out.
+- `smitten open <doc>` opens the finished PDF, and `--print` only prints the command that would. `--format` picks another format, or `source` for the text.
+- `smitten open --file <path>` does the same for any file, with no workspace needed.
+- It uses VS Code, else LibreOffice or OpenOffice for office files, else the computer's own app. `smitten config --set-open-cmd "open -a Preview {file}"` sets which program opens your files, with `{file}` where the path goes. `smitten open list` shows commands to choose from for your computer, or for `mac`, `windows`, `linux` or `all`. `export --preview` uses it too. It changes only that one setting: your comments in `user.smit.json` stay.
+- `preview`, which picks a program by format, now works only in your own `user.smit.json`. A workspace that still sets it gets a warning, `moved-setting`, and works as before otherwise, so a workspace from someone else cannot pick the programs that run on your computer.
+- `smitten man show setup` is a short guide to setting up your computer for writing docs: Pandoc and Typst, VS Code and its extensions, and LibreOffice.
+- A new example, [Two Lists](examples/exports/clawd-fry-two-lists/v1/clawd-fry-two-lists.pdf): a sideways page with Clawd's plan beside Fry's list.
+- The travel checklist example has a new layout, on a stone slab.
+- `draft.typ`, the raw draft of an imported web page, no longer cuts off a heading that has a link anchor in it. The sections were already right.
+
+## 0.0.15 (2026-12-25)
+
+- Every list command prints a table: column headings, columns that line up, and long text cut to fit your terminal window. `--json` is the same as before, and so is the full text when the output goes to a file or an agent.
+- `smitten docs list` prints one line per version instead of a tree, and starts it with the doc's name, the one other commands take. `--paths` prints the folders.
+- `docs list`, `assets list`, `image list`, `qr list` and the lists with `--doc` say so when they find nothing.
+
+## 0.0.14 (2026-12-25)
+
+- `smitten search "kidney beans"` finds words in the text of your docs. It prints the file and line, the heading and some of the text around them.
+  - It finds a phrase that has bold, a link or a line break in it, and leaves out the Typst around the words.
+  - It looks in the current version of every doc in the workspace. `--doc` picks one doc or an older version, `--workspace` another workspace and `--all-workspaces` all of them.
+  - `--in reviews`, `--in settings` or `--in notes` looks there instead of in the text.
+  - It prints 20 places and says how many there are; `--limit` changes that. It also takes `--regex` and `--json`.
+
+## 0.0.13 (2026-12-25)
+
+- Text inside `#page(...)[ ]` now shows on the web page. It was missing, so the `certificate` template gave an empty page.
 - The `smit-slides` theme makes PowerPoint: add `"pptx": {}` to `formats`. The text, lists and tables can be edited there. The bar at the top is gray, whatever `colors.accent` says.
 - PowerPoint keeps the pictures of a grid. Before, only their alt text came through. A slide holds two of them side by side, each with its label under it; more go on a next slide with the same title.
 - A PowerPoint file no longer starts with an extra title slide when the first slide already has the title.
+- `syntax list` is a menu now, in two branches kept apart: `smitten` is what only works in smitten, and `typst` is 28 new snippets of plain Typst to copy, by type (tables, layout, forms, links, styling). `syntax list typst tables` prints one type and `syntax list all` everything. With `--json` it also gives the branch and the type.
+  - `syntax find <words>` searches both, also by words the list does not show, such as `checkbox`.
+  - `syntax show` says which branch an entry is from and gives an example of each thing smitten adds.
+  - `syntax try <name>` renders one to a picture.
+  - `syntax gallery` makes a PDF with the code at the left and the result at the right: `gallery typst`, `gallery smitten` or both. What smitten adds has its options under the code.
+- More galleries, each a PDF to look through:
+  - `themes gallery`: the same recipe in every theme.
+  - `themes fonts gallery`: every font you have, each with its setting. `--download` gets the basic and extra fonts first.
+  - `themes headers gallery` and `themes footers gallery`: each one on a page, and the words they can hold.
+  - `syntax templates gallery`: every page of every template.
+  - With `--workspace` the ones for themes, fonts, headers and footers show that workspace's own first.
+- Two more built-in page templates: the header `smit-header-nav-alt` has the section at the left and the navigation links at the right, and the footer `smit-footer-nav-alt` has the title at the left. The first ones are now `smit-header-nav` and `smit-footer-nav`; the old name `smit-navigation` still works and prints a note.
+- The QR code example opens smitten's page on GitHub.
+- `smitten --help` and the command tree say what each group is for. `syntax`, `image` and `qr` are now under Library, `extract` and `compare` under Workbench. No command changed its name.
+- The `checklist` template shows one box for each item. It showed a bullet and a box. Some items are ticked.
+- Bringing in a website can start with a look: `extract <address> --look` opens one page, prints its links and stops. The agent then picks the pages with `--add`, can look at one of those for its links too, and only the picked pages come in. An `--add` address ending in `*` is every link that starts so.
+- Without a look, a website brings in at most 50 pages, not 500. `--max <n>` changes that.
+- Bringing in a file or a website is cleaner:
+  - A heading with a link target inside it stays whole, and links to it work.
+  - An icon that is only empty italic or bold leaves nothing behind.
+  - From a website it also leaves out a menu above the title that the page does not mark as one, the "Skip to main content" link and the chat window.
+
+## 0.0.12 (2026-12-25)
+
+- Bringing in a Word, PowerPoint or HTML file now also cuts it into sections: `extracted/sections/` holds one Typst file per part, cut at the headings and numbered in reading order. The agent copies and fixes those files instead of typing the text again. PDFs work as before.
+- Bring in a website: `docs new <doc> --as v1 --source https://...` follows the links under that address and makes one section of each page, with its pictures. Links between the pages become links inside the document.
+  - It reads one page a second, at most 500 pages and 10 links deep, and leaves out menus, headers and footers.
+  - `website.json` lists every page: brought in, failed, skipped or undecided, and why. It also lists links in the text to pages that were not brought in. A run that stops goes on where it left off.
+  - `extract <address>` does the same without making a document. `--add` brings in more pages and `--skip` leaves some out.
 - A new setting, `web`: smitten obeys a site's robots.txt unless you set `"web": {"robots": false}` in `user.smit.json` or `work.smit.json`.
 
 ## 0.0.11 (2026-12-25)

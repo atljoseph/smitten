@@ -7,14 +7,17 @@
   },
   "assets": [
     {
-      "alias": "book",
-      "path": "../../clawd-and-smol-fry/v1/assets"
-    },
-    {
-      "alias": "local",
-      "path": "assets"
+      "alias": "clawd",
+      "path": "../../../clawd-assets"
     }
   ],
+  "colors": {
+    "named": {
+      "bubble": "#ffffff",
+      "night": "#1f2a44",
+      "grass": "#5b7a45"
+    }
+  },
   "authors": [
     "Joseph Gill"
   ],

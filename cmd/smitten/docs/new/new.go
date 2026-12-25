@@ -7,6 +7,7 @@ import (
 	"errors"
 	"flag"
 	"fmt"
+	"maps"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -174,7 +175,7 @@ func Run(args []string, c cli.IO) int {
 			c.Errf("docs new: %s already exists", docDir)
 			return 1
 		}
-		if source, err = extractcmd.Website(c, "docs new", website, nil, nil, s.User, work); err != nil {
+		if source, err = extractcmd.Website(c, "docs new", website, extractcmd.Pick{}, s.User, work); err != nil {
 			c.Errf("docs new: %v", err)
 			return 1
 		}
@@ -217,13 +218,7 @@ func newDoc(c cli.IO, ws, docDir, doc, label, title, source string, website bool
 		"assets": []map[string]string{{"alias": "local", "path": "assets"}},
 	}
 	if template != "" {
-		msKeys["formats"] = map[string]any{"pdf": map[string]any{}} // Pandoc cannot read a template, so it exports pdf only
-		if info.Theme != "" {
-			msKeys["theme"] = info.Theme
-		}
-		if info.Bare {
-			msKeys["page"] = map[string]any{"header": false, "footer": false}
-		}
+		maps.Copy(msKeys, info.Settings())
 	}
 	ms, _ := marshal(msKeys)
 	manuscript := "= " + title + "\n"

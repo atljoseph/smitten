@@ -18,6 +18,7 @@ var Flags = []cli.Flag{
 	{Name: "workspace", Type: "string", Default: "", Text: "workspace name or folder"},
 	{Name: "config", Type: "string", Default: "", Text: "path of the user's user.smit.json"},
 	{Name: "all-workspaces", Type: "bool", Default: "false", Text: "list every workspace the user's user.smit.json registers, in name order, with --- between them; with --json each entry gains a workspace field; cannot be used with --workspace"},
+	{Name: "paths", Type: "bool", Default: "false", Text: "print each version's doc folder and export folder instead of its date, formats and title"},
 	{Name: "json", Type: "bool", Default: "false", Text: "print a compact JSON array of {doc, version, current, title, formats, date, exports}; date and exports are left out when absent"},
 }
 
@@ -54,11 +55,15 @@ func Run(args []string, c cli.IO) int {
 	}
 	asJSON := str("json") == "true"
 	if !all {
-		rows, docTitle, docDirs := collect(s, s.Workspace, words)
+		rows, docDirs := collect(s, s.Workspace, words)
 		if asJSON {
 			return printJSON(c, rows)
 		}
-		printText(c, rows, docTitle, docDirs, s.WorkspaceName(), filepath.Join(s.Workspace, "work.smit.json"))
+		if len(rows) == 0 {
+			none(c, words, "this workspace")
+			return 0
+		}
+		printText(c, rows, docDirs, s.WorkspaceName(), s.Workspace, str("paths") == "true")
 		return 0
 	}
 	if len(s.User.Workspaces) == 0 {
@@ -76,7 +81,7 @@ func Run(args []string, c cli.IO) int {
 			code = 1
 			continue
 		}
-		rows, docTitle, docDirs := collect(s, ws, words)
+		rows, docDirs := collect(s, ws, words)
 		if len(rows) == 0 {
 			continue
 		}
@@ -95,7 +100,10 @@ func Run(args []string, c cli.IO) int {
 			c.Outf("")
 		}
 		first = false
-		printText(c, rows, docTitle, docDirs, n, filepath.Join(ws, "work.smit.json"))
+		printText(c, rows, docDirs, n, ws, str("paths") == "true")
+	}
+	if first && !asJSON && code == 0 {
+		none(c, words, "these workspaces")
 	}
 	if asJSON {
 		if rc := printJSON(c, entries); rc != 0 {
@@ -103,6 +111,15 @@ func Run(args []string, c cli.IO) int {
 		}
 	}
 	return code
+}
+
+// none says that nothing was found, on stderr: stdout holds only docs.
+func none(c cli.IO, words []string, where string) {
+	if len(words) == 0 {
+		c.Errf("no docs in %s yet; smitten docs new makes one", where)
+		return
+	}
+	c.Errf("no doc in %s has %q in its name or title; smitten search looks in the text", where, strings.Join(words, " "))
 }
 
 // printJSON prints v as one compact line.
@@ -119,11 +136,10 @@ func printJSON(c cli.IO, v any) int {
 }
 
 // collect reads the docs of the workspace folder ws and keeps the versions that match every word.
-func collect(s *session.Session, ws string, words []string) ([]row, map[string]string, map[string]string) {
+func collect(s *session.Session, ws string, words []string) ([]row, map[string]string) {
 	c := s.C
 	assets, _ := s.Home.FindItem("assets")
 	rows := []row{}
-	docTitle := map[string]string{} // the current version's title, per doc
 	docDirs := map[string]string{}
 	for _, d := range settings.ListDocs(ws) {
 		dir := settings.DocDir(ws, d)
@@ -132,9 +148,6 @@ func collect(s *session.Session, ws string, words []string) ([]row, map[string]s
 		for _, v := range settings.ListVersions(dir) {
 			ml, _ := settings.Read(filepath.Join(dir, v, "manuscript.smit.json"), settings.Manuscript, "manuscript.smit.json")
 			r := row{Doc: d, Version: v, Current: dl.Current == v, Title: ml.Title, Formats: []string{}}
-			if r.Current {
-				docTitle[d] = ml.Title
-			}
 			// The rule export applies with no --format: the cascade's formats, in export order.
 			if ml.Date != nil {
 				r.Date = *ml.Date
@@ -152,69 +165,45 @@ func collect(s *session.Session, ws string, words []string) ([]row, map[string]s
 			}
 		}
 	}
-	return rows, docTitle, docDirs
+	return rows, docDirs
 }
 
-// printText prints the heading, then each doc as a tree: its title, its folder, its versions and,
-// under each version, its own title when it differs and its export folder.
-func printText(c cli.IO, rows []row, docTitle, docDirs map[string]string, name, config string) {
-	if len(rows) == 0 {
-		return
-	}
-	lw, dw := 0, len("2006-01-02") // columns line up across docs; a date is at least YYYY-MM-DD wide
+// printText prints the workspace and its folder, then a table with a line for each version. paths adds
+// the doc's folder and the folder of its exports.
+func printText(c cli.IO, rows []row, docDirs map[string]string, name, ws string, paths bool) {
+	c.Outf("%s   %s", name, ws)
+	c.Outf("")
+	several := map[string]int{}
 	for _, r := range rows {
-		l := len(r.Version)
-		if r.Current {
-			l++
-		}
-		lw = max(lw, l)
-		if r.Date != "" {
-			dw = max(dw, len(r.Date))
-		}
+		several[r.Doc]++
 	}
-	c.Outf("Workspace: %s", name)
-	c.Outf("Config:    %s", config)
-	for i := 0; i < len(rows); {
-		j := i
-		for j < len(rows) && rows[j].Doc == rows[i].Doc {
-			j++
+	t := cli.Table{Head: []string{"DOC", "VERSION", "DATE", "MAKES", "TITLE"}, Cut: true}
+	if paths {
+		t = cli.Table{Head: []string{"DOC", "VERSION", "FOLDER", "EXPORTS"}}
+	}
+	for _, r := range rows {
+		version, date, exports := r.Version, r.Date, r.Exports
+		if r.Current && several[r.Doc] > 1 {
+			version += " *"
 		}
-		group := rows[i:j]
-		i = j
-		doc := group[0].Doc
-		title := docTitle[doc]
-		if title == "" {
-			title = doc
+		if date == "" {
+			date = "-"
 		}
-		c.Outf("")
-		c.Outf("%s", title)
-		c.Outf("└── %s", docDirs[doc])
-		label := func(r row) string {
-			if r.Current {
-				return "*" + r.Version
-			}
-			return r.Version
+		if exports == "" {
+			exports = "(not exported)"
 		}
-		date := func(r row) string {
-			if r.Date == "" {
-				return "(no date)"
-			}
-			return r.Date
+		if paths {
+			t.Rows = append(t.Rows, []string{r.Doc, version, docDirs[r.Doc], exports})
+			continue
 		}
-		for k, r := range group {
-			branch, cont := "├── ", "│   "
-			if k == len(group)-1 {
-				branch, cont = "└── ", "    "
-			}
-			c.Outf("    %s%-*s  %-*s   %s", branch, lw, label(r), dw, date(r), formatText(r.Formats))
-			exp := r.Exports
-			if exp == "" {
-				exp = "(not exported)"
-			}
-			if r.Title != docTitle[doc] {
-				c.Outf("    %s├── title: %s", cont, r.Title)
-			}
-			c.Outf("    %s└── %s", cont, exp)
+		t.Rows = append(t.Rows, []string{r.Doc, version, date, formatText(r.Formats), r.Title})
+	}
+	c.Table(t)
+	for _, n := range several {
+		if n > 1 {
+			c.Outf("")
+			c.Outf("* is the current version.")
+			break
 		}
 	}
 }

@@ -43,8 +43,10 @@ go run -tags dev . <command> ...
 
 ## Rules
 
-- Tests read only `testdata/`, never `examples/` or `workspaces/`. Copy a real file into `testdata/` when a test needs one.
-- Never invent examples, content, or features. Use Joseph's own documents. Remove an invented fixture or rule when you find it.
+- `workspaces/` is Joseph's private work and is ignored by git on purpose. Never copy a file or any text from it into something git tracks: not `testdata/`, `examples/`, `docs/`, or a sample in Go code.
+- Tests read only `testdata/`, never `examples/` or `workspaces/`. When a test needs a real file, copy one from `examples/`.
+- Before you add to `internal/typsttemplates/`, `examples/` or `testdata/`, read the README.md in that folder. Templates are plain, with no brand. When Joseph asks for something made up, it is Smol Fry and goes in `examples/` or `testdata/`, never in a template.
+- Never invent examples, content, or features. Use Joseph's own documents from `examples/`, never from `workspaces/`. Remove an invented fixture or rule when you find it.
 - No git. Joseph commits.
 - Raise the version with the change. Any change a user of `smitten` can see (a command, flag, format, setting, rule, theme, fix) gets a new number in `internal/version/VERSION`, one step per commit, in the same commit, and an entry at the top of `CHANGELOG.md` that says in plain words what changed for the user; then regenerate `docs/`, which prints the number on every page.
 - Before calling work staged or ready, giving a commit message, or pushing, compare `internal/version/VERSION` with `git show origin/main:internal/version/VERSION`. If the code changed for users and the number did not, raise it first, without being asked. Say the new number in the handoff.
@@ -52,6 +54,6 @@ go run -tags dev . <command> ...
 - Exports go only to the workspace's `exports/` folder (or `$TMPDIR` for a check). A PDF never goes into a doc's own folder, review runs included.
 - The contents page is titled "Table of Contents".
 - Headings and body text are never colored. Color never carries meaning alone. A section never writes a color literal; the theme and `colors` in `manuscript.smit.json` own them.
-- Section navigation links ("Top", "Table of Contents") live in the page footer, never at the end of a section.
+- Section navigation links ("Top", "Table of Contents") live in the page footer or header, never at the end of a section.
 - Author files are Typst. They never call `image(`, `read(`, `json(` or `plugin(` (or the other data readers), and never `#import`. Pictures go through `#pic`, and a QR code is `#pic("qr:URL")` or `#qr(url)`. vet reports a breach as `unsafe-code`.
 - In Typst markup a `;` right after `#call(...)[...]` is swallowed. Write `\;`. vet reports it as `typst-swallowed-semicolon`.

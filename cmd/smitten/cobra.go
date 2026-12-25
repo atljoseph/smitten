@@ -309,7 +309,7 @@ func rootHelp(root *cobra.Command) string {
 	var b strings.Builder
 	b.WriteString("usage: smitten <command> [arguments]\n\n" + startLine + "\n" + helpLine + "\n")
 	for _, h := range helpGroups {
-		fmt.Fprintf(&b, "\n%s\n", h.Title)
+		fmt.Fprintf(&b, "\n%s: %s\n", h.Title, h.Text)
 		for _, cmd := range topsOf(root, h) {
 			line := fmt.Sprintf("  %-13s %s", cmd.Name(), cmd.Short)
 			if v := verbList(cmd); v != "" {

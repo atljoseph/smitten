@@ -7,11 +7,8 @@ import (
 	"errors"
 	"fmt"
 	"os"
-	"os/exec"
 	"os/signal"
 	"path/filepath"
-	"runtime"
-	"strings"
 	"syscall"
 
 	"smitten/internal/cli"
@@ -251,7 +248,7 @@ func (s *session) exportDoc(doc, version string) int {
 		os.Remove(dir) // fails if not empty; a failed run leaves no export-shaped folder
 	}
 	if s.o.preview && len(written) > 0 {
-		s.open(j.formats[0], written[0], j.res.Settings.Preview)
+		s.open(j.formats[0], written[0])
 	}
 	return code
 }
@@ -294,36 +291,11 @@ func (s *session) firstFormat(doc, version string) string {
 	return ""
 }
 
-// open starts the preview app and does not wait for it. If it cannot start, it warns on
-// stderr; the export worked, so the exit code stays 0.
-func (s *session) open(format, path string, preview map[string]string) {
-	var argv []string
-	if app := strings.TrimSpace(preview[format]); app != "" {
-		used := false
-		for _, f := range strings.Fields(app) {
-			if f == "{file}" {
-				f, used = path, true
-			}
-			argv = append(argv, f)
-		}
-		if !used {
-			argv = append(argv, path)
-		}
-	} else {
-		switch runtime.GOOS {
-		case "darwin":
-			argv = []string{"open", path}
-		case "windows":
-			argv = []string{"cmd", "/c", "start", "", path}
-		default:
-			argv = []string{"xdg-open", path}
-		}
+// open opens a file as the open command does. If that fails it warns on stderr; the export worked,
+// so the exit code stays 0.
+func (s *session) open(format, path string) {
+	command := openCommand(format, path, s.user, s.c)
+	if err := startApp(command, s.c.Env); err != nil {
+		s.c.Errf("warning: this did not open the file (%v): %s", err, command)
 	}
-	cmd := exec.Command(argv[0], argv[1:]...)
-	cmd.Env = s.c.Env
-	if err := cmd.Start(); err != nil {
-		s.c.Errf("warning: could not open %s: %v", path, err)
-		return
-	}
-	go cmd.Wait()
 }

@@ -8,6 +8,8 @@ import (
 
 	"smitten/internal/pool"
 	"smitten/starters"
+
+	"smitten/internal/testutil"
 )
 
 // docRoles is a workspace with two docs, a and b, for the tests of a doc's own roles/ folder.
@@ -96,13 +98,13 @@ func TestRolesNewDocAndWhereItIsSeen(t *testing.T) {
 	if out := run(1, "vet", "b"); !strings.Contains(out, `"goat"`) {
 		t.Errorf("vet b: %s", out)
 	}
-	if out := run(0, "roles", "list"); !strings.Contains(out, "documents/a/roles/goat.json") || !strings.Contains(out, "used by: a/v1\n") {
+	if out := testutil.Cells(run(0, "roles", "list")); !strings.Contains(out, "\ngoat  reviewer  documents/a/roles/  a/v1  ") {
 		t.Errorf("roles list: %s", out)
 	}
 	if out := run(0, "roles", "show", "goat"); !strings.Contains(out, "doc (documents/a/roles/goat.json)") {
 		t.Errorf("roles show: %s", out)
 	}
-	if out := run(0, "roles", "list", "--doc", "a"); !strings.Contains(out, "goat  documents/a/roles/goat.json") {
+	if out := testutil.Cells(run(0, "roles", "list", "--doc", "a")); !strings.Contains(out, "\ngoat  manuscript.smit.json  documents/a/roles/goat.json") {
 		t.Errorf("roles list --doc: %s", out)
 	}
 

@@ -1,10 +1,10 @@
 package assetlist
 
 import (
-	"fmt"
 	"os"
 	"path/filepath"
 	"sort"
+	"strconv"
 	"strings"
 
 	"smitten/internal/assemble"
@@ -15,15 +15,15 @@ import (
 
 var imageExt = map[string]bool{".png": true, ".jpg": true, ".jpeg": true, ".gif": true, ".svg": true, ".webp": true}
 
-// tiers are the tiers of an assets folder in the order they print, with their headings.
-var tiers = []struct{ name, heading string }{
-	{"built-in", "built-in"}, {"global", "global (user.smit.json)"}, {"workspace", "workspace (work.smit.json)"},
-	{"doc", "doc (doc.smit.json)"}, {"manuscript", "manuscript (manuscript.smit.json)"},
-}
+// tiers are the tiers of an assets folder in the order they print.
+var tiers = []string{"built-in", "global", "workspace", "doc", "manuscript"}
+
+// tierFile is the settings file each tier is set in.
+var tierFile = map[string]string{"built-in": "built-in", "global": "user.smit.json", "workspace": "work.smit.json", "doc": "doc.smit.json", "manuscript": "manuscript.smit.json"}
 
 func tierIndex(name string) int {
 	for i, t := range tiers {
-		if t.name == name {
+		if t == name {
 			return i
 		}
 	}
@@ -121,40 +121,16 @@ func RunAssets(args []string, c cli.IO) int {
 		return out, 0
 	}
 	return run(sc, rows, func(r *FolderRow, n string) { r.Workspace = n }, func(rs []FolderRow) {
-		first := true
-		for _, t := range tiers {
-			var in []FolderRow
-			for _, r := range rs {
-				if r.Tier == t.name {
-					in = append(in, r)
-				}
+		t := cli.Table{Head: []string{"ALIAS", "SET BY", "SET IN", "IMAGES", "ENTRIES", "FOLDER"}}
+		for _, r := range rs {
+			by := r.Doc
+			if r.Version != "" {
+				by += "/" + r.Version
 			}
-			if len(in) == 0 {
-				continue
-			}
-			if !first {
-				c.Outf("")
-			}
-			first = false
-			c.Outf("%s", t.heading)
-			for _, r := range in {
-				line := r.Alias + "  " + r.Folder + "  " + count(r.Images, "image", "images") + "  " + count(r.Entries, "entry", "entries")
-				if r.Version != "" {
-					line += "  " + r.Doc + "/" + r.Version
-				} else if r.Doc != "" {
-					line += "  " + r.Doc
-				}
-				c.Outf("  %s", line)
-			}
+			t.Rows = append(t.Rows, []string{r.Alias, by, tierFile[r.Tier], strconv.Itoa(r.Images), strconv.Itoa(r.Entries), r.Folder})
 		}
+		c.Table(t)
 	}, func() { c.Outf(""); c.Outf("Run smitten image list for the pictures in them.") })
-}
-
-func count(n int, one, many string) string {
-	if n == 1 {
-		return "1 " + one
-	}
-	return fmt.Sprintf("%d %s", n, many)
 }
 
 // PictureRow is one picture in image list.
@@ -211,13 +187,15 @@ func RunImages(args []string, c cli.IO) int {
 		return out, 0
 	}
 	return run(sc, rows, func(r *PictureRow, n string) { r.Workspace = n }, func(rs []PictureRow) {
+		t := cli.Table{Head: []string{"DOC", "PICTURE", "ALT TEXT"}, Cut: true}
 		for _, r := range rs {
 			alt := r.Alt
 			if !r.Entry {
 				alt = "(no entry in assets.smit.json)"
 			}
-			c.Outf("%s/%s  %s/%s  %s", r.Doc, r.Version, r.Alias, r.File, alt)
+			t.Rows = append(t.Rows, []string{r.Doc + "/" + r.Version, r.Alias + "/" + r.File, alt})
 		}
+		c.Table(t)
 	}, nil)
 }
 
@@ -270,17 +248,14 @@ func RunQR(args []string, c cli.IO) int {
 		return out, 0
 	}
 	return run(sc, rows, func(r *QRRow, n string) { r.Workspace = n }, func(rs []QRRow) {
+		t := cli.Table{Head: []string{"DOC", "WHERE", "NAME", "LINK"}}
 		for _, r := range rs {
-			line := r.Doc + "/" + r.Version + "  "
-			switch {
-			case r.Name != "" && r.URL == "":
-				line += r.Name + "  (not in links)"
-			case r.Name != "":
-				line += r.Name + "  " + r.URL
-			default:
-				line += r.URL
+			link := r.URL
+			if link == "" {
+				link = "(not in links)"
 			}
-			c.Outf("%s  %s:%d", line, r.File, r.Line)
+			t.Rows = append(t.Rows, []string{r.Doc + "/" + r.Version, r.File + ":" + strconv.Itoa(r.Line), r.Name, link})
 		}
+		c.Table(t)
 	}, nil)
 }

@@ -10,11 +10,10 @@ import (
 	"smitten/internal/testutil"
 )
 
-// versionDir is the dont-confuse-me v1 folder of the test workspace: Joseph's own review runs
-// and iteration rounds.
+// versionDir is testdata/journal: the sample review runs and round of the Clawd book.
 func versionDir(t *testing.T) string {
 	t.Helper()
-	p := filepath.Join(testutil.Workspace(), "documents", "dont-confuse-me", "v1")
+	p := filepath.Join(testutil.Root(), "testdata", "journal")
 	if _, err := os.Stat(filepath.Join(p, "reviews")); err != nil {
 		t.Fatalf("the book's reviews folder is missing: %v", err)
 	}
@@ -56,7 +55,7 @@ func TestFindingsSchemaAcceptsTheBooksRealFiles(t *testing.T) {
 			t.Errorf("%s: %v", filepath.Base(p), err)
 			continue
 		}
-		if data.Reviewer != "jack-of-all-trades" || data.From != "manuscript" || data.Reads != "manuscript" || len(data.ManuscriptHash) != 64 {
+		if data.Reviewer != "goat" || data.From != "manuscript" || data.Reads != "manuscript" || len(data.ManuscriptHash) != 64 {
 			t.Errorf("%s: %+v", filepath.Base(p), data)
 		}
 		if len(data.Findings) == 0 {
@@ -67,7 +66,7 @@ func TestFindingsSchemaAcceptsTheBooksRealFiles(t *testing.T) {
 		} else {
 			withFindings++
 			for _, f := range data.Findings {
-				if f.Severity != "could" || f.Where == "" || f.Quote == "" || f.Issue == "" || f.Fix == "" || f.Result != "done" || f.Hat != "first-timer" {
+				if (f.Severity != "must" && f.Severity != "could") || f.Where == "" || f.Quote == "" || f.Issue == "" || f.Fix == "" || f.Result != "done" || f.Decision != "accept" {
 					t.Errorf("%s: finding %+v", filepath.Base(p), f)
 				}
 			}
@@ -132,12 +131,12 @@ func TestFindingsSchemaNamesEveryKeyItHolds(t *testing.T) {
 	}
 }
 
-// TestRoundSchemaAcceptsTheBooksRealRounds: the dont-confuse-me round and the older clawd round,
+// TestRoundSchemaAcceptsTheBooksRealRounds: the Clawd book's sample round and the older clawd round,
 // which is written in the older shape.
 func TestRoundSchemaAcceptsTheBooksRealRounds(t *testing.T) {
-	dcm := filepath.Join(versionDir(t), "iterations", "2026-12-21-093554.json")
+	sample := filepath.Join(versionDir(t), "iterations", "2026-12-24-225206.json")
 	clawd := filepath.Join(testutil.Root(), "testdata", "rounds", "2026-12-18-035524.json")
-	for _, p := range []string{dcm, clawd} {
+	for _, p := range []string{sample, clawd} {
 		if _, err := os.Stat(p); err != nil {
 			t.Fatalf("%s: %v", p, err)
 		}

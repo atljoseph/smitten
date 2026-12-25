@@ -1,10 +1,11 @@
 // Package config is the config command: it prints the settings the cascade gives, which file
-// set each, the workspace folder and its docs and versions.
+// set each, the workspace folder and its docs and versions. --set-open-cmd saves one setting.
 package config
 
 import (
 	"bytes"
 	"encoding/json"
+	"flag"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -23,6 +24,7 @@ var Flags = []cli.Flag{
 	{Name: "workspace", Type: "string", Default: "", Text: "workspace name or folder"},
 	{Name: "config", Type: "string", Default: "", Text: "path of the user's user.smit.json"},
 	{Name: "json", Type: "bool", Default: "false", Text: "print one JSON object, for skills"},
+	{Name: "set-open-cmd", Type: "string", Default: "", Text: "save this command as the one that opens files, with {file} for the path; \"\" goes back to the default"},
 }
 
 // valueFrom is one value of the cascade: the level that set it and, nearest first, the levels that
@@ -76,6 +78,15 @@ func Run(args []string, c cli.IO) int {
 		c.Errf("config: %v", err)
 		return 2
 	}
+	given := map[string]bool{}
+	fs.Visit(func(f *flag.Flag) { given[f.Name] = true })
+	if given["set-open-cmd"] {
+		if len(pos) > 0 || given["json"] || given["workspace"] {
+			c.Errf(`config: --set-open-cmd goes alone, with the whole command in quotes, such as config --set-open-cmd "code {file}"`)
+			return 2
+		}
+		return setOpenCmd(fs.Lookup("set-open-cmd").Value.String(), fs.Lookup("config").Value.String(), c)
+	}
 	if len(pos) > 2 {
 		c.Errf("config: too many arguments; use config [<doc> [<version>]] [--json]")
 		return 2
@@ -100,6 +111,9 @@ func Run(args []string, c cli.IO) int {
 		wsLayer, fs2 := settings.Read(filepath.Join(s.Workspace, "work.smit.json"), settings.Workspace, "work.smit.json")
 		if rules.HasErrors(fs2) {
 			return session.Fail(c, fmt.Errorf("cannot read the workspace settings:\n%s", strings.TrimRight(rules.Lines(fs2), "\n")))
+		}
+		for _, f := range fs2 { // only warnings are left
+			fmt.Fprintln(c.Stderr, f.Line())
 		}
 		layers = append(layers, layer{"workspace", wsLayer})
 		d := settings.LoadDirs(s.Workspace)
@@ -239,6 +253,9 @@ func trace(layers []layer, ws, home string) map[string]any {
 		}
 		for k, v := range l.Formats {
 			set(in("formats"), k, valueFrom{Value: v})
+		}
+		if l.Open != "" {
+			set(out, "open", valueFrom{Value: l.Open})
 		}
 		for k, v := range l.Preview {
 			set(in("preview"), k, valueFrom{Value: v})

@@ -35,6 +35,18 @@ const curatedSource = "smitten"
 // Curated reports whether smitten wrote the template, as against one taken from Typst Universe.
 func (i Info) Curated() bool { return i.Source == curatedSource }
 
+// Settings are the manuscript.smit.json keys a doc made from the template starts with.
+func (i Info) Settings() map[string]any {
+	out := map[string]any{"formats": map[string]any{"pdf": map[string]any{}}} // Pandoc cannot read a template, so it exports pdf only
+	if i.Theme != "" {
+		out["theme"] = i.Theme
+	}
+	if i.Bare {
+		out["page"] = map[string]any{"header": false, "footer": false}
+	}
+	return out
+}
+
 // List returns the templates in the order of sources.json.
 func List() []Info {
 	b, err := files.ReadFile("sources.json")

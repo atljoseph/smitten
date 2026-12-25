@@ -13,6 +13,7 @@ import (
 	"smitten/internal/cli"
 	"smitten/internal/rules"
 	"smitten/internal/settings"
+	"smitten/internal/snippets"
 	"smitten/internal/testutil"
 )
 
@@ -27,7 +28,7 @@ func kinds() []kind {
 	return []kind{
 		{"settings", "settings.md", []string{"config"}, len(settings.KeyDocs)},
 		{"rules", "rules.md", []string{"vet", "rules"}, len(rules.All())},
-		{"syntax", "authoring.md", []string{"syntax"}, len(assemble.LibFuncs) + 2},
+		{"syntax", "authoring.md", []string{"syntax"}, len(assemble.LibFuncs) + 2 + len(snippets.All)},
 	}
 }
 
@@ -39,29 +40,35 @@ func (k kind) run(e *env, verb string, args ...string) (int, string, string) {
 func listNames(t *testing.T, out string) []string {
 	t.Helper()
 	var names []string
-	for _, l := range strings.Split(strings.TrimRight(out, "\n"), "\n") {
+	rows, _, _ := strings.Cut(out, "\n\n")                                     // the hint
+	for _, l := range strings.Split(strings.TrimRight(rows, "\n"), "\n")[1:] { // the first is the headings
 		n, _, _ := strings.Cut(l, "  ")
 		names = append(names, n)
 	}
 	return names
 }
 
+// syntax list goes down by branch and type instead: TestSyntaxListGoesDownByBranchAndType.
 func TestReferenceListHasOneLinePerEntry(t *testing.T) {
 	e := newEnv(t)
 	for _, k := range kinds() {
+		if k.name == "syntax" {
+			continue
+		}
 		code, out, se := k.run(e, "list")
 		names := listNames(t, out)
 		if code != 0 || len(names) != k.count {
 			t.Fatalf("%s list: code %d, %d lines, want %d: %s%s", k.name, code, len(names), k.count, out, se)
 		}
-		for _, l := range strings.Split(strings.TrimRight(out, "\n"), "\n") {
+		rows, _, _ := strings.Cut(out, "\n\n")
+		for _, l := range strings.Split(rows, "\n") {
 			if !strings.Contains(l, "  ") || strings.Contains(strings.TrimSpace(l), "\n") || len(l) > 400 {
 				t.Errorf("%s list: not one short line: %q", k.name, l)
 			}
 		}
 		code, out, _ = k.run(e, "list", "--json")
-		var rows []struct{ Name, Summary string }
-		if err := json.Unmarshal([]byte(out), &rows); err != nil || code != 0 || len(rows) != k.count || rows[0].Name != names[0] || rows[0].Summary == "" {
+		var js []struct{ Name, Summary string }
+		if err := json.Unmarshal([]byte(out), &js); err != nil || code != 0 || len(js) != k.count || js[0].Name != names[0] || js[0].Summary == "" {
 			t.Errorf("%s list --json: %v %d %s", k.name, err, code, out)
 		}
 	}
@@ -75,8 +82,15 @@ func TestReferenceShowIsThePageSection(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, k := range kinds() {
-		_, out, _ := k.run(e, "list")
-		names := listNames(t, out)
+		_, out, _ := k.run(e, "list", "--json")
+		var rows []struct{ Name string }
+		if err := json.Unmarshal([]byte(out), &rows); err != nil || len(rows) != k.count {
+			t.Fatalf("%s list --json: %v, %d entries, want %d", k.name, err, len(rows), k.count)
+		}
+		var names []string
+		for _, r := range rows {
+			names = append(names, r.Name)
+		}
 		for _, n := range names {
 			code, sec, se := k.run(e, "show", n)
 			if code != 0 || !strings.HasPrefix(sec, "## ") || !strings.Contains(pages[k.page]+"\n", "\n"+sec+"\n") {
@@ -147,7 +161,7 @@ func TestOldReferenceGroupsAreGone(t *testing.T) {
 func TestBareVerbsPrintUsage(t *testing.T) {
 	e := newEnv(t)
 	for args, want := range map[string]string{
-		"syntax":    "usage: smitten syntax <list|show|templates|man>",
+		"syntax":    "usage: smitten syntax <list|show|find|try|gallery|templates|man>",
 		"vet rules": "smitten vet rules list",
 	} {
 		code, out, se := e.run(strings.Fields(args)...)

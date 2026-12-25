@@ -115,7 +115,7 @@ func TestStartHereTasksNameRealCommands(t *testing.T) {
 func TestSkillsListHasEightSkills(t *testing.T) {
 	e := newEnv(t)
 	code, out, _ := e.run("skills", "list")
-	if code != 0 || len(strings.Split(strings.TrimRight(out, "\n"), "\n")) != 8 {
+	if code != 0 || len(strings.Split(strings.TrimRight(out, "\n"), "\n")) != 8+3 || strings.Count(out, "\nsmitten-") != 8 { // the headings, the hint and the line before it
 		t.Errorf("skills list: %d\n%s", code, out)
 	}
 }

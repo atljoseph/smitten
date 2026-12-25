@@ -115,18 +115,20 @@ func TestListThemes(t *testing.T) {
 	put(t, filepath.Join(ws, "themes", "smit-default", "template.typ"), "#let conf(s, body) = body\n")
 	put(t, filepath.Join(ws, "themes", "smit-default", "style.css"), "")
 	code, out, errOut := e.run("themes", "list", "--config", e.config)
+	out = testutil.Cells(out)
 	if code != 0 || strings.Contains(out, "---") || strings.Contains(out, "mine") ||
-		!strings.Contains(out, "smit-default  built-in  pdf, png, svg, html, docx, pptx, epub, md, adoc, txt  (template.typ, style.css, reference.docx, reference.pptx)") ||
-		!strings.Contains(out, "smit-card  built-in  pdf, png, svg, html, epub, md, adoc, txt  (template.typ, style.css)") {
+		!strings.Contains(out, "smit-default  built-in  pdf, png, svg, html, docx, pptx, epub, md, adoc, txt\n") ||
+		!strings.Contains(out, "smit-card  built-in  pdf, png, svg, html, epub, md, adoc, txt\n") {
 		t.Fatalf("built-ins: %d\n%s%s", code, out, errOut)
 	}
 	_, out, _ = e.run("themes", "list", "--workspace", "one", "--config", e.config)
+	out = testutil.Cells(out)
 	i := strings.Index(out, "\n\n---\n\n== workspace one\n")
 	if i < 0 {
 		t.Fatalf("no split:\n%s", out)
 	}
 	rest := out[i:]
-	for _, w := range []string{"smit-default (replaces the built-in)  themes/smit-default/  pdf, png, svg, html, epub, md, adoc, txt  (template.typ, style.css)\n    used by: no doc", "mine  themes/mine/  pdf, png, svg, html, docx, pptx, epub, md, adoc, txt  (template.typ, style.css, reference.docx, reference.pptx)\n    used by: guide/v1"} {
+	for _, w := range []string{"smit-default  themes/smit-default/ (replaces the built-in)  no doc  pdf, png, svg, html, epub, md, adoc, txt\n", "mine  themes/mine/  guide/v1  pdf, png, svg, html, docx, pptx, epub, md, adoc, txt\n"} {
 		if !strings.Contains(rest, w) {
 			t.Errorf("workspace block lacks %q:\n%s", w, rest)
 		}
@@ -195,7 +197,7 @@ func TestThemeFormatsAreOneRule(t *testing.T) {
 		if len(f) == 0 {
 			t.Fatalf("%s makes no format", d.Name())
 		}
-		if want := d.Name() + "  built-in  " + strings.Join(f, ", ") + "  ("; !strings.Contains(list, want) {
+		if want := d.Name() + "  built-in  " + strings.Join(f, ", ") + "\n"; !strings.Contains(testutil.Cells(list), want) {
 			t.Errorf("themes list lacks %q:\n%s", want, list)
 		}
 		if want := "\n## " + d.Name() + "\n\nMakes: " + manual.FormatList(f) + ".\n"; !strings.Contains(string(page), want) {
@@ -242,12 +244,14 @@ func TestThemesFontsList(t *testing.T) {
 	b, _ := os.ReadFile(tmpl)
 	put(t, tmpl, strings.Replace(string(b), `font: ("Libertinus Serif", "DejaVu Sans Mono")`, `font: ("Libertinus Serif", "Nonexistent Fontface")`, 1))
 	code, out, se := e.run("themes", "fonts", "list", "--config", e.config)
-	if code != 0 || !strings.Contains(out, "Libertinus Serif  themes: smit-booklet, smit-brochure, smit-card, smit-default, smit-program, smit-slides  built into Typst\n") || !strings.Contains(out, "DejaVu Sans Mono  themes: smit-booklet, smit-brochure, smit-card, smit-default, smit-program, smit-slides  built into Typst\n") || strings.Contains(out, "---") {
+	out = testutil.Cells(out)
+	if code != 0 || !strings.Contains(out, "Libertinus Serif  built into Typst  all\n") || !strings.Contains(out, "DejaVu Sans Mono  built into Typst  all\n") || strings.Contains(out, "---") {
 		t.Errorf("built-ins: %d %q %s", code, out, se)
 	}
 	code, out, se = e.run("themes", "fonts", "list", "--workspace", ws, "--config", e.config)
+	out = testutil.Cells(out)
 	i := strings.Index(out, "\n---\n")
-	if code != 0 || i < 0 || !strings.Contains(out[i:], "== workspace w\n") || !strings.Contains(out[i:], "Nonexistent Fontface  themes: mine  not found\n") || !strings.Contains(out[i:], "Libertinus Serif  themes: mine  built into Typst\n") {
+	if code != 0 || i < 0 || !strings.Contains(out[i:], "== workspace w\n") || !strings.Contains(out[i:], "Nonexistent Fontface  not found  mine\n") || !strings.Contains(out[i:], "Libertinus Serif  built into Typst  mine\n") {
 		t.Errorf("workspace: %d %q %s", code, out, se)
 	}
 	code, out, _ = e.run("themes", "fonts", "list", "--workspace", ws, "--json", "--config", e.config)
@@ -270,7 +274,8 @@ func TestThemesFontsListShowsEveryPlace(t *testing.T) {
 	name := func(s string) string { return "\x00" + strings.Join(strings.Split(s, ""), "\x00") }
 	put(t, filepath.Join(ws, "fonts", "own.ttf"), strings.NewReplacer(name("Go Mono"), name("Go Mine"), "Go Mono", "Go Mine").Replace(string(gomono.TTF)))
 	code, out, se := e.run("themes", "fonts", "list", "--workspace", ws, "--config", e.config)
-	for _, want := range []string{"Go  your smitten fonts folder\n", "smit-modern  Inter  for most things  not downloaded: smitten install fonts smit-modern\n", "Go Mine  the workspace's fonts folder\n", "\nLato  for most things  not downloaded: smitten install fonts Lato\n"} {
+	out = testutil.Cells(out)
+	for _, want := range []string{"Go  your smitten fonts folder\n", "smit-modern  Inter  most things  not downloaded: smitten install fonts smit-modern\n", "Go Mine  the workspace's fonts folder\n", "\nLato  most things  not downloaded: smitten install fonts Lato\n"} {
 		if code != 0 || !strings.Contains(out, want) {
 			t.Errorf("want %q: %d\n%s%s", want, code, out, se)
 		}
@@ -307,17 +312,18 @@ func TestThemesColorsList(t *testing.T) {
 	b, _ := os.ReadFile(tmpl)
 	put(t, tmpl, string(b)+"\n#let brand = colors.at(\"brand\", default: none)\n")
 	code, out, se := e.run("themes", "colors", "list", "--config", e.config)
+	out = testutil.Cells(out)
 	for _, want := range []string{
-		"accent  default none  themes: smit-booklet, smit-brochure, smit-card, smit-default, smit-program, smit-slides  manuscript can change it: yes (colors.accent in manuscript.smit.json)\n",
-		"note  default #cccccc  themes: smit-default  manuscript can change it: yes (colors.note in manuscript.smit.json)\n",
-		"tableRule  default #e2e2e2  themes: smit-default  manuscript can change it: yes (colors.tableRule in manuscript.smit.json)\n",
+		"accent  none  yes  all\n",
+		"note  #cccccc  yes  smit-default\n",
+		"tableRule  #e2e2e2  yes  smit-default\n",
 	} {
 		if code != 0 || !strings.Contains(out, want) {
 			t.Errorf("want %q:\n%d %s%s", want, code, out, se)
 		}
 	}
 	_, out, _ = e.run("themes", "colors", "list", "--workspace", ws, "--config", e.config)
-	if !strings.Contains(out, "brand  default none  themes: mine  manuscript can change it: no (only the theme sets it)\n") {
+	if !strings.Contains(testutil.Cells(out), "brand  none  no, only the theme  mine\n") {
 		t.Errorf("workspace color:\n%s", out)
 	}
 }

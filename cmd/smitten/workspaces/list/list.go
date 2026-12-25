@@ -60,12 +60,14 @@ func Run(args []string, c cli.IO) int {
 		c.Stdout.Write(b.Bytes())
 		return 0
 	}
+	t := cli.Table{Head: []string{"WORKSPACE", "DEFAULT", "FOLDER"}}
 	for _, e := range list {
-		line := e.Name + "  " + e.Folder
+		def := ""
 		if e.Name == s.User.Default {
-			line += "  (default)"
+			def = "default"
 		}
-		c.Outf("%s", line)
+		t.Rows = append(t.Rows, []string{e.Name, def, e.Folder})
 	}
+	c.Table(t)
 	return 0
 }

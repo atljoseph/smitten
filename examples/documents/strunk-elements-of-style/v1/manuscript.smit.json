@@ -15,12 +15,9 @@
   "date": "2026-12-24",
   "theme": "smit-default",
   "page": {
-    "header": [
-      "{title}",
-      "{section}"
-    ],
+    "header": "smit-header-nav-alt",
     "footer": [
-      "{prev} · {top} · {next} · {toc}",
+      "{title}",
       "Page {page} of {pages}"
     ],
     "skip": [
@@ -28,6 +25,7 @@
     ]
   },
   "formats": {
+    "html": false,
     "pdf": {
       "papersize": "us-letter"
     }

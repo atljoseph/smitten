@@ -23,6 +23,7 @@ import (
 // Commands that print data and have no --json, each for a reason:
 //   - compare: prints JSON already, with no flag (it is its only output).
 //   - preview: prints a file URL and a path for a person to open, not data to parse.
+//   - open: prints the command for each file.
 //   - docs new, assets new, image add, image update, image remove, themes headers new, themes
 //     footers new, themes colors new, workspaces new, qr encode: each prints one path (or nothing)
 //     after it writes a file.
@@ -81,9 +82,9 @@ func newSchemaFixture(t *testing.T) *schemaFixture {
 	}
 	f := &schemaFixture{e: e, ws: ws, qrPNG: png, docs: t.TempDir(), config: []string{"--config", e.config}}
 	f.inWS = func(a ...string) []string { return append(a, "--workspace", ws, "--config", e.config, "--json") }
-	// The book's own review runs and iteration round, copied in whole so the review cases name a
+	// The Clawd book's sample review runs and round, copied in whole so the review cases name a
 	// run and a file the fixture really holds instead of one invented here.
-	book := filepath.Join(testutil.Workspace(), "documents", "dont-confuse-me", "v1")
+	book := filepath.Join(testutil.Root(), "testdata", "journal")
 	testutil.CopyDir(t, filepath.Join(book, "reviews"), filepath.Join(g, "v1", "reviews"))
 	testutil.CopyDir(t, filepath.Join(book, "iterations"), filepath.Join(g, "v1", "iterations"))
 	f.run = firstName(filepath.Join(g, "v1", "reviews"), true)
@@ -130,6 +131,7 @@ func findingsOf(runDir string) (string, string) {
 func schemaCases(f *schemaFixture) []schemaCase {
 	in := f.inWS
 	return []schemaCase{
+		{"search", in("search", "Hello"), false, []string{"hits", "total"}, 0},
 		{"docs list", in("docs", "list"), true, []string{"current", "date", "doc", "exports", "formats", "title", "version"}, 0},
 		{"assets list", in("assets", "list"), true, []string{"alias", "entries", "folder", "images", "tier"}, 0},
 		{"roles list", in("roles", "list"), false, []string{"builtIn", "workspaces"}, 0},
@@ -145,11 +147,13 @@ func schemaCases(f *schemaFixture) []schemaCase {
 		{"themes new", in("themes", "new", "--name", "x"), false, []string{"donors", "error"}, 2},
 		{"workspaces list", []string{"workspaces", "list", "--json", "--config", f.e.config}, false, []string{"default", "workspaces"}, 0},
 		{"workspaces show", []string{"workspaces", "show", f.ws, "--json", "--config", f.e.config}, false, []string{"docs", "workspace"}, 0},
+		{"open list", []string{"open", "list", "--json"}, true, []string{"command", "opens", "system"}, 0},
 		{"export formats list", []string{"export", "formats", "list", "--json"}, true, []string{"format", "program", "themeFile", "themes"}, 0},
 		{"vet rules list", []string{"vet", "rules", "list", "--json"}, true, []string{"name", "summary"}, 0},
 		{"config", in("config"), false, []string{"docs", "feedback", "levels", "outDir", "rolesDir", "settings", "srcDir", "themesDir", "userConfig", "workspace"}, 0},
 		{"config list", []string{"config", "list", "--json"}, true, []string{"name", "summary"}, 0},
-		{"syntax list", []string{"syntax", "list", "--json"}, true, []string{"name", "summary"}, 0},
+		{"syntax list", []string{"syntax", "list", "--json"}, true, []string{"branch", "name", "summary", "type"}, 0},
+		{"syntax find", []string{"syntax", "find", "table", "--json"}, true, []string{"branch", "name", "summary", "type"}, 0},
 		{"syntax templates list", []string{"syntax", "templates", "list", "--json"}, true, []string{"bare", "kind", "license", "lines", "name", "source", "theme", "version"}, 0},
 		{"skills list", []string{"skills", "list", "--json"}, true, []string{"description", "name"}, 0},
 		{"install deps", []string{"install", "deps", "--json"}, false, []string{"pairs", "tools"}, 0},

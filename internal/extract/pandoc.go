@@ -98,6 +98,13 @@ func (b *builder) pandoc(ext string) error {
 	if err != nil {
 		return err
 	}
+	if root, _ := doc.(map[string]any); root != nil {
+		blocks, _ := root["blocks"].([]any)
+		liftAnchors([]part{{blocks: blocks}})
+	}
+	if edited, err = json.Marshal(doc); err != nil {
+		return err
+	}
 	typ, err := b.runPandoc(work, edited, "--from", "json", "--to", "typst", "--wrap=none")
 	if err != nil {
 		return err

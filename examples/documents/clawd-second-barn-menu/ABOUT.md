@@ -9,7 +9,7 @@ Printed two-sided on letter paper and folded in three.
 
 ## Author's choices
 - 2026-12-25: The theme is `smit-brochure`. Joseph asked for a menu from Fry's favorite restaurant.
-- 2026-12-25: The drawings come straight from the book's `v1/assets`.
+- 2026-12-25: The drawings are in `examples/clawd-assets`, one folder for every Clawd and Smol Fry doc, as Joseph asked.
 - 2026-12-25: The QR code opens the smitten page on GitHub, with the address printed under it. Joseph asked for one on everything with Clawd and Smol Fry.
 
 ## Review reports

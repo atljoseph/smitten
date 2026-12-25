@@ -109,7 +109,7 @@ func Run(args []string, c cli.IO) int {
 		}
 	}
 	tmp := session.TmpParent(c)
-	for _, n := range []string{session.PreviewDir, "smitten-extract"} {
+	for _, n := range []string{session.PreviewDir, session.GalleryDir, "smitten-extract"} {
 		if isDir(filepath.Join(tmp, n)) {
 			paths = append(paths, filepath.Join(tmp, n))
 		}

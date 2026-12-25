@@ -23,12 +23,6 @@ import (
 // tierNames are the tiers in the order they print: where a setting is read from, least local first.
 var tierNames = []string{"built-in", "global", "workspace", "doc", "manuscript"}
 
-// tierHeading is the line a tier's items are printed under.
-var tierHeading = map[string]string{
-	"built-in": "built-in", "global": "global (user.smit.json)", "workspace": "workspace (work.smit.json)",
-	"doc": "doc (doc.smit.json)", "manuscript": "manuscript (manuscript.smit.json)",
-}
-
 // tierFile is the file a tier reads.
 var tierFile = map[string]string{
 	"built-in": "built-in.smit.json", "global": "user.smit.json", "workspace": "work.smit.json",
@@ -47,7 +41,6 @@ type DocItem struct {
 	// Replaces says what a later tier replaced.
 	Replaces string `json:"replaces,omitempty"`
 	Kind     string `json:"kind,omitempty"`
-	line     string
 }
 
 // DocReport is the --json form of a list given --doc.
@@ -106,9 +99,6 @@ func runDoc(c cli.IO, cmd, what string, s *session.Session, docArg string, asJSO
 		c.Errf("%s: %v", cmd, err)
 		return 2
 	}
-	for i := range items {
-		items[i].line = docLine(items[i], what)
-	}
 	if asJSON {
 		if items == nil {
 			items = []DocItem{}
@@ -123,8 +113,12 @@ func runDoc(c cli.IO, cmd, what string, s *session.Session, docArg string, asJSO
 		c.Stdout.Write(b.Bytes())
 		return 0
 	}
-	printTiers(c, items)
-	hint(c, what, len(items) > 0)
+	if len(items) == 0 {
+		c.Errf("%s: %s/%s names no %s", cmd, doc, res.Version, what)
+		return 0
+	}
+	printTiers(c, items, what)
+	hint(c, what, true)
 	return 0
 }
 
@@ -153,52 +147,27 @@ func docItems(s *session.Session, what string, res *settings.Resolved) ([]DocIte
 	return items, err
 }
 
-// printTiers prints the items under the heading of their tier, a tier only when it holds something.
-func printTiers(c cli.IO, items []DocItem) {
-	first := true
-	for _, t := range tierNames {
-		var in []DocItem
+// printTiers prints the items a doc uses, least local first, each with the file that sets it and what
+// it replaced there.
+func printTiers(c cli.IO, items []DocItem, what string) {
+	value := map[string]string{"fonts": "WHERE IT IS", "colors": "COLOR", pagetext.Headers: "TEXT", pagetext.Footers: "TEXT"}[what]
+	t := cli.Table{Head: []string{"NAME", "FOR", "SET IN", "FROM", "REPLACES", value}}
+	for _, tier := range tierNames {
 		for _, it := range items {
-			if it.Tier == t {
-				in = append(in, it)
+			if it.Tier != tier {
+				continue
 			}
-		}
-		if len(in) == 0 {
-			continue
-		}
-		if !first {
-			c.Outf("")
-		}
-		first = false
-		c.Outf("%s", tierHeading[t])
-		for _, it := range in {
-			c.Outf("  %s", it.line)
+			set, from := tierFile[tier], it.From
+			if tier == "built-in" {
+				set = "built-in"
+			}
+			if from == set {
+				from = ""
+			}
+			t.Rows = append(t.Rows, []string{it.Name, it.Kind, set, from, it.Replaces, it.Value})
 		}
 	}
-}
-
-// docLine is one item's line: its name, what it holds, where it comes from and what it replaced.
-func docLine(it DocItem, what string) string {
-	parts := []string{it.Name}
-	switch what {
-	case "colors":
-		parts = append(parts, it.Value, it.From)
-	case pagetext.Headers, pagetext.Footers:
-		parts = append(parts, it.Value, it.From)
-	default:
-		if it.Value != "" {
-			parts = append(parts, it.Value)
-		}
-		parts = append(parts, it.From)
-	}
-	if it.Kind != "" {
-		parts = append(parts, "(iterate: "+it.Kind+")")
-	}
-	line := strings.Join(parts, "  ")
-	if it.Replaces != "" {
-		line += " (replaces " + it.Replaces + ")"
-	}
-	return line
+	c.Table(t)
 }
 
 // hint is the closing line of a text list that has a show command.

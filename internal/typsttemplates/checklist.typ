@@ -3,9 +3,7 @@
 #todo[Checklist items]
 
 === Group
-- ☐ Item
-- ☐ Item
+#list(marker: [], [☑ Item], [☐ Item], [☐ Item])
 
 === Group
-- ☐ Item
-- ☐ Item
+#list(marker: [], [☑ Item], [☐ Item], [☐ Item])

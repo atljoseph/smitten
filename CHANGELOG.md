@@ -2,6 +2,15 @@
 
 What changed for people who use smitten, newest first. Until 0.0.8 it was called docsmith.
 
+## 0.0.12 (2026-12-25)
+
+- Bringing in a Word, PowerPoint or HTML file now also cuts it into sections: `extracted/sections/` holds one Typst file per part, cut at the headings and numbered in reading order. The agent copies and fixes those files instead of typing the text again. PDFs work as before.
+- Bring in a website: `docs new <doc> --as v1 --source https://...` follows the links under that address and makes one section of each page, with its pictures. Links between the pages become links inside the document.
+  - It reads one page a second, at most 500 pages and 10 links deep, and leaves out menus, headers and footers.
+  - `website.json` lists every page: brought in, failed, skipped or undecided, and why. It also lists links in the text to pages that were not brought in. A run that stops goes on where it left off.
+  - `extract <address>` does the same without making a document. `--add` brings in more pages and `--skip` leaves some out.
+- A new setting, `web`: smitten obeys a site's robots.txt unless you set `"web": {"robots": false}` in `user.smit.json` or `work.smit.json`.
+
 ## 0.0.11 (2026-12-25)
 
 - A new setting, `text`, sets the font and the sizes of the body and the first three heading levels, for all your workspaces, one workspace or one document: `"text": {"font": "smit-modern", "size": "11pt", "h1": "24pt"}`. Every key is optional, and a size written in a section still wins.

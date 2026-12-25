@@ -74,7 +74,7 @@ smitten logs each command it runs to a file on your computer, one file per day. 
 
 Each of these has more flags: see the reference below.
 
-**To bring in an old Word, PowerPoint, HTML or PDF file,** ask your agent: "bring in this document". `smitten docs new <doc> --as v1 --source <file>` pulls the text and pictures out into the version's `extracted/` folder. The agent then writes the sections from them and compares the result with the original word for word, following the `intake` skill (`smitten skills show intake`).
+**To bring in an old Word, PowerPoint, HTML or PDF file, or a website,** ask your agent: "bring in this document". `smitten docs new <doc> --as v1 --source <file or web address>` pulls the text and pictures out into the version's `extracted/` folder. The agent then writes the sections from them and compares the result with the original word for word, following the `intake` skill (`smitten skills show intake`).
 
 ## Words used here
 

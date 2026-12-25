@@ -165,8 +165,8 @@ var commands = map[string]command{
 	},
 	"docs new": {
 		Summary: "Starts a new doc in the workspace's srcDir folder (documents/ when unset), or copies a version into a new draft",
-		Detail:  "With --source it starts the doc from a file: it keeps the original, writes extracted/ and copies the images.",
-		Usage:   "docs new <doc> --as <label> [--from <version> | --template <name>] [--title <text>] [--source <file>] [--workspace <name or folder>] [--config <path>]",
+		Detail:  "With --source it starts the doc from a file or a website: it keeps the original, writes extracted/ and copies the images. For a website, --source is its address; smitten extract man says which pages come in. Use extract first to see the list and to add or skip pages: docs new then takes the pages extract saved and reads only what is missing.",
+		Usage:   "docs new <doc> --as <label> [--from <version> | --template <name>] [--title <text>] [--source <file or address>] [--workspace <name or folder>] [--config <path>]",
 		Flags:   newdoc.Flags,
 		Run:     newdoc.Run,
 	},
@@ -202,11 +202,12 @@ var commands = map[string]command{
 		Run:       gendocs.Run,
 	},
 	"extract": {
-		Summary: "Reads a source (PDF, DOCX, PPTX or HTML) into text chunks, images and extract.json in a temp folder or --out",
-		Detail:  "It reads a PDF in Go and a DOCX, PPTX or HTML through Pandoc, and writes extract.json, the chunk-NN.md files and images/ into the folder; the folder is the one line it prints. With no --out it is smitten-extract/<name> in the temp folder. A --out folder that exists and is not empty is exit 1 and nothing is written: extract never wipes a folder it did not make. A type it does not read, or a file it cannot open, is exit 2 and names the types it reads.",
-		Usage:   "extract <source> [--out <folder>] [--config <path>]",
-		Flags:   extract.Flags,
-		Run:     extract.Run,
+		Summary: "Reads a source (PDF, DOCX, PPTX, HTML or a website) into text chunks, images and extract.json in a temp folder or --out",
+		Detail: "It reads a PDF in Go and a DOCX, PPTX or HTML through Pandoc, and writes extract.json, the chunk-NN.md files and images/ into the folder; for all but a PDF also draft.typ, the whole source as Typst, and sections/, the same cut at the headings into one file per part; the folder is the one line it prints. With no --out it is smitten-extract/<name> in the temp folder. A --out folder that exists and is not empty is exit 1 and nothing is written: extract never wipes a folder it did not make. A type it does not read, or a file it cannot open, is exit 2 and names the types it reads. " +
+			"A source that starts with http:// or https:// is a website. It follows the links from that page to every page under the same address (at most 500 pages, 10 links deep, one a second), keeps the main content of each without menus, header and footer, and makes one part of each page. It never logs in. The pages are kept in the temp folder smitten-website, one folder per address, with website.json: every page seen and whether it is in, failed, skipped or undecided, with the reason, and the gaps, links in the text to pages that are not in. Run it again to go on after a stop, to try the failed pages again, or with --add and --skip to settle the undecided ones; pages already in are not read again. To read a site from the start, run tidy first. A page that needs a login, or that a script draws, is saved from the browser and brought in as an HTML file. It obeys robots.txt unless the web.robots setting is false. A site with no page that can be brought in is exit 1.",
+		Usage: "extract <file or address> [--out <folder>] [--add <addresses>] [--skip <addresses>] [--config <path>]",
+		Flags: extract.Flags,
+		Run:   extract.Run,
 	},
 	"compare": {
 		Summary: "Compares the words of two files and prints one JSON object with the word counts, the loss and the passages that differ",

@@ -12,6 +12,7 @@ import (
 	"regexp"
 	"strings"
 
+	extractcmd "smitten/cmd/smitten/extract"
 	"smitten/internal/assemble"
 	"smitten/internal/cli"
 	"smitten/internal/extract"
@@ -21,6 +22,7 @@ import (
 	"smitten/internal/rules"
 	"smitten/internal/session"
 	"smitten/internal/settings"
+	"smitten/internal/site"
 	"smitten/internal/typsttemplates"
 )
 
@@ -33,7 +35,7 @@ var Flags = []cli.Flag{
 	session.FromWorkspaceFlag,
 	{Name: "template", Type: "string", Default: "", Text: "start a new doc from a Typst template: manuscript.typ is that template's file, as smitten syntax templates list names them (a new doc only; not with --from)"},
 	{Name: "title", Type: "string", Default: "", Text: "the title of a new doc; the doc name if omitted (with --from <doc>/<version>, the title of the copy instead of the donor's)"},
-	{Name: "source", Type: "string", Default: "", Text: "bring this file in: keep it in sources/, write extracted/ and copy its images into assets/ (a new doc only)"},
+	{Name: "source", Type: "string", Default: "", Text: "bring this file or website (a web address) in: keep it in sources/, write extracted/ and copy its images into assets/ (a new doc only)"},
 }
 
 // Run starts a doc, or copies a version into a draft.
@@ -94,10 +96,13 @@ func Run(args []string, c cli.IO) int {
 	}
 	source := str("source")
 	if set["source"] && source == "" {
-		c.Errf("docs new: --source needs a file")
+		c.Errf("docs new: --source needs a file or a web address")
 		return 2
 	}
-	if source != "" {
+	website := ""
+	if site.IsURL(source) {
+		website = source
+	} else if source != "" {
 		source = settings.AbsFrom(c.HomeDir, c.WorkDir, source)
 	}
 	if from != "" && set["source"] {
@@ -139,8 +144,9 @@ func Run(args []string, c cli.IO) int {
 			return 2
 		}
 	}
-	if _, fs := settings.Read(filepath.Join(s.Workspace, "work.smit.json"), settings.Workspace, "work.smit.json"); rules.HasErrors(fs) {
-		return session.Fail(c, fmt.Errorf("cannot read the workspace settings:\n%s", strings.TrimRight(rules.Lines(fs), "\n")))
+	work, found := settings.Read(filepath.Join(s.Workspace, "work.smit.json"), settings.Workspace, "work.smit.json")
+	if rules.HasErrors(found) {
+		return session.Fail(c, fmt.Errorf("cannot read the workspace settings:\n%s", strings.TrimRight(rules.Lines(found), "\n")))
 	}
 	dirs := settings.LoadDirs(s.Workspace)
 	if !copying && names.In(doc, dirs.All()) {
@@ -163,6 +169,16 @@ func Run(args []string, c cli.IO) int {
 		return copyFromDoc(c, s.Workspace, docDir, settings.DocDir(s.Donor, donorDoc), donorDoc, donorVer, doc, label, where, newTitle)
 	}
 	var tl extract.Tools
+	if website != "" {
+		if _, err := os.Lstat(docDir); err == nil { // before the site is read, which can take minutes
+			c.Errf("docs new: %s already exists", docDir)
+			return 1
+		}
+		if source, err = extractcmd.Website(c, "docs new", website, nil, nil, s.User, work); err != nil {
+			c.Errf("docs new: %v", err)
+			return 1
+		}
+	}
 	if source != "" {
 		ext, ok := extract.TypeOf(source)
 		if !ok {
@@ -177,10 +193,10 @@ func Run(args []string, c cli.IO) int {
 			return session.Fail(c, err)
 		}
 	}
-	return newDoc(c, s.Workspace, docDir, doc, label, title, source, tmplText, tmplInfo, dirs.All(), tl)
+	return newDoc(c, s.Workspace, docDir, doc, label, title, source, website != "", tmplText, tmplInfo, dirs.All(), tl)
 }
 
-func newDoc(c cli.IO, ws, docDir, doc, label, title, source, template string, info typsttemplates.Info, reserved []string, tl extract.Tools) int {
+func newDoc(c cli.IO, ws, docDir, doc, label, title, source string, website bool, template string, info typsttemplates.Info, reserved []string, tl extract.Tools) int {
 	if _, err := os.Lstat(docDir); err == nil {
 		c.Errf("docs new: %s already exists", docDir)
 		return 1
@@ -236,7 +252,7 @@ func newDoc(c cli.IO, ws, docDir, doc, label, title, source, template string, in
 		}
 	}
 	if source != "" {
-		if code := bringIn(c, source, tmp, ver, reserved, tl); code != 0 {
+		if code := bringIn(c, source, website, tmp, ver, reserved, tl); code != 0 {
 			return code
 		}
 	}
@@ -455,7 +471,7 @@ func reservedBy(doc, label string, copying bool) []string {
 // bringIn keeps the original in <doc>/sources/ under a safe name, writes the version's
 // extracted/ and copies the images into the version's assets/ under the same names. All of it
 // happens inside the temporary doc folder, so a failure leaves nothing behind.
-func bringIn(c cli.IO, source, tmp, ver string, reserved []string, tl extract.Tools) int {
+func bringIn(c cli.IO, source string, website bool, tmp, ver string, reserved []string, tl extract.Tools) int {
 	ext, _ := extract.TypeOf(source)
 	ex := filepath.Join(ver, "extracted")
 	if err := os.Mkdir(ex, 0o755); err != nil {
@@ -479,6 +495,12 @@ func bringIn(c cli.IO, source, tmp, ver string, reserved []string, tl extract.To
 	if err := fsutil.CopyFile(source, filepath.Join(src, names.SourceName(filepath.Base(source), reserved)+ext)); err != nil {
 		c.Errf("docs new: cannot keep the original: %v", err)
 		return 2
+	}
+	if list := filepath.Join(filepath.Dir(source), site.ListFile); website {
+		if err := fsutil.CopyFile(list, filepath.Join(src, site.ListFile)); err != nil {
+			c.Errf("docs new: cannot keep the list of pages: %v", err)
+			return 2
+		}
 	}
 	ents, err := os.ReadDir(filepath.Join(ex, "images"))
 	if err != nil && !os.IsNotExist(err) {

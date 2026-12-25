@@ -100,6 +100,7 @@ type Manifest struct {
 	Source   string         `json:"source"`
 	Pages    int            `json:"pages,omitempty"`
 	Chunks   []Chunk        `json:"chunks"`
+	Sections []Section      `json:"sections,omitempty"` // the files of sections/, none for a PDF
 	Images   []ImageRef     `json:"images"`
 	Links    []Link         `json:"links"`
 	Hidden   []Hidden       `json:"hidden"`

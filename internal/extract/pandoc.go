@@ -102,9 +102,10 @@ func (b *builder) pandoc(ext string) error {
 	if err != nil {
 		return err
 	}
-	// the images are saved in the version's assets/ under the same names, in the alias local
-	draft := strings.ReplaceAll(strings.ReplaceAll(string(typ), "\r\n", "\n"), `image("images/`, `pic("local/`)
-	if err := os.WriteFile(filepath.Join(b.dst, "draft.typ"), []byte(draft), 0o644); err != nil {
+	if err := os.WriteFile(filepath.Join(b.dst, "draft.typ"), []byte(localPics(string(typ))), 0o644); err != nil {
+		return err
+	}
+	if err := b.writeSections(work, doc); err != nil {
 		return err
 	}
 	text := strings.ReplaceAll(string(md), "\r\n", "\n")

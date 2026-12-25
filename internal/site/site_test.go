@@ -1,0 +1,214 @@
+package site
+
+import (
+	"context"
+	"net/http"
+	"net/http/httptest"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+	"time"
+)
+
+// serve answers from pages, path to HTML; a path that is not there is 404. It counts requests.
+func serve(t *testing.T, pages map[string]string) (*httptest.Server, map[string]int) {
+	t.Helper()
+	hits := map[string]int{}
+	s := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		hits[r.URL.Path]++
+		b, ok := pages[r.URL.Path]
+		switch {
+		case strings.HasPrefix(b, "-> "):
+			http.Redirect(w, r, b[3:], http.StatusFound)
+		case !ok:
+			http.NotFound(w, r)
+		case strings.HasSuffix(r.URL.Path, ".pdf"):
+			w.Header().Set("Content-Type", "application/pdf")
+			w.Write([]byte(b))
+		case r.URL.Path == "/robots.txt":
+			w.Header().Set("Content-Type", "text/plain")
+			w.Write([]byte(b))
+		default:
+			w.Header().Set("Content-Type", "text/html; charset=utf-8")
+			w.Write([]byte(b))
+		}
+	}))
+	t.Cleanup(s.Close)
+	return s, hits
+}
+
+func options(start string) Options {
+	o := Defaults
+	o.Start, o.Delay, o.Agent = start, 0, "smitten/test"
+	return o
+}
+
+func fetch(t *testing.T, dir string, o Options) (string, *List) {
+	t.Helper()
+	file, l, err := Fetch(context.Background(), dir, o)
+	if err != nil {
+		t.Fatal(err)
+	}
+	b, err := os.ReadFile(file)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return string(b), l
+}
+
+func status(l *List, path string) string {
+	for _, p := range l.Pages {
+		if strings.HasSuffix(p.URL, path) {
+			return p.Status + " " + p.Reason
+		}
+	}
+	return "not on the list"
+}
+
+func want(t *testing.T, text string, parts ...string) {
+	t.Helper()
+	for _, p := range parts {
+		if !strings.Contains(text, p) {
+			t.Errorf("missing %q in:\n%s", p, text)
+		}
+	}
+}
+
+// Pages whose address ends in a slash: a link on one is read from that folder, so "../two/" and
+// "a.png" are found. The menu, the footer and the ¶ beside a heading stay out.
+func TestFolderPages(t *testing.T) {
+	s, _ := serve(t, map[string]string{
+		"/book/":      `<title>Book</title><nav><a href="one/">One</a><a href="two/">Two</a></nav><main><h1>Book</h1><p>Start with <a href="one/">One</a>.</p><img src="a.png"></main><footer>Foot</footer>`,
+		"/book/one/":  `<main><h1 id="top">One<a href="#top">¶</a></h1><p>Go to <a href="../two/#end">the end</a> or <a href="../two/#none">Two</a>.</p><svg><text>Drawn</text></svg></main>`,
+		"/book/two/":  `<title>Two</title><ul class="Breadcrumbs"><li>Trail</li></ul><p id="end">Back to <a href="../one/index.html">One</a>.</p>`,
+		"/book/a.png": "picture",
+	})
+	out, l := fetch(t, t.TempDir(), options(s.URL+"/book/"))
+	want(t, out, `href="#p0002"`, `href="#p0003-end"`, `href="#p0003"`, `src="images/`, `<h1 id="p0003">Two</h1>`)
+	for _, no := range []string{"Foot", "¶", "Drawn", "<nav", "<main", "Trail"} {
+		if strings.Contains(out, no) {
+			t.Errorf("%q came across", no)
+		}
+	}
+	if len(l.Gaps) != 0 || !l.Done {
+		t.Errorf("gaps %v, done %v", l.Gaps, l.Done)
+	}
+	if l.Pages[1].Note == "" {
+		t.Error("a drawing was left out and the list does not say so")
+	}
+	if a, b := strings.Index(out, "Go to"), strings.Index(out, "Back to"); a > b {
+		t.Error("the pages are not in the order of the menu")
+	}
+}
+
+func TestWhatStaysOut(t *testing.T) {
+	s, hits := serve(t, map[string]string{
+		"/robots.txt":   "User-agent: other\nDisallow: /\n\nUser-agent: *\nDisallow: /book/no\nAllow: /book/no-but-yes\n",
+		"/book/":        `<main><p>See <a href="no.html">no</a>, <a href="no-but-yes.html">yes</a>, <a href="gone.html">gone</a>, <a href="/news.html">news</a>, <a href="f.pdf">file</a>, <a href="away.html">away</a>, <a href="https://example.org/">elsewhere</a>, <a href="?sort=up">sorted</a>.</p></main><a href="/shop.html">Shop</a>`,
+		"/book/no.html": `<main>Hidden</main>`, "/book/no-but-yes.html": `<main>Fine</main>`,
+		"/news.html": `<main>News</main>`, "/login.html": `<main>Log in</main>`, "/book/away.html": "-> /login.html",
+	})
+	dir := t.TempDir()
+	o := options(s.URL + "/book/")
+	out, l := fetch(t, dir, o)
+	for path, st := range map[string]string{
+		"/no.html": "skipped robots.txt", "/no-but-yes.html": "in", "/gone.html": "failed the site answered 404", "/news.html": "undecided the text",
+		"/f.pdf": "undecided a file", "/away.html": "undecided leads outside", "?sort=up": "undecided the same address", "/shop.html": "not on", "example.org/": "not on",
+	} {
+		if got := status(l, path); !strings.HasPrefix(got, st) {
+			t.Errorf("%s: %q, want %q", path, got, st)
+		}
+	}
+	if hits["/book/no.html"] != 0 {
+		t.Error("a page robots.txt keeps out was asked for")
+	}
+	if len(l.Gaps) != 6 {
+		t.Errorf("gaps: %+v", l.Gaps)
+	}
+	want(t, out, "https://example.org/", s.URL+"/news.html")
+
+	// the next run reads only what is new: the added page, the failed one and, with robots.txt off, the one it kept out
+	before := hits["/book/"]
+	o.Robots, o.Add, o.Skip = false, []string{s.URL + "/news.html"}, []string{s.URL + "/book/no-*"}
+	out, l = fetch(t, dir, o)
+	want(t, out, "News", "Hidden")
+	if hits["/book/"] != before {
+		t.Error("a page already in was read again")
+	}
+	if got := status(l, "/no-but-yes.html"); got != "skipped --skip" || strings.Contains(out, "Fine") {
+		t.Errorf("--skip: %q", got)
+	}
+}
+
+func TestLimitsAndGoingOn(t *testing.T) {
+	s, hits := serve(t, map[string]string{
+		"/a/": `<main>1 <a href="b">b</a></main>`, "/a/b": `<main>2 <a href="c">c</a></main>`, "/a/c": `<main>3</main>`,
+	})
+	dir := t.TempDir()
+	o := options(s.URL + "/a/")
+	o.MaxPages = 2
+	_, l := fetch(t, dir, o)
+	if got := status(l, "/a/c"); !strings.HasPrefix(got, "undecided over the limit") {
+		t.Errorf("third page: %q", got)
+	}
+	o.MaxPages = 3
+	out, _ := fetch(t, dir, o)
+	want(t, out, "3")
+	if hits["/a/"] != 1 || hits["/a/b"] != 1 {
+		t.Errorf("read again: %v", hits)
+	}
+	// a run that is stopped keeps its list
+	ctx, stop := context.WithCancel(context.Background())
+	dir = t.TempDir()
+	o.Log = func(string, ...any) { stop() }
+	if _, _, err := Fetch(ctx, dir, o); err == nil {
+		t.Fatal("a stopped run gave no error")
+	}
+	l, err := Load(dir)
+	if err != nil || l == nil || l.Done || l.Pages[0].Status != In {
+		t.Fatalf("the list after a stop: %+v, %v", l, err)
+	}
+}
+
+func TestRefusals(t *testing.T) {
+	s, _ := serve(t, map[string]string{"/empty": `<main><script>draw()</script></main>`})
+	for _, start := range []string{"ftp://example.org/", "https://me:pw@example.org/", s.URL + "/empty", s.URL + "/none"} {
+		if _, _, err := Fetch(context.Background(), t.TempDir(), options(start)); err == nil {
+			t.Errorf("%s was taken", start)
+		}
+	}
+	busy := 0
+	b := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/robots.txt" {
+			w.WriteHeader(404)
+			return
+		}
+		if busy++; busy == 1 {
+			w.Header().Set("Retry-After", "0")
+			w.WriteHeader(429)
+			return
+		}
+		w.Write([]byte("<html><main>Here</main></html>"))
+	}))
+	defer b.Close()
+	if out, _ := fetch(t, t.TempDir(), options(b.URL)); !strings.Contains(out, "Here") {
+		t.Error("a busy site was not asked again")
+	}
+}
+
+func TestRobots(t *testing.T) {
+	rb := parseRobots("User-agent: smitten\nUser-agent: x\nDisallow: /*.php$\nCrawl-delay: 2\n\nUser-agent: *\nDisallow: /\n", "smitten/1")
+	if rb.delay != 2*time.Second || len(rb.rules) != 1 || !rb.rules[0].re.MatchString("/a/b.php") || rb.rules[0].re.MatchString("/a.php?x") {
+		t.Errorf("%+v", rb)
+	}
+}
+
+func TestFolder(t *testing.T) {
+	a, _ := Folder("tmp", "https://Example.org/guide/")
+	b, _ := Folder("tmp", "http://example.org/guide/index.html")
+	c, _ := Folder("tmp", "https://example.org/gui/de/")
+	if a != b || a == c || filepath.Dir(a) != filepath.Join("tmp", Dir) {
+		t.Errorf("%s %s %s", a, b, c)
+	}
+}

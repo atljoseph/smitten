@@ -1,6 +1,6 @@
 ---
 name: smitten-intake
-description: Bring an old document in. Use when the person says "bring in this document", "turn this Word file into something editable", "start from this old file", "import this" or hands over a DOCX, PPTX or HTML file. A PDF goes to smitten-intake-pdf.
+description: Bring an old document in. Use when the person says "bring in this document", "turn this Word file into something editable", "start from this old file", "import this", "bring in this website" or hands over a DOCX, PPTX or HTML file or a web address. A PDF goes to smitten-intake-pdf.
 ---
 
 # smitten-intake
@@ -9,12 +9,12 @@ Turn an existing file into a doc and prove the words came across. Talk in plain 
 
 Before you start, read `ABOUT.md` in the doc if there is one, `feedback/skill-intake.json` and any entry `vet` lists for this skill.
 
-**Which file types.** This skill reads DOCX, PPTX and HTML. For a PDF, read `smitten skills show intake-pdf` too: it holds what differs. The older `.doc` and `.ppt` are not read: ask the person to open the file in Word or PowerPoint and save a copy as `.docx` or `.pptx`. For a Google Doc, ask them to download it as Word or PowerPoint. Never ask for a login or a link to the online file.
+**Which file types.** This skill reads DOCX, PPTX and HTML. For a PDF, read `smitten skills show intake-pdf` too: it holds what differs. The older `.doc` and `.ppt` are not read: ask the person to open the file in Word or PowerPoint and save a copy as `.docx` or `.pptx`. For a Google Doc, ask them to download it as Word or PowerPoint. Never ask for a login or a link to the online file. For a website, read "A website" below first.
 
 ## Steps
 
 1. **Bring the source in.** Name the doc from the file name: lowercase, with anything but letters, digits and hyphens turned into one hyphen (`Guide (2019).docx` is `guide-2019`); add `-2` if that doc exists, and say the name. Run `docs new <doc> --as v1 --source <file>`. It keeps the original in `<doc>/sources/`, writes `extracted/` and copies the images into `assets/`. A file attached in chat must be saved to a path first; if you cannot reach it, ask the person to attach it again or where it sits, and if you still cannot, say so and stop. Exit 1 means the file will not open (locked, damaged or over a limit): say which in one sentence and ask for an unlocked copy, a shorter part or a Word copy. Never try to get past a password.
-2. **Structure it into sections.** Read `extracted/extract.json`, then one `chunk-NN.md` at a time, never the whole text in one reply, so a long source is copied and not summarized. Take the words from the chunks and the structure (headings, lists, tables, links) from `extracted/draft.typ`, Pandoc's Typst version of the source. Write each section as its own file under `sections/`, numbered by tens in reading order (`010-cover.typ`, `020-contents.typ`, `030-...`), and list them in `manuscript.typ` as `#include "sections/<file>.typ"` lines, each alone on its line. When a new section breaks the order, renumber the files and the includes. Then:
+2. **Structure it into sections.** Read `extracted/extract.json`, then one `chunk-NN.md` at a time, never the whole text in one reply, so a long source is copied and not summarized. Then copy the files of `extracted/sections/` into `sections/` with a file command and fix them there: they are the source as Typst, cut at its headings and numbered by tens in reading order. Do not type their text again. Give each a short name (`030-possessives.typ`), join or cut files where the source reads better so, and check each against its chunk. `extracted/draft.typ` is the same text in one file. List the sections in `manuscript.typ` as `#include "sections/<file>.typ"` lines, each alone on its line. When a new section breaks the order, renumber the files and the includes. Then:
    - **Pictures.** Fill `assets/assets.smit.json` for each image and refer to it by its bare file name (`image-1.png`). The `alt` text says what the picture shows and repeats any words printed in it. A picture used on several pages is kept once: in `extract.json` a later copy has `"sameAs": "<first file name>"` and no file of its own.
    - **Page furniture.** What repeats on most pages (a logo in a corner, "Page 3 of 82", "Top of section | Contents") stays out of the sections. Set `page` in `manuscript.smit.json` to match what the source prints, each a list of 2 or 3 strings from left to right: `"header": ["{title}", "{section}"]` and `"footer": ["{prev} · {top} · {next} · {toc}", "Page {page} of {pages}"]` are the usual ones, and `"skip": ["first"]` leaves the first page bare. Say in the summary that a logo can go in the theme's header or footer. Every key and placeholder is in `smitten man show settings`.
    - **Links and QR codes.** Put every URL in the `links` of `manuscript.smit.json` under a name that says in plain words what the page is, such as `return-policy`, never `rp2`. Write `#go("<name>")[the text]` for a link, and `#pic("qr:<name>", width: 3cm)` where a QR picture was (an `extract.json` link with `"from": "qr"`), never `#pic` of the QR image. smitten draws the code from the link. No bare URL stays in a section (`smitten syntax man`).
@@ -39,3 +39,12 @@ Before you start, read `ABOUT.md` in the doc if there is one, `feedback/skill-in
 8. **Corrections.** What the person says about the result (a misread, a wrong split, a missing image) is fixed, and saved as a note for this skill.
 
 These sources have no page numbers, so say sections, not pages.
+
+## A website
+
+1. Run `extract <address>`. It takes about a second a page and says how many pages came in, failed, were skipped or are undecided, and which links in the text lead to a page that is not in. The whole list is `website.json`; its path is in the message.
+2. Settle the undecided pages and the gaps: bring in what the text needs (`--add "<address> <address>"`), leave out what is not part of it (`--skip`). Ask the person only when the choice changes what the document is about. Run it again until nothing is left to decide.
+3. A page that failed for want of a login, or because a script draws it: ask the person to open it in their browser, save it as HTML and give you the file. Never try to get past a login or a "prove you are human" page.
+4. robots.txt is the site asking programs to stay out. If it skipped pages, say which. Only the person may turn that off, with the `web` setting (`smitten man show settings`).
+5. Run `docs new <doc> --as v1 --source <address>` and go on from step 2 above. Each page is one file in `extracted/sections/`, and links between pages already point inside the document. `sources/` keeps all the pages in one HTML file, which is the old file for the word check, and the list.
+6. In the summary, say which pages were left out, and that the words and pictures belong to the site's owner unless the site says otherwise.

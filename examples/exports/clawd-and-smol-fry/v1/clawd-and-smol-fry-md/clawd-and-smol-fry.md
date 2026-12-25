@@ -2,7 +2,7 @@
 
 fry have help now.
 
-![Night at the cave. A fire burns in the cave mouth. On the left clawd, a blocky orange creature, holds up a hammer and says "done!". On the right fry, small, singed and smoking, with a beard down to the ground, holds a cup of tea and looks at clawd. On top of the cave a goat chews grass and looks away. High up on the right, Santa crosses the moon in a sleigh pulled by a small goat.](assets/cover.svg)
+![Night at the cave. A fire burns in the cave mouth. On the left clawd, a blocky orange creature, holds up a hammer and says "done!". On the right fry, small, singed and smoking, with a beard down to the ground, holds a cup of tea and looks at clawd. On top of the cave a goat chews grass and looks away. High up on the right, Santa crosses the moon in a sleigh pulled by a small goat. One bright star shines in the sky.](assets/cover.svg)
 
 **share friend.**
 
@@ -18,7 +18,7 @@ goat fed by Joseph Gill.
 
 **come sit by fire.** fry ask goat move over.
 
-![Night. Fry with his tea, clawd, bigfoot, grug and Santa sit on logs around a fire. The goat has a log to itself at the front. The log next to it is empty, for the reader.](assets/around-the-fire.svg)
+![Night. Fry with his tea, clawd, bigfoot, grug and Santa sit on logs around a fire. The goat has a log to itself at the front. The log next to it is empty, for the reader. One bright star shines in the sky.](assets/around-the-fire.svg)
 
 goat no move. fry get you log.
 
@@ -291,7 +291,7 @@ fry point at seven. fry point at eight.
 
 ***goat drink both.***
 
-![Night. Everybody stands in a row by the fire like a group photo: bigfoot, grug with his club, fry with his tea, the goat, clawd with both arms up, and Santa.](assets/by-the-fire.svg)
+![Night. Everybody stands in a row by the fire like a group photo: bigfoot, grug with his club, fry with his tea, the goat, clawd with both arms up, and Santa. One bright star shines in the sky.](assets/by-the-fire.svg)
 
 **fry say done.** goat say nothing. so, done.
 

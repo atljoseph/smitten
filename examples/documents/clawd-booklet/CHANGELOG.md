@@ -11,3 +11,4 @@
 2026-12-25 · v1 · edit · the characters on "this fry book" are a little smaller, like in the book; not approved
 2026-12-25 · v1 · edit · the drawings are in examples/clawd-assets, one folder for every Clawd and Smol Fry doc; every page looks the same; not approved
 2026-12-25 · v1 · edit · the doc is named clawd-booklet, it was clawd-zine; the words on the rule stone are larger and the goat sits closer to the text above; "ten rule, goat no read" has bold lines like the other stories; the cover is one night picture to the edge of the page, with its words in white; "goat drink both." is bold, italic and a little bigger; the fire's glow on the cover stops at the grass; the moon and Santa on the cover are a little smaller; on the cover the goat says "share friend." with the address and a QR code in its speech bubble; not approved
+2026-12-25 · v1 · edit · one bright star shines in every picture that has Santa in it; same words; not approved

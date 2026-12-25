@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
 <defs><clipPath id="c"><rect width="1000" height="1000" rx="36"/></clipPath></defs><g clip-path="url(#c)">
 <rect width="1000" height="1000" fill="#1f2a44"/>
-<circle cx="420" cy="70" r="4" fill="#fff" opacity=".85"/>
+<g transform="translate(505 100) scale(.8)"><circle r="30" fill="#fff3c4" opacity=".1"/><circle r="17" fill="#fff3c4" opacity=".16"/><path d="M0 -34 L4 -4 L26 0 L4 4 L0 64 L-4 4 L-26 0 L-4 -4Z" fill="#fff6d6"/><path d="M-10 -10 L0 -3 L10 -10 L3 0 L10 10 L0 3 L-10 10 L-3 0Z" fill="#fff6d6"/></g>
 <circle cx="200" cy="130" r="4" fill="#fff" opacity=".85"/>
 
 <circle cx="700" cy="60" r="3" fill="#fff" opacity=".85"/>

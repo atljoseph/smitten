@@ -1,6 +1,6 @@
 # smitten
 
-![Night. Clawd, a blocky orange creature, holds up a finished page with a heart on it. Fry, small, singed and smoking, stands by the fire with his tea. The goat chews grass on the hill and looks the other way. Above them, the word smitten.](art/smitten.svg)
+![Night. Clawd, a blocky orange creature, holds up a finished page with a heart on it. Fry, small, singed and smoking, stands by the fire with his tea. The goat chews grass on the hill and looks the other way, under one bright star. Below the goat, bigfoot and grug are on a seesaw, with grug up in the air. Above them, the word smitten.](art/smitten.svg)
 
 `smitten` turns the documents you already have into finished, publishable files, and checks word for word that nothing got lost.
 

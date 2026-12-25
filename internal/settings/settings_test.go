@@ -34,7 +34,7 @@ func TestCascadeKeysReplaceOneByOne(t *testing.T) {
 	dir := t.TempDir()
 	write(t, filepath.Join(dir, "ws.json"), `{"page":{"footer":"F"},"formats":{"pdf":{"papersize":"us-letter"}}}`)
 	write(t, filepath.Join(dir, "ms.json"), `{"title":"T","page":{"header":"H"},"formats":{"html":{}},"theme":"x"}`)
-	b, _ := ReadBytes([]byte(`{"theme":"smith-default","formats":{"pdf":{}}}`), BuiltIn, "b", "")
+	b, _ := ReadBytes([]byte(`{"theme":"smit-default","formats":{"pdf":{}}}`), BuiltIn, "b", "")
 	ws, f1 := Read(filepath.Join(dir, "ws.json"), Workspace, "ws")
 	ms, f2 := Read(filepath.Join(dir, "ms.json"), Manuscript, "ms")
 	if len(f1)+len(f2) != 0 {
@@ -261,7 +261,7 @@ func TestManuscriptWithoutTitleAndTocKeyAreFindings(t *testing.T) {
 		level Level
 		rule  string
 	}{
-		{`{"theme":"smith-default"}`, Manuscript, rules.BadOption},          // no title
+		{`{"theme":"smit-default"}`, Manuscript, rules.BadOption},           // no title
 		{`{"title":"x","toc":{"depth":3}}`, Manuscript, rules.UnknownField}, // toc is a section file now
 		{`{"title":"x","toc":true}`, Manuscript, rules.UnknownField},
 		{`{"toc":{"depth":3}}`, Workspace, rules.UnknownField},
@@ -531,7 +531,7 @@ func TestFormatPageErrors(t *testing.T) {
 
 // The default theme's template swaps exactly the placeholders of the list.
 func TestTemplateSwapsTheListedPlaceholders(t *testing.T) {
-	b, err := os.ReadFile(filepath.Join("..", "themes", "smith-default", "template.typ"))
+	b, err := os.ReadFile(filepath.Join("..", "themes", "smit-default", "template.typ"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -684,9 +684,9 @@ func TestTemplateNameActsAsItsText(t *testing.T) {
 			t.Errorf("%s changed: %s", text, after)
 		}
 	}
-	nav, _ := ReadBytes([]byte(`{"page":{"header":"smith-navigation","footer":"smith-navigation"}}`), Workspace, "w.json", "")
+	nav, _ := ReadBytes([]byte(`{"page":{"header":"smit-navigation","footer":"smit-navigation"}}`), Workspace, "w.json", "")
 	if fs := applyTemplates(&Layer{}, nav); len(fs) != 0 || len(nav.Page.Header.Parts) != 2 || len(nav.Page.Footer.Parts) != 2 {
-		t.Errorf("built-in smith-navigation: %v %+v", fs, nav.Page)
+		t.Errorf("built-in smit-navigation: %v %+v", fs, nav.Page)
 	}
 	bad, _ := ReadBytes([]byte(`{"page":{"header":"nope","footer":"nope"}}`), Workspace, "x.json", "")
 	fs := applyTemplates(ws, bad)
@@ -695,13 +695,13 @@ func TestTemplateNameActsAsItsText(t *testing.T) {
 		fs[1].Message != `footer "nope" is neither in footers of work.smit.json nor built in` {
 		t.Errorf("unknown: %v", fs)
 	}
-	over, _ := ReadBytes([]byte(`{"headers":{"smith-navigation":"mine"}}`), Workspace, "work.smit.json", "")
-	r, _ := ReadBytes([]byte(`{"page":{"header":"smith-navigation"}}`), Workspace, "w.json", "")
+	over, _ := ReadBytes([]byte(`{"headers":{"smit-navigation":"mine"}}`), Workspace, "work.smit.json", "")
+	r, _ := ReadBytes([]byte(`{"page":{"header":"smit-navigation"}}`), Workspace, "w.json", "")
 	applyTemplates(over, r)
-	if r.Page.Header.Value != "mine" || r.Page.Header.Template != "smith-navigation" {
+	if r.Page.Header.Value != "mine" || r.Page.Header.Template != "smit-navigation" {
 		t.Errorf("replace: %+v", r.Page.Header)
 	}
-	if tpl, _ := FindTemplate(over, "headers", "smith-navigation"); !tpl.Replaces || tpl.From != "workspace" {
+	if tpl, _ := FindTemplate(over, "headers", "smit-navigation"); !tpl.Replaces || tpl.From != "workspace" {
 		t.Errorf("%+v", tpl)
 	}
 }
@@ -709,7 +709,7 @@ func TestTemplateNameActsAsItsText(t *testing.T) {
 // headers and footers are workspace-level keys: a name that is not a name, a template that is
 // false or is itself a name is bad-option, and no other level takes them.
 func TestTemplateKeysAreChecked(t *testing.T) {
-	_, fs := ReadBytes([]byte(`{"headers":{"Bad":"x","off":false,"chain":"smith-navigation"},"footers":{"ok":["a","b"]}}`), Workspace, "work.smit.json", "")
+	_, fs := ReadBytes([]byte(`{"headers":{"Bad":"x","off":false,"chain":"smit-navigation"},"footers":{"ok":["a","b"]}}`), Workspace, "work.smit.json", "")
 	if len(fs) != 3 || fs[0].Rule != rules.BadOption {
 		t.Errorf("bad templates: %v", fs)
 	}
@@ -719,12 +719,12 @@ func TestTemplateKeysAreChecked(t *testing.T) {
 	}
 }
 
-// The old name navigation still finds the built-in smith-navigation, and a workspace
+// The old name navigation still finds the built-in smit-navigation, and a workspace
 // template called navigation wins over the alias.
 func TestOldTemplateNameIsAnAliasUnlessTheWorkspaceHasIt(t *testing.T) {
 	for _, kind := range []string{"headers", "footers"} {
 		tpl, ok := FindTemplate(&Layer{}, kind, "navigation")
-		if !ok || tpl.From != "built-in" || tpl.Name != "smith-navigation" {
+		if !ok || tpl.From != "built-in" || tpl.Name != "smit-navigation" {
 			t.Errorf("%s: %+v %v", kind, tpl, ok)
 		}
 	}

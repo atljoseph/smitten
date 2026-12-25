@@ -30,7 +30,7 @@ func reviewer(desc string) string { return strings.Replace(reviewerJSON, "DESC",
 // not found from another.
 func TestADocsOwnRoleIsFoundFirst(t *testing.T) {
 	_, ws := docRoles(t)
-	const built = "smith-role-reviewer-fact-checker"
+	const built = "smit-reviewer-fact-checker"
 	from := func(doc, name string) string {
 		it, err := pool.Read(ws, doc, starters.Roles, name)
 		if err != nil {
@@ -71,13 +71,13 @@ func TestRolesNewDocAndWhereItIsSeen(t *testing.T) {
 		return out + errOut
 	}
 	file := filepath.Join(ws, "documents", "a", "roles", "goat.json")
-	if out := run(0, "roles", "new", "--name", "goat", "--from", "smith-role-reviewer-fact-checker", "--doc", "a"); !strings.Contains(out, file) {
+	if out := run(0, "roles", "new", "--name", "goat", "--from", "smit-reviewer-fact-checker", "--doc", "a"); !strings.Contains(out, file) {
 		t.Errorf("roles new printed %q", out)
 	}
 	if _, err := os.Stat(file); err != nil {
 		t.Fatal(err)
 	}
-	run(1, "roles", "new", "--name", "goat", "--from", "smith-role-reviewer-fact-checker", "--doc", "a")
+	run(1, "roles", "new", "--name", "goat", "--from", "smit-reviewer-fact-checker", "--doc", "a")
 	run(2, "roles", "new", "--name", "x", "--from", "goat", "--doc", "a/v1")
 	run(2, "roles", "new", "--name", "x", "--from", "goat", "--doc", "nope")
 	if out := run(1, "docs", "new", "a", "--as", "roles"); !strings.Contains(out, "reserved") {

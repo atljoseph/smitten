@@ -57,7 +57,7 @@ func pointer(cmd, what string) string {
 
 // ConfigMan is the man text of config: what it prints, and the settings behind config list and show.
 func ConfigMan() string {
-	return "# Config\n\n`smitten config [<doc> [<version>]]` prints the settings a workspace, a doc or a version ends up with, and who set each.\n\nIt names the settings file of each level first, least local to most local, then one line per value:\n\n```\ntheme: \"smith-card\" (from doc, over workspace, built-in)\n```\n\nHere the doc set the theme, and the workspace and the built-in settings had one too and lost. To change a value, edit the file of the level after `from`, or set it in a more local file. The folder names, the header and footer templates and the keys that only `user.smit.json` takes are not in the list.\n\nThe levels and what each file takes: `smitten man show settings`.\n" + pointer("config", "key")
+	return "# Config\n\n`smitten config [<doc> [<version>]]` prints the settings a workspace, a doc or a version ends up with, and who set each.\n\nIt names the settings file of each level first, least local to most local, then one line per value:\n\n```\ntheme: \"smit-card\" (from doc, over workspace, built-in)\n```\n\nHere the doc set the theme, and the workspace and the built-in settings had one too and lost. To change a value, edit the file of the level after `from`, or set it in a more local file. The folder names, the header and footer templates and the keys that only `user.smit.json` takes are not in the list.\n\nThe levels and what each file takes: `smitten man show settings`.\n" + pointer("config", "key")
 }
 
 // VetMan is the man text of vet: what it checks, and the rules behind vet rules list and show.
@@ -185,7 +185,7 @@ const (
     "note": "both lost words are punctuation artifacts of the two intended edits (the contents comma after \"rules\"; the definition sentence's period, which the new gloss ends with a parenthesis); the rest of the diffs are the intended text and the one-line reflow it caused"
   },
   "proofreader": {
-    "name": "smith-proofreader-edit",
+    "name": "smit-proofreader-edit",
     "from": "built-in",
     "findings": 0
   },

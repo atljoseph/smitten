@@ -13,7 +13,7 @@ import (
 // manuscript defines nothing, so only work.smit.json can.
 func colorsWorkspace(t *testing.T, e *env, workJSON string) string {
 	t.Helper()
-	ws := themeWorkspace(t, e, "col", "smith-default")
+	ws := themeWorkspace(t, e, "col", "smit-default")
 	put(t, filepath.Join(ws, "work.smit.json"), workJSON)
 	put(t, filepath.Join(ws, "documents", "guide", "v1", "manuscript.typ"), "= G\n\n#include \"sections/010-a.typ\"\n")
 	put(t, filepath.Join(ws, "documents", "guide", "v1", "sections", "010-a.typ"), "Text #text(fill: swatch(\"x\"))[colored] here.\n")
@@ -22,15 +22,15 @@ func colorsWorkspace(t *testing.T, e *env, workJSON string) string {
 
 func TestColorsNewWritesAndKeepsTheFile(t *testing.T) {
 	e := newEnv(t)
-	ws := themeWorkspace(t, e, "col", "smith-default")
-	put(t, filepath.Join(ws, "work.smit.json"), "{\n  \"theme\": \"smith-program\",\n  \"colors\": {\"accent\": \"#111111\", \"named\": {\"a\": \"#000001\"}},\n  \"srcDir\": \"documents\"\n}\n")
+	ws := themeWorkspace(t, e, "col", "smit-default")
+	put(t, filepath.Join(ws, "work.smit.json"), "{\n  \"theme\": \"smit-program\",\n  \"colors\": {\"accent\": \"#111111\", \"named\": {\"a\": \"#000001\"}},\n  \"srcDir\": \"documents\"\n}\n")
 	args := func(a ...string) []string {
 		return append(append([]string{"themes", "colors", "new"}, a...), "--workspace", ws, "--config", e.config)
 	}
 	if code, out, errOut := e.run(args("x", "#1757ac")...); code != 0 || !strings.Contains(out, "colors.named.x #1757ac") {
 		t.Fatalf("%d %s%s", code, out, errOut)
 	}
-	want := "{\n  \"theme\": \"smith-program\",\n  \"colors\": {\n    \"accent\": \"#111111\",\n    \"named\": {\n      \"a\": \"#000001\",\n      \"x\": \"#1757ac\"\n    }\n  },\n  \"srcDir\": \"documents\"\n}\n"
+	want := "{\n  \"theme\": \"smit-program\",\n  \"colors\": {\n    \"accent\": \"#111111\",\n    \"named\": {\n      \"a\": \"#000001\",\n      \"x\": \"#1757ac\"\n    }\n  },\n  \"srcDir\": \"documents\"\n}\n"
 	if b, _ := os.ReadFile(filepath.Join(ws, "work.smit.json")); string(b) != want {
 		t.Errorf("work.smit.json:\n%s\nwant\n%s", b, want)
 	}
@@ -50,18 +50,18 @@ func TestColorsNewWritesAndKeepsTheFile(t *testing.T) {
 		t.Error("a bad call changed the file")
 	}
 	// a workspace with no colors yet gets the key at the end
-	put(t, filepath.Join(ws, "work.smit.json"), "{\"theme\": \"smith-program\"}\n")
+	put(t, filepath.Join(ws, "work.smit.json"), "{\"theme\": \"smit-program\"}\n")
 	if code, _, errOut := e.run(args("n", "#abcdef")...); code != 0 {
 		t.Fatal(errOut)
 	}
-	if b, _ := os.ReadFile(filepath.Join(ws, "work.smit.json")); string(b) != "{\n  \"theme\": \"smith-program\",\n  \"colors\": {\n    \"named\": {\n      \"n\": \"#abcdef\"\n    }\n  }\n}\n" {
+	if b, _ := os.ReadFile(filepath.Join(ws, "work.smit.json")); string(b) != "{\n  \"theme\": \"smit-program\",\n  \"colors\": {\n    \"named\": {\n      \"n\": \"#abcdef\"\n    }\n  }\n}\n" {
 		t.Errorf("%s", b)
 	}
 }
 
 func TestColorsNewFromACopiesTheManuscriptColors(t *testing.T) {
 	e := newEnv(t)
-	ws := themeWorkspace(t, e, "col", "smith-default")
+	ws := themeWorkspace(t, e, "col", "smit-default")
 	put(t, filepath.Join(ws, "documents", "guide", "v1", "manuscript.smit.json"), `{"title":"G","colors":{"named":{"red":"#aa0000","blue":"#0000aa"}}}`)
 	put(t, filepath.Join(ws, "documents", "guide", "v2", "manuscript.smit.json"), `{"title":"G","colors":{"named":{"green":"#00aa00"}}}`)
 	put(t, filepath.Join(ws, "documents", "guide", "doc.smit.json"), `{"current": "v1"}`)

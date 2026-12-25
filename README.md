@@ -80,7 +80,7 @@ These pages are generated from the code (`smitten gendocs`), so they are current
 
 From the terminal, `smitten man` prints the whole manual and `smitten man list` names its topics.
 
-The rules for working on smitten itself are in [CLAUDE-DEV.md](CLAUDE-DEV.md).
+What changed in each version is in [CHANGELOG.md](CHANGELOG.md). The rules for working on smitten itself are in [CLAUDE-DEV.md](CLAUDE-DEV.md).
 
 ## Getting Pandoc and Typst
 

@@ -54,7 +54,7 @@ func TestFromWorkspaceCopiesAcrossWorkspaces(t *testing.T) {
 		t.Errorf("header not written to the target: %s", got)
 	}
 	// a built-in is still found when W does not have the name
-	if code, _, errOut := run("roles", "new", "--name", "blank2", "--from", "smith-role-reviewer-fact-checker"); code != 0 {
+	if code, _, errOut := run("roles", "new", "--name", "blank2", "--from", "smit-reviewer-fact-checker"); code != 0 {
 		t.Errorf("built-in through --from-workspace: %d %s", code, errOut)
 	}
 	// a doc version, from the doc of the same name in W and as <doc>/<version>
@@ -100,7 +100,7 @@ func TestFromWorkspaceNamesW(t *testing.T) {
 			t.Errorf("%v: %d %q %q", args, code, out, errOut)
 		}
 	}
-	if code, _, errOut := e.run(append([]string{"themes", "headers", "new", "x", "--from", "smith-navigation", "--from-workspace", "nowhere"}, to...)...); code != 2 || !strings.Contains(errOut, "--from-workspace") {
+	if code, _, errOut := e.run(append([]string{"themes", "headers", "new", "x", "--from", "smit-navigation", "--from-workspace", "nowhere"}, to...)...); code != 2 || !strings.Contains(errOut, "--from-workspace") {
 		t.Errorf("a workspace that is not one: %d %q", code, errOut)
 	}
 	for _, args := range [][]string{{"roles", "new", "--name", "x"}, {"themes", "headers", "new", "x"}, {"themes", "new", "--name", "x"}, {"docs", "new", "x", "--as", "v1"}} {
@@ -119,14 +119,14 @@ func TestFromWorkspaceSameFolderAndDefaultOrder(t *testing.T) {
 	e := newEnv(t)
 	_, dst := twoWorkspaces(t, e)
 	to := []string{"--workspace", dst, "--config", e.config}
-	put(t, filepath.Join(dst, "roles", "smith-role-reviewer-fact-checker.json"), reviewerJSON) // shadows the built-in
-	put(t, filepath.Join(dst, "work.smit.json"), `{"headers":{"smith-navigation":"MINE"}}`)
+	put(t, filepath.Join(dst, "roles", "smit-reviewer-fact-checker.json"), reviewerJSON) // shadows the built-in
+	put(t, filepath.Join(dst, "work.smit.json"), `{"headers":{"smit-navigation":"MINE"}}`)
 	put(t, filepath.Join(dst, "themes", "default", "template.typ"), "mine")
 	for _, c := range []struct {
 		args       []string
 		file, want string
 	}{
-		{[]string{"roles", "new", "--name", "r1", "--from", "smith-role-reviewer-fact-checker"}, "roles/r1.json", reviewerJSON},
+		{[]string{"roles", "new", "--name", "r1", "--from", "smit-reviewer-fact-checker"}, "roles/r1.json", reviewerJSON},
 
 		{[]string{"themes", "new", "--name", "t1", "--from", "default"}, "themes/t1/template.typ", "mine"},
 	} {
@@ -145,9 +145,9 @@ func TestFromWorkspaceSameFolderAndDefaultOrder(t *testing.T) {
 		}
 	}
 	for _, same := range []bool{false, true} {
-		args := []string{"themes", "headers", "new", "l1", "--from", "smith-navigation"}
+		args := []string{"themes", "headers", "new", "l1", "--from", "smit-navigation"}
 		if same {
-			args = []string{"themes", "headers", "new", "l2", "--from", "smith-navigation", "--from-workspace", dst}
+			args = []string{"themes", "headers", "new", "l2", "--from", "smit-navigation", "--from-workspace", dst}
 		}
 		if code, _, errOut := e.run(append(args, to...)...); code != 0 {
 			t.Fatalf("%v: %d %s", args, code, errOut)

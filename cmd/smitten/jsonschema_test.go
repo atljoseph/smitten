@@ -136,7 +136,7 @@ func schemaCases(f *schemaFixture) []schemaCase {
 		{"roles show", in("roles", "show", "crew"), false, []string{"name", "tiers", "tree", "usedBy"}, 0},
 		{"roles weights", []string{"roles", "weights", "--json"}, true, []string{"means", "models", "weight"}, 0},
 		{"themes list", in("themes", "list"), false, []string{"builtIn", "workspaces"}, 0},
-		{"themes show", in("themes", "show", "smith-default"), false, []string{"name", "tiers", "usedBy"}, 0},
+		{"themes show", in("themes", "show", "smit-default"), false, []string{"name", "tiers", "usedBy"}, 0},
 		{"themes fonts list", in("themes", "fonts", "list"), false, []string{"builtIn", "workspaces"}, 0},
 		{"themes colors list", in("themes", "colors", "list"), false, []string{"builtIn", "workspaces"}, 0},
 		{"themes headers list", in("themes", "headers", "list"), false, []string{"builtIn", "workspaces"}, 0},

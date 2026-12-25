@@ -125,7 +125,7 @@ func TestPreviewOfAThemeWithNoStyleCSSExits2NamingExportWatch(t *testing.T) {
 	if err := os.MkdirAll(bare, 0o755); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.WriteFile(filepath.Join(bare, "template.typ"), []byte(readFile(t, filepath.Join(home, "themes", "smith-default", "template.typ"))), 0o644); err != nil {
+	if err := os.WriteFile(filepath.Join(bare, "template.typ"), []byte(readFile(t, filepath.Join(home, "themes", "smit-default", "template.typ"))), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	env, cfg := testutil.Env(t, home), testutil.Config(t)

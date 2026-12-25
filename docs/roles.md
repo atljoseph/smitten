@@ -1,8 +1,8 @@
 # Roles
 
-smitten 0.0.9
+smitten 0.0.10
 
-Reviewers, proofreaders and iterators are all roles: templates for the agents that read and change a document. A reviewer gives one point of view on a finished version (a parent, a fact checker) and runs when you review. A proofreader checks that no words were lost or changed by accident and runs after each iterate round, comparing the new export with the old file; it is the checker for the iterator's round. An iterator is the persona the LLM assumes when editing. All three live in roles/, one <name>.json file each, and every file says its type; list them with roles list (or with --type for one type) and make one with roles new. The built-ins are named `smith-role-<type>-<name>`: `smith-role-reviewer-fact-checker`, `smith-role-proofreader-intake`, `smith-role-proofreader-update` and `smith-role-proofreader-edit`. The built-in iterators are `smith-role-iterator-strunk-and-white` and `smith-role-iterator-plain-spoken`.
+Reviewers, proofreaders and iterators are all roles: templates for the agents that read and change a document. A reviewer gives one point of view on a finished version (a parent, a fact checker) and runs when you review. A proofreader checks that no words were lost or changed by accident and runs after each iterate round, comparing the new export with the old file; it is the checker for the iterator's round. An iterator is the persona the LLM assumes when editing. All three live in roles/, one <name>.json file each, and every file says its type; list them with roles list (or with --type for one type) and make one with roles new. The built-ins are named `smit-<type>-<name>`: `smit-reviewer-fact-checker`, `smit-proofreader-intake`, `smit-proofreader-update` and `smit-proofreader-edit`. The built-in iterators are `smit-iterator-strunk-and-white` and `smit-iterator-plain-spoken`.
 
 The iterator edits, the proofreader checks the words, the reviewer reads the result.
 
@@ -18,9 +18,9 @@ An iterator is the persona the LLM assumes when editing: the voice and the care 
 
 The reviewers are the ones the version's `manuscript.smit.json` names in `reviewers`. A name is looked up in three places and the closest wins: the doc's own `roles/` folder (beside `doc.smit.json`, shared by all its versions), the workspace's `roles/` folder (`rolesDir`), then the built-in roles, so a built-in needs no copy. A role that only one doc needs goes in the doc; one that several docs share goes in the workspace. A name found nowhere is `unknown-reviewer`, and a name whose role is not a reviewer (a proofreader or an iterator) is an error.
 
-The proofreader for a kind of round: the one the manuscript's `proofreaders` key names for it (`{"update": "guide-update"}`), else a file called after the kind in the doc's or the workspace's `roles/`, else the built-in `smith-role-proofreader-<kind>`. A role that is not a proofreader, a proofreader whose `kind` is not the kind asked for, or a name found nowhere, is an error. `smitten vet <doc> --proofread <kind>` prints the one chosen, with its name and where it came from (manuscript, doc, workspace or built-in).
+The proofreader for a kind of round: the one the manuscript's `proofreaders` key names for it (`{"update": "guide-update"}`), else a file called after the kind in the doc's or the workspace's `roles/`, else the built-in `smit-proofreader-<kind>`. A role that is not a proofreader, a proofreader whose `kind` is not the kind asked for, or a name found nowhere, is an error. `smitten vet <doc> --proofread <kind>` prints the one chosen, with its name and where it came from (manuscript, doc, workspace or built-in).
 
-The iterator is the one the `iterator` setting names: in `work.smit.json` for the whole workspace, `doc.smit.json` for one doc or `manuscript.smit.json` for one version, the most local winning (`{"iterator": "smith-role-iterator-plain-spoken"}`). `""` turns off one a less local file names. With none set the edits have no persona. A name found nowhere, or a role that is not an iterator, is an error.
+The iterator is the one the `iterator` setting names: in `work.smit.json` for the whole workspace, `doc.smit.json` for one doc or `manuscript.smit.json` for one version, the most local winning (`{"iterator": "smit-iterator-plain-spoken"}`). `""` turns off one a less local file names. With none set the edits have no persona. A name found nowhere, or a role that is not an iterator, is an error.
 
 ## Make one
 
@@ -68,7 +68,7 @@ Type: list of {reviewer, weight}. Optional.
 
 Makes the file a composite: one agent that reads the manuscript once and wears each member's role as a hat. A member is a reviewer or another composite, named as anywhere else (a file in the doc's roles/, else in rolesDir, else a built-in; any other name is `unknown-reviewer`, and a composite that contains itself is `reviewer-cycle`). A member's `weight` is a positive number and is required: a member's share of the agent's attention is its weight over the sum of its siblings' weights (weights 2 and 1 are shares of 2/3 and 1/3), and the effective share of a member inside a nested composite is the product of the shares down the tree. It is not the model `weight` (light, standard or heavy): a larger share only tells the agent to spend more attention on that hat and never changes what is a must. A composite sets its own `description`, `weight`, `reads` and `references`; a member's own `weight` and `reads` are ignored inside it, never merged. A composite may set `who`, its own personality, which the prompt writes before the hats; it takes no `caresAbout`, `check`, `outOfScope` or `alwaysMust` (each member's role is its hat) and is `bad-option` when it sets one. Every finding of a composite names its hat. `smitten roles show <name>` prints the file as written and then the tree with each member's share and effective share.
 
-Example: `"members": [{"reviewer": "smith-role-reviewer-fact-checker", "weight": 2}, {"reviewer": "your-reviewer", "weight": 1}]`
+Example: `"members": [{"reviewer": "smit-reviewer-fact-checker", "weight": 2}, {"reviewer": "your-reviewer", "weight": 1}]`
 
 ### weight
 

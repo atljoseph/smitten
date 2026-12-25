@@ -11,7 +11,7 @@ import (
 func TestIteratorSettingCascades(t *testing.T) {
 	e := newEnv(t)
 	ws := listWorkspace(t, e, "one")
-	const sw, ps = "smith-role-iterator-strunk-and-white", "smith-role-iterator-plain-spoken"
+	const sw, ps = "smit-iterator-strunk-and-white", "smit-iterator-plain-spoken"
 	work := filepath.Join(ws, "work.smit.json")
 	doc := filepath.Join(ws, "documents", "guide", "doc.smit.json")
 	ms := filepath.Join(ws, "documents", "guide", "v1", "manuscript.smit.json")
@@ -69,7 +69,7 @@ func TestVetChecksTheIterator(t *testing.T) {
 	if code, out := vet(); code != 1 || !strings.Contains(out, "manuscript.smit.json") || !strings.Contains(out, `iterator names "parent", which is a reviewer role, not an iterator`) {
 		t.Errorf("wrong type: %d %s", code, out)
 	}
-	put(t, ms, `{"title": "G", "iterator": "smith-role-iterator-plain-spoken"}`)
+	put(t, ms, `{"title": "G", "iterator": "smit-iterator-plain-spoken"}`)
 	if code, out := vet(); code != 0 {
 		t.Errorf("a built-in iterator is fine: %d %s", code, out)
 	}

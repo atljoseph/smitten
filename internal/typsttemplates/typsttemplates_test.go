@@ -21,7 +21,7 @@ func TestTheTemplatesAreCarried(t *testing.T) {
 	}
 	kinds := map[string]string{"appreciated-letter": "letter", "charged-ieee": "paper",
 		"plain-sheet": "sheet", "flyer": "flyer", "checklist": "checklist", "program": "program", "study-card": "card"}
-	themes := map[string]string{"program": "smith-program", "study-card": "smith-card"}
+	themes := map[string]string{"program": "smit-program", "study-card": "smit-card"}
 	for _, i := range List() {
 		if i.Kind != kinds[i.Name] || i.Theme != themes[i.Name] {
 			t.Errorf("%+v", i)

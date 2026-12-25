@@ -16,7 +16,7 @@ import (
 // declares shared (one logo with an entry) and the doc declares docpics (empty).
 func assetWorkspace(t *testing.T, e *env) string {
 	t.Helper()
-	ws := themeWorkspace(t, e, "pic", "smith-default")
+	ws := themeWorkspace(t, e, "pic", "smit-default")
 	g := filepath.Join(ws, "documents", "guide")
 	put(t, filepath.Join(ws, "work.smit.json"), `{"assets":[{"alias":"shared","path":"shared"}]}`)
 	put(t, filepath.Join(ws, "shared", "logo.png"), "x")

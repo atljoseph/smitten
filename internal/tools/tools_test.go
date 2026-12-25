@@ -87,7 +87,7 @@ func TestEmbeddedThemesFallback(t *testing.T) {
 	if rel, err := filepath.Rel(cache, p); err != nil || rel == "" || rel[0] == '.' {
 		t.Fatalf("folder %s is not under the cache %s", p, cache)
 	}
-	for _, f := range []string{"smith-default/template.typ", "smith-default/reference.docx", "smith-card/style.css", "smith-program/template.typ"} {
+	for _, f := range []string{"smit-default/template.typ", "smit-default/reference.docx", "smit-card/style.css", "smit-program/template.typ"} {
 		if !isFile(filepath.Join(p, f)) {
 			t.Errorf("missing %s in %s", f, p)
 		}
@@ -102,7 +102,7 @@ func TestFindItemThemesWithoutFolders(t *testing.T) {
 	isolateCache(t)
 	h := Home{Executable: filepath.Join(t.TempDir(), "smitten")}
 	p, looked := h.FindItem("themes")
-	if p == "" || !isFile(filepath.Join(p, "smith-default", "template.typ")) {
+	if p == "" || !isFile(filepath.Join(p, "smit-default", "template.typ")) {
 		t.Fatalf("FindItem(themes) = %q, looked %v", p, looked)
 	}
 	if q, _ := h.FindItem("fonts"); q != "" && !isDir(q) {

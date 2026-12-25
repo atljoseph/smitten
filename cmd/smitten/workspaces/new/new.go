@@ -103,7 +103,8 @@ func Run(args []string, c cli.IO) int {
 	if donor != "" {
 		dirs = settings.LoadDirs(dir) // the folder names the copied settings give
 	}
-	for _, d := range []string{dirs.Src, dirs.Roles, dirs.Themes, dirs.Feedback} {
+	// feedback/ is not made here: it stays out of sight until something writes to it
+	for _, d := range []string{dirs.Src, dirs.Roles, dirs.Themes} {
 		if err := os.MkdirAll(filepath.Join(dir, d), 0o755); err != nil {
 			c.Errf("workspaces new: %v", err)
 			return 2

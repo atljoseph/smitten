@@ -29,9 +29,9 @@ func themeWorkspace(t *testing.T, e *env, name, theme string) string {
 
 func TestNewThemeCopiesAThemeFolder(t *testing.T) {
 	e := newEnv(t)
-	ws := themeWorkspace(t, e, "one", "smith-default")
+	ws := themeWorkspace(t, e, "one", "smit-default")
 	args := func(a ...string) []string { return append(a, "--workspace", ws, "--config", e.config) }
-	code, out, errOut := e.run(args("themes", "new", "--name", "mine", "--from", "smith-default")...)
+	code, out, errOut := e.run(args("themes", "new", "--name", "mine", "--from", "smit-default")...)
 	target := filepath.Join(ws, "themes", "mine")
 	if code != 0 || strings.TrimSpace(out) != target {
 		t.Fatalf("%d %q %s", code, out, errOut)
@@ -41,7 +41,7 @@ func TestNewThemeCopiesAThemeFolder(t *testing.T) {
 			t.Errorf("the copy of default lacks %s", f)
 		}
 	}
-	if code, _, _ := e.run(args("themes", "new", "--name", "mine", "--from", "smith-default")...); code != 1 {
+	if code, _, _ := e.run(args("themes", "new", "--name", "mine", "--from", "smit-default")...); code != 1 {
 		t.Errorf("overwrite: exit %d", code)
 	}
 	put(t, filepath.Join(target, "style.css"), "/* mine */")
@@ -51,10 +51,10 @@ func TestNewThemeCopiesAThemeFolder(t *testing.T) {
 	if b, _ := os.ReadFile(filepath.Join(ws, "themes", "second", "style.css")); string(b) != "/* mine */" {
 		t.Errorf("second: %s", b)
 	}
-	if code, _, _ := e.run(args("themes", "new", "--name", "prog", "--from", "smith-program")...); code != 0 {
+	if code, _, _ := e.run(args("themes", "new", "--name", "prog", "--from", "smit-program")...); code != 0 {
 		t.Error("copy of a built-in other than default failed")
 	}
-	for _, bad := range [][]string{{"--name", "x", "--from", "nope"}, {"--name", "Bad", "--from", "smith-default"}, {"--name", "x", "--from", "../mine"}} {
+	for _, bad := range [][]string{{"--name", "x", "--from", "nope"}, {"--name", "Bad", "--from", "smit-default"}, {"--name", "x", "--from", "../mine"}} {
 		if code, _, _ := e.run(args(append([]string{"themes", "new"}, bad...)...)...); code != 2 {
 			t.Errorf("%v: exit %d", bad, code)
 		}
@@ -67,7 +67,7 @@ func TestWorkspaceThemeExports(t *testing.T) {
 	if code, _, _ := e.run("vet", "guide", "--workspace", ws, "--config", e.config); code != 1 {
 		t.Fatalf("before the theme exists the name is unknown-theme: exit %d", code)
 	}
-	e.run("themes", "new", "--name", "mine", "--from", "smith-default", "--workspace", ws, "--config", e.config)
+	e.run("themes", "new", "--name", "mine", "--from", "smit-default", "--workspace", ws, "--config", e.config)
 	out := filepath.Join(e.work, "out")
 	if code, so, se := e.run("export", "guide", "--format", "pdf", "--out", out, "--workspace", ws, "--config", e.config); code != 0 {
 		t.Fatalf("export with a workspace theme: %d\n%s%s", code, so, se)
@@ -79,10 +79,10 @@ func TestWorkspaceThemeExports(t *testing.T) {
 
 func TestWorkspaceThemeReplacesTheBuiltInAndIsVetted(t *testing.T) {
 	e := newEnv(t)
-	ws := themeWorkspace(t, e, "one", "smith-default")
-	put(t, filepath.Join(ws, "themes", "smith-default", "template.typ"), "#let conf(s, body) = { let x = read(\"/etc/passwd\")\n body }\n")
+	ws := themeWorkspace(t, e, "one", "smit-default")
+	put(t, filepath.Join(ws, "themes", "smit-default", "template.typ"), "#let conf(s, body) = { let x = read(\"/etc/passwd\")\n body }\n")
 	code, out, _ := e.run("vet", "guide", "--workspace", ws, "--config", e.config)
-	if code != 1 || !strings.Contains(out, "unsafe-code") || !strings.Contains(out, "themes/smith-default/template.typ") || !strings.Contains(out, "read()") {
+	if code != 1 || !strings.Contains(out, "unsafe-code") || !strings.Contains(out, "themes/smit-default/template.typ") || !strings.Contains(out, "read()") {
 		t.Errorf("vet: %d %s", code, out)
 	}
 	o := filepath.Join(e.work, "out")
@@ -108,13 +108,13 @@ func TestWorkspaceThemeMissingFileIsUnknownTheme(t *testing.T) {
 func TestListThemes(t *testing.T) {
 	e := newEnv(t)
 	ws := themeWorkspace(t, e, "one", "mine")
-	e.run("themes", "new", "--name", "mine", "--from", "smith-default", "--workspace", ws, "--config", e.config)
-	put(t, filepath.Join(ws, "themes", "smith-default", "template.typ"), "#let conf(s, body) = body\n")
-	put(t, filepath.Join(ws, "themes", "smith-default", "style.css"), "")
+	e.run("themes", "new", "--name", "mine", "--from", "smit-default", "--workspace", ws, "--config", e.config)
+	put(t, filepath.Join(ws, "themes", "smit-default", "template.typ"), "#let conf(s, body) = body\n")
+	put(t, filepath.Join(ws, "themes", "smit-default", "style.css"), "")
 	code, out, errOut := e.run("themes", "list", "--config", e.config)
 	if code != 0 || strings.Contains(out, "---") || strings.Contains(out, "mine") ||
-		!strings.Contains(out, "smith-default  built-in  pdf, png, svg, html, docx, pptx, epub, md, adoc, txt  (template.typ, style.css, reference.docx, reference.pptx)") ||
-		!strings.Contains(out, "smith-card  built-in  pdf, png, svg, html, epub, md, adoc, txt  (template.typ, style.css)") {
+		!strings.Contains(out, "smit-default  built-in  pdf, png, svg, html, docx, pptx, epub, md, adoc, txt  (template.typ, style.css, reference.docx, reference.pptx)") ||
+		!strings.Contains(out, "smit-card  built-in  pdf, png, svg, html, epub, md, adoc, txt  (template.typ, style.css)") {
 		t.Fatalf("built-ins: %d\n%s%s", code, out, errOut)
 	}
 	_, out, _ = e.run("themes", "list", "--workspace", "one", "--config", e.config)
@@ -123,7 +123,7 @@ func TestListThemes(t *testing.T) {
 		t.Fatalf("no split:\n%s", out)
 	}
 	rest := out[i:]
-	for _, w := range []string{"smith-default (replaces the built-in)  themes/smith-default/  pdf, png, svg, html, epub, md, adoc, txt  (template.typ, style.css)\n    used by: no doc", "mine  themes/mine/  pdf, png, svg, html, docx, pptx, epub, md, adoc, txt  (template.typ, style.css, reference.docx, reference.pptx)\n    used by: guide/v1"} {
+	for _, w := range []string{"smit-default (replaces the built-in)  themes/smit-default/  pdf, png, svg, html, epub, md, adoc, txt  (template.typ, style.css)\n    used by: no doc", "mine  themes/mine/  pdf, png, svg, html, docx, pptx, epub, md, adoc, txt  (template.typ, style.css, reference.docx, reference.pptx)\n    used by: guide/v1"} {
 		if !strings.Contains(rest, w) {
 			t.Errorf("workspace block lacks %q:\n%s", w, rest)
 		}
@@ -144,10 +144,10 @@ func TestListThemes(t *testing.T) {
 	if err := json.Unmarshal([]byte(js), &got); err != nil || len(got.BuiltIn) != 3 || len(got.Workspaces) != 1 || len(got.Workspaces[0].Items) != 2 {
 		t.Fatalf("json: %v %s", err, js)
 	}
-	if d := got.Workspaces[0].Items[1]; d.Name != "smith-default" || !d.ReplacesBuiltIn || strings.Join(d.Formats, ",") != "pdf,png,svg,html,epub,md,adoc,txt" {
+	if d := got.Workspaces[0].Items[1]; d.Name != "smit-default" || !d.ReplacesBuiltIn || strings.Join(d.Formats, ",") != "pdf,png,svg,html,epub,md,adoc,txt" {
 		t.Errorf("default: %+v", d)
 	}
-	ws2 := themeWorkspace(t, e, "zeta", "smith-default")
+	ws2 := themeWorkspace(t, e, "zeta", "smit-default")
 	_ = ws2
 	_, all, _ := e.run("themes", "list", "--all-workspaces", "--config", e.config)
 	if strings.Index(all, "== workspace one") < 0 || strings.Index(all, "== workspace zeta") < strings.Index(all, "== workspace one") || strings.Count(all, "\n---\n") != 2 {
@@ -160,9 +160,9 @@ func TestListThemes(t *testing.T) {
 
 func TestThemesDirIsASettingAndExportRefusesIt(t *testing.T) {
 	e := newEnv(t)
-	ws := themeWorkspace(t, e, "one", "smith-default")
+	ws := themeWorkspace(t, e, "one", "smit-default")
 	put(t, filepath.Join(ws, "work.smit.json"), `{"themesDir": "looks"}`)
-	e.run("themes", "new", "--name", "mine", "--from", "smith-default", "--workspace", ws, "--config", e.config)
+	e.run("themes", "new", "--name", "mine", "--from", "smit-default", "--workspace", ws, "--config", e.config)
 	if _, err := os.Stat(filepath.Join(ws, "looks", "mine", "template.typ")); err != nil {
 		t.Errorf("themes new ignores themesDir: %v", err)
 	}
@@ -216,7 +216,7 @@ func TestPreviewRefusesAThemeWithoutHTML(t *testing.T) {
 	e := newEnv(t)
 	ws := filepath.Join(e.work, "ws")
 	e.run("workspaces", "new", ws, "--name", "w", "--config", e.config)
-	e.run("themes", "new", "--name", "nohtml", "--from", "smith-default", "--workspace", ws, "--config", e.config)
+	e.run("themes", "new", "--name", "nohtml", "--from", "smit-default", "--workspace", ws, "--config", e.config)
 	if err := os.Remove(filepath.Join(ws, "themes", "nohtml", "style.css")); err != nil {
 		t.Fatal(err)
 	}
@@ -232,14 +232,14 @@ func TestThemesFontsList(t *testing.T) {
 	testutil.RequireTools(t)
 	e := newEnv(t)
 	ws := themeWorkspace(t, e, "w", "mine")
-	if code, _, se := e.run("themes", "new", "--name", "mine", "--from", "smith-default", "--workspace", ws, "--config", e.config); code != 0 {
+	if code, _, se := e.run("themes", "new", "--name", "mine", "--from", "smit-default", "--workspace", ws, "--config", e.config); code != 0 {
 		t.Fatal(se)
 	}
 	tmpl := filepath.Join(ws, "themes", "mine", "template.typ")
 	b, _ := os.ReadFile(tmpl)
 	put(t, tmpl, strings.Replace(string(b), `font: ("Libertinus Serif", "DejaVu Sans Mono")`, `font: ("Libertinus Serif", "Nonexistent Fontface")`, 1))
 	code, out, se := e.run("themes", "fonts", "list", "--config", e.config)
-	if code != 0 || !strings.Contains(out, "Libertinus Serif  themes: smith-card, smith-default, smith-program  built into Typst\n") || !strings.Contains(out, "DejaVu Sans Mono  themes: smith-card, smith-default, smith-program  built into Typst\n") || strings.Contains(out, "---") {
+	if code != 0 || !strings.Contains(out, "Libertinus Serif  themes: smit-card, smit-default, smit-program  built into Typst\n") || !strings.Contains(out, "DejaVu Sans Mono  themes: smit-card, smit-default, smit-program  built into Typst\n") || strings.Contains(out, "---") {
 		t.Errorf("built-ins: %d %q %s", code, out, se)
 	}
 	code, out, se = e.run("themes", "fonts", "list", "--workspace", ws, "--config", e.config)
@@ -260,15 +260,15 @@ func TestThemesFontsList(t *testing.T) {
 func TestThemesColorsList(t *testing.T) {
 	e := newEnv(t)
 	ws := themeWorkspace(t, e, "w", "mine")
-	e.run("themes", "new", "--name", "mine", "--from", "smith-default", "--workspace", ws, "--config", e.config)
+	e.run("themes", "new", "--name", "mine", "--from", "smit-default", "--workspace", ws, "--config", e.config)
 	tmpl := filepath.Join(ws, "themes", "mine", "template.typ")
 	b, _ := os.ReadFile(tmpl)
 	put(t, tmpl, string(b)+"\n#let brand = colors.at(\"brand\", default: none)\n")
 	code, out, se := e.run("themes", "colors", "list", "--config", e.config)
 	for _, want := range []string{
-		"accent  default none  themes: smith-card, smith-default, smith-program  manuscript can change it: yes (colors.accent in manuscript.smit.json)\n",
-		"note  default #cccccc  themes: smith-default  manuscript can change it: yes (colors.note in manuscript.smit.json)\n",
-		"tableRule  default #e2e2e2  themes: smith-default  manuscript can change it: yes (colors.tableRule in manuscript.smit.json)\n",
+		"accent  default none  themes: smit-card, smit-default, smit-program  manuscript can change it: yes (colors.accent in manuscript.smit.json)\n",
+		"note  default #cccccc  themes: smit-default  manuscript can change it: yes (colors.note in manuscript.smit.json)\n",
+		"tableRule  default #e2e2e2  themes: smit-default  manuscript can change it: yes (colors.tableRule in manuscript.smit.json)\n",
 	} {
 		if code != 0 || !strings.Contains(out, want) {
 			t.Errorf("want %q:\n%d %s%s", want, code, out, se)

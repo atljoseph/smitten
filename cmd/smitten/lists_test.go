@@ -32,7 +32,7 @@ func listWorkspace(t *testing.T, e *env, name string) string {
 		t.Fatal(errOut)
 	}
 	put(t, filepath.Join(ws, "roles", "parent.json"), strings.Replace(reviewerJSON, "DESC", "A parent reads it", 1))
-	put(t, filepath.Join(ws, "roles", "smith-role-reviewer-fact-checker.json"), strings.Replace(reviewerJSON, "DESC", "My own fact check", 1))
+	put(t, filepath.Join(ws, "roles", "smit-reviewer-fact-checker.json"), strings.Replace(reviewerJSON, "DESC", "My own fact check", 1))
 	put(t, filepath.Join(ws, "roles", "guide-update.json"), strings.Replace(proofreaderJSON, "KIND", "update", 1))
 	put(t, filepath.Join(ws, "documents", "guide", "doc.smit.json"), `{"current": "v1"}`)
 	put(t, filepath.Join(ws, "documents", "guide", "v1", "manuscript.smit.json"),
@@ -57,7 +57,7 @@ func TestListBuiltinsOnlyWithNoFlagsAndNoAutodetect(t *testing.T) {
 	e := newEnv(t)
 	ws := listWorkspace(t, e, "one")
 	e.work = ws // the current folder is inside a workspace: it must not be read
-	for typ, want := range map[string]string{"reviewer": "smith-role-reviewer-fact-checker (reviewer)  built-in", "proofreader": "smith-role-proofreader-update (proofreader)  built-in  (iterate: update)  "} {
+	for typ, want := range map[string]string{"reviewer": "smit-reviewer-fact-checker (reviewer)  built-in", "proofreader": "smit-proofreader-update (proofreader)  built-in  (iterate: update)  "} {
 		code, out, errOut := e.run("roles", "list", "--type", typ, "--config", e.config)
 		if code != 0 || !strings.Contains(out, want) || strings.Contains(out, "---") || strings.Contains(out, "parent") || strings.Contains(out, "guide-update") || strings.Contains(out, "blank") {
 			t.Errorf("%s: %d\n%s%s", typ, code, out, errOut)
@@ -73,11 +73,11 @@ func TestListWithWorkspaceSplitsBuiltinsAndWorkspace(t *testing.T) {
 		t.Fatal(errOut)
 	}
 	i := strings.Index(out, "\n\n---\n\n== workspace one\n")
-	if i < 0 || !strings.Contains(out[:i], "smith-role-reviewer-fact-checker (reviewer)  built-in  Links each current fact") {
+	if i < 0 || !strings.Contains(out[:i], "smit-reviewer-fact-checker (reviewer)  built-in  Links each current fact") {
 		t.Fatalf("no split:\n%s", out)
 	}
 	rest := out[i:]
-	for _, w := range []string{"parent (reviewer)  roles/parent.json  A parent reads it\n    used by: guide/v1", "smith-role-reviewer-fact-checker (reviewer) (replaces the built-in)  roles/smith-role-reviewer-fact-checker.json  My own fact check\n    used by: no doc"} {
+	for _, w := range []string{"parent (reviewer)  roles/parent.json  A parent reads it\n    used by: guide/v1", "smit-reviewer-fact-checker (reviewer) (replaces the built-in)  roles/smit-reviewer-fact-checker.json  My own fact check\n    used by: no doc"} {
 		if !strings.Contains(rest, w) {
 			t.Errorf("workspace block lacks %q:\n%s", w, rest)
 		}
@@ -87,7 +87,7 @@ func TestListWithWorkspaceSplitsBuiltinsAndWorkspace(t *testing.T) {
 		t.Errorf("folder form differs: %d\n%s", code, out2)
 	}
 	_, pr, _ := e.run("roles", "list", "--type", "proofreader", "--workspace", "one", "--config", e.config)
-	if !strings.Contains(pr, "smith-role-proofreader-intake (proofreader)  built-in  (iterate: intake)  ") || !strings.Contains(pr, "\n\n---\n\n== workspace one\nguide-update (proofreader)  roles/guide-update.json  (iterate: update)  mine\n    used by: guide/v1") {
+	if !strings.Contains(pr, "smit-proofreader-intake (proofreader)  built-in  (iterate: intake)  ") || !strings.Contains(pr, "\n\n---\n\n== workspace one\nguide-update (proofreader)  roles/guide-update.json  (iterate: update)  mine\n    used by: guide/v1") {
 		t.Errorf("roles list --type proofreader:\n%s", pr)
 	}
 }
@@ -101,7 +101,7 @@ func TestListAllWorkspacesAndConflict(t *testing.T) {
 		t.Fatal(errOut)
 	}
 	a, z := strings.Index(out, "== workspace alpha\n"), strings.Index(out, "\n\n---\n\n== workspace zeta\n")
-	if a < 0 || z < a || strings.Count(out, "---") != 2 || !strings.Contains(out[:a], "smith-role-reviewer-fact-checker (reviewer)  built-in  Links") {
+	if a < 0 || z < a || strings.Count(out, "---") != 2 || !strings.Contains(out[:a], "smit-reviewer-fact-checker (reviewer)  built-in  Links") {
 		t.Errorf("all-workspaces:\n%s", out)
 	}
 	if code, _, errOut := e.run("roles", "list", "--all-workspaces", "--workspace", "alpha", "--config", e.config); code != 2 || !strings.Contains(errOut, "cannot be used together") {
@@ -167,7 +167,7 @@ func TestNewWorkspaceCopiesNoStarters(t *testing.T) {
 func TestBuiltinReviewerResolvesWithoutACopy(t *testing.T) {
 	e := newEnv(t)
 	ws := listWorkspace(t, e, "one")
-	os.Remove(filepath.Join(ws, "roles", "smith-role-reviewer-fact-checker.json"))
+	os.Remove(filepath.Join(ws, "roles", "smit-reviewer-fact-checker.json"))
 	put(t, filepath.Join(ws, "documents", "guide", "v1", "manuscript.smit.json"), `{"title": "G", "reviewers": ["smith-fact-checker"]}`)
 	code, out, errOut := e.run("vet", "guide", "--json", "--workspace", ws, "--config", e.config)
 	var rep struct {
@@ -194,15 +194,15 @@ func TestNewProofreader(t *testing.T) {
 	e := newEnv(t)
 	ws := listWorkspace(t, e, "one")
 	args := func(a ...string) []string { return append(a, "--workspace", ws, "--config", e.config) }
-	code, out, errOut := e.run(args("roles", "new", "--name", "mine", "--type", "proofreader", "--from", "smith-role-proofreader-update")...)
+	code, out, errOut := e.run(args("roles", "new", "--name", "mine", "--type", "proofreader", "--from", "smit-proofreader-update")...)
 	target := filepath.Join(ws, "roles", "mine.json")
 	if code != 0 || strings.TrimSpace(out) != target {
 		t.Fatalf("%d %q %s", code, out, errOut)
 	}
 	if b, _ := os.ReadFile(target); !strings.Contains(string(b), `"kind": "update"`) {
-		t.Errorf("--from smith-role-proofreader-update copies the update proofreader: %s", b)
+		t.Errorf("--from smit-proofreader-update copies the update proofreader: %s", b)
 	}
-	if code, _, _ := e.run(args("roles", "new", "--name", "mine", "--type", "proofreader", "--from", "smith-role-proofreader-update")...); code != 1 {
+	if code, _, _ := e.run(args("roles", "new", "--name", "mine", "--type", "proofreader", "--from", "smit-proofreader-update")...); code != 1 {
 		t.Errorf("overwrite: exit %d", code)
 	}
 	if code, _, _ := e.run(args("roles", "new", "--name", "second", "--from", "guide-update")...); code != 0 {
@@ -211,7 +211,7 @@ func TestNewProofreader(t *testing.T) {
 	if b, _ := os.ReadFile(filepath.Join(ws, "roles", "second.json")); !strings.Contains(string(b), `"mine"`) {
 		t.Errorf("second: %s", b)
 	}
-	if code, _, _ := e.run(args("roles", "new", "--name", "ed", "--from", "smith-role-proofreader-edit")...); code != 0 {
+	if code, _, _ := e.run(args("roles", "new", "--name", "ed", "--from", "smit-proofreader-edit")...); code != 0 {
 		t.Error("copy from a built-in failed")
 	}
 	if code, _, _ := e.run(args("proofreaders", "new", "--name", "x", "--from", "nope")...); code != 2 {
@@ -238,7 +238,7 @@ func TestProofreadSelectionOrder(t *testing.T) {
 	put(t, ms, `{"title": "G"}`)
 	// 1. nothing named, no file called update: the built-in
 	code, p, errOut := proofreadReport(t, e, ws)
-	if code != 0 || p["name"] != "smith-role-proofreader-update" || p["from"] != "built-in" || p["kind"] != "update" ||
+	if code != 0 || p["name"] != "smit-proofreader-update" || p["from"] != "built-in" || p["kind"] != "update" ||
 		!strings.Contains(p["prompt"], "The old file:\n{{oldFile}}") || !strings.Contains(p["prompt"], "{{context}}") || !strings.Contains(p["prompt"], "Who you are: A careful proofreader") {
 		t.Fatalf("built-in: %d %v %s", code, p, errOut)
 	}

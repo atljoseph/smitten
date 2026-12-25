@@ -45,8 +45,8 @@ func TestEveryStarterPassesVet(t *testing.T) {
 			t.Errorf("role %s: unknown type %q", n, m.Type)
 		}
 	}
-	if _, ok := starters.Get(starters.Roles, "smith-role-reviewer-fact-checker"); !ok {
-		t.Error("no smith-role-reviewer-fact-checker")
+	if _, ok := starters.Get(starters.Roles, "smit-reviewer-fact-checker"); !ok {
+		t.Error("no smit-reviewer-fact-checker")
 	}
 	if _, ok := starters.Get(starters.Roles, "blank"); ok {
 		t.Error("the blank starter is gone")

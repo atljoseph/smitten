@@ -11,7 +11,7 @@ On a screen, one rule at a time.
 - 2026-12-21: A new book built on Motivational AI's ideas, under a new title.
 - 2026-12-21: Rules 1 to 4 are the author's own. Rules 5 and 6 carry over from Motivational AI's habits 5 and 6 (check first, then ask; stay on mission).
 - 2026-12-21: Keep each section short; one idea per section. Plain words, no unsourced numbers.
-- 2026-12-21: The page uses the built-in smith-navigation header and footer.
+- 2026-12-21: The page uses the built-in smit-navigation header and footer.
 
 ## Review reports
 - v1: [v1/report.md](v1/report.md) — review runs of 2026-12-21, four rounds across three runs, clean, the last round sharpened.

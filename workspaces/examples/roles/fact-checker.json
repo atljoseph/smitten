@@ -4,6 +4,6 @@
   "weight": "standard",
   "reads": "manuscript",
   "members": [
-    { "reviewer": "smith-role-reviewer-fact-checker", "weight": 1 }
+    { "reviewer": "smit-reviewer-fact-checker", "weight": 1 }
   ]
 }

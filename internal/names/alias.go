@@ -15,24 +15,33 @@ const (
 	KindFooters = "footers"
 )
 
-// oldNames maps each built-in's name before it was renamed to its current name: before
-// every built-in name started with smith-, and before reviewers and proofreaders became roles
-// (smith-role-<type>-<name>). It is the one table behind every lookup: documents
-// written with an old name keep working.
+// oldNames maps each name a built-in had before to its current name. The built-ins had plain
+// names first, then smith- names, then smith-role-<type>-<name> for the roles; now every one
+// starts with smit-, and a role is smit-<type>-<name>. It is the one table behind every lookup:
+// documents written with an old name keep working.
 var oldNames = map[string]map[string]string{
 	KindRoles: {
-		"fact-check":               "smith-role-reviewer-fact-checker",
-		"smith-fact-checker":       "smith-role-reviewer-fact-checker",
-		"edit":                     "smith-role-proofreader-edit",
-		"intake":                   "smith-role-proofreader-intake",
-		"update":                   "smith-role-proofreader-update",
-		"smith-proofreader-edit":   "smith-role-proofreader-edit",
-		"smith-proofreader-intake": "smith-role-proofreader-intake",
-		"smith-proofreader-update": "smith-role-proofreader-update",
+		"fact-check":                           "smit-reviewer-fact-checker",
+		"smith-fact-checker":                   "smit-reviewer-fact-checker",
+		"smith-role-reviewer-fact-checker":     "smit-reviewer-fact-checker",
+		"edit":                                 "smit-proofreader-edit",
+		"smith-proofreader-edit":               "smit-proofreader-edit",
+		"smith-role-proofreader-edit":          "smit-proofreader-edit",
+		"intake":                               "smit-proofreader-intake",
+		"smith-proofreader-intake":             "smit-proofreader-intake",
+		"smith-role-proofreader-intake":        "smit-proofreader-intake",
+		"update":                               "smit-proofreader-update",
+		"smith-proofreader-update":             "smit-proofreader-update",
+		"smith-role-proofreader-update":        "smit-proofreader-update",
+		"smith-role-iterator-plain-spoken":     "smit-iterator-plain-spoken",
+		"smith-role-iterator-strunk-and-white": "smit-iterator-strunk-and-white",
 	},
-	KindThemes:  {"card": "smith-card", "default": "smith-default", "program": "smith-program"},
-	KindHeaders: {"navigation": "smith-navigation"},
-	KindFooters: {"navigation": "smith-navigation"},
+	KindThemes: {
+		"card": "smit-card", "default": "smit-default", "program": "smit-program",
+		"smith-card": "smit-card", "smith-default": "smit-default", "smith-program": "smit-program",
+	},
+	KindHeaders: {"navigation": "smit-navigation", "smith-navigation": "smit-navigation"},
+	KindFooters: {"navigation": "smit-navigation", "smith-navigation": "smit-navigation"},
 }
 
 var notice struct {

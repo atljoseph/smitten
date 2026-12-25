@@ -14,7 +14,7 @@ import (
 )
 
 // Flags is the flag table.
-var Flags = catalog.NewFlags("theme", "a built-in one (smith-default, smith-program or smith-card)")
+var Flags = catalog.NewFlags("theme", "a built-in one (smit-default, smit-program or smit-card)")
 
 // Run copies a theme folder to <themesDir>/<name> in the workspace and prints the path. It
 // refuses to overwrite.

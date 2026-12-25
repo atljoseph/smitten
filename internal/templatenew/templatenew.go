@@ -21,7 +21,7 @@ import (
 var Flags = []cli.Flag{
 	{Name: "workspace", Type: "string", Default: "", Text: "workspace name or folder"},
 	{Name: "config", Type: "string", Default: "", Text: "path of the user's user.smit.json"},
-	{Name: "from", Type: "string", Default: "smith-navigation", Text: "copy this template: one in the workspace's work.smit.json, else a built-in (smith-navigation); or <doc> (its current version) or <doc>/<version>, that version's own page.header or page.footer; a name that is a template is read as a template"},
+	{Name: "from", Type: "string", Default: "smit-navigation", Text: "copy this template: one in the workspace's work.smit.json, else a built-in (smit-navigation); or <doc> (its current version) or <doc>/<version>, that version's own page.header or page.footer; a name that is a template is read as a template"},
 	session.FromWorkspaceFlag,
 }
 

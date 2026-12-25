@@ -24,21 +24,21 @@ func TestListDocShowsWhatTheVersionUses(t *testing.T) {
 		"manuscript (manuscript.smit.json)\n",
 		"  parent  roles/parent.json\n",
 		"  guide-update  roles/guide-update.json  (iterate: update)\n",
-		"built-in\n  smith-role-proofreader-intake  built-in  (iterate: intake)\n  smith-role-proofreader-edit  built-in  (iterate: edit)\n",
+		"built-in\n  smit-proofreader-intake  built-in  (iterate: intake)\n  smit-proofreader-edit  built-in  (iterate: edit)\n",
 		"\nRun smitten roles show <name> for one in full.\n",
 	} {
 		if !strings.Contains(rev, w) {
 			t.Errorf("roles --doc lacks %q:\n%s", w, rev)
 		}
 	}
-	if strings.Contains(rev, "global") || strings.Contains(rev, "workspace (") || strings.Contains(rev, "smith-fact-checker") || strings.Contains(rev, "smith-role-reviewer-fact-checker") {
+	if strings.Contains(rev, "global") || strings.Contains(rev, "workspace (") || strings.Contains(rev, "smith-fact-checker") || strings.Contains(rev, "smit-reviewer-fact-checker") {
 		t.Errorf("an empty tier or an unused reviewer is listed:\n%s", rev)
 	}
 	// the theme: every level that sets it, a later one saying what it replaced
-	put(t, filepath.Join(ws, "work.smit.json"), `{"theme":"smith-program"}`)
-	put(t, filepath.Join(ws, "documents", "guide", "doc.smit.json"), `{"current":"v1","theme":"smith-card"}`)
+	put(t, filepath.Join(ws, "work.smit.json"), `{"theme":"smit-program"}`)
+	put(t, filepath.Join(ws, "documents", "guide", "doc.smit.json"), `{"current":"v1","theme":"smit-card"}`)
 	th := run("themes", "list", "--doc", "guide")
-	want := "built-in\n  smith-default  built-in\n\nworkspace (work.smit.json)\n  smith-program  built-in (replaces smith-default from built-in.smit.json)\n\ndoc (doc.smit.json)\n  smith-card  built-in (replaces smith-program from work.smit.json)\n"
+	want := "built-in\n  smit-default  built-in\n\nworkspace (work.smit.json)\n  smit-program  built-in (replaces smit-default from built-in.smit.json)\n\ndoc (doc.smit.json)\n  smit-card  built-in (replaces smit-program from work.smit.json)\n"
 	if !strings.HasPrefix(th, want) || !strings.HasSuffix(th, "\nRun smitten themes show <name> for one in full.\n") {
 		t.Errorf("themes --doc:\n%s", th)
 	}
@@ -51,13 +51,13 @@ func TestListDocShowsWhatTheVersionUses(t *testing.T) {
 		t.Errorf("json: %v %+v", err, rep)
 	}
 	// the header the version names and the level that named it
-	put(t, filepath.Join(ws, "work.smit.json"), `{"page":{"header":"smith-navigation"},"headers":{"mine":"H"}}`)
+	put(t, filepath.Join(ws, "work.smit.json"), `{"page":{"header":"smit-navigation"},"headers":{"mine":"H"}}`)
 	put(t, filepath.Join(ws, "documents", "guide", "v1", "manuscript.smit.json"), `{"title":"G","page":{"header":"mine"}}`)
 	ly := run("themes", "headers", "list", "--doc", "guide")
-	if !strings.Contains(ly, "workspace (work.smit.json)\n  smith-navigation  [\"{title}\",\"{section}\"]  built-in") || !strings.Contains(ly, "manuscript (manuscript.smit.json)\n  mine  \"H\"  work.smit.json (replaces smith-navigation from work.smit.json)") {
+	if !strings.Contains(ly, "workspace (work.smit.json)\n  smit-navigation  [\"{title}\",\"{section}\"]  built-in") || !strings.Contains(ly, "manuscript (manuscript.smit.json)\n  mine  \"H\"  work.smit.json (replaces smit-navigation from work.smit.json)") {
 		t.Errorf("headers --doc:\n%s", ly)
 	}
-	if out := run("themes", "fonts", "list", "--doc", "guide"); !strings.Contains(out, "built-in\n  ") || !strings.Contains(out, "theme smith-card") {
+	if out := run("themes", "fonts", "list", "--doc", "guide"); !strings.Contains(out, "built-in\n  ") || !strings.Contains(out, "theme smit-card") {
 		t.Errorf("fonts --doc:\n%s", out)
 	}
 }
@@ -121,14 +121,14 @@ func TestShowByTier(t *testing.T) {
 	ws := listWorkspace(t, e, "one")
 	none := filepath.Join(t.TempDir(), "u.json") // no workspace registered: only the built-in
 	put(t, none, `{}`)
-	_, out, _ := e.run("roles", "show", "smith-role-reviewer-fact-checker", "--config", none)
-	if !strings.HasPrefix(out, "smith-role-reviewer-fact-checker\nbuilt-in\n  {\n") || strings.Contains(out, "\nworkspace (") || strings.Contains(out, "used by") {
+	_, out, _ := e.run("roles", "show", "smit-reviewer-fact-checker", "--config", none)
+	if !strings.HasPrefix(out, "smit-reviewer-fact-checker\nbuilt-in\n  {\n") || strings.Contains(out, "\nworkspace (") || strings.Contains(out, "used by") {
 		t.Errorf("built-in only:\n%s", out)
 	}
 	// a workspace file with the built-in's name shows after it, marked as replacing it
-	put(t, filepath.Join(ws, "roles", "smith-role-reviewer-fact-checker.json"), strings.Replace(reviewerJSON, "DESC", "My own fact check", 1))
-	_, out, _ = e.run("roles", "show", "smith-role-reviewer-fact-checker", "--workspace", "one", "--config", e.config)
-	i, j := strings.Index(out, "\nbuilt-in\n"), strings.Index(out, "\nworkspace (roles/smith-role-reviewer-fact-checker.json) (replaces the built-in)\n")
+	put(t, filepath.Join(ws, "roles", "smit-reviewer-fact-checker.json"), strings.Replace(reviewerJSON, "DESC", "My own fact check", 1))
+	_, out, _ = e.run("roles", "show", "smit-reviewer-fact-checker", "--workspace", "one", "--config", e.config)
+	i, j := strings.Index(out, "\nbuilt-in\n"), strings.Index(out, "\nworkspace (roles/smit-reviewer-fact-checker.json) (replaces the built-in)\n")
 	if i < 0 || j < i || !strings.Contains(out[j:], `"description": "My own fact check"`) || strings.Contains(out, "used by") {
 		t.Errorf("built-in then the workspace file that replaces it:\n%s", out)
 	}
@@ -144,7 +144,7 @@ func TestShowByTier(t *testing.T) {
 	if code != 2 || out != "" || !strings.Contains(errOut, `"nope"`) || !strings.Contains(errOut, "(see roles list)") || strings.Contains(errOut, "roles list list") {
 		t.Errorf("unknown: %d %q %q", code, out, errOut)
 	}
-	_, js, _ := e.run("roles", "show", "smith-role-reviewer-fact-checker", "--workspace", "one", "--json", "--config", e.config)
+	_, js, _ := e.run("roles", "show", "smit-reviewer-fact-checker", "--workspace", "one", "--json", "--config", e.config)
 	var got struct {
 		Name  string
 		Tiers []struct {
@@ -152,7 +152,7 @@ func TestShowByTier(t *testing.T) {
 			ReplacesBuiltIn bool
 		}
 	}
-	if err := json.Unmarshal([]byte(js), &got); err != nil || len(got.Tiers) != 2 || got.Tiers[0].Tier != "built-in" || !got.Tiers[1].ReplacesBuiltIn || got.Tiers[1].From != "roles/smith-role-reviewer-fact-checker.json" {
+	if err := json.Unmarshal([]byte(js), &got); err != nil || len(got.Tiers) != 2 || got.Tiers[0].Tier != "built-in" || !got.Tiers[1].ReplacesBuiltIn || got.Tiers[1].From != "roles/smit-reviewer-fact-checker.json" {
 		t.Errorf("json: %v %s", err, js)
 	}
 	for _, c := range [][]string{{"roles", "show", "update"}} {

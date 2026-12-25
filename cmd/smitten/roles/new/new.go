@@ -8,7 +8,7 @@ import (
 )
 
 // Flags is the flag table: the new-command flags plus --type.
-var Flags = append(catalog.NewFlags("role", "a built-in one (smith-role-reviewer-fact-checker, smith-role-proofreader-intake, smith-role-proofreader-update, smith-role-proofreader-edit, smith-role-iterator-strunk-and-white or smith-role-iterator-plain-spoken)"),
+var Flags = append(catalog.NewFlags("role", "a built-in one (smit-reviewer-fact-checker, smit-proofreader-intake, smit-proofreader-update, smit-proofreader-edit, smit-iterator-strunk-and-white or smit-iterator-plain-spoken)"),
 	cli.Flag{Name: "doc", Type: "string", Default: "", Text: "write the role in this doc's own roles/ folder, so only that doc finds it; left off, it goes in the workspace's rolesDir for every doc"},
 	cli.Flag{Name: "type", Type: "string", Default: "", Text: "the type of the role: reviewer, proofreader or iterator; optional, but when given the donor must be a role of that type and the donor list is held to that type"})
 

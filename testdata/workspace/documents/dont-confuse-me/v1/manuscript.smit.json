@@ -6,10 +6,10 @@
   "title": "Don't Confuse Me",
   "reviewers": ["jack-of-all-trades"],
   "authors": ["Sample Author"],
-  "theme": "smith-default",
+  "theme": "smit-default",
   "page": {
-    "header": "smith-navigation",
-    "footer": "smith-navigation",
+    "header": "smit-navigation",
+    "footer": "smit-navigation",
     "skip": ["first", "toc"]
   },
   "formats": {

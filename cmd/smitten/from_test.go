@@ -38,7 +38,7 @@ func TestEveryNewVerbHasItsOwnFromText(t *testing.T) {
 func TestWorkspacesNewFromCopiesSettingsAndItemFolders(t *testing.T) {
 	e := newEnv(t)
 	donor := filepath.Join(e.work, "donor")
-	settingsJSON := "{\n  \"theme\": \"smith-program\",\n  \"rolesDir\": \"readers\"\n}\n"
+	settingsJSON := "{\n  \"theme\": \"smit-program\",\n  \"rolesDir\": \"readers\"\n}\n"
 	put(t, filepath.Join(donor, "work.smit.json"), settingsJSON)
 	put(t, filepath.Join(donor, "readers", "parent.json"), reviewerJSON)
 	put(t, filepath.Join(donor, "readers", "p.json"), "p")
@@ -73,8 +73,8 @@ func TestWorkspacesNewFromCopiesSettingsAndItemFolders(t *testing.T) {
 	if !strings.Contains(out, "skipped "+filepath.Join(target, "readers", "p.json")) || !strings.Contains(out, "wrote "+filepath.Join(target, "readers", "parent.json")) {
 		t.Errorf("output: %s", out)
 	}
-	for _, p := range []string{"documents/guide", "exports", "feedback/f.json", "roles", "proofreaders"} {
-		if _, err := os.Stat(filepath.Join(target, p)); err == nil && p != "feedback" {
+	for _, p := range []string{"documents/guide", "exports", "feedback", "roles", "proofreaders"} {
+		if _, err := os.Stat(filepath.Join(target, p)); err == nil {
 			t.Errorf("%s was created", p)
 		}
 	}

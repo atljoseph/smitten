@@ -13,7 +13,7 @@
     "William Strunk, Jr."
   ],
   "date": "2026-12-24",
-  "theme": "smith-default",
+  "theme": "smit-default",
   "page": {
     "header": [
       "{title}",

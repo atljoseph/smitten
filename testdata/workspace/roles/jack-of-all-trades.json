@@ -7,7 +7,7 @@
   "references": ["documents/dont-confuse-me/ABOUT.md"],
   "members": [
     { "reviewer": "first-timer", "weight": 3 },
-    { "reviewer": "smith-role-reviewer-fact-checker", "weight": 3 },
+    { "reviewer": "smit-reviewer-fact-checker", "weight": 3 },
     { "reviewer": "layout", "weight": 2 }
   ]
 }

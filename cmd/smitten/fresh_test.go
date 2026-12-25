@@ -99,10 +99,14 @@ func TestNewWorkspaceRegistersAndRefuses(t *testing.T) {
 	if cfg.Default != "a" || len(cfg.Workspaces) != 2 || cfg.Workspaces["second"] != filepath.ToSlash(b) {
 		t.Fatalf("config: %s", raw)
 	}
-	for _, d := range []string{"documents", "roles", "feedback"} {
+	for _, d := range []string{"documents", "roles", "themes"} {
 		if st, err := os.Stat(filepath.Join(a, d)); err != nil || !st.IsDir() {
 			t.Errorf("%s missing", d)
 		}
+	}
+	// feedback/ stays out of sight until something writes to it
+	if _, err := os.Stat(filepath.Join(a, "feedback")); !os.IsNotExist(err) {
+		t.Errorf("a new workspace has a feedback folder: %v", err)
 	}
 	if b, _ := os.ReadFile(filepath.Join(a, "work.smit.json")); strings.TrimSpace(string(b)) != workspaceFile {
 		t.Errorf("workspace file: %q", b)
@@ -220,11 +224,11 @@ func TestNewReviewer(t *testing.T) {
 	ws := filepath.Join(e.work, "ws")
 	e.run("workspaces", "new", ws, "--config", e.config)
 	args := func(a ...string) []string { return append(a, "--workspace", ws, "--config", e.config) }
-	if code, out, errOut := e.run(args("roles", "new", "--name", "parent", "--from", "smith-role-reviewer-fact-checker")...); code != 0 || strings.TrimSpace(out) != filepath.Join(ws, "roles", "parent.json") {
+	if code, out, errOut := e.run(args("roles", "new", "--name", "parent", "--from", "smit-reviewer-fact-checker")...); code != 0 || strings.TrimSpace(out) != filepath.Join(ws, "roles", "parent.json") {
 		t.Fatalf("%d %q %s", code, out, errOut)
 	}
 	for name, want := range map[string]int{"nul": 1, "Bad": 2} {
-		if code, _, _ := e.run(args("roles", "new", "--name", name, "--from", "smith-role-reviewer-fact-checker")...); code != want {
+		if code, _, _ := e.run(args("roles", "new", "--name", name, "--from", "smit-reviewer-fact-checker")...); code != want {
 			t.Errorf("%s: exit %d, want %d", name, code, want)
 		}
 	}

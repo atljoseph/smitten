@@ -134,7 +134,7 @@ func panelWorkspace(t *testing.T) string {
 	write(t, filepath.Join(ws, "notes", "official.txt"), "Official text.\r\n")
 	write(t, filepath.Join(ws, "feedback", "reviewer-alpha.json"), `[{"id":"a1","what":"w","fix":"Only for alpha","evidence":"e","seen":[]}]`)
 	write(t, filepath.Join(ws, "feedback", "skill-intake.json"), `[{"id":"k1","what":"w","fix":"Never listed","evidence":"e","seen":[]}]`)
-	write(t, filepath.Join(ws, "feedback", "theme-smith-default.json"), `[
+	write(t, filepath.Join(ws, "feedback", "theme-smit-default.json"), `[
   {"id":"t1","what":"w","fix":"Theme, pdf only","evidence":"e","seen":[],"scope":{"format":"pdf"}},
   {"id":"t2","what":"w","fix":"Theme, html only","evidence":"e","seen":[],"scope":{"format":"html"}}]`)
 	write(t, filepath.Join(ws, "documents", "doc", "doc.smit.json"), `{"current":"v1"}`)
@@ -203,7 +203,7 @@ func TestPanelAndPrompts(t *testing.T) {
 	for _, f := range r.Feedback {
 		fb = append(fb, f.Target+"/"+f.ID)
 	}
-	if strings.Join(fb, " ") != "reviewer-alpha/a1 theme-smith-default/t1 theme-smith-default/t2" {
+	if strings.Join(fb, " ") != "reviewer-alpha/a1 theme-smit-default/t1 theme-smit-default/t2" {
 		t.Errorf("feedback: %v", fb)
 	}
 	if r.ContextHash == nil || r.Context == nil || len(*r.ContextHash) != 64 || !strings.HasPrefix(*r.Context, "= Doc") {
@@ -239,7 +239,7 @@ func TestPanelAndPrompts(t *testing.T) {
 	if strings.Contains(out, `"proofreader"`) {
 		t.Error("proofreader present without --proofread")
 	}
-	if code, o, _ := call(t, home, "vet", "doc", "--proofread", "update", "--workspace", ws, "--config", testutil.Config(t)); code != 0 || !strings.Contains(o, "proofreader smith-role-proofreader-update (built-in, update)\n") || !strings.Contains(o, "The old file:") {
+	if code, o, _ := call(t, home, "vet", "doc", "--proofread", "update", "--workspace", ws, "--config", testutil.Config(t)); code != 0 || !strings.Contains(o, "proofreader smit-proofreader-update (built-in, update)\n") || !strings.Contains(o, "The old file:") {
 		t.Errorf("--proofread text output (exit %d):\n%s", code, o)
 	}
 	if code, _, e := call(t, home, "vet", "--proofread", "update", "--workspace", ws, "--config", testutil.Config(t)); code != 2 || !strings.Contains(e, "--proofread needs a doc") {
@@ -403,7 +403,7 @@ func TestSampleWorkspaceVetsClean(t *testing.T) {
 	}
 }
 
-// Step 5, stop 5a: the sample doc names first-timer, layout and smith-role-reviewer-fact-checker; vet lists all three with their
+// Step 5, stop 5a: the sample doc names first-timer, layout and smit-reviewer-fact-checker; vet lists all three with their
 // composed prompts, sorted by name, and two runs give the same bytes and the same contextHash.
 func TestSampleDocListsItsReaders(t *testing.T) {
 	testutil.RequireTools(t)
@@ -425,7 +425,7 @@ func TestSampleDocListsItsReaders(t *testing.T) {
 			t.Errorf("%s has no composed prompt", x.Name)
 		}
 	}
-	if strings.Join(got, " ") != "first-timer layout smith-role-reviewer-fact-checker" {
+	if strings.Join(got, " ") != "first-timer layout smit-reviewer-fact-checker" {
 		t.Fatalf("readers: %v", got)
 	}
 	if r.ContextHash == nil || len(*r.ContextHash) != 64 {

@@ -10,7 +10,7 @@
     "A number, date, name or unit that changed",
     "The header and footer text the page settings add: not a finding"
   ],
-  "outOfScope": "Style, wording quality, layout, whether the document is good, and whether a fact is true or sourced (smith-role-reviewer-fact-checker reads that). Never improve the wording.",
+  "outOfScope": "Style, wording quality, layout, whether the document is good, and whether a fact is true or sourced (smit-reviewer-fact-checker reads that). Never improve the wording.",
   "alwaysMust": [
     "Words lost from the old file that the rules above do not explain",
     "Words added that the rules above do not explain"

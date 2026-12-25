@@ -9,7 +9,7 @@ type Placeholder struct {
 
 // Placeholders is the one list of what a header or footer text may hold. The html fill reads it
 // (a PDF-only one is dropped with its " · "-separated piece), the generated reference reads it, and
-// a test checks the smith-default theme's template swaps exactly these names.
+// a test checks the smit-default theme's template swaps exactly these names.
 var Placeholders = []Placeholder{
 	{Name: "title", Text: "the manuscript's title"},
 	{Name: "section", Text: "the title of the level 2 heading the page or the part is in; empty before the first one"},

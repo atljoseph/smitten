@@ -210,7 +210,7 @@ func TestHTMLWithNoPageSettingsHasNoBars(t *testing.T) {
 // The column is one rule on main#doc; no rule on body also sets a width or a margin, so the two
 // style blocks of the page cannot fight over where the text starts.
 func TestHTMLColumnIsOneCenteredRule(t *testing.T) {
-	css, err := os.ReadFile(filepath.Join("..", "..", "..", "internal", "themes", "smith-default", "style.css"))
+	css, err := os.ReadFile(filepath.Join("..", "..", "..", "internal", "themes", "smit-default", "style.css"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -322,7 +322,7 @@ func TestHTMLBarsAreOutOfTheFlowAndOpaque(t *testing.T) {
 
 func themeCSS(t *testing.T) string {
 	t.Helper()
-	b, err := os.ReadFile(filepath.Join("..", "..", "..", "internal", "themes", "smith-default", "style.css"))
+	b, err := os.ReadFile(filepath.Join("..", "..", "..", "internal", "themes", "smit-default", "style.css"))
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -38,13 +38,13 @@
     "kind": "program",
     "source": "smitten",
     "lines": 21,
-    "theme": "smith-program"
+    "theme": "smit-program"
   },
   {
     "name": "study-card",
     "kind": "card",
     "source": "smitten",
     "lines": 17,
-    "theme": "smith-card"
+    "theme": "smit-card"
   }
 ]

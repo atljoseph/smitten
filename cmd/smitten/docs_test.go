@@ -97,13 +97,13 @@ func TestDocsPageHasHeadingPerItem(t *testing.T) {
 			t.Errorf("commands.md lacks the heading %q once", h.Title)
 		}
 	}
-	for _, h := range []string{"## broken-link", "## smith-role-reviewer-fact-checker"} {
+	for _, h := range []string{"## broken-link", "## smit-reviewer-fact-checker"} {
 		if !strings.Contains(read("rules.md")+read("starters.md"), "\n"+h+"\n") {
 			t.Errorf("no heading %s", h)
 		}
 	}
-	if !strings.Contains(read("themes.md"), "\n## smith-default\n") {
-		t.Error("themes.md has no smith-default theme")
+	if !strings.Contains(read("themes.md"), "\n## smit-default\n") {
+		t.Error("themes.md has no smit-default theme")
 	}
 }
 
@@ -364,7 +364,7 @@ func TestThemesPageExplainsMakingATheme(t *testing.T) {
 			t.Errorf("themes.md has no row for the key %s of s", k.Key)
 		}
 	}
-	for _, s := range []string{"conf(s, body)", "/_theme/template.typ", "#show: conf.with", "themes new", "themes list", "themesDir", "unsafe-code", "\n## smith-default\n"} {
+	for _, s := range []string{"conf(s, body)", "/_theme/template.typ", "#show: conf.with", "themes new", "themes list", "themesDir", "unsafe-code", "\n## smit-default\n"} {
 		if !strings.Contains(page, s) {
 			t.Errorf("themes.md does not say %q", s)
 		}

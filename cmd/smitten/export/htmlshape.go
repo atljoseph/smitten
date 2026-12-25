@@ -30,7 +30,7 @@ type htmlShape struct {
 const tocID = "TOC"
 
 // contentsLabel is the label an author puts on the heading of a hand-made contents list; the
-// smith-default theme's {toc} links to it when the document has no #outline.
+// smit-default theme's {toc} links to it when the document has no #outline.
 const contentsLabel = "contents"
 
 // shapeHTML edits the top-level blocks of the JSON and says whether Pandoc's title block should

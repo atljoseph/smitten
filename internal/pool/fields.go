@@ -26,7 +26,7 @@ var FieldDocs = []FieldDoc{
 			"A composite sets its own `description`, `weight`, `reads` and `references`; a member's own `weight` and `reads` are ignored inside it, never merged. " +
 			"A composite may set `who`, its own personality, which the prompt writes before the hats; it takes no `caresAbout`, `check`, `outOfScope` or `alwaysMust` (each member's role is its hat) and is `bad-option` when it sets one. " +
 			"Every finding of a composite names its hat. `smitten roles show <name>` prints the file as written and then the tree with each member's share and effective share.",
-		Example: `"members": [{"reviewer": "smith-role-reviewer-fact-checker", "weight": 2}, {"reviewer": "your-reviewer", "weight": 1}]`},
+		Example: `"members": [{"reviewer": "smit-reviewer-fact-checker", "weight": 2}, {"reviewer": "your-reviewer", "weight": 1}]`},
 	{Name: "weight", Type: `"light", "standard" or "heavy"`,
 		Text:    "How large a model the reviewer needs. Left out, it is \"standard\". `smitten roles weights` lists the weights and the model each maps to.",
 		Example: `"weight": "light"`},

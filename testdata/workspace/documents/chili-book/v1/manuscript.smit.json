@@ -1,6 +1,6 @@
 {
   "title": "Chili Recipe Book",
-  "theme": "smith-default",
+  "theme": "smit-default",
   "links": {
     "more-about-chili": "https://en.wikipedia.org/wiki/Chili_con_carne"
   },
@@ -42,7 +42,7 @@
   },
   "reviewers": [
     "first-timer",
-    "smith-role-reviewer-fact-checker",
+    "smit-reviewer-fact-checker",
     "layout"
   ]
 }

@@ -136,7 +136,7 @@ func Load(ws, doc, name string) (*Proofreader, error) {
 
 // Select chooses the proofreader for one kind of run: the one the manuscript names for the
 // kind (named is its proofreaders key), else a role file of the doc or the workspace called after the kind, else
-// the built-in smith-role-proofreader-<kind>. Whatever is chosen must be of that kind; anything
+// the built-in smit-proofreader-<kind>. Whatever is chosen must be of that kind; anything
 // else is an error.
 func Select(ws, doc, kind string, named map[string]string) (*Proofreader, error) {
 	if !ValidKind(kind) {
@@ -147,7 +147,7 @@ func Select(ws, doc, kind string, named map[string]string) (*Proofreader, error)
 			return nil, fmt.Errorf("the manuscript's proofreaders names %q, which is not a kind of run; use %s", k, strings.Join(Kinds, ", "))
 		}
 	}
-	name, from := "smith-role-proofreader-"+kind, ""
+	name, from := "smit-proofreader-"+kind, ""
 	if pool.HasOwn(ws, doc, starters.Roles, kind) {
 		name = kind
 	}

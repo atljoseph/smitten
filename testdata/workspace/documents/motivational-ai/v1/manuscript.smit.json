@@ -1,8 +1,8 @@
 {
   "title": "Motivational AI",
-  "theme": "smith-default",
+  "theme": "smit-default",
   "authors": ["Sample Author"],
-  "reviewers": ["first-timer", "smith-role-reviewer-fact-checker", "layout"],
+  "reviewers": ["first-timer", "smit-reviewer-fact-checker", "layout"],
   "assets": [
     { "alias": "local", "path": "assets" }
   ],

@@ -21,16 +21,16 @@ func TestExportFormatsList(t *testing.T) {
 		got = append(got, strings.Join(strings.Fields(l), " "))
 	}
 	want := []string{
-		"pdf Typst template.typ smith-card, smith-default, smith-program",
-		"png Typst template.typ smith-card, smith-default, smith-program",
-		"svg Typst template.typ smith-card, smith-default, smith-program",
-		"html Pandoc style.css smith-card, smith-default, smith-program",
-		"docx Pandoc reference.docx smith-default",
-		"pptx Pandoc reference.pptx smith-default",
-		"epub Pandoc style.css smith-card, smith-default, smith-program",
-		"md Pandoc none smith-card, smith-default, smith-program",
-		"adoc Pandoc none smith-card, smith-default, smith-program",
-		"txt Pandoc none smith-card, smith-default, smith-program",
+		"pdf Typst template.typ smit-card, smit-default, smit-program",
+		"png Typst template.typ smit-card, smit-default, smit-program",
+		"svg Typst template.typ smit-card, smit-default, smit-program",
+		"html Pandoc style.css smit-card, smit-default, smit-program",
+		"docx Pandoc reference.docx smit-default",
+		"pptx Pandoc reference.pptx smit-default",
+		"epub Pandoc style.css smit-card, smit-default, smit-program",
+		"md Pandoc none smit-card, smit-default, smit-program",
+		"adoc Pandoc none smit-card, smit-default, smit-program",
+		"txt Pandoc none smit-card, smit-default, smit-program",
 	}
 	if strings.Join(got, "\n") != strings.Join(want, "\n") {
 		t.Errorf("got\n%s\nwant\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"))
@@ -40,7 +40,7 @@ func TestExportFormatsList(t *testing.T) {
 		Format, Program, ThemeFile string
 		Themes                     []string
 	}
-	if err := json.Unmarshal([]byte(out), &rows); err != nil || code != 0 || len(rows) != 10 || rows[4].Format != "docx" || rows[4].Program != "Pandoc" || strings.Join(rows[4].Themes, ",") != "smith-default" {
+	if err := json.Unmarshal([]byte(out), &rows); err != nil || code != 0 || len(rows) != 10 || rows[4].Format != "docx" || rows[4].Program != "Pandoc" || strings.Join(rows[4].Themes, ",") != "smit-default" {
 		t.Errorf("--json: %d %v %s", code, err, out)
 	}
 	if code, _, _ := e.run("export", "formats", "list", "extra"); code != 2 {

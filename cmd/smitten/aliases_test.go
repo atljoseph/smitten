@@ -39,8 +39,8 @@ func oldNameDoc(t *testing.T, e *env) (ws, ver string) {
 	return ws, ver
 }
 
-const factCheckNote = `note: "fact-check" is now "smith-role-reviewer-fact-checker"`
-const programNote = `note: "program" is now "smith-program"`
+const factCheckNote = `note: "fact-check" is now "smit-reviewer-fact-checker"`
+const programNote = `note: "program" is now "smit-program"`
 
 // A document that names an old built-in still vets and exports. The one-line notice
 // goes to stderr, once per name; stdout stays clean.
@@ -86,7 +86,7 @@ func TestUserItemWithAnOldNameBeatsTheAlias(t *testing.T) {
 		t.Errorf("show: %d\n%s\n%s", code, out, se)
 	}
 	_, out, _ = e.run("roles", "list", "--workspace", ws, "--config", e.config)
-	if !strings.Contains(out, "smith-role-reviewer-fact-checker (reviewer)  built-in") || !strings.Contains(out, "\nfact-check (reviewer)  roles/fact-check.json") {
+	if !strings.Contains(out, "smit-reviewer-fact-checker (reviewer)  built-in") || !strings.Contains(out, "\nfact-check (reviewer)  roles/fact-check.json") {
 		t.Errorf("list should show the built-in by its new name and the user's file by its own:\n%s", out)
 	}
 }
@@ -109,5 +109,35 @@ func TestAliasNoticeLeavesJSONStdoutOneDocument(t *testing.T) {
 		if !strings.Contains(se, factCheckNote) {
 			t.Errorf("%v: no notice on stderr:\n%s", args, se)
 		}
+	}
+}
+
+// Every built-in was once named smith-; each of those names still finds the built-in, with a note.
+func TestSmithNamesStillFindTheBuiltIns(t *testing.T) {
+	e := newEnv(t)
+	ws := listWorkspace(t, e, "one")
+	for old, now := range map[string]string{
+		"smith-role-reviewer-fact-checker":     "smit-reviewer-fact-checker",
+		"smith-role-proofreader-intake":        "smit-proofreader-intake",
+		"smith-role-proofreader-update":        "smit-proofreader-update",
+		"smith-role-proofreader-edit":          "smit-proofreader-edit",
+		"smith-role-iterator-plain-spoken":     "smit-iterator-plain-spoken",
+		"smith-role-iterator-strunk-and-white": "smit-iterator-strunk-and-white",
+	} {
+		code, out, se := e.run("roles", "show", old, "--workspace", ws, "--config", e.config)
+		if code != 0 || !strings.Contains(se, "note: \""+old+"\" is now \""+now+"\"") {
+			t.Errorf("roles show %s: %d\n%s\n%s", old, code, out, se)
+		}
+	}
+	for _, n := range []string{"default", "program", "card"} {
+		code, out, se := e.run("themes", "show", "smith-"+n, "--workspace", ws, "--config", e.config)
+		if code != 0 || !strings.Contains(se, "note: \"smith-"+n+"\" is now \"smit-"+n+"\"") {
+			t.Errorf("themes show smith-%s: %d\n%s\n%s", n, code, out, se)
+		}
+	}
+	put(t, filepath.Join(ws, "documents", "guide", "v1", "manuscript.smit.json"),
+		`{"title": "G", "theme": "smith-default", "page": {"header": "smith-navigation", "footer": "smith-navigation"}}`)
+	if code, out, se := e.run("vet", "guide", "--workspace", ws, "--config", e.config); code != 0 || !strings.Contains(se, "note: \"smith-navigation\" is now \"smit-navigation\"") {
+		t.Errorf("vet: %d\n%s\n%s", code, out, se)
 	}
 }

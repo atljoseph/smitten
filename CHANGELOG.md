@@ -1,0 +1,67 @@
+# Changelog
+
+What changed for people who use smitten, newest first. Until 0.0.8 it was called docsmith.
+
+## 0.0.10 (2026-12-25)
+
+- The built-in themes, roles and page template have shorter names that start with `smit-`: `smit-default`, `smit-program`, `smit-card`, `smit-navigation`, `smit-reviewer-fact-checker` and so on. The old names still work, and a note says the new one.
+- `workspaces new` no longer makes a `feedback` folder.
+
+## 0.0.9 (2026-12-24)
+
+- `export` makes four more formats: epub, Markdown (`md`), AsciiDoc (`adoc`) and plain text (`txt`).
+- A Markdown or AsciiDoc export gets a folder of its own, with its pictures in `assets/` beside the text.
+- A settings file can turn off a format that a broader level turns on, with `"html": false`.
+- The PNG and SVG pages of a long document stay in order past page 9.
+
+## 0.0.8 (between 2026-12-18 and 2026-12-24)
+
+The first version in git. The number was set by December 21; the exact day was not written down.
+
+- The tool is now called smitten, and settings files end in `.smit.json`.
+- Reviewers, proofreaders and iterators are all roles: one `roles/` folder, one `roles` command and a `type` in every file.
+- The `iterator` setting names the voice that edits are made in. Two are built in: plain-spoken, and Strunk and White.
+- The `reviews` and `iterations` commands save, list and show review runs and edit rounds, and check each file. `reviews show` ends with a checklist of what was asked and what is done.
+- What a person asks for in their own words is saved as a review by `human`.
+- `start-here` shows where to begin: the setup guide when there is no workspace, else the common tasks and the command tree.
+- `man` prints the manual, by topic.
+- `docs new` starts an `ABOUT.md`: who reads the document, how, and the author's choices.
+- `install` writes only the block in an agent's file. The skills stay in the program, under `skills list` and `skills show`.
+- The "publish" skill is now "approve".
+- An export folder can no longer be a folder that holds source files.
+
+## 0.0.7 (2026-12-18)
+
+The number went down here on purpose, from 0.1.1 to 0.0.7. There was never a 0.0.1 to 0.0.6. Some of these changes may have come with 0.0.8, as the records give only the day.
+
+- `--json` on the commands that print data.
+- `version` also shows when the program was built and for which system.
+- QR codes and pictures have captions, with settings for their size, width and alignment.
+- An author can turn a page sideways for a wide table or picture.
+- A composite reviewer reads as several reviewers in one.
+- More Typst templates to start a document from.
+- `new` commands need a name and something to copy from; the blank starter is gone.
+- Built-in names start with `smith-`.
+- `install` asks before it overwrites a file.
+
+## 0.1.1 (2026-12-17)
+
+- `preview` makes the page once and ends. `preview --watch` keeps it up to date while you edit.
+- `install deps` tells how to get Pandoc and Typst, and which versions suit each other.
+
+## 0.1.0 (2026-12-16 to 2026-12-17)
+
+The first numbered version.
+
+- Documents are written in Typst: a manuscript, with one file for each section.
+- `export` makes PDF, PNG, SVG, HTML, DOCX and PPTX.
+- `extract` and `docs new --source` bring in an old document, with its pictures, colors, check boxes and QR codes. `compare` checks that no words were lost.
+- `vet` checks a document, a workspace or every workspace.
+- `preview` shows every page in the browser.
+- Three themes: the default, a folded program and a study card. A workspace can have its own.
+- The theme owns the colors. A document or a workspace can set its own.
+- Named headers and footers, with links to the top, the contents and the sections before and after.
+- QR codes are made from a link, with `#qr` or `#pic`, and `qr encode` and `qr decode` work on image files.
+- Commands to list, show and make docs, roles, themes, assets, images and workspaces.
+- Reviewers can be light, standard or heavy.
+- The themes and skills are built into the program.

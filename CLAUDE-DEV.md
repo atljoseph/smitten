@@ -5,7 +5,7 @@ The development side of the smitten repo. CLAUDE.md points here and imports this
 ## Layout
 
 - `main.go`: the thin root `main`; it calls `smitten.Main` in `cmd/smitten`, so `go install .` at the root installs `smitten`.
-- `cmd/smitten/`, `internal/`, `starters/`, `testdata/`: the Go code, the themes (`internal/themes/`: `smith-default`, `smith-program` and `smith-card`), the starters and the tests.
+- `cmd/smitten/`, `internal/`, `starters/`, `testdata/`: the Go code, the themes (`internal/themes/`: `smit-default`, `smit-program` and `smit-card`), the starters and the tests.
 - `skills/`: the product's skills (approve, export, feedback, intake, intake-pdf, iterate, preview, review), one flat file each: `skills/export.md`, `skills/review.md`. `skills/shared/rules.md` holds the rules they share and what "the old file" is, once; `skills show` prints it after the skill. The binary embeds them and `smitten skills list` and `show` read them from here; nothing copies them into a workspace. `skills/README.md` is the folder's note to developers — part of the product story, not a skill: the embed carries it, `skills.All()` skips it. `smitten install agent claude <folder>` writes `<folder>/CLAUDE.md`. `TestSkillLinks` in `cmd/smitten/docs_test.go` checks each skill and its links into `docs/`.
 - `docs/`: the reference pages, generated with `go run -tags dev . gendocs --out docs` (run in the repo root). Never edit them by hand. Regenerate after a command, flag, rule, theme, starter, setting, author lib function, placeholder or folder name changes. `settings.md`, `authoring.md` and `folders.md` are built from tables kept beside the code (`internal/settings/keys.go`, `internal/assemble/libdoc.go`, `internal/layout/layout.go`), and a test fails when the code has a key, function or name the table lacks.
 - `workspaces/examples/`: example docs for people to look at. They can change or move at any time, so no test reads them. Every workspace keeps its docs in `documents/` (`srcDir`).
@@ -46,7 +46,7 @@ go run -tags dev . <command> ...
 - Tests read only `testdata/`, never `workspaces/`. Copy a real file into `testdata/` when a test needs one.
 - Never invent examples, content, or features. Use Joseph's own documents. Remove an invented fixture or rule when you find it.
 - No git. Joseph commits.
-- Raise the version with the change. Any change a user of `smitten` can see (a command, flag, format, setting, rule, theme, fix) gets a new number in `internal/version/VERSION`, one step per commit, in the same commit; then regenerate `docs/`, which prints the number on every page.
+- Raise the version with the change. Any change a user of `smitten` can see (a command, flag, format, setting, rule, theme, fix) gets a new number in `internal/version/VERSION`, one step per commit, in the same commit, and an entry at the top of `CHANGELOG.md` that says in plain words what changed for the user; then regenerate `docs/`, which prints the number on every page.
 - Before calling work staged or ready, giving a commit message, or pushing, compare `internal/version/VERSION` with `git show origin/main:internal/version/VERSION`. If the code changed for users and the number did not, raise it first, without being asked. Say the new number in the handoff.
 - Exports go only to the workspace's `exports/` folder (or `$TMPDIR` for a check). A PDF never goes into a doc's own folder, review runs included.
 - The contents page is titled "Table of Contents".

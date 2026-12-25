@@ -22,9 +22,9 @@
   "authors": [
     "Joseph Gill"
   ],
-  "theme": "smith-default",
+  "theme": "smit-default",
   "page": {
-    "header": "smith-navigation",
+    "header": "smit-navigation",
     "footer": "navigation-copyright",
     "skip": [
       "first",

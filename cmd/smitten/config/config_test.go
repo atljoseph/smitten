@@ -63,9 +63,9 @@ func TestConfigJSONNamesTheDoc(t *testing.T) {
 func TestConfigSaysWhoSetWhat(t *testing.T) {
 	ws := t.TempDir()
 	for name, text := range map[string]string{
-		"work.smit.json":                          `{"theme": "smith-card", "page": {"footer": "Workspace footer"}, "colors": {"accent": "#111111", "named": {"sky": "#222222"}}}`,
-		"documents/guide/doc.smit.json":           `{"current": "v1", "theme": "smith-program"}`,
-		"documents/guide/v1/manuscript.smit.json": `{"title": "Guide", "theme": "smith-default", "page": {"header": false}, "colors": {"accent": "#333333"}, "image": {"width": "80%"}, "qr": {"size": "3cm"}, "links": {"home": "https://example.com"}, "assets": [{"alias": "local", "path": "assets"}]}`,
+		"work.smit.json":                          `{"theme": "smit-card", "page": {"footer": "Workspace footer"}, "colors": {"accent": "#111111", "named": {"sky": "#222222"}}}`,
+		"documents/guide/doc.smit.json":           `{"current": "v1", "theme": "smit-program"}`,
+		"documents/guide/v1/manuscript.smit.json": `{"title": "Guide", "theme": "smit-default", "page": {"header": false}, "colors": {"accent": "#333333"}, "image": {"width": "80%"}, "qr": {"size": "3cm"}, "links": {"home": "https://example.com"}, "assets": [{"alias": "local", "path": "assets"}]}`,
 	} {
 		p := filepath.Join(ws, filepath.FromSlash(name))
 		if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
@@ -105,7 +105,7 @@ func TestConfigSaysWhoSetWhat(t *testing.T) {
 	if code := Run([]string{"--workspace", ws, "--config", testutil.Config(t), "guide"}, c); code != 0 {
 		t.Fatalf("exit %d: %s", code, se.String())
 	}
-	if want := `theme: "smith-default" (from manuscript, over doc, workspace, built-in)`; !strings.Contains(so.String(), want) {
+	if want := `theme: "smit-default" (from manuscript, over doc, workspace, built-in)`; !strings.Contains(so.String(), want) {
 		t.Errorf("the text lacks %s:\n%s", want, so.String())
 	}
 }

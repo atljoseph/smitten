@@ -158,7 +158,7 @@ var commands = map[string]command{
 	},
 	"workspaces new": {
 		Summary: "Creates a workspace in the folder given, or turns an existing folder into one, and registers it under --name; skips files already there",
-		Detail:  "A workspace is work.smit.json, documents/ for the docs, and empty roles/ and feedback/ folders. The built-in roles are used without a copy, and roles new copies one to change. The folder names are settings in work.smit.json. --install-agent writes what smitten install agent claude writes, so the folder carries its own rules file instead of a ~ install.",
+		Detail:  "A workspace is work.smit.json, documents/ for the docs, and empty roles/ and themes/ folders. The built-in roles are used without a copy, and roles new copies one to change. The folder names are settings in work.smit.json. --install-agent writes what smitten install agent claude writes, so the folder carries its own rules file instead of a ~ install.",
 		Usage:   "workspaces new <folder> [--name <name>] [--from <workspace>] [--config <path>] [--install-agent]",
 		Flags:   newworkspace.Flags,
 		Run:     newworkspace.Run,
@@ -172,7 +172,7 @@ var commands = map[string]command{
 	},
 	"roles new": {
 		Summary:   "Writes <name>.json in the workspace's rolesDir folder, or in a doc's own roles/ with --doc, copied from the role --from names",
-		Detail:    "A role is a template for an agent: a reviewer, a proofreader or an iterator, every file saying its type (roles man says what each is). --name and --from are both required. --from is looked up in the --doc doc, the workspace, then the built-ins (smith-role-reviewer-fact-checker, smith-role-proofreader-intake, smith-role-proofreader-update, smith-role-proofreader-edit, smith-role-iterator-strunk-and-white or smith-role-iterator-plain-spoken), then the other docs; <doc>/<name> names one doc's own role; with --type <type> the donor must be that type and the donor list is held to it. " + newStopDetail,
+		Detail:    "A role is a template for an agent: a reviewer, a proofreader or an iterator, every file saying its type (roles man says what each is). --name and --from are both required. --from is looked up in the --doc doc, the workspace, then the built-ins (smit-reviewer-fact-checker, smit-proofreader-intake, smit-proofreader-update, smit-proofreader-edit, smit-iterator-strunk-and-white or smit-iterator-plain-spoken), then the other docs; <doc>/<name> names one doc's own role; with --type <type> the donor must be that type and the donor list is held to it. " + newStopDetail,
 		Usage:     catalog.NewUsage("roles new"),
 		JSONShape: newJSONShape,
 		Flags:     rolesnew.Flags,
@@ -180,7 +180,7 @@ var commands = map[string]command{
 	},
 	"themes new": {
 		Summary:   "Writes --name <name> as the theme folder themes/<name>/ (themesDir) in the workspace, copied from the theme --from names",
-		Detail:    "A theme is how a document looks, not an agent. Set \"theme\": \"<name>\" in the manuscript to use it. vet and export hold its template.typ to the unsafe-code rules. --name and --from are both required. --from is looked up as a manuscript or doc's, the global, the workspace's, then a built-in (smith-default, smith-program, smith-card). " + newStopDetail,
+		Detail:    "A theme is how a document looks, not an agent. Set \"theme\": \"<name>\" in the manuscript to use it. vet and export hold its template.typ to the unsafe-code rules. --name and --from are both required. --from is looked up as a manuscript or doc's, the global, the workspace's, then a built-in (smit-default, smit-program, smit-card). " + newStopDetail,
 		Usage:     catalog.NewUsage("themes new"),
 		JSONShape: newJSONShape,
 		Flags:     newtheme.Flags,
@@ -702,7 +702,7 @@ func init() {
 		Run:       func(args []string, c cli.IO) int { return catalog.RunDetail("themes headers list", "headers", args, c) },
 	}
 	commands["themes headers new"] = command{
-		Summary: "Writes headers.<name> into the workspace's work.smit.json, copied from a header template (one in the workspace first, else a built-in; default --from smith-navigation)",
+		Summary: "Writes headers.<name> into the workspace's work.smit.json, copied from a header template (one in the workspace first, else a built-in; default --from smit-navigation)",
 		Detail:  templateNewDetail("header", "headers"),
 		Usage:   "themes headers new <name> [--from <header> | --from <doc>[/<version>]] [--from-workspace <name or folder>] [--workspace <name or folder>] [--config <path>]",
 		Flags:   newheader.Flags,
@@ -717,7 +717,7 @@ func init() {
 		Run:       func(args []string, c cli.IO) int { return catalog.RunDetail("themes footers list", "footers", args, c) },
 	}
 	commands["themes footers new"] = command{
-		Summary: "Writes footers.<name> into the workspace's work.smit.json, copied from a footer template (one in the workspace first, else a built-in; default --from smith-navigation)",
+		Summary: "Writes footers.<name> into the workspace's work.smit.json, copied from a footer template (one in the workspace first, else a built-in; default --from smit-navigation)",
 		Detail:  templateNewDetail("footer", "footers"),
 		Usage:   "themes footers new <name> [--from <footer> | --from <doc>[/<version>]] [--from-workspace <name or folder>] [--workspace <name or folder>] [--config <path>]",
 		Flags:   newfooter.Flags,

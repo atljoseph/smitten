@@ -64,7 +64,7 @@ const programBody = "FRONTMARK\n\n#pagebreak()\n\nLEFTMARK\n\n#pagebreak()\n\nRI
 // page 1 is back | front, page 2 is inside left | inside right.
 func TestProgramThemeImposesFourPanelsOnTwoPages(t *testing.T) {
 	testutil.RequireTools(t)
-	file, r := exportThemed(t, themedDoc(t, "smith-program", `{"pdf":{}}`, programBody))
+	file, r := exportThemed(t, themedDoc(t, "smit-program", `{"pdf":{}}`, programBody))
 	if r.code != 0 {
 		t.Fatalf("exit %d: %s", r.code, r.errOut)
 	}
@@ -100,7 +100,7 @@ func TestProgramThemeRefusesWrongPanelsAndOverflow(t *testing.T) {
 		"five panels": {programBody + "\n#pagebreak()\n\nEXTRA\n", "found 5"},
 		"overflow":    {"FRONTMARK\n\n#pagebreak()\n\n#v(9in)\n\n#pagebreak()\n\nRIGHTMARK\n\n#pagebreak()\n\nBACKMARK\n", "inside left panel is"},
 	} {
-		_, r := exportThemed(t, themedDoc(t, "smith-program", `{"pdf":{}}`, c.body))
+		_, r := exportThemed(t, themedDoc(t, "smit-program", `{"pdf":{}}`, c.body))
 		if r.code == 0 || !strings.Contains(r.errOut, c.want) {
 			t.Errorf("%s: exit %d, stderr %q, want a failure holding %q", name, r.code, r.errOut, c.want)
 		}
@@ -110,7 +110,7 @@ func TestProgramThemeRefusesWrongPanelsAndOverflow(t *testing.T) {
 // The card is a front and a back, 5in x 3in each; text that runs on to a third page stops the export.
 func TestCardThemeIsTwoIndexCardPages(t *testing.T) {
 	testutil.RequireTools(t)
-	file, r := exportThemed(t, themedDoc(t, "smith-card", `{"pdf":{}}`, "FRONTMARK\n\n#pagebreak()\n\nBACKMARK\n"))
+	file, r := exportThemed(t, themedDoc(t, "smit-card", `{"pdf":{}}`, "FRONTMARK\n\n#pagebreak()\n\nBACKMARK\n"))
 	if r.code != 0 {
 		t.Fatalf("exit %d: %s", r.code, r.errOut)
 	}
@@ -130,7 +130,7 @@ func TestCardThemeIsTwoIndexCardPages(t *testing.T) {
 	markX(t, pr, 1, "FRONTMARK")
 	markX(t, pr, 2, "BACKMARK")
 
-	_, r = exportThemed(t, themedDoc(t, "smith-card", `{"pdf":{}}`, "FRONTMARK\n\n#pagebreak()\n\nBACKMARK\n\n#lorem(700)\n"))
+	_, r = exportThemed(t, themedDoc(t, "smit-card", `{"pdf":{}}`, "FRONTMARK\n\n#pagebreak()\n\nBACKMARK\n\n#lorem(700)\n"))
 	if r.code == 0 || !strings.Contains(r.errOut, "the card holds a front and a back") {
 		t.Errorf("a card that runs on: exit %d, stderr %q", r.code, r.errOut)
 	}
@@ -140,7 +140,7 @@ func TestCardThemeIsTwoIndexCardPages(t *testing.T) {
 // unknown theme, naming the missing file.
 func TestPrintThemesRefuseDocxAndPptx(t *testing.T) {
 	env, cfg := setup(t)
-	for _, theme := range []string{"smith-program", "smith-card"} {
+	for _, theme := range []string{"smit-program", "smit-card"} {
 		for format, file := range map[string]string{"docx": "reference.docx", "pptx": "reference.pptx"} {
 			ws := themedDoc(t, theme, `{"`+format+`":{}}`, "x\n")
 			r := call(t, env, cfg, "chili-book", "--workspace", ws, "--out", t.TempDir())
@@ -157,8 +157,8 @@ func TestPrintThemesExportHTMLInReadingOrder(t *testing.T) {
 	testutil.RequireTools(t)
 	env, cfg := setup(t)
 	for theme, body := range map[string]string{
-		"smith-program": "== Front cover\n\nfirst\n\n#pagebreak()\n\n== Inside left\n\nsecond\n\n#pagebreak()\n\n== Inside right\n\nthird\n\n#pagebreak()\n\n== Back\n\nfourth\n",
-		"smith-card":    "== Front side\n\nfirst\n\n#pagebreak()\n\n== Back side\n\nsecond\n",
+		"smit-program": "== Front cover\n\nfirst\n\n#pagebreak()\n\n== Inside left\n\nsecond\n\n#pagebreak()\n\n== Inside right\n\nthird\n\n#pagebreak()\n\n== Back\n\nfourth\n",
+		"smit-card":    "== Front side\n\nfirst\n\n#pagebreak()\n\n== Back side\n\nsecond\n",
 	} {
 		ws := copySample(t)
 		writeManuscript(t, ws, body)

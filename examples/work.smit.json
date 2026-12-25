@@ -14,7 +14,7 @@
   "headers": {
     "clawd-header-nav": [
       "{title}",
-      "{prev} · {top} · {next} · {toc}"
+      "{prev} · {next} · {toc}"
     ]
   },
   "footers": {

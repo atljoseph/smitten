@@ -1,4 +1,6 @@
 #set page(flipped: true, margin: (x: 0.6in, y: 0.5in))
+// only a page number, on the outside edge of an open book: left on an even page, right on an odd one
+#set page(footer-descent: 0.04in, footer: context counter(page).display((n, ..) => align(top + if calc.rem(n, 2) == 0 { left } else { right }, text(size: 15pt, weight: "bold", str(n)))))
 #set text(size: 21pt)
 #set par(justify: false, leading: 0.55em, spacing: 0.75em)
 #set align(center + horizon)
@@ -6,7 +8,7 @@
 #show heading.where(level: 2): set text(size: 30pt)
 
 // The cover is one wide night picture to the edge of the page, so its words are white.
-#page(margin: 0pt, fill: swatch("night"))[
+#page(margin: 0pt, footer: none, fill: swatch("night"))[
   #place(top + left, pic("cover-wide.svg", width: 11in, caption: none))
   #place(top + left, dx: 0in, dy: 0.45in, block(width: 11in)[
     #set align(center)

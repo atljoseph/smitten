@@ -1,3 +1,10 @@
+// the header links talk like fry
+#show link: it => {
+  show "Previous": "old story"
+  show "Next": "more story"
+  show "Table of Contents": "TOC"
+  it
+}
 #set text(size: 17pt)
 #show heading.where(level: 1): set text(size: 30pt)
 #show heading.where(level: 2): set text(size: 27pt)

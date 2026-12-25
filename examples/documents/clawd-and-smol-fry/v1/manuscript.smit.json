@@ -24,8 +24,8 @@
   ],
   "theme": "smit-default",
   "page": {
-    "header": "smit-header-nav",
-    "footer": "navigation-copyright",
+    "header": "clawd-header-nav",
+    "footer": "clawd-footer-nav",
     "skip": [
       "first",
       "toc"

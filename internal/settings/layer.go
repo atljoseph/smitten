@@ -36,8 +36,8 @@ func (l Level) String() string {
 // allowed lists the top-level fields each level takes. Any other field is unknown-field.
 var allowed = map[Level][]string{
 	BuiltIn:    {"theme", "outDir", "formats"},
-	User:       {"workspaces", "systems", "default", "preview", "assets", "install", "theme", "page", "text", "web", "formats"},
-	Workspace:  {"theme", "srcDir", "outDir", "rolesDir", "themesDir", "headers", "footers", "assets", "preview", "page", "colors", "text", "iterator", "web", "formats"},
+	User:       {"workspaces", "systems", "default", "open", "preview", "assets", "install", "theme", "page", "text", "web", "formats"},
+	Workspace:  {"theme", "srcDir", "outDir", "rolesDir", "themesDir", "headers", "footers", "assets", "page", "colors", "text", "iterator", "web", "formats"},
 	Doc:        {"current", "assets", "theme", "page", "text", "iterator", "formats"},
 	Manuscript: {"title", "theme", "reviewers", "proofreaders", "iterator", "authors", "date", "assets", "page", "colors", "text", "qr", "image", "links", "formats"},
 }
@@ -241,7 +241,9 @@ type Layer struct {
 	// Systems adds agent tools to smitten install: a name, its skills folder and its agent file name.
 	Systems map[string]System `json:"systems,omitempty"`
 	Default string            `json:"default,omitempty"`
-	Install string            `json:"install,omitempty"`
+	// Open is the command that open runs for every file, with {file} for its path; "" is the default.
+	Open    string `json:"open,omitempty"`
+	Install string `json:"install,omitempty"`
 	// doc
 	Current string `json:"current,omitempty"`
 	// manuscript

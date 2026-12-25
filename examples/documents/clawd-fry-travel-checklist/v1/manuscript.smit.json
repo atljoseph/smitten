@@ -10,14 +10,15 @@
     "pdf": {},
     "html": false
   },
-  "title": "Clawd Fry Travel Checklist",
+  "title": "Clawd and Smol Fry Travel Checklist",
   "page": {
     "header": false,
     "footer": false
   },
   "colors": {
     "named": {
-      "clawd-ink": "#444444"
+      "bubble": "#ffffff",
+      "bubble-edge": "#4a4038"
     }
   }
 }

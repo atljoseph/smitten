@@ -89,6 +89,21 @@ var commands = map[string]command{
 		Flags:   export.PreviewFlags,
 		Run:     export.RunPreview,
 	},
+	"open": {
+		Summary: "Opens a doc's finished file, or any file, or prints the command that would",
+		Detail:  "It makes nothing. --print only prints the command, such as code /path/to/doc.pdf, to run or change yourself. For a doc it opens the PDF, or the first other format there is, of the current version or the one named; --format picks one. With no finished file it exits 1 and prints the export command. --file opens any other file and needs no workspace. The command is for VS Code (code), else LibreOffice or OpenOffice (soffice) for Word, PowerPoint and Excel files, else the computer's own app, whichever is there. To choose your own, use smitten config --set-open-cmd \"open -a Preview {file}\", which saves it as open in your own user.smit.json. preview there picks one by format and wins over open. A workspace's settings are not used. smitten open list shows commands to choose from.",
+		Usage:   "open <doc> [<version>] [--format <format>|source] [--print] [--workspace <name or folder>] [--config <path>] | open --file <path> [--print] [--config <path>]",
+		Flags:   export.OpenFlags,
+		Run:     export.RunOpen,
+	},
+	"open list": {
+		Summary:   "Lists commands to choose from for the open setting, for this computer or another system",
+		Detail:    "With no system it lists the ones for this computer. {file} stands for the path of the file. It opens nothing. All of them:\n\n" + export.OpenExamplesText(),
+		Usage:     "open list [mac|windows|linux|all] [--json] [--config <path>]",
+		JSONShape: "array of {system, command, opens}",
+		Flags:     export.OpenListFlags,
+		Run:       export.RunOpenList,
+	},
 	"vet": {
 		Summary:   "Runs rule checks, confirms Pandoc can read the manuscript, finds dead files and lists matching feedback entries",
 		Detail:    "It also lists the reviewers for the review skill with their composed prompts. --no-feedback leaves feedback out.",
@@ -284,8 +299,8 @@ var commands = map[string]command{
 	},
 	"config": {
 		Summary:   "Prints the settings the cascade gives for a doc or version, which file set each, and the docs of the workspace",
-		Detail:    "It names the settings files it read, least local first, then each value with the level that set it and the levels it won over: (from doc, over workspace, built-in). With a doc, --json also has doc and version, which say whose settings these are, and with a version it has nextRun.",
-		Usage:     "config [<doc> [<version>]] [--json] [--workspace <name or folder>] [--config <path>]",
+		Detail:    "It names the settings files it read, least local first, then each value with the level that set it and the levels it won over: (from doc, over workspace, built-in). With a doc, --json also has doc and version, which say whose settings these are, and with a version it has nextRun. --set-open-cmd saves the command smitten open runs, as open in your own user.smit.json, and prints no settings. Put the whole command in quotes, with {file} where the path goes; without {file} the path goes at the end, and \"\" goes back to the default. The file's other settings stay, but not its comments.",
+		Usage:     "config [<doc> [<version>]] [--json] [--workspace <name or folder>] [--config <path>] | config --set-open-cmd \"<command>\" [--config <path>]",
 		JSONShape: "{workspace, userConfig, levels, settings, outDir, srcDir, feedback, rolesDir, themesDir, docs}",
 		Flags:     config.Flags,
 		Run:       config.Run,
@@ -317,7 +332,7 @@ type heading struct {
 // helpGroups is the order of smitten --help and of commands.md. Every command sits under one heading.
 var helpGroups = []heading{
 	{"Library", "what your docs use", []string{"docs", "search", "workspaces", "assets", "image", "qr", "themes", "roles", "syntax"}},
-	{"Workbench", "working on a doc, in order", []string{"extract", "config", "preview", "vet", "reviews", "iterations", "compare", "export"}},
+	{"Workbench", "working on a doc, in order", []string{"extract", "config", "preview", "open", "vet", "reviews", "iterations", "compare", "export"}},
 	{"Utilities", "help and setup", []string{"start-here", "man", "skills", "install", "tidy", "gendocs", "version"}},
 }
 
@@ -399,9 +414,10 @@ var subs = map[string]group{
 	"export": {"", []string{"formats list", "man"}, static(gendocs.ExportMan)},
 	"vet":    {"", []string{"rules list", "rules show", "man"}, static(gendocs.VetMan)},
 	"config": {"", []string{"list", "show", "man"}, static(gendocs.ConfigMan)},
-	// preview, extract, compare and tidy are single commands with no group; their man is the text
+	// preview, open, extract, compare and tidy are single commands with no group; their man is the text
 	// the command table already holds, so --help, commands.md and the man are one text.
 	"preview": {"", []string{"man"}, commandMan("preview")},
+	"open":    {"", []string{"list", "man"}, commandMan("open")},
 	"extract": {"", []string{"man"}, commandMan("extract")},
 	"compare": {"", []string{"man"}, commandMan("compare")},
 	"tidy":    {"", []string{"man"}, commandMan("tidy")},
@@ -432,11 +448,12 @@ var manOnly = map[string]group{
 	"folders":     {"The folders and files smitten names in a workspace, a doc and a version, and what each settings file holds.", nil, static(gendocs.FoldersMan)},
 	"role-fields": {"What a reviewer, a proofreader and an iterator file may hold, field by field, with an example of each.", nil, static(manual.RoleFields)},
 	"words":       {"The words smitten uses in its own sense, such as round and review run, and what each means.", nil, static(manual.WordsMan)},
+	"setup":       {"Setting up your computer to write docs: Pandoc and Typst, VS Code with its extensions, and LibreOffice.", nil, func(cli.IO, string) string { return manual.Setup }},
 	"logs":        {"Where smitten logs the commands it ran, one file per day, and how to turn that off.", nil, logsMan},
 }
 
 // manOnlyOrder is where man list puts them, after the topics of the command tree.
-var manOnlyOrder = []string{"settings", "folders", "role-fields", "intake", "words", "logs"}
+var manOnlyOrder = []string{"settings", "folders", "role-fields", "intake", "words", "setup", "logs"}
 
 // verbed is the group of a name that has verbs, whether it is a group or a command with verbs.
 func verbed(name string) (group, bool) {
@@ -465,7 +482,7 @@ func static(f func() string) func(cli.IO, string) string {
 }
 
 // commandMan is the man of one command that has no group of its own. verbMan reads groups; this
-// reads the command table, so the man of preview, extract, compare and tidy is the summary, the
+// reads the command table, so the man of preview, open, extract, compare and tidy is the summary, the
 // usage and the detail --help and commands.md already print, and the three cannot drift apart.
 func commandMan(name string) func(cli.IO, string) string {
 	return func(c cli.IO, config string) string {

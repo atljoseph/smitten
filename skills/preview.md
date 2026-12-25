@@ -19,6 +19,10 @@ There are two ways: a live page that stays open while the person edits, or one P
 1. Run `export <doc> --preview`. It makes the PDF in a temporary folder, opens it, and prints the file's full path on stdout.
 2. If the agent cannot open a file, say so in one sentence and give the full path. Say which folder it is in, and that double-clicking the file opens it. Never say you opened what you did not.
 
+**A file already made, or any other file**
+
+Run `open <doc>` for the finished PDF, or `open --file <path>` for any file. It opens in the program the person set. A sandbox may block it: run it outside the sandbox. `--print` only prints the command, to change it when the person wants another program. `open list` shows commands to choose from and `config --set-open-cmd "<command>"` saves one for good.
+
 **Either way**
 
 - Say what you checked, such as the page count and anything off, like a cut-off table or a missing image. Do not say it looks right unless you viewed the pages.

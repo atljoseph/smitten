@@ -109,3 +109,45 @@ func TestConfigSaysWhoSetWhat(t *testing.T) {
 		t.Errorf("the text lacks %s:\n%s", want, so.String())
 	}
 }
+
+func TestSetOpenCmd(t *testing.T) {
+	cfg := filepath.Join(t.TempDir(), "user.smit.json")
+	write := func(body string) {
+		t.Helper()
+		if err := os.WriteFile(cfg, []byte(body), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write(`{"workspaces": {"a": "/a"}, "default": "a"}`)
+	set := func(want int, args ...string) {
+		t.Helper()
+		var so, se bytes.Buffer
+		c := cli.IO{Stdout: &so, Stderr: &se, Env: testutil.Env(t, testutil.Home(t)), WorkDir: t.TempDir()}
+		if code := Run(append([]string{"--set-open-cmd"}, append(args, "--config", cfg)...), c); code != want {
+			t.Errorf("%q: exit %d, want %d: %s", args, code, want, se.String())
+		}
+	}
+	has := func(want string) {
+		t.Helper()
+		b, err := os.ReadFile(cfg)
+		if err != nil || string(b) != want {
+			t.Errorf("%v, the file is\n%s\nwant\n%s", err, b, want)
+		}
+	}
+	const rest = "{\n  \"workspaces\": {\n    \"a\": \"/a\"\n  },\n  \"default\": \"a\""
+	set(0, "open -a 'Google Chrome' {file} && true")
+	has(rest + ",\n  \"open\": \"open -a 'Google Chrome' {file} && true\"\n}\n")
+	set(0, "zed") // {file} is added
+	has(rest + ",\n  \"open\": \"zed {file}\"\n}\n")
+	set(0, "")
+	has(rest + "\n}\n")
+	set(2, "zed", "{file}") // the command is not in quotes
+	set(2, "zed", "--json")
+	set(2, "zed", "--workspace", "a")
+	write(`{"broken`)
+	set(1, "zed {file}")
+	has(`{"broken`)
+	cfg = filepath.Join(t.TempDir(), "new", "user.smit.json")
+	set(0, "zed {file}")
+	has("{\n  \"open\": \"zed {file}\"\n}\n")
+}

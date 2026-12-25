@@ -2,7 +2,16 @@
 
 What changed for people who use smitten, newest first. Until 0.0.8 it was called docsmith.
 
-## 0.0.15
+## 0.0.16
+
+- `smitten open <doc>` opens the finished PDF, and `--print` only prints the command that would. `--format` picks another format, or `source` for the text.
+- `smitten open --file <path>` does the same for any file, with no workspace needed.
+- It uses VS Code, else LibreOffice or OpenOffice for office files, else the computer's own app. `smitten config --set-open-cmd "open -a Preview {file}"` sets which program opens your files, with `{file}` where the path goes. `smitten open list` shows commands to choose from for your computer, or for `mac`, `windows`, `linux` or `all`. `export --preview` uses it too. `preview` still picks one by format, now only in your own `user.smit.json` and not in a workspace.
+- `smitten man show setup` is a short guide to setting up your computer for writing docs: Pandoc and Typst, VS Code and its extensions, and LibreOffice.
+- A new example, [Two Lists](examples/exports/clawd-fry-two-lists/v1/clawd-fry-two-lists.pdf): a sideways page with Clawd's plan beside Fry's list.
+- The travel checklist example has a new layout, on a stone slab.
+
+## 0.0.15 (2026-12-25)
 
 - Every list command prints a table: column headings, columns that line up, and long text cut to fit your terminal window. `--json` is the same as before, and so is the full text when the output goes to a file or an agent.
 - `smitten docs list` prints one line per version instead of a tree, and starts it with the doc's name, the one other commands take. `--paths` prints the folders.

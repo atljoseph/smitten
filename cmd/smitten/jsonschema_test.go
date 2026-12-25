@@ -23,6 +23,7 @@ import (
 // Commands that print data and have no --json, each for a reason:
 //   - compare: prints JSON already, with no flag (it is its only output).
 //   - preview: prints a file URL and a path for a person to open, not data to parse.
+//   - open: prints the command for each file.
 //   - docs new, assets new, image add, image update, image remove, themes headers new, themes
 //     footers new, themes colors new, workspaces new, qr encode: each prints one path (or nothing)
 //     after it writes a file.
@@ -146,6 +147,7 @@ func schemaCases(f *schemaFixture) []schemaCase {
 		{"themes new", in("themes", "new", "--name", "x"), false, []string{"donors", "error"}, 2},
 		{"workspaces list", []string{"workspaces", "list", "--json", "--config", f.e.config}, false, []string{"default", "workspaces"}, 0},
 		{"workspaces show", []string{"workspaces", "show", f.ws, "--json", "--config", f.e.config}, false, []string{"docs", "workspace"}, 0},
+		{"open list", []string{"open", "list", "--json"}, true, []string{"command", "opens", "system"}, 0},
 		{"export formats list", []string{"export", "formats", "list", "--json"}, true, []string{"format", "program", "themeFile", "themes"}, 0},
 		{"vet rules list", []string{"vet", "rules", "list", "--json"}, true, []string{"name", "summary"}, 0},
 		{"config", in("config"), false, []string{"docs", "feedback", "levels", "outDir", "rolesDir", "settings", "srcDir", "themesDir", "userConfig", "workspace"}, 0},

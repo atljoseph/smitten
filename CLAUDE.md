@@ -32,6 +32,7 @@ name! required
 │   ├── extract
 │   ├── config{jw}
 │   ├── preview{w}
+│   ├── open{w}        list{j}
 │   ├── vet{jw}
 │   │   └── rules      list{j} · show
 │   ├── reviews        list{jwd} · show{jw} · save{reviewer! file! jw} · close{jw} · reopen{jw}

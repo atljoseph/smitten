@@ -15,6 +15,11 @@ import (
 //go:embed first-run.md
 var firstRun string
 
+// Setup is the guide to setting up a computer, which smitten man show setup prints.
+//
+//go:embed setup.md
+var Setup string
+
 // FirstRun is the first-run guide text, without a trailing newline.
 func FirstRun() string {
 	return strings.TrimRight(firstRun, "\n")

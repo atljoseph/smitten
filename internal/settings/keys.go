@@ -172,6 +172,11 @@ var KeyDocs = []KeyDoc{
 	{Name: "theme", Type: "string", Text: "The theme that lays the document out: a folder in the workspace's themesDir, else a built-in theme of that name (smit-default, smit-booklet, smit-brochure, smit-card, smit-program or smit-slides); a workspace theme with a built-in's name replaces it. The built-in setting is smit-default. A theme without the file a format needs is unknown-theme (template.typ for pdf, png and svg; style.css for html; reference.docx for docx; reference.pptx for pptx)."},
 	{Name: "themesDir", Type: "folder", Text: "The folder of the workspace's own themes, one folder each. Default themes."},
 	{Name: "title", Type: "string", Text: "The title of the version, {title} in the header and footer. Required."},
+	{Name: "web", Type: "object",
+		Text: "How extract and docs new --source bring in a website.",
+		Sub: []KeyDoc{
+			{Name: "robots", Type: "true or false", Text: "true (the default) obeys the site's robots.txt, the file in which a site asks programs to stay out of some pages or to go slowly; a page it keeps out is on the list in website.json as skipped, with the reason. false does not read that file."},
+		}},
 	{Name: "workspaces", Type: "object of name to folder", Text: "The workspaces the user has registered; --workspace takes a name from it, and workspaces new adds one."},
 }
 

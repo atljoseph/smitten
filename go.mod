@@ -8,6 +8,7 @@ require (
 	github.com/spf13/cobra v1.10.2
 	github.com/spf13/pflag v1.1.0
 	golang.org/x/image v0.23.0
+	golang.org/x/net v0.33.0
 	golang.org/x/text v0.21.0
 )
 

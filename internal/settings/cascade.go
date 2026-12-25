@@ -24,6 +24,7 @@ type Settings struct {
 	Links   map[string]string
 	Formats map[string]map[string]any
 	Preview map[string]string
+	Web     Web
 	// Iterator is the iterator role iterate edits as; "" when none is named.
 	Iterator string
 }
@@ -153,6 +154,9 @@ func Merge(layers ...*Layer) Settings {
 		}
 		for k, v := range l.Preview {
 			s.Preview[k] = v
+		}
+		if l.Web != nil && l.Web.Robots != nil {
+			s.Web.Robots = l.Web.Robots
 		}
 	}
 	return s

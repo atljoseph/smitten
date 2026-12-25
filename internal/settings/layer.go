@@ -36,8 +36,8 @@ func (l Level) String() string {
 // allowed lists the top-level fields each level takes. Any other field is unknown-field.
 var allowed = map[Level][]string{
 	BuiltIn:    {"theme", "outDir", "formats"},
-	User:       {"workspaces", "systems", "default", "preview", "assets", "install", "theme", "page", "text", "formats"},
-	Workspace:  {"theme", "srcDir", "outDir", "rolesDir", "themesDir", "headers", "footers", "assets", "preview", "page", "colors", "text", "iterator", "formats"},
+	User:       {"workspaces", "systems", "default", "preview", "assets", "install", "theme", "page", "text", "web", "formats"},
+	Workspace:  {"theme", "srcDir", "outDir", "rolesDir", "themesDir", "headers", "footers", "assets", "preview", "page", "colors", "text", "iterator", "web", "formats"},
 	Doc:        {"current", "assets", "theme", "page", "text", "iterator", "formats"},
 	Manuscript: {"title", "theme", "reviewers", "proofreaders", "iterator", "authors", "date", "assets", "page", "colors", "text", "qr", "image", "links", "formats"},
 }
@@ -194,6 +194,11 @@ type Image struct {
 	CaptionAlign *string `json:"captionAlign,omitempty"`
 }
 
+// Web is the web object: Robots false brings in a website without asking its robots.txt.
+type Web struct {
+	Robots *bool `json:"robots,omitempty"`
+}
+
 var (
 	percentRe = regexp.MustCompile(`^([0-9]+(\.[0-9]+)?|\.[0-9]+)%$`)
 	lengthRe  = regexp.MustCompile(`^([0-9]+(\.[0-9]+)?|\.[0-9]+)(pt|mm|cm|in|em)$`)
@@ -222,6 +227,7 @@ type Layer struct {
 	Links   map[string]string `json:"links,omitempty"`
 	Formats map[string]Format `json:"formats,omitempty"`
 	Preview map[string]string `json:"preview,omitempty"`
+	Web     *Web              `json:"web,omitempty"`
 	Assets  []Alias           `json:"assets,omitempty"`
 	// Iterator is the name of the iterator role the edits are made as; "" is none.
 	Iterator *string `json:"iterator,omitempty"`

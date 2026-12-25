@@ -55,6 +55,11 @@ func TestTidy(t *testing.T) {
 		write(t, filepath.Join(tmp, p))
 	}
 	write(t, filepath.Join(tmp, "other-folder", "file"))
+	for name, done := range map[string]string{"finished": "true", "stopped": "false"} {
+		p := filepath.Join(tmp, "smitten-website", name, "website.json")
+		write(t, p)
+		os.WriteFile(p, []byte(`{"done": `+done+`}`), 0o644)
+	}
 	runIt := func(args ...string) (int, string, string) {
 		var so, se bytes.Buffer
 		c := cli.IO{Stdout: &so, Stderr: &se, Env: env, WorkDir: t.TempDir()}
@@ -84,7 +89,10 @@ func TestTidy(t *testing.T) {
 			t.Errorf("tidy removed %s", p)
 		}
 	}
-	for _, p := range []string{"smitten-preview", "smitten-extract", "smitten-work-123"} {
+	if !exists(filepath.Join(tmp, "smitten-website", "stopped")) {
+		t.Error("tidy removed a website that is not finished")
+	}
+	for _, p := range []string{"smitten-preview", "smitten-extract", "smitten-work-123", "smitten-website/finished"} {
 		if exists(filepath.Join(tmp, p)) {
 			t.Errorf("%s was left in the temp folder", p)
 		}

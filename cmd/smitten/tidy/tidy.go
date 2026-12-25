@@ -16,6 +16,7 @@ import (
 	"smitten/internal/rules"
 	"smitten/internal/session"
 	"smitten/internal/settings"
+	"smitten/internal/site"
 )
 
 // Flags is the flag table.
@@ -111,6 +112,16 @@ func Run(args []string, c cli.IO) int {
 	for _, n := range []string{session.PreviewDir, "smitten-extract"} {
 		if isDir(filepath.Join(tmp, n)) {
 			paths = append(paths, filepath.Join(tmp, n))
+		}
+	}
+	sites, err := subdirs(filepath.Join(tmp, site.Dir))
+	if bad(filepath.Join(tmp, site.Dir), err) {
+		return 1
+	}
+	for _, d := range sites { // one that stopped before its last page stays, so the next run goes on
+		dir := filepath.Join(tmp, site.Dir, d)
+		if l, err := site.Load(dir); err == nil && l != nil && l.Done {
+			paths = append(paths, dir)
 		}
 	}
 	ents, err := os.ReadDir(tmp)

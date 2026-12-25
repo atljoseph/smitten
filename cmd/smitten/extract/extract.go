@@ -12,14 +12,18 @@ import (
 	"smitten/internal/extract"
 	"smitten/internal/fsutil"
 	"smitten/internal/names"
+	"smitten/internal/rules"
 	"smitten/internal/session"
 	"smitten/internal/settings"
+	"smitten/internal/site"
 )
 
 // Flags is the flag table.
 var Flags = []cli.Flag{
-	{Name: "config", Type: "string", Default: "", Text: "path of the user's user.smit.json (not read; every command takes it)"},
+	{Name: "config", Type: "string", Default: "", Text: "path of the user's user.smit.json, read only for a web address"},
 	{Name: "out", Type: "string", Default: "", Text: "write the layout into this folder, which must not exist or must be empty; the temp folder smitten-extract/<name> if omitted"},
+	{Name: "add", Type: "string", Default: "", Text: "for a web address: bring in these pages too, one or more addresses with a space between them"},
+	{Name: "skip", Type: "string", Default: "", Text: "for a web address: leave these pages out, one or more addresses with a space between them; one ending in * is every address that starts so"},
 }
 
 // Run reads one source.
@@ -31,10 +35,33 @@ func Run(args []string, c cli.IO) int {
 		return 2
 	}
 	if len(pos) != 1 {
-		c.Errf("extract: give one <source>; use extract <source> [--out <folder>]")
+		c.Errf("extract: give one source; use extract <file or address> [--out <folder>] [--add <addresses>] [--skip <addresses>]")
 		return 2
 	}
 	src, out := settings.AbsFrom(c.HomeDir, c.WorkDir, pos[0]), fs.Lookup("out").Value.String()
+	add, skip := strings.Fields(fs.Lookup("add").Value.String()), strings.Fields(fs.Lookup("skip").Value.String())
+	if site.IsURL(pos[0]) {
+		s, err := session.Open(c, session.Options{Config: fs.Lookup("config").Value.String()})
+		if err != nil {
+			return session.Fail(c, err)
+		}
+		layers := []*settings.Layer{s.User}
+		if s.Workspace != "" {
+			l, found := settings.Read(filepath.Join(s.Workspace, "work.smit.json"), settings.Workspace, "work.smit.json")
+			if rules.HasErrors(found) {
+				c.Errf("extract: cannot read the workspace settings:\n%s", strings.TrimRight(rules.Lines(found), "\n"))
+				return 2
+			}
+			layers = append(layers, l)
+		}
+		if src, err = Website(c, "extract", pos[0], add, skip, layers...); err != nil {
+			c.Errf("extract: %v", err)
+			return 1
+		}
+	} else if len(add)+len(skip) > 0 {
+		c.Errf("extract: --add and --skip go with a web address only")
+		return 2
+	}
 	ext, ok := extract.TypeOf(src)
 	if !ok {
 		c.Errf("extract: %q is not a type extract reads; it reads %s", filepath.Base(src), strings.Join(extract.Types, ", "))

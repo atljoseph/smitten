@@ -21,15 +21,17 @@ type Item struct {
 // verbs hang on: "config list", "vet rules list", "syntax list".
 type Kind struct {
 	Name, Cmd string
-	Items     func() []Item
+	// Head is the headings of the list. With three, Line starts with the second column and two spaces.
+	Head  []string
+	Items func() []Item
 }
 
 // Kinds returns the reference kinds.
 func Kinds() []Kind {
 	return []Kind{
-		{"settings", "config", settingsItems},
-		{"rules", "vet rules", rulesItems},
-		{"syntax", "syntax", functionsItems},
+		{"settings", "config", []string{"SETTING", "HOLDS", "WHAT IT IS"}, settingsItems},
+		{"rules", "vet rules", []string{"RULE", "LEVEL", "WHAT IT FINDS"}, rulesItems},
+		{"syntax", "syntax", []string{"NAME", "WHAT IT IS"}, functionsItems},
 	}
 }
 
@@ -301,9 +303,18 @@ func RunList(kind Kind, flags []cli.Flag, args []string, c cli.IO) int {
 		c.Stdout.Write(b.Bytes())
 		return 0
 	}
+	t := cli.Table{Head: kind.Head, Cut: true}
 	for _, it := range items {
-		c.Outf("%s  %s", it.Name, it.Line)
+		row := []string{it.Name, it.Line}
+		if len(kind.Head) == 3 {
+			second, text, _ := strings.Cut(it.Line, "  ")
+			row = []string{it.Name, second, text}
+		}
+		t.Rows = append(t.Rows, row)
 	}
+	c.Table(t)
+	c.Outf("")
+	c.Outf("Run smitten %s show <name> for one in full.", kind.Cmd)
 	return 0
 }
 

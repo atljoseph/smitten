@@ -40,7 +40,8 @@ func (k kind) run(e *env, verb string, args ...string) (int, string, string) {
 func listNames(t *testing.T, out string) []string {
 	t.Helper()
 	var names []string
-	for _, l := range strings.Split(strings.TrimRight(out, "\n"), "\n") {
+	rows, _, _ := strings.Cut(out, "\n\n")                                     // the hint
+	for _, l := range strings.Split(strings.TrimRight(rows, "\n"), "\n")[1:] { // the first is the headings
 		n, _, _ := strings.Cut(l, "  ")
 		names = append(names, n)
 	}
@@ -59,14 +60,15 @@ func TestReferenceListHasOneLinePerEntry(t *testing.T) {
 		if code != 0 || len(names) != k.count {
 			t.Fatalf("%s list: code %d, %d lines, want %d: %s%s", k.name, code, len(names), k.count, out, se)
 		}
-		for _, l := range strings.Split(strings.TrimRight(out, "\n"), "\n") {
+		rows, _, _ := strings.Cut(out, "\n\n")
+		for _, l := range strings.Split(rows, "\n") {
 			if !strings.Contains(l, "  ") || strings.Contains(strings.TrimSpace(l), "\n") || len(l) > 400 {
 				t.Errorf("%s list: not one short line: %q", k.name, l)
 			}
 		}
 		code, out, _ = k.run(e, "list", "--json")
-		var rows []struct{ Name, Summary string }
-		if err := json.Unmarshal([]byte(out), &rows); err != nil || code != 0 || len(rows) != k.count || rows[0].Name != names[0] || rows[0].Summary == "" {
+		var js []struct{ Name, Summary string }
+		if err := json.Unmarshal([]byte(out), &js); err != nil || code != 0 || len(js) != k.count || js[0].Name != names[0] || js[0].Summary == "" {
 			t.Errorf("%s list --json: %v %d %s", k.name, err, code, out)
 		}
 	}

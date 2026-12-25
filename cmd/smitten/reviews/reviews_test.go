@@ -118,11 +118,11 @@ func TestReviewsListReadsTheBooksRuns(t *testing.T) {
 		t.Fatalf("exit %d, stderr %q", code, se)
 	}
 	lines := strings.Split(strings.TrimRight(out, "\n"), "\n")
-	if len(lines) != len(runs)+2 {
+	if len(lines) != len(runs)+3 { // the headings, the hint and the line before it
 		t.Fatalf("got %d lines:\n%s", len(lines), out)
 	}
-	if !strings.HasPrefix(lines[0], one+"  "+runs[0]+"  open  goat.json") {
-		t.Errorf("first line: %q", lines[0])
+	if !strings.HasPrefix(testutil.Cells(lines[1]), "doc  v1  "+runs[0]+"  open  goat.json") {
+		t.Errorf("first run: %q", lines[1])
 	}
 	if lines[len(lines)-1] != "Run smitten reviews show <doc> <version> <run> for one run in full." {
 		t.Errorf("last line: %q", lines[len(lines)-1])

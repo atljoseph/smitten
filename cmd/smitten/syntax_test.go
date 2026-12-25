@@ -16,13 +16,13 @@ import (
 func TestSyntaxListGoesDownByBranchAndType(t *testing.T) {
 	e := newEnv(t)
 	for args, want := range map[string][]string{
-		"":              {"smitten   8  ", "typst    28  "},
+		"":              {"smitten  8  ", "typst  28  "},
 		"smitten":       {"pic  ", "assets.smit.json  "},
-		"typst":         {"tables    5  table, ", "layout   10  ", "styling   6  "},
-		"typst tables":  {"table         A two", "table-header  A table"},
-		"all":           {"smitten: works only in smitten\n", "\ntypst: ", "\n layout\n"},
-		"--all":         {"smitten: works only in smitten\n", "\ntypst: "},
-		"typst all":     {"typst: ", "  escapes  "},
+		"typst":         {"tables  5  table, ", "layout  10  ", "styling  6  "},
+		"typst tables":  {"table  A two", "table-header  A table"},
+		"all":           {"== smitten: works only in smitten\n", "\n== typst: ", "\ngrid  layout  "},
+		"--all":         {"== smitten: works only in smitten\n", "\n== typst: "},
+		"typst all":     {"== typst: ", "\nescapes  "},
 		"typst --all":   {"typst: "},
 		"smitten --all": {"smitten: "},
 	} {
@@ -30,6 +30,7 @@ func TestSyntaxListGoesDownByBranchAndType(t *testing.T) {
 		if code != 0 {
 			t.Errorf("list %s: %d %s", args, code, se)
 		}
+		out = testutil.Cells(out)
 		for _, w := range want {
 			if !strings.Contains(out, w) {
 				t.Errorf("list %s lacks %q:\n%s", args, w, out)

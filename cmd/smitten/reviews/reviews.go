@@ -167,9 +167,11 @@ func RunList(args []string, c cli.IO) int {
 	if len(rows) == 0 {
 		c.Outf("no review runs")
 	}
+	t := cli.Table{Head: []string{"DOC", "VERSION", "RUN", "STATUS", "FINDINGS"}}
 	for _, r := range rows {
-		c.Outf("%s/%s  %s  %s  %s", r.Doc, r.Version, r.Run, state(r.Closed, ""), fileNames(r.Findings))
+		t.Rows = append(t.Rows, []string{r.Doc, r.Version, r.Run, state(r.Closed, ""), fileNames(r.Findings)})
 	}
+	c.Table(t)
 	printProblems(c, bad)
 	if len(rows) > 0 {
 		c.Outf("")

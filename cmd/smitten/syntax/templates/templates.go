@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 
 	"smitten/internal/cli"
@@ -44,13 +45,12 @@ func RunList(args []string, c cli.IO) int {
 		c.Stdout.Write(b.Bytes())
 		return 0
 	}
-	w := 0
+	t := cli.Table{Head: []string{"NAME", "KIND", "LINES", "FROM"}}
 	for _, i := range all {
-		w = max(w, len(i.Name))
+		t.Rows = append(t.Rows, []string{i.Name, i.Kind, strconv.Itoa(i.Lines), i.Source})
 	}
-	for _, i := range all {
-		c.Outf("%-*s  %s  %d lines  %s", w, i.Name, i.Kind, i.Lines, i.Source)
-	}
+	c.Table(t)
+	c.Outf("")
 	c.Outf("Run smitten syntax templates show <name> for one in full.")
 	return 0
 }

@@ -8,6 +8,7 @@ import (
 	"testing"
 
 	"smitten/internal/manual"
+	"smitten/internal/testutil"
 )
 
 const proofreaderJSON = `{"type": "proofreader", "description": "mine", "kind": "KIND", "who": "w", "caresAbout": "c", "check": [], "outOfScope": "o", "alwaysMust": []}`
@@ -45,7 +46,7 @@ func TestListDocsReplacesList(t *testing.T) {
 	e := newEnv(t)
 	ws := listWorkspace(t, e, "one")
 	code, out, errOut := e.run("docs", "list", "--workspace", ws, "--config", e.config)
-	if code != 0 || !strings.Contains(out, "Workspace: one") || !strings.Contains(out, "guide") {
+	if code != 0 || !strings.HasPrefix(out, "one   "+ws+"\n") || !strings.Contains(out, "guide") {
 		t.Errorf("docs list: %d\n%s%s", code, out, errOut)
 	}
 	if code, _, errOut := e.run("list", "--workspace", ws, "--config", e.config); code != 2 || !strings.Contains(errOut, "unknown command") {
@@ -57,8 +58,9 @@ func TestListBuiltinsOnlyWithNoFlagsAndNoAutodetect(t *testing.T) {
 	e := newEnv(t)
 	ws := listWorkspace(t, e, "one")
 	e.work = ws // the current folder is inside a workspace: it must not be read
-	for typ, want := range map[string]string{"reviewer": "smit-reviewer-fact-checker (reviewer)  built-in", "proofreader": "smit-proofreader-update (proofreader)  built-in  (iterate: update)  "} {
+	for typ, want := range map[string]string{"reviewer": "smit-reviewer-fact-checker  reviewer  built-in  ", "proofreader": "smit-proofreader-update  proofreader (update)  built-in  "} {
 		code, out, errOut := e.run("roles", "list", "--type", typ, "--config", e.config)
+		out = testutil.Cells(out)
 		if code != 0 || !strings.Contains(out, want) || strings.Contains(out, "---") || strings.Contains(out, "parent") || strings.Contains(out, "guide-update") || strings.Contains(out, "blank") {
 			t.Errorf("%s: %d\n%s%s", typ, code, out, errOut)
 		}
@@ -72,22 +74,25 @@ func TestListWithWorkspaceSplitsBuiltinsAndWorkspace(t *testing.T) {
 	if code != 0 {
 		t.Fatal(errOut)
 	}
+	raw := out
+	out = testutil.Cells(out)
 	i := strings.Index(out, "\n\n---\n\n== workspace one\n")
-	if i < 0 || !strings.Contains(out[:i], "smit-reviewer-fact-checker (reviewer)  built-in  Links each current fact") {
+	if i < 0 || !strings.Contains(out[:i], "smit-reviewer-fact-checker  reviewer  built-in  Links each current fact") {
 		t.Fatalf("no split:\n%s", out)
 	}
 	rest := out[i:]
-	for _, w := range []string{"parent (reviewer)  roles/parent.json  A parent reads it\n    used by: guide/v1", "smit-reviewer-fact-checker (reviewer) (replaces the built-in)  roles/smit-reviewer-fact-checker.json  My own fact check\n    used by: no doc"} {
+	for _, w := range []string{"parent  reviewer  roles/  guide/v1  A parent reads it\n", "smit-reviewer-fact-checker  reviewer  roles/ (replaces the built-in)  no doc  My own fact check\n"} {
 		if !strings.Contains(rest, w) {
 			t.Errorf("workspace block lacks %q:\n%s", w, rest)
 		}
 	}
 	// by folder as well as by name
-	if code, out2, _ := e.run("roles", "list", "--workspace", ws, "--config", e.config); code != 0 || out2 != out {
+	if code, out2, _ := e.run("roles", "list", "--workspace", ws, "--config", e.config); code != 0 || out2 != raw {
 		t.Errorf("folder form differs: %d\n%s", code, out2)
 	}
 	_, pr, _ := e.run("roles", "list", "--type", "proofreader", "--workspace", "one", "--config", e.config)
-	if !strings.Contains(pr, "smit-proofreader-intake (proofreader)  built-in  (iterate: intake)  ") || !strings.Contains(pr, "\n\n---\n\n== workspace one\nguide-update (proofreader)  roles/guide-update.json  (iterate: update)  mine\n    used by: guide/v1") {
+	pr = testutil.Cells(pr)
+	if !strings.Contains(pr, "smit-proofreader-intake  proofreader (intake)  built-in  ") || !strings.Contains(pr, "\n\n---\n\n== workspace one\nNAME  TYPE  FROM  USED BY  WHAT IT DOES\nguide-update  proofreader (update)  roles/  guide/v1  mine\n") {
 		t.Errorf("roles list --type proofreader:\n%s", pr)
 	}
 }
@@ -100,8 +105,9 @@ func TestListAllWorkspacesAndConflict(t *testing.T) {
 	if code != 0 {
 		t.Fatal(errOut)
 	}
+	out = testutil.Cells(out)
 	a, z := strings.Index(out, "== workspace alpha\n"), strings.Index(out, "\n\n---\n\n== workspace zeta\n")
-	if a < 0 || z < a || strings.Count(out, "---") != 2 || !strings.Contains(out[:a], "smit-reviewer-fact-checker (reviewer)  built-in  Links") {
+	if a < 0 || z < a || strings.Count(out, "---") != 2 || !strings.Contains(out[:a], "smit-reviewer-fact-checker  reviewer  built-in  Links") {
 		t.Errorf("all-workspaces:\n%s", out)
 	}
 	if code, _, errOut := e.run("roles", "list", "--all-workspaces", "--workspace", "alpha", "--config", e.config); code != 2 || !strings.Contains(errOut, "cannot be used together") {
@@ -136,8 +142,8 @@ func TestListWorkspaces(t *testing.T) {
 	listWorkspace(t, e, "zeta")
 	ws := listWorkspace(t, e, "alpha")
 	code, out, errOut := e.run("workspaces", "list", "--config", e.config)
-	want := "alpha  " + filepath.ToSlash(ws) + "\nzeta  "
-	if code != 0 || !strings.Contains(out, want) || !strings.Contains(out, "zeta  "+filepath.ToSlash(filepath.Join(e.work, "zeta"))+"  (default)") {
+	want := "WORKSPACE  DEFAULT  FOLDER\nalpha  " + filepath.ToSlash(ws) + "\nzeta  default  " + filepath.ToSlash(filepath.Join(e.work, "zeta")) + "\n"
+	if code != 0 || testutil.Cells(out) != want {
 		t.Errorf("text: %d\n%s%s", code, out, errOut)
 	}
 	_, js, _ := e.run("workspaces", "list", "--json", "--config", e.config)
@@ -355,6 +361,7 @@ func TestListLinesNameTheirSource(t *testing.T) {
 	ws := listWorkspace(t, e, "one")
 	put(t, filepath.Join(ws, "themes", "mine", "template.typ"), "x")
 	_, out, _ := e.run("themes", "list", "--workspace", "one", "--config", e.config)
+	out = testutil.Cells(out)
 	_, built, _ := strings.Cut(out, "default  built-in  ")
 	if built == "" || !strings.Contains(out, "mine  themes/mine/  ") {
 		t.Errorf("themes list:\n%s", out)

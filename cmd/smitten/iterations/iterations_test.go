@@ -87,7 +87,7 @@ func TestIterationsListReadsTheBooksRound(t *testing.T) {
 	if code != 0 || se != "" {
 		t.Fatalf("exit %d, stderr %q", code, se)
 	}
-	if !strings.HasPrefix(out, "doc/v1  "+round+"  round 1  clean\n") {
+	if !strings.HasPrefix(testutil.Cells(out), "DOC  VERSION  FILE  ROUND  RESULT\ndoc  v1  "+round+"  1  clean\n") {
 		t.Errorf("text:\n%s", out)
 	}
 	if !strings.HasSuffix(out, "Run smitten iterations show <doc> <version> <file> for one round in full.\n") {

@@ -8,6 +8,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"regexp"
 	"runtime"
 	"testing"
 
@@ -145,3 +146,10 @@ func main() {
 	f.WriteString(strings.Join(os.Args[1:], "|") + "\n")
 }
 `
+
+// Cells is what a list prints with two spaces between the cells of a row, however wide the columns are.
+func Cells(out string) string {
+	return cellGap.ReplaceAllString(out, "  ")
+}
+
+var cellGap = regexp.MustCompile(` {2,}`)

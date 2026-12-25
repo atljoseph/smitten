@@ -4,6 +4,8 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"smitten/internal/testutil"
 )
 
 // The iterator setting is read at the workspace, the doc and the version, the most local winning.
@@ -34,7 +36,7 @@ func TestIteratorSettingCascades(t *testing.T) {
 	if out := run("config", "guide", "v1"); !strings.Contains(out, `iterator: "`+ps+`" (from doc, over workspace)`) {
 		t.Errorf("doc level:\n%s", out)
 	}
-	if out := run("roles", "list", "--doc", "guide"); !strings.Contains(out, "doc (doc.smit.json)\n  "+ps+"  built-in\n") || strings.Contains(out, sw) {
+	if out := run("roles", "list", "--doc", "guide"); !strings.Contains(testutil.Cells(out), "\n"+ps+"  doc.smit.json  built-in\n") || strings.Contains(out, sw) {
 		t.Errorf("roles list --doc:\n%s", out)
 	}
 	if out := run("roles", "show", ps); !strings.Contains(out, "guide/v1") || !strings.Contains(out, "Keeps the jokes and the odd phrasing") {

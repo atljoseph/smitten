@@ -38,13 +38,15 @@ func Run(args []string, c cli.IO) int {
 		c.Outf("%s", b)
 		return 0
 	}
+	t := cli.Table{Head: []string{"WEIGHT", "MODEL", "WHAT IT IS"}, Cut: true}
 	for _, w := range pool.Weights {
 		var ms []string
 		for _, m := range w.Models {
 			ms = append(ms, m.Tool+": "+m.Model)
 		}
-		c.Outf("%-9s%-16s%s", w.Weight, strings.Join(ms, ", "), w.Means)
+		t.Rows = append(t.Rows, []string{w.Weight, strings.Join(ms, ", "), w.Means})
 	}
+	c.Table(t)
 	c.Outf("")
 	c.Outf("A reviewer sets its weight in the \"weight\" field of its file; left out, it is standard.")
 	return 0

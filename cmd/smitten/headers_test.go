@@ -28,15 +28,15 @@ func TestThemesHeadersAndFootersList(t *testing.T) {
 	ws := headerWorkspace(t, e, `{"title":"G","page":{"header":"mine"}}`)
 	put(t, filepath.Join(ws, "work.smit.json"), `{"headers":{"mine":"H","smit-header-nav":["a","b"]},"footers":{"keep":["x","y"]}}`)
 	for kind, c := range map[string]struct{ builtIn, alt, own string }{
-		"headers": {navHeader, `["{section}","{prev} · {top} · {next} · {toc}"]`, "mine  \"H\"  work.smit.json\n    used by: guide/v1\nsmit-header-nav  [\"a\",\"b\"]  work.smit.json (replaces the built-in)\n    used by: no doc\n"},
-		"footers": {navFooter, `["{title}","{version} · {date} · Page {page} of {pages}"]`, "keep  [\"x\",\"y\"]  work.smit.json\n    used by: no doc\n"},
+		"headers": {navHeader, `["{section}","{prev} · {top} · {next} · {toc}"]`, "NAME  FROM  USED BY  TEXT\nmine  work.smit.json  guide/v1  \"H\"\nsmit-header-nav  work.smit.json (replaces the built-in)  no doc  [\"a\",\"b\"]\n"},
+		"footers": {navFooter, `["{title}","{version} · {date} · Page {page} of {pages}"]`, "NAME  FROM  USED BY  TEXT\nkeep  work.smit.json  no doc  [\"x\",\"y\"]\n"},
 	} {
 		code, out, errOut := e.run("themes", kind, "list")
-		if want := pagetext.Default(kind) + "  " + c.builtIn + "  built-in\n" + pagetext.Default(kind) + "-alt  " + c.alt + "  built-in\n"; code != 0 || out != want {
+		if want := "NAME  FROM  TEXT\n" + pagetext.Default(kind) + "  built-in  " + c.builtIn + "\n" + pagetext.Default(kind) + "-alt  built-in  " + c.alt + "\n"; code != 0 || testutil.Cells(out) != want {
 			t.Fatalf("%s built-ins: %d %q %s", kind, code, out, errOut)
 		}
 		code, out, errOut = e.run("themes", kind, "list", "--workspace", ws, "--config", e.config)
-		_, block, _ := strings.Cut(out, "== workspace lay\n")
+		_, block, _ := strings.Cut(testutil.Cells(out), "== workspace lay\n")
 		if code != 0 || block != c.own {
 			t.Errorf("%s workspace block: %d %q %s", kind, code, block, errOut)
 		}

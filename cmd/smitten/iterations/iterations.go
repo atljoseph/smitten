@@ -12,6 +12,7 @@ import (
 	"flag"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 
 	"smitten/internal/cli"
@@ -125,13 +126,15 @@ func RunList(args []string, c cli.IO) int {
 	if len(rows) == 0 {
 		c.Outf("no iteration rounds")
 	}
+	t := cli.Table{Head: []string{"DOC", "VERSION", "FILE", "ROUND", "RESULT"}}
 	for _, r := range rows {
 		clean := "not clean"
 		if r.Clean {
 			clean = "clean"
 		}
-		c.Outf("%s/%s  %s  round %d  %s", r.Doc, r.Version, r.File, r.Round, clean)
+		t.Rows = append(t.Rows, []string{r.Doc, r.Version, r.File, strconv.Itoa(r.Round), clean})
 	}
+	c.Table(t)
 	if len(bad) > 0 {
 		c.Outf("%s", strings.Join(bad, "\n"))
 	}

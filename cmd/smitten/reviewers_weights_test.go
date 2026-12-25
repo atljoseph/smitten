@@ -11,9 +11,10 @@ import (
 func TestReviewersWeights(t *testing.T) {
 	e := newEnv(t)
 	code, out, se := e.run("roles", "weights")
-	want := "light    Claude: Haiku   the smallest model the agent can pick\n" +
-		"standard Claude: Sonnet  the middle one; what a reviewer with no weight gets\n" +
-		"heavy    Claude: Opus    the largest model the agent can pick\n\n" +
+	want := "WEIGHT    MODEL           WHAT IT IS\n" +
+		"light     Claude: Haiku   the smallest model the agent can pick\n" +
+		"standard  Claude: Sonnet  the middle one; what a reviewer with no weight gets\n" +
+		"heavy     Claude: Opus    the largest model the agent can pick\n\n" +
 		"A reviewer sets its weight in the \"weight\" field of its file; left out, it is standard.\n"
 	if code != 0 || se != "" || out != want {
 		t.Fatalf("roles weights: %d %q\n%s", code, se, out)

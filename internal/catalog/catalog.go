@@ -174,38 +174,36 @@ func printItems(c cli.IO, items []Item, none string) {
 		c.Outf("%s", none)
 		return
 	}
+	t := cli.Table{Head: []string{"NAME", "TYPE", "FROM", "USED BY", "WHAT IT DOES"}, Cut: true}
+	if items[0].Files != nil {
+		t = cli.Table{Head: []string{"NAME", "FROM", "USED BY", "MAKES"}}
+	}
 	for _, it := range items {
-		line := it.Name
-		if it.Type != "" {
-			line += " (" + it.Type + ")"
+		typ, from := it.Type, strings.TrimSuffix(it.Source, it.Name+".json") // the folder: the file has the role's name
+		if it.Kind != "" {
+			typ += " (" + it.Kind + ")"
 		}
 		if it.Composite != nil && *it.Composite {
-			line += " (composite)"
+			typ += " (composite)"
 		}
 		if it.ReplacesBuiltIn {
-			line += " (replaces the built-in)"
-		}
-		if it.Source != "" {
-			line += "  " + it.Source
-		}
-		if it.Kind != "" {
-			line += "  (iterate: " + it.Kind + ")"
-		}
-		if it.Description != "" {
-			line += "  " + it.Description
+			from += " (replaces the built-in)"
 		}
 		if it.Files != nil {
-			line += "  " + formatText(it.Formats) + "  (" + strings.Join(it.Files, ", ") + ")"
+			t.Rows = append(t.Rows, []string{it.Name, from, usedBy(c, it.UsedBy), formatText(it.Formats)})
+			continue
 		}
-		c.Outf("%s", line)
-		if it.UsedBy != nil {
-			if len(it.UsedBy) == 0 {
-				c.Outf("    used by: no doc")
-			} else {
-				c.Outf("    used by: %s", strings.Join(it.UsedBy, ", "))
-			}
-		}
+		t.Rows = append(t.Rows, []string{it.Name, typ, from, usedBy(c, it.UsedBy), it.Description})
 	}
+	c.Table(t)
+}
+
+// usedBy is the cell of the docs that use an item; nil is an item no one counts the docs of.
+func usedBy(c cli.IO, docs []string) string {
+	if docs != nil && len(docs) == 0 {
+		return "no doc"
+	}
+	return c.Several(docs)
 }
 
 // described reads the type, description and (for a proofreader) the kind of one role file's

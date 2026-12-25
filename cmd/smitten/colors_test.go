@@ -111,12 +111,12 @@ func TestColorsListShowsWorkspaceColorsAndTheDocsThatUseThem(t *testing.T) {
 	if code != 0 {
 		t.Fatalf("%d %s", code, errOut)
 	}
-	_, block, _ := strings.Cut(out, "== workspace col\n")
+	_, block, _ := strings.Cut(testutil.Cells(out), "== workspace col\n")
 	for _, want := range []string{
-		"accent  #111111  work.smit.json  applies to every doc whose manuscript does not set it\n",
-		"x  #1757ac  work.smit.json  used by: guide/v1\n",
-		"unused  #222222  work.smit.json  used by: no doc\n",
-		"mine  #333333  work.smit.json  used by: no doc\n",
+		"accent  #111111  work.smit.json  every doc that does not set it\n",
+		"x  #1757ac  work.smit.json  guide/v1\n",
+		"unused  #222222  work.smit.json  no doc\n",
+		"mine  #333333  work.smit.json  no doc\n",
 	} {
 		if !strings.Contains(block, want) {
 			t.Errorf("the workspace block lacks %q:\n%s", want, block)

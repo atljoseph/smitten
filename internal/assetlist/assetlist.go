@@ -169,6 +169,14 @@ func run[T any](sc *scan, rows func(ws string) ([]T, int), withWorkspace func(*T
 	if printed && hint != nil {
 		hint()
 	}
+	if !printed && !sc.json && code == 0 { // on stderr: stdout holds only rows
+		what := map[string]string{"assets list": "assets folders", "image list": "pictures", "qr list": "QR codes"}[sc.cmd]
+		if len(sc.words) > 0 {
+			sc.c.Errf("%s: no %s with %q", sc.cmd, what, strings.Join(sc.words, " "))
+		} else {
+			sc.c.Errf("%s: no %s here", sc.cmd, what)
+		}
+	}
 	if sc.json {
 		var buf bytes.Buffer
 		enc := json.NewEncoder(&buf)

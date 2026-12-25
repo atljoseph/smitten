@@ -27,6 +27,8 @@ type IO struct {
 	HomeDir    string // the user's home folder, for ~
 	ConfigDir  string // the user's config folder
 	Executable string // the path of the running binary
+
+	Width int // how many characters fit on a line of the terminal; 0 when stdout is none, and then no list cuts its text
 }
 
 // Flag is one command flag: its name, type ("string" or "bool"), default and help text. A

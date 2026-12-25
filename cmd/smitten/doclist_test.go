@@ -5,6 +5,8 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"smitten/internal/testutil"
 )
 
 // --doc lists only what a version uses, by tier, each with the file it comes from.
@@ -17,28 +19,28 @@ func TestListDocShowsWhatTheVersionUses(t *testing.T) {
 		if code != 0 {
 			t.Fatalf("%v: %d %s", a, code, errOut)
 		}
-		return out
+		return testutil.Cells(out)
 	}
 	rev := run("roles", "list", "--doc", "guide")
 	for _, w := range []string{
-		"manuscript (manuscript.smit.json)\n",
-		"  parent  roles/parent.json\n",
-		"  guide-update  roles/guide-update.json  (iterate: update)\n",
-		"built-in\n  smit-proofreader-intake  built-in  (iterate: intake)\n  smit-proofreader-edit  built-in  (iterate: edit)\n",
+		"NAME  FOR  SET IN  FROM\n",
+		"\nparent  manuscript.smit.json  roles/parent.json\n",
+		"\nguide-update  update  manuscript.smit.json  roles/guide-update.json\n",
+		"\nsmit-proofreader-intake  intake  built-in\nsmit-proofreader-edit  edit  built-in\n",
 		"\nRun smitten roles show <name> for one in full.\n",
 	} {
 		if !strings.Contains(rev, w) {
 			t.Errorf("roles --doc lacks %q:\n%s", w, rev)
 		}
 	}
-	if strings.Contains(rev, "global") || strings.Contains(rev, "workspace (") || strings.Contains(rev, "smith-fact-checker") || strings.Contains(rev, "smit-reviewer-fact-checker") {
+	if strings.Contains(rev, "user.smit.json") || strings.Contains(rev, "work.smit.json") || strings.Contains(rev, "smith-fact-checker") || strings.Contains(rev, "smit-reviewer-fact-checker") {
 		t.Errorf("an empty tier or an unused reviewer is listed:\n%s", rev)
 	}
 	// the theme: every level that sets it, a later one saying what it replaced
 	put(t, filepath.Join(ws, "work.smit.json"), `{"theme":"smit-program"}`)
 	put(t, filepath.Join(ws, "documents", "guide", "doc.smit.json"), `{"current":"v1","theme":"smit-card"}`)
 	th := run("themes", "list", "--doc", "guide")
-	want := "built-in\n  smit-default  built-in\n\nworkspace (work.smit.json)\n  smit-program  built-in (replaces smit-default from built-in.smit.json)\n\ndoc (doc.smit.json)\n  smit-card  built-in (replaces smit-program from work.smit.json)\n"
+	want := "NAME  SET IN  FROM  REPLACES\nsmit-default  built-in\nsmit-program  work.smit.json  built-in  smit-default from built-in.smit.json\nsmit-card  doc.smit.json  built-in  smit-program from work.smit.json\n"
 	if !strings.HasPrefix(th, want) || !strings.HasSuffix(th, "\nRun smitten themes show <name> for one in full.\n") {
 		t.Errorf("themes --doc:\n%s", th)
 	}
@@ -54,10 +56,10 @@ func TestListDocShowsWhatTheVersionUses(t *testing.T) {
 	put(t, filepath.Join(ws, "work.smit.json"), `{"page":{"header":"smit-header-nav"},"headers":{"mine":"H"}}`)
 	put(t, filepath.Join(ws, "documents", "guide", "v1", "manuscript.smit.json"), `{"title":"G","page":{"header":"mine"}}`)
 	ly := run("themes", "headers", "list", "--doc", "guide")
-	if !strings.Contains(ly, "workspace (work.smit.json)\n  smit-header-nav  [\"{title}\",\"{section}\"]  built-in") || !strings.Contains(ly, "manuscript (manuscript.smit.json)\n  mine  \"H\"  work.smit.json (replaces smit-header-nav from work.smit.json)") {
+	if !strings.Contains(ly, "\nsmit-header-nav  work.smit.json  built-in  [\"{title}\",\"{section}\"]\n") || !strings.Contains(ly, "\nmine  manuscript.smit.json  work.smit.json  smit-header-nav from work.smit.json  \"H\"\n") {
 		t.Errorf("headers --doc:\n%s", ly)
 	}
-	if out := run("themes", "fonts", "list", "--doc", "guide"); !strings.Contains(out, "built-in\n  ") || !strings.Contains(out, "theme smit-card") {
+	if out := run("themes", "fonts", "list", "--doc", "guide"); !strings.Contains(out, "  built-in  theme smit-card  ") {
 		t.Errorf("fonts --doc:\n%s", out)
 	}
 }
@@ -73,20 +75,20 @@ func TestColorsListDocMarksWhatItReplaces(t *testing.T) {
 	if code != 0 {
 		t.Fatal(errOut)
 	}
+	out = testutil.Cells(out)
 	for _, w := range []string{
-		"workspace (work.smit.json)\n  accent  #111111  work.smit.json\n",
-		"  only-ws  #000001  work.smit.json\n  shade  #dcdcdc  work.smit.json\n",
-		"\nmanuscript (manuscript.smit.json)\n",
-		"  accent  #222222  manuscript.smit.json (replaces work.smit.json #111111)\n",
-		"  shade  #eeeeee  manuscript.smit.json (replaces work.smit.json #dcdcdc)\n",
-		"  note  #123456  manuscript.smit.json (replaces the theme's default #cccccc)\n",
+		"\naccent  work.smit.json  #111111\n",
+		"\nonly-ws  work.smit.json  #000001\nshade  work.smit.json  #dcdcdc\n",
+		"\naccent  manuscript.smit.json  work.smit.json #111111  #222222\n",
+		"\nshade  manuscript.smit.json  work.smit.json #dcdcdc  #eeeeee\n",
+		"\nnote  manuscript.smit.json  the theme's default #cccccc  #123456\n",
 	} {
 		if !strings.Contains(out, w) {
 			t.Errorf("lacks %q:\n%s", w, out)
 		}
 	}
-	if strings.Contains(out, "only-ws  #000001  work.smit.json (replaces") || strings.Contains(out, "none") {
-		t.Errorf("a name only the workspace sets is not replaced, and a color with no default is not listed:\n%s", out)
+	if strings.Contains(out, "none") {
+		t.Errorf("a color with no default is not listed:\n%s", out)
 	}
 }
 

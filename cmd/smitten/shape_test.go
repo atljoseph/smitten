@@ -186,12 +186,12 @@ func TestManpageList(t *testing.T) {
 	}
 	lines := strings.Split(strings.TrimRight(out, "\n"), "\n")
 	topicsNow := topics()
-	if len(lines) != len(topicsNow)+2 || lines[len(lines)-1] != "Run smitten man show <topic> for one in full." || lines[len(lines)-2] != "" {
+	if len(lines) != len(topicsNow)+3 || lines[len(lines)-1] != "Run smitten man show <topic> for one in full." || lines[len(lines)-2] != "" {
 		t.Fatalf("man list has %d lines for %d topics:\n%s", len(lines), len(topicsNow), out)
 	}
 	for i, tp := range topicsNow {
-		if !strings.HasPrefix(lines[i], tp+" ") || strings.TrimSpace(strings.TrimPrefix(lines[i], tp)) == "" {
-			t.Errorf("line %d is %q, want topic %q and a summary", i, lines[i], tp)
+		if l := lines[i+1]; !strings.HasPrefix(l, tp+" ") || strings.TrimSpace(strings.TrimPrefix(l, tp)) == "" { // the first line is the headings
+			t.Errorf("line %d is %q, want topic %q and a summary", i+1, l, tp)
 		}
 	}
 	for _, want := range []string{"install", "image", "qr", "themes fonts", "themes colors", "themes headers", "themes footers"} {

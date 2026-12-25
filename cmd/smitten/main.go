@@ -252,9 +252,9 @@ var commands = map[string]command{
 		Run:       search.Run,
 	},
 	"docs list": {
-		Summary:   "Prints the workspace name and its work.smit.json, then each doc as a tree; --json is the form to parse",
-		Detail:    "Each doc shows its title, its folder, and per version the version (* marks the current one), its date as written (or (no date)), the formats export makes for it with no --format, its own title when that differs, and its export folder (or (not exported)). Filtered by words that must all be in the doc name or title; no match prints nothing. smitten search looks in the text of the docs.",
-		Usage:     "docs list [<words>...] [--json] [--workspace <name or folder>] [--config <path>]",
+		Summary:   "Prints the workspace and its folder, then a table of its docs, one line per version; --json is the form to parse",
+		Detail:    "Each line is the doc's name (what other commands take), the version (* marks the current one of a doc with several), its date as written (or -), the formats export makes for it with no --format, and its title. --paths prints its folder and its export folder (or (not exported)) instead. Filtered by words that must all be in the doc name or title; no match prints a note on stderr and exits 0. smitten search looks in the text of the docs.",
+		Usage:     "docs list [<words>...] [--paths] [--json] [--workspace <name or folder>] [--config <path>]",
 		JSONShape: "array of {doc, version, current, title, formats, date, exports}",
 		Flags:     listdocs.Flags,
 		Run:       listdocs.Run,
@@ -705,7 +705,7 @@ func init() {
 	}
 	commands["assets list"] = command{
 		Summary:   "Lists the assets folders a doc can draw pictures from, by tier; --json is the form to parse",
-		Detail:    "The tiers are global (user.smit.json), workspace (work.smit.json), doc (doc.smit.json) and manuscript (manuscript.smit.json), a tier only when it holds something. Each line is the alias, the folder (from the workspace), how many images and how many entries of assets.smit.json it holds, and for a doc or manuscript the one that declares it. Without --doc every doc and version is read.",
+		Detail:    "The tiers are global (user.smit.json), workspace (work.smit.json), doc (doc.smit.json) and manuscript (manuscript.smit.json), a tier only when it holds something. Each line is the alias, the doc or version that declares it, the settings file that does, how many images and how many entries of assets.smit.json the folder holds, and the folder (from the workspace). Without --doc every doc and version is read.",
 		Usage:     "assets list [--workspace <name or folder> | --all-workspaces] [--doc <doc>[/<version>]] [--json] [--config <path>]",
 		JSONShape: "array of {alias, folder, tier, images, entries}",
 		Flags:     listassets.Flags,
@@ -756,7 +756,7 @@ func init() {
 		Run:     removeimage.Run,
 	}
 	commands["qr list"] = command{
-		Summary:   "Lists every QR code in the manuscripts, one line each: doc/version, the link name, the URL, and file:line of the call",
+		Summary:   "Lists every QR code in the manuscripts, one line each: doc/version, file:line of the call, the link name and the URL",
 		Detail:    "The link name is shown when the call writes one; a name is resolved through the manuscript's links, a URL written in the call is shown as it is. Words (all must be in the name or the URL) narrow it. Without --doc every doc and version is read. --json is the form to parse.",
 		Usage:     "qr list [<words>...] [--workspace <name or folder> | --all-workspaces] [--doc <doc>[/<version>]] [--json] [--config <path>]",
 		JSONShape: "array of {doc, version, name, url, file, line}",
@@ -958,13 +958,11 @@ func runManList(args []string, c cli.IO) int {
 		c.Outf("%s", b)
 		return 0
 	}
-	w := 0
+	tab := cli.Table{Head: []string{"TOPIC", "WHAT IT IS"}, Cut: true}
 	for _, t := range ts {
-		w = max(w, len(t))
+		tab.Rows = append(tab.Rows, []string{t, topicSummary(t)})
 	}
-	for _, t := range ts {
-		c.Outf("%-*s  %s", w, t, topicSummary(t))
-	}
+	c.Table(tab)
 	c.Outf("")
 	c.Outf("Run smitten man show <topic> for one in full.")
 	return 0
@@ -1022,7 +1020,7 @@ func runManShow(args []string, c cli.IO) int {
 
 // Main runs the command line: it builds the process IO, runs the command, logs it and exits with its code.
 func Main() {
-	c := cli.IO{Stdin: os.Stdin, Stdout: os.Stdout, Stderr: os.Stderr, Env: os.Environ(), TempDir: os.TempDir()}
+	c := cli.IO{Stdin: os.Stdin, Stdout: os.Stdout, Stderr: os.Stderr, Env: os.Environ(), TempDir: os.TempDir(), Width: cli.TerminalWidth(os.Stdout)}
 	c.WorkDir, _ = os.Getwd()
 	c.HomeDir, _ = os.UserHomeDir()
 	c.ConfigDir, _ = os.UserConfigDir()

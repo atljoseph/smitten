@@ -163,5 +163,10 @@
     "alt": "Drawings on a cave wall: two handprints with rose nails, a goat with rose hooves, Clawd with a hammer, and a stone pot of rose paint",
     "source": "drawn for the example",
     "license": "own work"
+  },
+  "wrong-way.svg": {
+    "alt": "Clawd, a blocky creature with a big smile, carries a bed over his head. Fry sits in the bed with his tea, singed and frowning, with a bite missing from his beard. A sign behind them says next hill and points the other way. On the hill, very close, the goat looks away with a piece of map in its mouth.",
+    "source": "drawn for the example, from the book's clawd, fry and goat",
+    "license": "own work"
   }
 }

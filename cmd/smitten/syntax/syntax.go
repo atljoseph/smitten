@@ -6,6 +6,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
+	"strconv"
 	"strings"
 
 	"smitten/cmd/smitten/gendocs"
@@ -67,22 +68,29 @@ func RunList(args []string, c cli.IO) int {
 	case every && typ == "":
 		printAll(found, c)
 	case branch == "":
+		t := cli.Table{Head: []string{"BRANCH", "ENTRIES", "WHAT IT IS"}}
 		for _, b := range []string{snippets.Smitten, snippets.Typst} {
-			c.Outf("%-7s  %2d  %s", b, len(pick(all, b, "")), branchSays[b])
+			t.Rows = append(t.Rows, []string{b, strconv.Itoa(len(pick(all, b, ""))), branchSays[b]})
 		}
+		c.Table(t)
+		c.Outf("")
 		c.Outf("Run smitten syntax list smitten, list typst or list all to go on.")
 	case branch == snippets.Typst && typ == "":
+		tab := cli.Table{Head: []string{"TYPE", "ENTRIES", "NAMES"}}
 		for _, t := range snippets.Types {
 			es := pick(all, branch, t)
 			var names []string
 			for _, e := range es {
 				names = append(names, e.Name)
 			}
-			c.Outf("%-7s  %2d  %s", t, len(es), strings.Join(names, ", "))
+			tab.Rows = append(tab.Rows, []string{t, strconv.Itoa(len(es)), strings.Join(names, ", ")})
 		}
+		c.Table(tab)
+		c.Outf("")
 		c.Outf("Run smitten syntax list typst <type> for what each one does.")
 	default:
-		printRows(found, "", c)
+		printRows(found, false, c)
+		c.Outf("")
 		c.Outf("Run smitten syntax show <name> for the code, or syntax try <name> to see it.")
 	}
 	return 0
@@ -120,51 +128,40 @@ func RunFind(args []string, c cli.IO) int {
 		c.Errf("%s: nothing has %q; smitten syntax list all shows every entry", cmd, strings.Join(words, " "))
 		return 1
 	}
-	w := 0
+	t := cli.Table{Head: []string{"NAME", "BRANCH", "WHAT IT IS"}, Cut: true}
 	for _, e := range found {
-		w = max(w, len(e.Name))
+		t.Rows = append(t.Rows, []string{e.Name, e.Branch, e.Summary})
 	}
-	for _, e := range found {
-		c.Outf("%-7s  %-*s  %s", e.Branch, w, e.Name, e.Summary)
-	}
+	c.Table(t)
 	return 0
 }
 
-// printAll prints entries under a heading for each branch and, in typst, each type.
+// printAll prints the entries of each branch under a heading of its own.
 func printAll(es []entry, c cli.IO) {
-	branch, typ := "", ""
-	var group []entry
-	flush := func() {
-		printRows(group, "  ", c)
-		group = nil
-	}
-	for _, e := range es {
-		if e.Branch != branch || e.Type != typ {
-			flush()
-			if e.Branch != branch {
-				if branch != "" {
-					c.Outf("")
-				}
-				c.Outf("%s: %s", e.Branch, branchSays[e.Branch])
-			}
-			if e.Type != "" {
-				c.Outf("\n %s", e.Type)
-			}
-			branch, typ = e.Branch, e.Type
+	for i, b := range []string{snippets.Smitten, snippets.Typst} {
+		in := pick(es, b, "")
+		if len(in) == 0 {
+			continue
 		}
-		group = append(group, e)
+		if i > 0 {
+			c.Outf("")
+		}
+		c.Outf("== %s: %s", b, branchSays[b])
+		printRows(in, true, c)
 	}
-	flush()
 }
 
-func printRows(es []entry, indent string, c cli.IO) {
-	w := 0
+// printRows prints entries, with the type of each when types is set and they have one.
+func printRows(es []entry, types bool, c cli.IO) {
+	t := cli.Table{Head: []string{"NAME", "TYPE", "WHAT IT IS"}, Cut: true}
 	for _, e := range es {
-		w = max(w, len(e.Name))
+		typ := ""
+		if types {
+			typ = e.Type
+		}
+		t.Rows = append(t.Rows, []string{e.Name, typ, e.Summary})
 	}
-	for _, e := range es {
-		c.Outf("%s%-*s  %s", indent, w, e.Name, e.Summary)
-	}
+	c.Table(t)
 }
 
 func printJSON(cmd string, es []entry, c cli.IO) int {

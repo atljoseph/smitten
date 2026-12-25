@@ -21,16 +21,17 @@ func TestExportFormatsList(t *testing.T) {
 		got = append(got, strings.Join(strings.Fields(l), " "))
 	}
 	want := []string{
-		"pdf Typst template.typ smit-booklet, smit-brochure, smit-card, smit-default, smit-program, smit-slides",
-		"png Typst template.typ smit-booklet, smit-brochure, smit-card, smit-default, smit-program, smit-slides",
-		"svg Typst template.typ smit-booklet, smit-brochure, smit-card, smit-default, smit-program, smit-slides",
-		"html Pandoc style.css smit-booklet, smit-brochure, smit-card, smit-default, smit-program, smit-slides",
+		"FORMAT MADE BY THEME FILE THEMES",
+		"pdf Typst template.typ all",
+		"png Typst template.typ all",
+		"svg Typst template.typ all",
+		"html Pandoc style.css all",
 		"docx Pandoc reference.docx smit-default",
 		"pptx Pandoc reference.pptx smit-default, smit-slides",
-		"epub Pandoc style.css smit-booklet, smit-brochure, smit-card, smit-default, smit-program, smit-slides",
-		"md Pandoc none smit-booklet, smit-brochure, smit-card, smit-default, smit-program, smit-slides",
-		"adoc Pandoc none smit-booklet, smit-brochure, smit-card, smit-default, smit-program, smit-slides",
-		"txt Pandoc none smit-booklet, smit-brochure, smit-card, smit-default, smit-program, smit-slides",
+		"epub Pandoc style.css all",
+		"md Pandoc none all",
+		"adoc Pandoc none all",
+		"txt Pandoc none all",
 	}
 	if strings.Join(got, "\n") != strings.Join(want, "\n") {
 		t.Errorf("got\n%s\nwant\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"))

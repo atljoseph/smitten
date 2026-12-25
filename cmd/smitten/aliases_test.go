@@ -86,7 +86,8 @@ func TestUserItemWithAnOldNameBeatsTheAlias(t *testing.T) {
 		t.Errorf("show: %d\n%s\n%s", code, out, se)
 	}
 	_, out, _ = e.run("roles", "list", "--workspace", ws, "--config", e.config)
-	if !strings.Contains(out, "smit-reviewer-fact-checker (reviewer)  built-in") || !strings.Contains(out, "\nfact-check (reviewer)  roles/fact-check.json") {
+	out = testutil.Cells(out)
+	if !strings.Contains(out, "smit-reviewer-fact-checker  reviewer  built-in") || !strings.Contains(out, "\nfact-check  reviewer  roles/  ") {
 		t.Errorf("list should show the built-in by its new name and the user's file by its own:\n%s", out)
 	}
 }

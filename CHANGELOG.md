@@ -2,6 +2,12 @@
 
 What changed for people who use smitten, newest first. Until 0.0.8 it was called docsmith.
 
+## 0.0.15
+
+- Every list command prints a table: column headings, columns that line up, and long text cut to fit your terminal window. `--json` is the same as before, and so is the full text when the output goes to a file or an agent.
+- `smitten docs list` prints one line per version instead of a tree, and starts it with the doc's name, the one other commands take. `--paths` prints the folders.
+- `docs list`, `assets list`, `image list`, `qr list` and the lists with `--doc` say so when they find nothing.
+
 ## 0.0.14 (2026-12-25)
 
 - `smitten search "kidney beans"` finds words in the text of your docs. It prints the file and line, the heading and some of the text around them.

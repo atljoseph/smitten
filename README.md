@@ -20,10 +20,10 @@ Smaller things:
 
 - Menus: [Second Barn](examples/exports/clawd-second-barn-menu/v1/clawd-second-barn-menu.pdf), where Fry likes to eat, the [Painted Nail Salon](examples/exports/nail-salon-menu/v1/nail-salon-menu.pdf), and [another](examples/exports/clawd-nail-salon-menu/v1/clawd-nail-salon-menu.pdf) where Fry gets nails done.
 - Certificates: [Goat's](examples/exports/clawd-goat-certificate/v1/clawd-goat-certificate.pdf) and a [gift certificate](examples/exports/nail-salon-gift-certificate/v1/nail-salon-gift-certificate.pdf).
+- A checklist: [Clawd Fry Travel Checklist](examples/exports/clawd-fry-travel-checklist/v1/clawd-fry-travel-checklist.pdf).
 - Cards: seven [recipe cards](examples/exports/chili-card/v1/chili-card.pdf) and [Strunk's rules](examples/exports/strunk-rule-cards/v1/strunk-rule-cards.pdf) to cut out.
 - For the wall: [Which chili tonight?](examples/exports/chili-wall-chart/v1/chili-wall-chart.pdf) and the [rules of usage](examples/exports/strunk-rules-poster/v1/strunk-rules-poster.pdf).
 - Slides: [Meet smitten](examples/exports/meet-smitten/v1/meet-smitten.pdf), also as [PowerPoint](examples/exports/meet-smitten/v1/meet-smitten.pptx).
-- Fonts: [Fonts to Pick From](examples/exports/font-samples/v1/font-samples.pdf).
 
 The source of each is in [examples/documents](examples/documents).
 
@@ -54,7 +54,7 @@ Go puts it in `~/go/bin`. If your terminal cannot find `smitten`, add `export PA
 
 Then run `smitten install deps` to check Pandoc and Typst and see how to get them. Run `smitten install agent claude <dir>` to add smitten's rules to `<dir>/CLAUDE.md`; the skills themselves stay inside the binary and `smitten skills show <name>` prints them on demand. Without a system it lists the systems you can name. A reinstall asks `Overwrite? [y/N]` before it replaces the block; `--yes` skips the question.
 
-The themes are bundled in the binary, so nothing else is needed. Five free fonts are there if you want them: `smitten install fonts` downloads them, and [Fonts to Pick From](examples/exports/font-samples/v1/font-samples.pdf) shows them. `SMITTEN_HOME` is optional: set it only to use your own themes folder.
+The themes are bundled in the binary, so nothing else is needed. Five free fonts are there if you want them: `smitten install fonts` downloads them, and `smitten themes fonts gallery` makes a PDF that shows the fonts you have. `SMITTEN_HOME` is optional: set it only to use your own themes folder.
 
 Run `go install` again after the Go code changes. The binary does not update itself.
 

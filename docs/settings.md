@@ -67,7 +67,7 @@ The colors a document carries over from its source, as "#rrggbb", set in a manus
 
 | Key | Type | Meaning |
 | --- | --- | --- |
-| `colors.accent` | #rrggbb | The rule above the footer and below the header. The smit-program, smit-brochure and smit-slides themes draw the bar at the top of each panel or slide with it, the smit-booklet theme the bar on the front cover, and the smit-card theme the thin rule under a label. |
+| `colors.accent` | #rrggbb | The rule above the footer and below the header. The smit-program, smit-brochure and smit-slides themes draw the bar at the top of each panel or slide with it, the smit-booklet theme the bar on the front cover, and the smit-card theme the thin rule under a label. A docx or pptx takes no color from here. |
 | `colors.tableHeader` | #rrggbb | The fill of a table's header row. |
 | `colors.tableHeaderText` | #rrggbb | The text color of a table's header row. |
 | `colors.tableRule` | #rrggbb | The table rule, 0.5pt wide. #e2e2e2 when unset. |

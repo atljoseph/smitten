@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"fmt"
 	"net/url"
+	"regexp"
 	"strings"
 
 	"golang.org/x/net/html"
@@ -160,7 +161,7 @@ func (c *content) clean(n *html.Node) {
 			role := attr(k, "role")
 			trail := strings.Contains(strings.ToLower(attr(k, "class")+" "+attr(k, "aria-label")), "breadcrumb") // where the page sits in the site
 			switch {
-			case k.Type == html.CommentNode, dropped[k.DataAtom], mark, frame, trail, role == "navigation", has(k, "hidden"), attr(k, "aria-hidden") == "true":
+			case k.Type == html.CommentNode, dropped[k.DataAtom], mark, frame, trail, role == "navigation", has(k, "hidden"), attr(k, "aria-hidden") == "true", isClutter(k):
 				n.RemoveChild(k)
 			case k.Data == "svg":
 				c.drawn++
@@ -172,6 +173,74 @@ func (c *content) clean(n *html.Node) {
 		}
 	}
 	rec(n)
+	dropMenus(n)
+}
+
+// skipLink is the words of the link that jumps over the menu.
+var skipLink = regexp.MustCompile(`(?i)^(skip|jump) to (the )?(main )?(content|text|navigation|page)\b|^skip (navigation|menu)\b`)
+
+// chatBox is the id or class of the chat window a site lays over its pages.
+var chatBox = regexp.MustCompile(`(?i)chat[-_ ]?(bot|widget|window|button|icon|launcher|bubble)|live[-_ ]?chat`)
+
+// isClutter reports whether n is a link that jumps over the menu, or a chat window. A box that holds a
+// heading may be the page itself, whatever its class says, so it stays.
+func isClutter(n *html.Node) bool {
+	if n.Type != html.ElementNode {
+		return false
+	}
+	if n.DataAtom == atom.A && strings.Contains(attr(n, "href"), "#") && skipLink.MatchString(textOf(n)) {
+		return true
+	}
+	return chatBox.MatchString(attr(n, "id")+" "+attr(n, "class")) && find(n, isHeading) == nil
+}
+
+// dropMenus takes out each list above the page's first heading that is three links or more and no other
+// words: a menu that is not marked as one. A page with no heading keeps its lists.
+func dropMenus(root *html.Node) {
+	var menus []*html.Node
+	var before func(*html.Node) bool // false once the heading is reached
+	before = func(n *html.Node) bool {
+		if isHeading(n) {
+			return false
+		}
+		if n.DataAtom == atom.Ul || n.DataAtom == atom.Ol {
+			if find(n, isHeading) == nil && onlyLinks(n) {
+				menus = append(menus, n)
+				return true
+			}
+		}
+		for k := n.FirstChild; k != nil; k = k.NextSibling {
+			if !before(k) {
+				return false
+			}
+		}
+		return true
+	}
+	if before(root) {
+		return
+	}
+	for _, n := range menus {
+		n.Parent.RemoveChild(n)
+	}
+}
+
+func onlyLinks(n *html.Node) bool {
+	links, words := 0, 0
+	var rec func(*html.Node)
+	rec = func(n *html.Node) {
+		if n.DataAtom == atom.A && attr(n, "href") != "" {
+			links++
+			return
+		}
+		if n.Type == html.TextNode {
+			words += len(strings.Fields(n.Data))
+		}
+		for k := n.FirstChild; k != nil; k = k.NextSibling {
+			rec(k)
+		}
+	}
+	rec(n)
+	return links >= 3 && words == 0
 }
 
 // finish makes the page part of the one file: its ids start with its key, its first heading has

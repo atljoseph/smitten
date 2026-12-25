@@ -10,9 +10,9 @@ What a model sees when it works with smitten, measured from the real files. The 
 | --- | --- | --- | --- | --- |
 | The smitten block in the agent file | `internal/manual/agent.go` | every session | 3.0 KB | 738 |
 | The names and descriptions of the 8 skills | `skills/*.md` | every session | 2.0 KB | 504 |
-| The bodies of the 8 skills | `skills/*.md` | when a skill runs | 38.2 KB | 9,556 |
+| The bodies of the 8 skills | `skills/*.md` | when a skill runs | 38.7 KB | 9,670 |
 | The rules every skill shares | `skills/shared/rules.md` | when a skill runs | 1.2 KB | 305 |
 | The first-run guide | `internal/manual/first-run.md` | on demand, from `smitten install deps` or from `smitten start-here` with no workspace | 2.9 KB | 721 |
-| The 11 docs pages beside this one | `smitten gendocs` | on demand, when a link points at them | 154.5 KB | 38,612 |
+| The 11 docs pages beside this one | `smitten gendocs` | on demand, when a link points at them | 154.5 KB | 38,629 |
 
 The rows marked `every session` are the budget: 5.0 KB of 6.0 KB, about 1,242 of 1,500 tokens. A KB is 1,000 bytes and the token estimate is four bytes to a token. The docs row counts the pages beside this one; this page is not counted in its own total. The verbatim text of the two `every session` rows is in [llm-payload.md](llm-payload.md).

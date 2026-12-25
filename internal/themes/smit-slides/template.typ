@@ -8,8 +8,10 @@
 // but the first carries its number at the bottom right. The theme has no header, footer or contents, and
 // takes no color except colors.accent for the bar at the top of
 // each slide. Headings and body text stay the text color and color never carries meaning alone. The theme
-// has a style.css but no reference.docx or reference.pptx, so it exports to html as well as pdf, png and
-// svg, but not to docx or pptx.
+// has a style.css and a reference.pptx but no reference.docx, so it exports to html and pptx as well as pdf,
+// png and svg, but not to docx. The reference.pptx is the same look for PowerPoint, on its 10in x 5.625in
+// slide, so every size there is three quarters of the one here. It is a fixed file: its bar stays gray, and
+// its font is Cambria, which comes with Office.
 
 #let sequence = [a *b*].func()
 #let styled = [#set text(size: 1em); a].func()

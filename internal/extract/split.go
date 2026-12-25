@@ -38,7 +38,9 @@ func (b *builder) writeSections(work string, doc any) error {
 	if parts == nil {
 		parts = cutBlocks(liftHeadings(blocks))
 	}
+	liftAnchors(parts)
 	keepLinkedIDs(parts)
+	dropEmpty(parts)
 	fitPictures(parts)
 	var all []any
 	for i, p := range parts {
@@ -248,6 +250,120 @@ func holdsHeading(blocks []any) bool {
 // idAt is where each kind of Pandoc node keeps its [id, classes, pairs].
 var idAt = map[string]int{"Header": 1, "Div": 0, "Span": 0, "CodeBlock": 0, "Code": 0, "Table": 0, "Figure": 0, "Link": 0, "Image": 0}
 
+// liftAnchors gives a heading the id of an anchor inside it. A label in the middle of a heading ends the
+// heading there in Typst, and a heading takes one label, so links to any other id in it go to that one.
+func liftAnchors(parts []part) {
+	linked, seen, moved := map[string]bool{}, map[string]bool{}, map[string]string{}
+	each := func(f func(map[string]any)) {
+		for _, p := range parts {
+			walk(p.blocks, f)
+		}
+	}
+	each(func(m map[string]any) {
+		if id, ok := innerTarget(m); ok {
+			linked[id] = true
+		}
+	})
+	each(func(m map[string]any) {
+		if headingLevel(m) == 0 {
+			if a := attrOf(m); a != nil {
+				seen[fmt.Sprint(a[0])] = true
+			}
+			return
+		}
+		own := attrOf(m)
+		if own == nil {
+			return
+		}
+		keep := ""
+		take := func(attr []any) {
+			id, _ := attr[0].(string)
+			attr[0] = ""
+			switch {
+			case id == "" || !linked[id] || seen[id]:
+				return
+			case keep == "":
+				keep = id
+			default:
+				moved[id] = keep
+			}
+			seen[id] = true
+		}
+		take(own)
+		walk(m["c"].([]any)[2], func(in map[string]any) {
+			if a := attrOf(in); a != nil {
+				take(a)
+			}
+		})
+		own[0] = keep
+	})
+	each(func(m map[string]any) {
+		if id, ok := innerTarget(m); ok && moved[id] != "" {
+			m["c"].([]any)[2].([]any)[0] = "#" + moved[id]
+		}
+	})
+}
+
+// attrOf is the [id, classes, pairs] of a Pandoc node, or nil for one that has none.
+func attrOf(m map[string]any) []any {
+	at, ok := idAt[fmt.Sprint(m["t"])]
+	c, _ := m["c"].([]any)
+	if !ok || len(c) <= at {
+		return nil
+	}
+	attr, _ := c[at].([]any)
+	if len(attr) == 0 {
+		return nil
+	}
+	return attr
+}
+
+// markup is every Pandoc node that only says how the text inside it looks.
+var markup = map[string]bool{"Emph": true, "Strong": true, "Underline": true, "Strikeout": true, "Superscript": true, "Subscript": true, "SmallCaps": true}
+
+// dropEmpty takes out markup with nothing in it, such as the <i></i> a web page draws an icon with. A
+// space inside stays.
+func dropEmpty(parts []part) {
+	var clean func(v any) any
+	clean = func(v any) any {
+		switch v := v.(type) {
+		case []any:
+			out := make([]any, 0, len(v))
+			for _, e := range v {
+				e = clean(e)
+				if m, _ := e.(map[string]any); markup[fmt.Sprint(m["t"])] {
+					if in, _ := m["c"].([]any); onlySpace(in) {
+						out = append(out, in...)
+						continue
+					}
+				}
+				out = append(out, e)
+			}
+			return out
+		case map[string]any:
+			if c, ok := v["c"]; ok {
+				v["c"] = clean(c)
+			}
+		}
+		return v
+	}
+	for i := range parts {
+		parts[i].blocks = clean(parts[i].blocks).([]any)
+	}
+}
+
+func onlySpace(in []any) bool {
+	for _, e := range in {
+		m, _ := e.(map[string]any)
+		switch m["t"] {
+		case "Space", "SoftBreak", "LineBreak":
+		default:
+			return false
+		}
+	}
+	return true
+}
+
 // keepLinkedIDs drops every id no link points to, and every second use of one, since each would
 // come out as a label. A link to an id the source does not have becomes its plain text, because
 // Typst stops at a missing label.
@@ -264,13 +380,8 @@ func keepLinkedIDs(parts []part) {
 		}
 	})
 	each(func(m map[string]any) {
-		at, ok := idAt[fmt.Sprint(m["t"])]
-		c, _ := m["c"].([]any)
-		if !ok || len(c) <= at {
-			return
-		}
-		attr, _ := c[at].([]any)
-		if len(attr) == 0 {
+		attr := attrOf(m)
+		if attr == nil {
 			return
 		}
 		id, _ := attr[0].(string)

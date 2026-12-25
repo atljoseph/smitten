@@ -170,11 +170,25 @@ func TestImageList(t *testing.T) {
 	if code, out, se := e.run("image", "list", "cat", "dog", "--json", "--workspace", ws, "--config", e.config); code != 0 || out != "[]\n" || se != "" {
 		t.Errorf("no match with --json: %d %q %q", code, out, se)
 	}
-	if got := run("image", "list", "--json", "club"); !strings.Contains(got, `"alias":"shared","file":"logo.png","alt":"The club logo"`) || !strings.Contains(got, `"license":"CC-BY"`) || !strings.HasPrefix(got, "[") {
+	if got := run("image", "list", "--json", "club"); !strings.Contains(got, `"alias":"shared","file":"logo.png","docs":["guide/v1","guide/v2"],"alt":"The club logo"`) || !strings.Contains(got, `"license":"CC-BY"`) || !strings.HasPrefix(got, "[") {
 		t.Errorf("json: %s", got)
 	}
-	if got := run("image", "list", "logo"); strings.Count(got, "\n") != 3 {
-		t.Errorf("the workspace alias is in each version: %q", got)
+	// a folder both versions use is listed once, with each version named
+	want = "DOC  PICTURE  ALT TEXT\nguide/v1 and 1 more  shared/logo.png  The club logo\n\nshared of guide/v1 is also in guide/v2\n"
+	if got := testutil.Cells(run("image", "list", "logo")); got != want {
+		t.Errorf("a shared picture:\n%s\nwant\n%s", got, want)
+	}
+	if got := run("image", "list", "--json", "logo"); strings.Count(got, `"file"`) != 1 || !strings.Contains(got, `"docs":["guide/v1","guide/v2"]`) {
+		t.Errorf("a shared picture, json: %s", got)
+	}
+	// long alt text is cut in the table, found by its last word, and whole in --json
+	long := strings.Repeat("a long tale of a cat ", 8) + "zebra"
+	put(t, filepath.Join(ws, "shared", "assets.smit.json"), `{"logo.png":{"alt":"`+long+`"}}`)
+	if got := run("image", "list", "zebra", "--doc", "guide/v1"); !strings.Contains(got, "…\n") || strings.Contains(got, "zebra") {
+		t.Errorf("long alt text is not cut: %s", got)
+	}
+	if got := run("image", "list", "zebra", "--json"); !strings.Contains(got, long) {
+		t.Errorf("--json has all of the alt text: %s", got)
 	}
 }
 

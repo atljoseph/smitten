@@ -158,7 +158,7 @@ func schemaCases(f *schemaFixture) []schemaCase {
 		{"skills list", []string{"skills", "list", "--json"}, true, []string{"description", "name"}, 0},
 		{"install deps", []string{"install", "deps", "--json"}, false, []string{"pairs", "tools"}, 0},
 		{"man list", []string{"man", "list", "--json"}, true, []string{"summary", "topic"}, 0},
-		{"image list", in("image", "list"), true, []string{"alias", "alt", "caption", "doc", "entry", "file", "source", "version"}, 0},
+		{"image list", in("image", "list"), true, []string{"alias", "alt", "caption", "docs", "entry", "file", "source"}, 0},
 		{"image show", in("image", "show", "local/cat.png", "--doc", "guide/v1"), false, []string{"alias", "bytes", "entry", "file", "format", "height", "path", "width"}, 0},
 		{"qr list", in("qr", "list"), true, []string{"doc", "file", "line", "name", "url", "version"}, 0},
 		{"reviews list", in("reviews", "list"), true, []string{"closed", "doc", "findings", "run", "version"}, 0},

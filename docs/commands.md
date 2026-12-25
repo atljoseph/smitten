@@ -246,11 +246,11 @@ assets man [--config <path>]
 
 ### image list
 
-Lists the pictures in the assets folders each version uses, one line each: doc/version, alias/file and the alt text
+Lists the pictures in the assets folders the docs use, one line each: doc/version, alias/file and the start of the alt text
 
-Words (all must be in the file name, alt, caption, captionLong, source or license, any case) narrow it; no words lists all. A picture with no entry in assets.smit.json says so. --json is the form to parse.
+Words (all must be in the file name, alt, caption, captionLong, source or license, any case) narrow it; no words lists all. A picture in a folder several versions share is listed once: the line names the first version and how many more, and a line under the table names them all. The alt text is cut at 80 characters; image show and --json have all of it. A picture with no entry in assets.smit.json says so. --json is the form to parse.
 
-JSON: array of {doc, version, alias, file, alt, caption, source, entry}
+JSON: array of {alias, file, docs: array of doc/version, alt, caption, source, entry}
 
 ```
 image list [<words>...] [--workspace <name or folder> | --all-workspaces] [--doc <doc>[/<version>]] [--json] [--config <path>]

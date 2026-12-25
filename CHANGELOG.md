@@ -9,6 +9,7 @@ What changed for people who use smitten, newest first. Until 0.0.8 it was called
 - It uses VS Code, else LibreOffice or OpenOffice for office files, else the computer's own app. `smitten config --set-open-cmd "open -a Preview {file}"` sets which program opens your files, with `{file}` where the path goes. `smitten open list` shows commands to choose from for your computer, or for `mac`, `windows`, `linux` or `all`. `export --preview` uses it too. It changes only that one setting: your comments in `user.smit.json` stay.
 - `preview`, which picks a program by format, now works only in your own `user.smit.json`. A workspace that still sets it gets a warning, `moved-setting`, and works as before otherwise, so a workspace from someone else cannot pick the programs that run on your computer.
 - `smitten man show setup` is a short guide to setting up your computer for writing docs: Pandoc and Typst, VS Code and its extensions, and LibreOffice.
+- `smitten image list` prints each picture once, also when several docs share its folder, and names the docs that can use it. The alt text is cut at 80 characters; `image show` has all of it. In `--json`, `docs` is a list that takes the place of `doc` and `version`.
 - A new example, [Two Lists](examples/exports/clawd-fry-two-lists/v1/clawd-fry-two-lists.pdf): a sideways page with Clawd's plan beside Fry's list.
 - The travel checklist example has a new layout, on a stone slab.
 - `draft.typ`, the raw draft of an imported web page, no longer cuts off a heading that has a link anchor in it. The sections were already right.

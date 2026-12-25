@@ -59,7 +59,7 @@ func (j *job) docFormat(p *assemble.Prepared, format, dest string) (pics map[str
 	if linksPictures(format) {
 		beside = j.newPictures(qrs)
 	}
-	showTitle := true // Pandoc's title block; the html drops it when the cover prints the title
+	showTitle := true // Pandoc's title block; the html drops it when the cover prints the title, the pptx when the first slide does
 	if format == "html" {
 		if m, ok := doc.(map[string]any); ok {
 			if blocks, ok := m["blocks"].([]any); ok {
@@ -71,6 +71,9 @@ func (j *job) docFormat(p *assemble.Prepared, format, dest string) (pics map[str
 		if blocks, ok := m["blocks"].([]any); ok {
 			if text != nil {
 				blocks = text.shape(blocks)
+			}
+			if format == "pptx" {
+				blocks, showTitle = shapeSlides(blocks, j.res.Layers.Manuscript.Title)
 			}
 			m["blocks"] = dropOutlineMark(blocks)
 		}
@@ -97,6 +100,9 @@ func (j *job) docFormat(p *assemble.Prepared, format, dest string) (pics map[str
 		}
 		file := filepath.Join(stage, filepath.FromSlash(strings.TrimPrefix(src, "/")))
 		tgt[0] = file
+		if format == "pptx" { // Pandoc writes the path into the alt text, so not the temp folder's
+			tgt[0] = strings.TrimPrefix(src, "/")
+		}
 		if beside != nil {
 			link := beside.add(src)
 			tgt[0], pics[path.Base(link)] = link, file

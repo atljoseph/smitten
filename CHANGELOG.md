@@ -9,6 +9,9 @@ What changed for people who use smitten, newest first. Until 0.0.8 it was called
   - It reads one page a second, at most 500 pages and 10 links deep, and leaves out menus, headers and footers.
   - `website.json` lists every page: brought in, failed, skipped or undecided, and why. It also lists links in the text to pages that were not brought in. A run that stops goes on where it left off.
   - `extract <address>` does the same without making a document. `--add` brings in more pages and `--skip` leaves some out.
+- The `smit-slides` theme makes PowerPoint: add `"pptx": {}` to `formats`. The text, lists and tables can be edited there. The bar at the top is gray, whatever `colors.accent` says.
+- PowerPoint keeps the pictures of a grid. Before, only their alt text came through. A slide holds two of them side by side, each with its label under it; more go on a next slide with the same title.
+- A PowerPoint file no longer starts with an extra title slide when the first slide already has the title.
 - A new setting, `web`: smitten obeys a site's robots.txt unless you set `"web": {"robots": false}` in `user.smit.json` or `work.smit.json`.
 
 ## 0.0.11 (2026-12-25)

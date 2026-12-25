@@ -68,7 +68,7 @@ var KeyDocs = []KeyDoc{
 			"Headings and body text are never colored.",
 		},
 		Sub: []KeyDoc{
-			{Name: "accent", Type: "#rrggbb", Text: "The rule above the footer and below the header. The smit-program, smit-brochure and smit-slides themes draw the bar at the top of each panel or slide with it, the smit-booklet theme the bar on the front cover, and the smit-card theme the thin rule under a label."},
+			{Name: "accent", Type: "#rrggbb", Text: "The rule above the footer and below the header. The smit-program, smit-brochure and smit-slides themes draw the bar at the top of each panel or slide with it, the smit-booklet theme the bar on the front cover, and the smit-card theme the thin rule under a label. A docx or pptx takes no color from here."},
 			{Name: "tableHeader", Type: "#rrggbb", Text: "The fill of a table's header row."},
 			{Name: "tableHeaderText", Type: "#rrggbb", Text: "The text color of a table's header row."},
 			{Name: "tableRule", Type: "#rrggbb", Text: "The table rule, 0.5pt wide. #e2e2e2 when unset."},

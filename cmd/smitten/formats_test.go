@@ -26,7 +26,7 @@ func TestExportFormatsList(t *testing.T) {
 		"svg Typst template.typ smit-booklet, smit-brochure, smit-card, smit-default, smit-program, smit-slides",
 		"html Pandoc style.css smit-booklet, smit-brochure, smit-card, smit-default, smit-program, smit-slides",
 		"docx Pandoc reference.docx smit-default",
-		"pptx Pandoc reference.pptx smit-default",
+		"pptx Pandoc reference.pptx smit-default, smit-slides",
 		"epub Pandoc style.css smit-booklet, smit-brochure, smit-card, smit-default, smit-program, smit-slides",
 		"md Pandoc none smit-booklet, smit-brochure, smit-card, smit-default, smit-program, smit-slides",
 		"adoc Pandoc none smit-booklet, smit-brochure, smit-card, smit-default, smit-program, smit-slides",

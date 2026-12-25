@@ -102,9 +102,10 @@ Files:
 
 ## smit-slides
 
-Makes: pdf, png, svg, html, epub, md, adoc and txt.
+Makes: pdf, png, svg, html, pptx, epub, md, adoc and txt.
 
 Files:
 
+- `reference.pptx`
 - `style.css`
 - `template.typ`

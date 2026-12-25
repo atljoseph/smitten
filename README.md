@@ -22,7 +22,7 @@ Smaller things:
 - Certificates: [Goat's](examples/exports/clawd-goat-certificate/v1/clawd-goat-certificate.pdf) and a [gift certificate](examples/exports/nail-salon-gift-certificate/v1/nail-salon-gift-certificate.pdf).
 - Cards: seven [recipe cards](examples/exports/chili-card/v1/chili-card.pdf) and [Strunk's rules](examples/exports/strunk-rule-cards/v1/strunk-rule-cards.pdf) to cut out.
 - For the wall: [Which chili tonight?](examples/exports/chili-wall-chart/v1/chili-wall-chart.pdf) and the [rules of usage](examples/exports/strunk-rules-poster/v1/strunk-rules-poster.pdf).
-- Slides: [Meet smitten](examples/exports/meet-smitten/v1/meet-smitten.pdf).
+- Slides: [Meet smitten](examples/exports/meet-smitten/v1/meet-smitten.pdf), also as [PowerPoint](examples/exports/meet-smitten/v1/meet-smitten.pptx).
 - Fonts: [Fonts to Pick From](examples/exports/font-samples/v1/font-samples.pdf).
 
 The source of each is in [examples/documents](examples/documents).

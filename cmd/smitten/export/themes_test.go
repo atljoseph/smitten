@@ -136,12 +136,15 @@ func TestCardThemeIsTwoIndexCardPages(t *testing.T) {
 	}
 }
 
-// docx and pptx are not supported by the themes made for print: an export is refused as an
-// unknown theme, naming the missing file.
+// docx is not supported by the themes made for print, nor pptx by any but the slides: an export is
+// refused as an unknown theme, naming the missing file.
 func TestPrintThemesRefuseDocxAndPptx(t *testing.T) {
 	env, cfg := setup(t)
 	for _, theme := range []string{"smit-program", "smit-card", "smit-brochure", "smit-slides", "smit-booklet"} {
 		for format, file := range map[string]string{"docx": "reference.docx", "pptx": "reference.pptx"} {
+			if theme == "smit-slides" && format == "pptx" {
+				continue
+			}
 			ws := themedDoc(t, theme, `{"`+format+`":{}}`, "x\n")
 			r := call(t, env, cfg, "chili-book", "--workspace", ws, "--out", t.TempDir())
 			if r.code != 1 || !strings.Contains(r.errOut, "error unknown-theme") || !strings.Contains(r.errOut, "has no "+file) {

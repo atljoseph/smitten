@@ -50,7 +50,9 @@ come back any time. fire still warm.
 
 #v(0.3in)
 #qr("https://github.com/atljoseph/smitten", size: 1.3in, alt: "QR code that opens the smitten page on GitHub, where the book is", caption-size: 9pt, caption-width: 6.5in)
+
 #v(-0.05in)
+
 *show book to friend.*
 ]
 #v(1.3fr)

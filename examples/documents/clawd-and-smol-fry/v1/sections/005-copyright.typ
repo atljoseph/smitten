@@ -5,7 +5,9 @@
 #set align(center)
 
 #text(size: 24pt, weight: "bold")[this fry book]
+
 #v(-0.05in)
+
 *come sit by fire.* fry ask goat move over.
 
 #box(width: 4.2in, pic("around-the-fire.svg", width: 100%, caption: none))
@@ -14,10 +16,15 @@ goat no move. fry get you log.
 
 #v(0.1in)
 #let who(name, drawing, words) = [
+  // the empty lines keep the picture, the name and the words apart in the Markdown and web copies
   #box(width: 1.22in, drawing)
+
   #v(-0.05in)
+
   #text(size: 17pt, weight: "bold", name)
+
   #v(-0.08in)
+
   #words
 ]
 #grid(

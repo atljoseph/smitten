@@ -17,21 +17,35 @@ image:assets/qr-1e73cde7.png["QR code that opens the smitten page on GitHub, whe
 
 goat fed by Joseph Gill.
 
-*this fry book* *come sit by fire.* fry ask goat move over.
+*this fry book*
+
+*come sit by fire.* fry ask goat move over.
 
 image:assets/around-the-fire.svg["Night. Fry with his tea, clawd, bigfoot, grug and Santa sit on logs around a fire. The goat has a log to itself at the front. The log next to it is empty, for the reader.",scaledwidth=100.0%]
 
 goat no move. fry get you log.
 
-image:assets/fry.svg["Fry: small, singed and smoking, with a beard down to the ground, holding a cup of tea.",scaledwidth=100.0%] *smol fry.* fry have cave. fry have tea. +
+image:assets/fry.svg["Fry: small, singed and smoking, with a beard down to the ground, holding a cup of tea.",scaledwidth=100.0%]
+
+*smol fry.*
+
+fry have cave. fry have tea. +
 fry have mule. +
 now fry have help.
 
-image:assets/clawd.svg["Clawd: a blocky orange creature with both arms up, smiling.",scaledwidth=100.0%] *clawd.* clawd is help. +
+image:assets/clawd.svg["Clawd: a blocky orange creature with both arms up, smiling.",scaledwidth=100.0%]
+
+*clawd.*
+
+clawd is help. +
 clawd is AI. +
 clawd say book done.
 
-image:assets/goat.svg["The goat, chewing grass and looking the other way.",scaledwidth=100.0%] *goat.* goat check all work. +
+image:assets/goat.svg["The goat, chewing grass and looking the other way.",scaledwidth=100.0%]
+
+*goat.*
+
+goat check all work. +
 goat eat some. +
 fry love goat.
 
@@ -40,7 +54,9 @@ fry love goat.
 *fry not first caveman to write book.* grug first. +
 go read https://grugbrain.dev[The Grug Brained Developer] by Carson Gross. it good.
 
-image:assets/grug.svg["Grug: a caveman with dark hair, one thick eyebrow and a spotted yellow hide, holding a club.",scaledwidth=100.0%] *grug.*
+image:assets/grug.svg["Grug: a caveman with dark hair, one thick eyebrow and a spotted yellow hide, holding a club.",scaledwidth=100.0%]
+
+*grug.*
 
 fry want one nail. fry get barn. +
 grug nearly cry. very good. +
@@ -267,4 +283,6 @@ come back any time. fire still warm.
 
 image:assets/qr-1e73cde7.png["QR code that opens the smitten page on GitHub, where the book is",width=124]
 
-https://github.com/atljoseph/smitten *show book to friend.*
+https://github.com/atljoseph/smitten
+
+*show book to friend.*

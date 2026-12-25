@@ -2,7 +2,7 @@
 
 What changed for people who use smitten, newest first. Until 0.0.8 it was called docsmith.
 
-## 0.0.16
+## 0.0.16 (2026-12-25)
 
 - `smitten open <doc>` opens the finished PDF, and `--print` only prints the command that would. `--format` picks another format, or `source` for the text.
 - `smitten open --file <path>` does the same for any file, with no workspace needed.

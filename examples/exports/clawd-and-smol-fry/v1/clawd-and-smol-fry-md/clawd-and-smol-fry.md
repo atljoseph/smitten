@@ -14,21 +14,35 @@ github.com/atljoseph/smitten
 
 goat fed by Joseph Gill.
 
-**this fry book** **come sit by fire.** fry ask goat move over.
+**this fry book**
+
+**come sit by fire.** fry ask goat move over.
 
 ![Night. Fry with his tea, clawd, bigfoot, grug and Santa sit on logs around a fire. The goat has a log to itself at the front. The log next to it is empty, for the reader.](assets/around-the-fire.svg)
 
 goat no move. fry get you log.
 
-![Fry: small, singed and smoking, with a beard down to the ground, holding a cup of tea.](assets/fry.svg) **smol fry.** fry have cave. fry have tea.\
+![Fry: small, singed and smoking, with a beard down to the ground, holding a cup of tea.](assets/fry.svg)
+
+**smol fry.**
+
+fry have cave. fry have tea.\
 fry have mule.\
 now fry have help.
 
-![Clawd: a blocky orange creature with both arms up, smiling.](assets/clawd.svg) **clawd.** clawd is help.\
+![Clawd: a blocky orange creature with both arms up, smiling.](assets/clawd.svg)
+
+**clawd.**
+
+clawd is help.\
 clawd is AI.\
 clawd say book done.
 
-![The goat, chewing grass and looking the other way.](assets/goat.svg) **goat.** goat check all work.\
+![The goat, chewing grass and looking the other way.](assets/goat.svg)
+
+**goat.**
+
+goat check all work.\
 goat eat some.\
 fry love goat.
 
@@ -37,7 +51,9 @@ fry love goat.
 **fry not first caveman to write book.** grug first.\
 go read [The Grug Brained Developer](https://grugbrain.dev) by Carson Gross. it good.
 
-![Grug: a caveman with dark hair, one thick eyebrow and a spotted yellow hide, holding a club.](assets/grug.svg) **grug.**
+![Grug: a caveman with dark hair, one thick eyebrow and a spotted yellow hide, holding a club.](assets/grug.svg)
+
+**grug.**
 
 fry want one nail. fry get barn.\
 grug nearly cry. very good.\
@@ -283,4 +299,6 @@ come back any time. fire still warm.
 
 ![QR code that opens the smitten page on GitHub, where the book is](assets/qr-1e73cde7.png)
 
-https://github.com/atljoseph/smitten **show book to friend.**
+https://github.com/atljoseph/smitten
+
+**show book to friend.**

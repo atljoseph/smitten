@@ -2,7 +2,7 @@
 
 ![Night. Clawd, a blocky orange creature, holds up a finished page with a heart on it. Fry, small, singed and smoking, stands by the fire with his tea. The goat chews grass on the hill and looks the other way. Above them, the word smitten.](art/smitten.svg)
 
-smitten turns the documents you already have into finished, publishable files, and checks word for word that nothing got lost.
+`smitten` turns the documents you already have into finished, publishable files, and checks word for word that nothing got lost.
 
 It works with an AI agent. The skills and the man pages are inside the program, and the agent loads one only when it needs it.
 
@@ -45,12 +45,16 @@ Building needs Go 1.24.1 or newer, the `go` line in `go.mod`. Get it from https:
 smitten is not on your PATH until you build it once. Run this in a terminal:
 
 ```
+git clone https://github.com/atljoseph/smitten.git
+cd smitten
 go install .
 ```
 
+Go puts it in `~/go/bin`. If your terminal cannot find `smitten`, add `export PATH="$HOME/go/bin:$PATH"` to your shell profile.
+
 Then run `smitten install deps` to check Pandoc and Typst and see how to get them. Run `smitten install agent claude <dir>` to add smitten's rules to `<dir>/CLAUDE.md`; the skills themselves stay inside the binary and `smitten skills show <name>` prints them on demand. Without a system it lists the systems you can name. A reinstall asks `Overwrite? [y/N]` before it replaces the block; `--yes` skips the question.
 
-The themes are bundled in the binary, so nothing else is needed. `SMITTEN_HOME` is optional: set it only to use your own themes folder.
+The themes are bundled in the binary, so nothing else is needed. Five free fonts are there if you want them: `smitten install fonts` downloads them, and [Fonts to Pick From](workspaces/examples/exports/font-samples/v1/font-samples.pdf) shows them. `SMITTEN_HOME` is optional: set it only to use your own themes folder.
 
 Run `go install` again after the Go code changes. The binary does not update itself.
 
@@ -130,4 +134,4 @@ Without the programs, the tests that need them print a skip. `SMITTEN_REQUIRE_TO
 
 ## License
 
-MIT. See [LICENSE](LICENSE). Two of the Typst templates came from elsewhere and carry their own license (MIT-0) at the top of the file. The example `strunk-elements-of-style` is a chapter of William Strunk's own book, which is in the public domain in the United States. The example `clawd-and-smol-fry` and the four made from it, `clawd-zine`, `clawd-picture-book`, `clawd-second-barn-menu` and `clawd-goat-certificate`, and the picture in `art/`, are not under the MIT license: they are © 2026 Joseph Gill, all rights reserved. See [its LICENSE](workspaces/examples/documents/clawd-and-smol-fry/LICENSE).
+MIT. See [LICENSE](LICENSE). Two of the Typst templates came from elsewhere and carry their own license (MIT-0) at the top of the file. The example `strunk-elements-of-style` is a chapter of William Strunk's own book, which is in the public domain in the United States. The example `clawd-and-smol-fry` and the four made from it, `clawd-zine`, `clawd-picture-book`, `clawd-second-barn-menu` and `clawd-goat-certificate`, the picture in `art/` and the book cover shown in `meet-smitten`, are not under the MIT license: they are © 2026 Joseph Gill, all rights reserved. See [its LICENSE](workspaces/examples/documents/clawd-and-smol-fry/LICENSE).

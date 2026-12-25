@@ -53,7 +53,7 @@ The first version in git. The number was set by December 21; the exact day was n
 
 ## 0.0.7 (2026-12-18)
 
-The number went down here on purpose, from 0.1.1 to 0.0.7. There was never a 0.0.1 to 0.0.6. Some of these changes may have come with 0.0.8, as the records give only the day.
+Some of these changes may have come with 0.0.8, as the records give only the day.
 
 - `--json` on the commands that print data.
 - `version` also shows when the program was built and for which system.
@@ -65,12 +65,12 @@ The number went down here on purpose, from 0.1.1 to 0.0.7. There was never a 0.0
 - Built-in names start with `smith-`.
 - `install` asks before it overwrites a file.
 
-## 0.1.1 (2026-12-17)
+## 0.0.2 (2026-12-17)
 
 - `preview` makes the page once and ends. `preview --watch` keeps it up to date while you edit.
 - `install deps` tells how to get Pandoc and Typst, and which versions suit each other.
 
-## 0.1.0 (2026-12-16 to 2026-12-17)
+## 0.0.1 (2026-12-16 to 2026-12-17)
 
 The first numbered version.
 

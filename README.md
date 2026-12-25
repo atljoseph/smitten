@@ -18,7 +18,7 @@ Books:
 
 Smaller things:
 
-- Menus: [Second Barn](workspaces/examples/exports/clawd-second-barn-menu/v1/clawd-second-barn-menu.pdf), where Fry likes to eat, and the [Painted Nail Salon](workspaces/examples/exports/nail-salon-menu/v1/nail-salon-menu.pdf).
+- Menus: [Second Barn](workspaces/examples/exports/clawd-second-barn-menu/v1/clawd-second-barn-menu.pdf), where Fry likes to eat, the [Painted Nail Salon](workspaces/examples/exports/nail-salon-menu/v1/nail-salon-menu.pdf), and [another](workspaces/examples/exports/clawd-nail-salon-menu/v1/clawd-nail-salon-menu.pdf) where Fry gets nails done.
 - Certificates: [Goat's](workspaces/examples/exports/clawd-goat-certificate/v1/clawd-goat-certificate.pdf) and a [gift certificate](workspaces/examples/exports/nail-salon-gift-certificate/v1/nail-salon-gift-certificate.pdf).
 - Cards: seven [recipe cards](workspaces/examples/exports/chili-card/v1/chili-card.pdf) and [Strunk's rules](workspaces/examples/exports/strunk-rule-cards/v1/strunk-rule-cards.pdf) to cut out.
 - For the wall: [Which chili tonight?](workspaces/examples/exports/chili-wall-chart/v1/chili-wall-chart.pdf) and the [rules of usage](workspaces/examples/exports/strunk-rules-poster/v1/strunk-rules-poster.pdf).
@@ -134,4 +134,4 @@ Without the programs, the tests that need them print a skip. `SMITTEN_REQUIRE_TO
 
 ## License
 
-MIT. See [LICENSE](LICENSE). Two of the Typst templates came from elsewhere and carry their own license (MIT-0) at the top of the file. The example `strunk-elements-of-style` is a chapter of William Strunk's own book, which is in the public domain in the United States. The example `clawd-and-smol-fry` and the four made from it, `clawd-zine`, `clawd-picture-book`, `clawd-second-barn-menu` and `clawd-goat-certificate`, the picture in `art/` and the book cover shown in `meet-smitten`, are not under the MIT license: they are © 2026 Joseph Gill, all rights reserved. See [its LICENSE](workspaces/examples/documents/clawd-and-smol-fry/LICENSE).
+MIT. See [LICENSE](LICENSE). Two of the Typst templates came from elsewhere and carry their own license (MIT-0) at the top of the file. The example `strunk-elements-of-style` is a chapter of William Strunk's own book, which is in the public domain in the United States. The example `clawd-and-smol-fry` and the five made from it, `clawd-zine`, `clawd-picture-book`, `clawd-second-barn-menu`, `clawd-nail-salon-menu` and `clawd-goat-certificate`, the picture in `art/` and the book cover shown in `meet-smitten`, are not under the MIT license: they are © 2026 Joseph Gill, all rights reserved. See [its LICENSE](workspaces/examples/documents/clawd-and-smol-fry/LICENSE).

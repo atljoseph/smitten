@@ -1,0 +1,18 @@
+{
+  "assets": [
+    {
+      "alias": "local",
+      "path": "assets"
+    }
+  ],
+  "date": "2026-12-25",
+  "title": "Painted Nail Salon, for Fry",
+  "page": {
+    "header": false,
+    "footer": false
+  },
+  "formats": {
+    "pdf": {},
+    "html": false
+  }
+}

@@ -86,3 +86,18 @@ func TestSectionsOfPages(t *testing.T) {
 		t.Error("inches")
 	}
 }
+
+// An anchor inside a heading becomes the heading's own label: one in the middle of the line would end the
+// heading there. Links to a second anchor go to the same label. An icon drawn with <i></i> leaves nothing.
+func TestAnchorInsideAHeading(t *testing.T) {
+	names, text := cut(t, `<h1>Rules</h1><p>See <a href="#r1">one</a>, <a href="#r2">two</a> and <a href="#x2">too</a>. <i class="icon"></i><b> </b>End</p>
+<h2><a name="r1">1.</a> Use a comma</h2><p>a</p><h2 id="x2"><a name="r2">2.</a> Use a <i>period</i></h2><p>b</p>`)
+	if len(names) != 3 {
+		t.Fatalf("sections %v", names)
+	}
+	for i, s := range []string{"#link(<r1>)[one], #link(<x2>)[two] and #link(<x2>)[too]. End", "== 1. Use a comma\n<r1>\n", "== 2. Use a #emph[period]\n<x2>\n"} {
+		if got := strings.ReplaceAll(text[names[i]], "\u200b", ""); !strings.Contains(got, s) {
+			t.Errorf("no %q in:\n%s", s, got)
+		}
+	}
+}

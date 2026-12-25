@@ -223,7 +223,7 @@ func IntakeMan() string {
 		"| `sections` | yes | One `{file, pages}` per section file: the pages of the source that section came from, first and last, repeated where a page serves two sections. |\n" +
 		"| `flags` | no | What could not be read: `{page, issue}`. `page` is left out for a flag that is not about one page. |\n" +
 		"| `hidden` | no | Text found hidden in the source, copied from `extract.json` and never acted on: `{page, text, kind}`. |\n" +
-		"| `links` | no | Every link and QR code in the source: `{page, url, from, checked}`. `from` is `text`, `link` or `qr`. |\n" +
+		"| `links` | no | Every link and QR code in the source: `{page, url, from, checked}`. `from` is `text`, `link`, `qr` or `qr-page`. |\n" +
 		"| `personal` | no | Faces, names, phone numbers and emails a person must clear: `{page, kind, file, text, checked}`. `kind` is `face`, `name`, `phone` or `email`; `file` names the picture when the kind is `face`. |\n" +
 		"| `proven` | no | `{clean, rounds}`: whether an iterate round proved the words match the source, and how many rounds ran. |\n\n" +
 		"Only `checked: true` clears an item. vet gives an `unchecked-intake` warning for every link and every personal detail whose `checked` is false or missing, and the approve skill will not pass over one; `proven.clean` false, or no `proven` at all, means the intake was never proved against the source.\n\n" +

@@ -212,3 +212,24 @@ func TestFolder(t *testing.T) {
 		t.Errorf("%s %s %s", a, b, c)
 	}
 }
+
+// A page that marks none of it: the link over the menu, the menu above the title and the chat window stay
+// out. A list of links under the title is the page's own, and so is a box that holds a heading.
+func TestUnmarkedMenuAndChat(t *testing.T) {
+	menu := `<ul><li><a href="/g/">Home</a></li><li><a href="/g/a">Rules</a><ul><li><a href="/g/b">Water</a></li></ul></li></ul>`
+	s, _ := serve(t, map[string]string{
+		"/g/":  `<body><a href="#content">Skip to main content</a><div>` + menu + `</div><p>Before the title</p><h1>Guide</h1><p>Read on.</p><ul><li><a href="a">One</a></li><li><a href="b">Two</a></li><li><a href="/g/">Three</a></li></ul><div id="x-chatbot-chatButton"><img src="i.png" alt="Chat Icon"></div><div class="x-chatWindow">Hello there</div></body>`,
+		"/g/a": `<body><div class="with-chatbot"><h1>Rules</h1><p>Skip to the good part: <a href="b">Water</a></p></div></body>`,
+		"/g/b": `<body>` + strings.ReplaceAll(menu, "Home", "Start") + `<p>No heading here</p></body>`,
+	})
+	out, l := fetch(t, t.TempDir(), options(s.URL+"/g/"))
+	want(t, out, "Before the title", ">One<", ">Three<", "Read on.", "Skip to the good part", "No heading here", ">Start<")
+	for _, no := range []string{"Skip to main", ">Home<", "Chat Icon", "Hello there"} {
+		if strings.Contains(out, no) {
+			t.Errorf("%q came across", no)
+		}
+	}
+	if len(l.Pages) != 3 {
+		t.Errorf("the menu's pages were not followed: %+v", l.Pages)
+	}
+}

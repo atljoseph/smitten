@@ -10,7 +10,7 @@ What a model sees when it works with smitten, measured from the real files. The 
 | --- | --- | --- | --- | --- |
 | The smitten block in the agent file | `internal/manual/agent.go` | every session | 3.0 KB | 738 |
 | The names and descriptions of the 8 skills | `skills/*.md` | every session | 2.0 KB | 504 |
-| The bodies of the 8 skills | `skills/*.md` | when a skill runs | 38.2 KB | 9,557 |
+| The bodies of the 8 skills | `skills/*.md` | when a skill runs | 38.7 KB | 9,670 |
 | The rules every skill shares | `skills/shared/rules.md` | when a skill runs | 1.2 KB | 305 |
 | The first-run guide | `internal/manual/first-run.md` | on demand, from `smitten install deps` or from `smitten start-here` with no workspace | 2.9 KB | 721 |
 | The 11 docs pages beside this one | `smitten gendocs` | on demand, when a link points at them | 154.5 KB | 38,629 |

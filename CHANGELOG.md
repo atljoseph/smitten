@@ -5,8 +5,10 @@ What changed for people who use smitten, newest first. Until 0.0.8 it was called
 ## 0.0.12 (2026-12-25)
 
 - Bringing in a Word, PowerPoint or HTML file now also cuts it into sections: `extracted/sections/` holds one Typst file per part, cut at the headings and numbered in reading order. The agent copies and fixes those files instead of typing the text again. PDFs work as before.
+  - A heading with a link target inside it stays whole, and links to it work.
+  - An icon that is only empty italic or bold leaves nothing behind.
 - Bring in a website: `docs new <doc> --as v1 --source https://...` follows the links under that address and makes one section of each page, with its pictures. Links between the pages become links inside the document.
-  - It reads one page a second, at most 500 pages and 10 links deep, and leaves out menus, headers and footers.
+  - It reads one page a second, at most 500 pages and 10 links deep, and leaves out menus, headers and footers, also a menu above the title that the page does not mark as one, the "Skip to main content" link and the chat window.
   - `website.json` lists every page: brought in, failed, skipped or undecided, and why. It also lists links in the text to pages that were not brought in. A run that stops goes on where it left off.
   - `extract <address>` does the same without making a document. `--add` brings in more pages and `--skip` leaves some out.
 - The `smit-slides` theme makes PowerPoint: add `"pptx": {}` to `formats`. The text, lists and tables can be edited there. The bar at the top is gray, whatever `colors.accent` says.

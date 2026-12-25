@@ -19,6 +19,7 @@ Read `smitten skills show intake` first and follow its steps. This is only what 
 - **Tables** that run over several pages are joined into one, without the header row the PDF repeats at each page top. Cells are left-aligned unless the source centers them.
 - **Colors.** `extract.json` holds a `palette`: up to 8 colors the PDF paints, most used first, without black, white and grays. Set `colors` in `manuscript.smit.json` from it: `accent`, `tableHeader` and `tableHeaderText`, then `tableRule`, `note` and `codeFill` where the source shows them, and the rest under `named`. A pale table header is often missing from the palette: read it off the page. Leave a key out when the source has no such color, and name the colors you took in the summary.
 - **Looks.** Rebuild what the page shows, not only its words: a cover with a banner, a big title or colored cards is made with `#block`, `#rect` and `#grid`, filled with `#swatch("name")`, never as a plain list. Every colored card keeps its text label. Text never shrinks to fit.
+- **Links.** A chunk holds only the words of a link. Its address is in the `links` of `extract.json`, with its page: `from` is `link` for one a reader clicks, `text` for an address printed on the page, and `qr` or `qr-page` for a QR code. Open the page to see which words carry it and put the `#go` on those. Where you cannot tell, list the link for the person; never guess.
 - **QR codes drawn as shapes.** A page flagged for shapes may hold one. Look, and ask the person for its link; never guess it.
 
 **Step 4, the record**

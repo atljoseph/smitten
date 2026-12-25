@@ -14,6 +14,7 @@ import (
 
 	"smitten/internal/assemble"
 	"smitten/internal/rules"
+	"smitten/internal/settings"
 )
 
 // textFormats is what Pandoc calls each format that is a text to read or edit, not a page: a book
@@ -545,6 +546,24 @@ const picturesDir = "assets"
 
 // linksPictures says whether a file of the format links to its pictures instead of holding them.
 func linksPictures(format string) bool { return format == "md" || format == "adoc" }
+
+// ownFolder says whether the format gets a folder that holds the file and its pictures: md and adoc
+// always, html when formats.html.folder asks for it.
+func ownFolder(format string, st settings.Settings) bool {
+	return linksPictures(format) || format == "html" && st.HTMLFolder()
+}
+
+// ownFolder is the same for this job. The preview command always makes one file.
+func (j *job) ownFolder(format string) bool { return !j.s.o.live && ownFolder(format, j.res.Settings) }
+
+// folderFile is the file in the folder of its own. A web page is index.html, the name a web server opens.
+func folderFile(dir, doc, format string) string {
+	name := doc + "." + format
+	if format == "html" {
+		name = "index.html"
+	}
+	return filepath.Join(dir, doc+"-"+format, name)
+}
 
 // pictures names the files of picturesDir: the name each one gets, by its path in the stage
 // folder ("/alias/file.png").

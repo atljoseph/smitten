@@ -1,6 +1,6 @@
 # Themes
 
-smitten 0.0.17
+smitten 0.0.18
 
 A theme is how a document looks: the page, the fonts, the header and footer, the tables. It is not an agent: roles read a document (see `smitten man show roles`), a theme only lays it out.
 

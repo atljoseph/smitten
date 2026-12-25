@@ -171,6 +171,12 @@ func (s Settings) PageFor(format string) Page {
 	return s.Page
 }
 
+// HTMLFolder says whether the html export is a folder, index.html and its pictures, and not one file.
+func (s Settings) HTMLFolder() bool {
+	on, _ := s.Formats["html"]["folder"].(bool)
+	return on
+}
+
 // FormatOrder is every format export makes, in export order. A format's name is the extension of its file.
 var FormatOrder = []string{"pdf", "png", "svg", "html", "docx", "pptx", "epub", "md", "adoc", "txt"}
 

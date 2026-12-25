@@ -2,6 +2,12 @@
 
 What changed for people who use smitten, newest first. Until 0.0.8 it was called docsmith.
 
+## 0.0.18 (2026-12-25)
+
+- A web page can be exported as a folder: set `"formats": {"html": {"folder": true}}` and the export makes `<doc>-html/` with `index.html` and its pictures as files in `assets/`. The style sheet and fonts stay inside `index.html`.
+- One file with the pictures inside is still what you get when nothing is set. `smitten preview` always shows one file.
+- `smitten open` finds the page in its folder.
+
 ## 0.0.17 (2026-12-25)
 
 - SVG pictures come in from a website or an HTML file: drawings written into the page, small icons, and pictures that link to a `.svg` file. Before, each left a To-do note. Two that are the same are saved once.

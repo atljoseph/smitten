@@ -23,7 +23,7 @@ import (
 var Flags = []cli.Flag{
 	{Name: "workspace", Type: "string", Default: "", Text: "workspace name or folder"},
 	{Name: "config", Type: "string", Default: "", Text: "path of the user's user.smit.json"},
-	{Name: "format", Type: "string", Default: "", Text: "one format: " + settings.FormatChoice() + ". png and svg write one file per page. The formats after svg keep text, headings, lists, tables, links, images, alt text and captions; page layout (#grid, #align, #place, page size) is lost or flattened; html keeps the page header and footer as bars. epub is an e-book, md is GitHub Markdown, adoc is AsciiDoc and txt is plain text, with the alt text in place of each picture. md and adoc link to their pictures, so they get a folder of their own: <doc>-md/ or <doc>-adoc/ holds the file and assets/, the folder of its pictures"},
+	{Name: "format", Type: "string", Default: "", Text: "one format: " + settings.FormatChoice() + ". png and svg write one file per page. The formats after svg keep text, headings, lists, tables, links, images, alt text and captions; page layout (#grid, #align, #place, page size) is lost or flattened; html keeps the page header and footer as bars. epub is an e-book, md is GitHub Markdown, adoc is AsciiDoc and txt is plain text, with the alt text in place of each picture. md and adoc link to their pictures, so they get a folder of their own: <doc>-md/ or <doc>-adoc/ holds the file and assets/, the folder of its pictures. html is one file with its pictures inside; with \"folder\": true in formats.html it is <doc>-html/, which holds index.html and assets/"},
 	{Name: "out", Type: "string", Default: "", Text: "output folder; the workspace outDir setting (exports/ if unset) if omitted"},
 	{Name: "preview", Type: "bool", Default: "false", Text: "export to the temp folder and open the result"},
 	{Name: "all-versions", Type: "bool", Default: "false", Text: "export every version of the doc (or of every doc with no <doc>), each to its own <doc>/<version>/ folder; a version that fails does not stop the rest; cannot be used with a <version>, --watch or --preview"},
@@ -192,12 +192,12 @@ func (s *session) exportDoc(doc, version string) int {
 	var written []string
 	for _, f := range j.formats {
 		dest := filepath.Join(dir, j.res.Doc+"."+f)
-		if linksPictures(f) { // the file and its pictures move as one folder
-			dest = filepath.Join(dir, j.res.Doc+"-"+f, j.res.Doc+"."+f)
+		if j.ownFolder(f) { // the file and its pictures move as one folder
+			dest = folderFile(dir, j.res.Doc, f)
 		}
 		tmp := filepath.Join(dir, fmt.Sprintf(".smit-tmp-%d.%s", randSuffix(), f))
 		var files []string
-		var pics map[string]string // the pictures an md or adoc file links to
+		var pics map[string]string // the pictures the file links to
 		var err error
 		switch f {
 		case "png", "svg":
@@ -219,7 +219,7 @@ func (s *session) exportDoc(doc, version string) int {
 				}
 			}
 			files = []string{dest}
-			if err == nil && linksPictures(f) {
+			if err == nil && j.ownFolder(f) {
 				folder := filepath.Join(filepath.Dir(dest), picturesDir)
 				if err = placePictures(folder, pics); err == nil && len(pics) > 0 {
 					files = append(files, folder)

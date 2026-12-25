@@ -38,6 +38,7 @@ func TestTidy(t *testing.T) {
 		filepath.Join(ws, ".smit-tmp-aaaa", "x"), filepath.Join(doc, ".smit-tmp-bbbb", "x"),
 		filepath.Join(ws, "exports", "guide", "v1", ".smit-tmp-cccc.pdf"),
 		filepath.Join(ws, "exports", "guide", "v1", "guide-md", ".smit-tmp-dddd", "pot.png"),
+		filepath.Join(ws, "exports", "guide", "v1", "guide-html", ".smit-tmp-eeee", "pot.png"),
 		filepath.Join(ws, "exports", "guide", "v1", "guide-adoc", ".smit-tmp-eeee.adoc"),
 		filepath.Join(ws, "exports", "guide", "v1", ".smit-old-guide-x", "x"),
 	}

@@ -89,6 +89,7 @@ var KeyDocs = []KeyDoc{
 		Sub: []KeyDoc{
 			{Name: "page", Type: "object", Text: "A page object for this format alone, with the keys of the top-level page. It replaces the top-level page whole for this format. pdf, png, svg and html take it; the other formats have no header or footer, so a page there is bad-option."},
 			{Name: "lang", Type: "string", Text: "The text language Typst hyphenates and quotes by, and the language an epub is marked with. en when unset."},
+			{Name: "folder", Type: "true or false", Text: "For html alone. false (the default) makes one <doc>.html with its pictures inside, easy to send. true makes the folder <doc>-html/ with index.html and its pictures as files in assets/, for a website; the style sheet and its fonts stay inside index.html. smitten preview shows one file either way. In any other format it is bad-option."},
 			{Name: "papersize", Type: "string", Text: "The paper size name Typst takes for the page. us-letter when unset. The other built-in themes (smit-booklet, smit-brochure, smit-card, smit-program and smit-slides) set their own page."},
 		}},
 	{Name: "image", Type: "object",

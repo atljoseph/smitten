@@ -26,8 +26,8 @@ func (j *job) typstError(stage string, p *assemble.Prepared, text string) string
 	return assemble.TypstError(stage, j.res.VersionDir, p.Files, text)
 }
 
-// docFormat writes a format Pandoc makes from the JSON of the sandboxed vet read. md and adoc
-// cannot hold a picture, so for them pics names the ones the file links to; it is nil for the rest.
+// docFormat writes a format Pandoc makes from the JSON of the sandboxed vet read. For a format with a
+// folder of its own (see ownFolder), pics names the pictures the file links to; it is empty for the rest.
 // Every Image target must be one of the staged asset paths; then each is rewritten to its
 // file in the stage folder, and Pandoc runs without --sandbox, which would also block the
 // images. The check is what keeps this write inside the stage folder.
@@ -56,7 +56,7 @@ func (j *job) docFormat(p *assemble.Prepared, format, dest string) (pics map[str
 		}
 	}
 	var beside *pictures
-	if linksPictures(format) {
+	if j.ownFolder(format) {
 		beside = j.newPictures(qrs)
 	}
 	showTitle := true // Pandoc's title block; the html drops it when the cover prints the title, the pptx when the first slide does
@@ -106,6 +106,9 @@ func (j *job) docFormat(p *assemble.Prepared, format, dest string) (pics map[str
 		if beside != nil {
 			link := beside.add(src)
 			tgt[0], pics[path.Base(link)] = link, file
+			if format == "html" {
+				keepOut(c)
+			}
 		}
 	})
 	if len(bad) > 0 {
@@ -161,6 +164,16 @@ func (j *job) docFormat(p *assemble.Prepared, format, dest string) (pics map[str
 		return nil, fmt.Errorf("pandoc failed: %v\n%s", err, strings.TrimSpace(string(stderr)))
 	}
 	return pics, nil
+}
+
+// keepOut marks an Image so --embed-resources leaves it a link; the style sheet and its fonts still go in.
+func keepOut(image []any) {
+	attr, _ := image[0].([]any)
+	if len(attr) != 3 {
+		return
+	}
+	pairs, _ := attr[2].([]any)
+	attr[2] = append(pairs, []any{"external", "1"})
 }
 
 // cssArgs are the theme's style sheet and one more for each of the colors and text settings that is set.

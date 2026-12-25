@@ -111,7 +111,7 @@ func openDoc(pos []string, o options, only bool, c cli.IO) int {
 		formats = []string{o.format}
 	}
 	for _, f := range formats {
-		if path := exported(dir, res.Doc, res.Version, f); path != "" {
+		if path := exported(dir, res.Doc, res.Version, f, res.Settings); path != "" {
 			return openPath(f, path, s.user, only, c)
 		}
 	}
@@ -128,11 +128,11 @@ func openDoc(pos []string, o options, only bool, c cli.IO) int {
 
 // exported is the file export wrote for the format, the first page of a png or svg, or "" when
 // there is none.
-func exported(dir, doc, version, format string) string {
+func exported(dir, doc, version, format string, st settings.Settings) string {
 	path := filepath.Join(dir, doc+"."+format)
 	switch {
-	case linksPictures(format):
-		path = filepath.Join(dir, doc+"-"+format, doc+"."+format)
+	case ownFolder(format, st):
+		path = folderFile(dir, doc, format)
 	case format == "png" || format == "svg":
 		path = filepath.Join(dir, fmt.Sprintf("%s-%s-1.%s", doc, version, format))
 	}

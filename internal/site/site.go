@@ -58,6 +58,8 @@ type Page struct {
 	Depth  int    `json:"depth,omitempty"`
 	Added  bool   `json:"added,omitempty"` // named with --add
 	Note   string `json:"note,omitempty"`  // what the page held that did not come across
+
+	NoPictures bool `json:"noPictures,omitempty"` // read by Look, which leaves the pictures for Fetch
 }
 
 // Gap is a link in the text to a page of the site that was not brought in.
@@ -74,7 +76,9 @@ type List struct {
 	Scope  string            `json:"scope"` // pages under this address belong to the site
 	Saved  time.Time         `json:"saved"`
 	Pages  []*Page           `json:"pages"`
-	Skip   []string          `json:"skip,omitempty"` // every --skip given so far
+	Picked bool              `json:"picked,omitempty"` // it began with a look: only pages named with --add come in
+	Add    []string          `json:"add,omitempty"`    // every --add given so far that ends in *
+	Skip   []string          `json:"skip,omitempty"`   // every --skip given so far
 	Gaps   []Gap             `json:"gaps,omitempty"`
 	Images map[string]string `json:"images,omitempty"` // address to file, "" when it could not be read
 	Done   bool              `json:"done"`             // no page is still queued
@@ -83,7 +87,7 @@ type List struct {
 // Options say what to bring in and how politely.
 type Options struct {
 	Start  string
-	Add    []string // pages to bring in whatever the scope says
+	Add    []string // pages to bring in whatever the scope says; one ending in * is every link that starts so
 	Skip   []string // pages to leave out; one ending in * is every address that starts so
 	Robots bool     // obey robots.txt
 	Agent  string   // the User-Agent, whose first word robots.txt is read for
@@ -94,7 +98,7 @@ type Options struct {
 }
 
 // Defaults are the starting limits; a test lowers them.
-var Defaults = Options{Robots: true, MaxPages: 500, MaxDepth: 10, Delay: time.Second}
+var Defaults = Options{Robots: true, MaxPages: 50, MaxDepth: 10, Delay: time.Second}
 
 const (
 	maxPage  = 20 << 20
@@ -146,6 +150,7 @@ func Load(dir string) (*List, error) {
 
 type run struct {
 	o      Options
+	look   bool
 	dir    string
 	l      *List
 	byID   map[string]*Page
@@ -157,35 +162,11 @@ type run struct {
 // Fetch brings the pages into dir, or goes on with what an earlier run left there, and returns
 // the HTML file that holds them all.
 func Fetch(ctx context.Context, dir string, o Options) (string, *List, error) {
-	if o.Log == nil {
-		o.Log = func(string, ...any) {}
-	}
-	start, err := parse(o.Start)
+	r, err := open(dir, o, false)
 	if err != nil {
 		return "", nil, err
 	}
-	for _, d := range []string{"pages", "images"} {
-		if err := os.MkdirAll(filepath.Join(dir, d), 0o755); err != nil {
-			return "", nil, err
-		}
-	}
-	l, err := Load(dir)
-	if err != nil {
-		return "", nil, err
-	}
-	if l == nil {
-		l = &List{Start: start.String(), Pages: []*Page{{URL: start.String(), Status: Queued}}}
-	}
-	if l.Images == nil {
-		l.Images = map[string]string{}
-	}
-	r := &run{o: o, dir: dir, l: l, byID: map[string]*Page{}, robots: map[string]*robots{}, client: &http.Client{Timeout: time.Minute}}
-	for _, p := range l.Pages {
-		r.index(p)
-	}
-	if err := r.decide(); err != nil {
-		return "", nil, err
-	}
+	l := r.l
 	for addr, file := range l.Images { // a picture an earlier run could not save
 		if u, err := url.Parse(addr); file == "" && err == nil {
 			delete(l.Images, addr)
@@ -193,6 +174,21 @@ func Fetch(ctx context.Context, dir string, o Options) (string, *List, error) {
 				return "", l, err
 			}
 		}
+	}
+	for _, p := range l.Pages {
+		if p.Status != In || !p.NoPictures {
+			continue
+		}
+		c, err := r.read(p)
+		if err != nil {
+			return "", l, err
+		}
+		for _, img := range c.images {
+			if err := r.image(ctx, img); err != nil {
+				return "", l, err
+			}
+		}
+		p.NoPictures = false
 	}
 	if err := r.fetchAll(ctx); err != nil {
 		return "", l, err
@@ -204,12 +200,139 @@ func Fetch(ctx context.Context, dir string, o Options) (string, *List, error) {
 		}
 		return "", l, fmt.Errorf("no page of %s could be brought in: %s", l.Start, why)
 	}
+	start, err := parse(o.Start)
+	if err != nil {
+		return "", l, err
+	}
 	out := filepath.Join(dir, fileName(start)+".html")
 	if err := r.write(out); err != nil {
 		return "", l, err
 	}
 	l.Done = true
 	return out, l, r.save()
+}
+
+// Looked is a page Look opened and what it links to, menus too, in the order of the page.
+type Looked struct {
+	*Page
+	File  string // the page as it was saved, "" when it could not be read
+	Links []Link
+}
+
+// Link is one address a page links to, once.
+type Link struct {
+	URL    string
+	Text   string
+	Level  int    // how many lists it is nested in, below the first
+	Status string // what the list says of that page, "" when it is not on it
+	Reason string
+	Other  bool // on another site
+}
+
+// Look opens the pages named in o.Add, or the start page, and nothing they link to, and lists
+// their links. A list that begins with a look brings in only the pages that are named.
+func Look(ctx context.Context, dir string, o Options) ([]Looked, *List, error) {
+	r, err := open(dir, o, true)
+	if err != nil {
+		return nil, nil, err
+	}
+	named := []*Page{}
+	for _, s := range o.Add {
+		if u, err := parse(s); err == nil && !strings.HasSuffix(s, "*") {
+			if p := r.byID[ident(u)]; !slices.Contains(named, p) {
+				named = append(named, p)
+			}
+		}
+	}
+	start := r.l.Pages[0]
+	if len(named) == 0 {
+		named = append(named, start)
+	}
+	if r.l.Scope == "" && start.Status == Queued { // the start page says what belongs to the site
+		if err := r.fetch(ctx, start); err != nil {
+			return nil, r.l, err
+		}
+	}
+	var out []Looked
+	for _, p := range named {
+		if p.Status == Queued {
+			if err := r.fetch(ctx, p); err != nil {
+				return nil, r.l, err
+			}
+		}
+		k := Looked{Page: p}
+		if p.Key != "" {
+			c, err := r.read(p)
+			if err != nil {
+				return nil, r.l, err
+			}
+			k.File, k.Links = r.pageFile(p), r.linksOf(p, c)
+		}
+		out = append(out, k)
+	}
+	r.l.Done = !slices.ContainsFunc(r.l.Pages, func(p *Page) bool { return p.Status == Queued })
+	return out, r.l, r.save()
+}
+
+func (r *run) linksOf(p *Page, c *content) []Link {
+	var out []Link
+	at := map[string]int{}
+	for _, ln := range c.links {
+		id := ident(ln.to)
+		to := r.byID[id]
+		if to == p || id == ident(c.base) {
+			continue
+		}
+		if i, ok := at[id]; ok {
+			if out[i].Text == "" { // the first was a picture
+				out[i].Text = ln.words
+			}
+			continue
+		}
+		plain := *ln.to
+		plain.Fragment, plain.RawFragment = "", ""
+		k := Link{URL: plain.String(), Text: ln.words, Level: ln.level, Other: !sameHost(ln.to, r.l.Scope)}
+		if to != nil {
+			k.Status, k.Reason = to.Status, to.Reason
+		}
+		at[id] = len(out)
+		out = append(out, k)
+	}
+	return out
+}
+
+// open reads the list in dir, or starts one, and applies what o says to it.
+func open(dir string, o Options, look bool) (*run, error) {
+	if o.Log == nil {
+		o.Log = func(string, ...any) {}
+	}
+	start, err := parse(o.Start)
+	if err != nil {
+		return nil, err
+	}
+	for _, d := range []string{"pages", "images"} {
+		if err := os.MkdirAll(filepath.Join(dir, d), 0o755); err != nil {
+			return nil, err
+		}
+	}
+	l, err := Load(dir)
+	if err != nil {
+		return nil, err
+	}
+	if l == nil {
+		l = &List{Start: start.String(), Picked: look, Pages: []*Page{{URL: start.String(), Status: Queued}}}
+	}
+	if l.Images == nil {
+		l.Images = map[string]string{}
+	}
+	r := &run{o: o, look: look, dir: dir, l: l, byID: map[string]*Page{}, robots: map[string]*robots{}, client: &http.Client{Timeout: time.Minute}}
+	for _, p := range l.Pages {
+		r.index(p)
+	}
+	if err := r.decide(); err != nil {
+		return nil, err
+	}
+	return r, nil
 }
 
 func (r *run) save() error {
@@ -257,9 +380,21 @@ func (r *run) decide() error {
 		}
 	}
 	for _, s := range r.o.Add {
-		u, err := parse(s)
+		prefix, all := strings.CutSuffix(s, "*")
+		u, err := parse(prefix)
 		if err != nil {
 			return err
+		}
+		if all {
+			if !slices.Contains(r.l.Add, s) {
+				r.l.Add = append(r.l.Add, s)
+			}
+			for _, p := range r.l.Pages {
+				if strings.HasPrefix(p.URL, prefix) && !isFile(p.URL) && (p.Status == Undecided || p.Reason == notPicked) {
+					p.Status, p.Reason = Queued, ""
+				}
+			}
+			continue
 		}
 		p := r.byID[ident(u)]
 		if p == nil {
@@ -285,6 +420,8 @@ const (
 	byRobots  = "robots.txt"
 	staysOut  = " asks programs to stay out"
 	overLimit = "over the limit"
+	notPicked = "not picked"
+	linksOnly = "only links, no text of its own"
 )
 
 // fetchAll takes the queued pages in the order they were seen; reading one adds the pages it
@@ -301,7 +438,7 @@ func (r *run) fetchAll(ctx context.Context) error {
 		if p.Status != Queued {
 			continue
 		}
-		if n >= r.o.MaxPages {
+		if n >= r.o.MaxPages && !p.Added {
 			p.Status, p.Reason = Undecided, fmt.Sprintf("%s of %d pages", overLimit, r.o.MaxPages)
 			continue
 		}
@@ -377,7 +514,8 @@ func (r *run) fetch(ctx context.Context, p *Page) error {
 		p.Status, p.Reason = Failed, err.Error()
 		return nil
 	}
-	if pg.words == 0 {
+	bare := r.look && pg.words == 0 && len(pg.links) > 0 // a contents page that is all menu
+	if pg.words == 0 && !bare {
 		p.Status, p.Reason = Failed, "no words on the page; a script may draw it: open it in a browser, save it and bring the file in"
 		return nil
 	}
@@ -389,7 +527,11 @@ func (r *run) fetch(ctx context.Context, p *Page) error {
 		return err
 	}
 	p.Title, p.Note = pg.title, pg.note()
+	p.NoPictures = r.look
 	for _, img := range pg.images {
+		if r.look {
+			break
+		}
 		if err := r.image(ctx, img); err != nil {
 			return err
 		}
@@ -398,6 +540,9 @@ func (r *run) fetch(ctx context.Context, p *Page) error {
 		r.see(p, ln)
 	}
 	p.Status, p.Reason = In, ""
+	if bare {
+		p.Status, p.Reason = Skipped, linksOnly
+	}
 	return nil
 }
 
@@ -421,20 +566,23 @@ func (r *run) see(from *Page, ln link) {
 	if r.byID[id] != nil || isPicture(u.Path) {
 		return
 	}
-	in := r.inScope(u)
+	plain := *u
+	plain.Fragment, plain.RawFragment = "", ""
+	named := matches(r.l.Add, plain.String())
+	in := named || r.inScope(u)
 	if !in && !(ln.inText && sameHost(u, r.l.Scope)) {
 		return
 	}
-	plain := *u
-	plain.Fragment, plain.RawFragment = "", ""
 	p := &Page{URL: plain.String(), From: from.URL, Depth: from.Depth + 1, Status: Queued}
 	bare := plain
 	bare.RawQuery = ""
 	switch {
-	case r.skipped(p.URL):
+	case matches(r.l.Skip, p.URL):
 		p.Status, p.Reason = Skipped, "--skip"
 	case isFile(u.Path):
 		p.Status, p.Reason = Undecided, "a file, not a page: save it and bring it in on its own"
+	case r.l.Picked && !named:
+		p.Status, p.Reason = Skipped, notPicked
 	case !in:
 		p.Status, p.Reason = Undecided, "the text links to it, outside "+r.l.Scope
 	case plain.RawQuery != "" && r.byID[ident(&bare)] != nil:
@@ -446,8 +594,9 @@ func (r *run) see(from *Page, ln link) {
 	r.index(p)
 }
 
-func (r *run) skipped(addr string) bool {
-	return slices.ContainsFunc(r.l.Skip, func(s string) bool {
+// matches reports whether addr starts as one of the patterns ending in * does.
+func matches(patterns []string, addr string) bool {
+	return slices.ContainsFunc(patterns, func(s string) bool {
 		pre, all := strings.CutSuffix(s, "*")
 		return all && strings.HasPrefix(addr, pre)
 	})
@@ -659,25 +808,31 @@ func (r *run) inOrder() []*Page {
 	return out
 }
 
+// read reads a page again from its file.
+func (r *run) read(p *Page) (*content, error) {
+	b, err := os.ReadFile(r.pageFile(p))
+	if err != nil {
+		return nil, err
+	}
+	at := p.URL
+	if p.Final != "" {
+		at = p.Final
+	}
+	u, err := parse(at)
+	if err != nil {
+		return nil, err
+	}
+	return readPage(b, u)
+}
+
 // write puts the main content of every page into one HTML file, each in a div of the class
 // extract cuts at, with its links and pictures pointing inside the file where they can.
 func (r *run) write(out string) error {
 	pages := r.inOrder()
 	read := map[*Page]*content{}
 	for _, p := range pages {
-		b, err := os.ReadFile(r.pageFile(p))
-		if err != nil {
-			return err
-		}
-		at := p.URL
-		if p.Final != "" {
-			at = p.Final
-		}
-		u, err := parse(at)
-		if err != nil {
-			return err
-		}
-		if read[p], err = readPage(b, u); err != nil {
+		var err error
+		if read[p], err = r.read(p); err != nil {
 			return err
 		}
 	}

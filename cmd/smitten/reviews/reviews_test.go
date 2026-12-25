@@ -42,8 +42,8 @@ type fix struct {
 	args []string
 }
 
-// workspace is a doc with one version holding the dont-confuse-me book's own review runs, so the
-// tests read Joseph's real files and not invented ones. The runs start open: the fixture strips
+// workspace is a doc with one version holding the sample review runs of the Clawd book, from
+// testdata/journal. The runs start open: the fixture strips
 // the book's run.json markers, so whether a run is closed in the book never leaks into a test.
 func workspace(t *testing.T) fix {
 	t.Helper()
@@ -51,7 +51,7 @@ func workspace(t *testing.T) fix {
 	write(t, filepath.Join(dir, "work.smit.json"), `{"formats": {"pdf": {}}}`)
 	write(t, filepath.Join(dir, "documents", "doc", "doc.smit.json"), `{"current": "v1"}`)
 	write(t, filepath.Join(dir, "documents", "doc", "v1", "manuscript.smit.json"), `{"title": "Doc"}`)
-	book := filepath.Join(testutil.Workspace(), "documents", "dont-confuse-me", "v1")
+	book := filepath.Join(testutil.Root(), "testdata", "journal")
 	testutil.CopyDir(t, filepath.Join(book, "reviews"), filepath.Join(dir, "documents", "doc", "v1", "reviews"))
 	marks, err := filepath.Glob(filepath.Join(dir, "documents", "doc", "v1", "reviews", "*", "run.json"))
 	if err != nil {
@@ -80,7 +80,7 @@ func (f fix) runDir(name string) string { return filepath.Join(f.version(), "rev
 const one = "doc/v1"
 
 // runs are the book's four review runs, oldest first.
-var runs = []string{"2026-12-21-081113", "2026-12-21-090845", "2026-12-21-150109", "2026-12-21-195743"}
+var runs = []string{"2026-12-24-225205", "2026-12-25-081113", "2026-12-25-090845", "2026-12-25-150109"}
 
 // listRows reads the JSON array reviews list prints.
 func listRows(t *testing.T, out string) []row {
@@ -108,7 +108,7 @@ func TestReviewsListReadsTheBooksRuns(t *testing.T) {
 		if r.Doc != "doc" || r.Version != "v1" || r.Run != runs[i] || r.Closed {
 			t.Errorf("row %d: %+v, want %s %s open", i, r, one, runs[i])
 		}
-		if len(r.Findings) != 1 || r.Findings[0] != "jack-of-all-trades.json" {
+		if len(r.Findings) != 1 || r.Findings[0] != "goat.json" {
 			t.Errorf("row %d findings: %v", i, r.Findings)
 		}
 	}
@@ -121,7 +121,7 @@ func TestReviewsListReadsTheBooksRuns(t *testing.T) {
 	if len(lines) != len(runs)+2 {
 		t.Fatalf("got %d lines:\n%s", len(lines), out)
 	}
-	if !strings.HasPrefix(lines[0], one+"  "+runs[0]+"  open  jack-of-all-trades.json") {
+	if !strings.HasPrefix(lines[0], one+"  "+runs[0]+"  open  goat.json") {
 		t.Errorf("first line: %q", lines[0])
 	}
 	if lines[len(lines)-1] != "Run smitten reviews show <doc> <version> <run> for one run in full." {
@@ -209,19 +209,19 @@ func TestReviewsCloseWritesTheDayAndReopenTakesItAway(t *testing.T) {
 func TestReviewsSaveNamesTheRunFromTheClock(t *testing.T) {
 	f := workspace(t)
 	src := filepath.Join(t.TempDir(), "findings.json")
-	book := filepath.Join(testutil.Workspace(), "documents", "dont-confuse-me", "v1", "reviews", runs[0], "jack-of-all-trades.json")
+	book := filepath.Join(testutil.Root(), "testdata", "journal", "reviews", runs[0], "goat.json")
 	b, err := os.ReadFile(book)
 	if err != nil {
 		t.Fatal(err)
 	}
 	write(t, src, string(b))
-	rev := []string{"--reviewer", "jack-of-all-trades", "--file", src}
+	rev := []string{"--reviewer", "goat", "--file", src}
 
 	code, out, se := f.run(t, RunSave, append([]string{"doc", "v1"}, rev...)...)
 	if code != 0 || se != "" {
 		t.Fatalf("exit %d, stderr %q", code, se)
 	}
-	want := filepath.Join(f.version(), "reviews", "2026-01-01-000000", "jack-of-all-trades.json")
+	want := filepath.Join(f.version(), "reviews", "2026-01-01-000000", "goat.json")
 	if strings.TrimRight(out, "\n") != want {
 		t.Errorf("printed %q, want %q", out, want)
 	}
@@ -237,8 +237,8 @@ func TestReviewsSaveNamesTheRunFromTheClock(t *testing.T) {
 	if err := json.Unmarshal([]byte(out), &got); err != nil {
 		t.Fatal(err)
 	}
-	if got.Reviewer != "jack-of-all-trades" || got.Run != "my-review" || got.File != "jack-of-all-trades.json" ||
-		got.Path != filepath.Join(f.version(), "reviews", "my-review", "jack-of-all-trades.json") {
+	if got.Reviewer != "goat" || got.Run != "my-review" || got.File != "goat.json" ||
+		got.Path != filepath.Join(f.version(), "reviews", "my-review", "goat.json") {
 		t.Errorf("--run: %+v", got)
 	}
 	if _, err := os.Stat(got.Path); err != nil {
@@ -278,9 +278,9 @@ func TestReviewsSaveRefusesAFileThatDoesNotFit(t *testing.T) {
 func TestReviewsSaveRefusesAReviewerThatIsNotTheFilesOwn(t *testing.T) {
 	f := workspace(t)
 	src := filepath.Join(t.TempDir(), "findings.json")
-	write(t, src, `{"reviewer":"jack-of-all-trades","manuscriptHash":"h","from":"manuscript","reads":"manuscript","summary":"s","findings":[]}`)
+	write(t, src, `{"reviewer":"goat","manuscriptHash":"h","from":"manuscript","reads":"manuscript","summary":"s","findings":[]}`)
 	code, out, se := f.run(t, RunSave, "doc", "v1", "--reviewer", "someone-else", "--file", src)
-	if code != 1 || out != "" || !strings.Contains(se, "jack-of-all-trades") {
+	if code != 1 || out != "" || !strings.Contains(se, "goat") {
 		t.Errorf("exit %d, stdout %q, stderr %q", code, out, se)
 	}
 	for _, bad := range []string{"run", "../x", "a/b"} {
@@ -291,7 +291,7 @@ func TestReviewsSaveRefusesAReviewerThatIsNotTheFilesOwn(t *testing.T) {
 	if code, _, se := f.run(t, RunSave, "doc", "v1", "--file", src); code != 2 || !strings.Contains(se, "--reviewer") {
 		t.Errorf("no --reviewer: exit %d, stderr %q", code, se)
 	}
-	if code, _, se := f.run(t, RunSave, "doc", "v1", "--reviewer", "jack-of-all-trades"); code != 2 || !strings.Contains(se, "--file") {
+	if code, _, se := f.run(t, RunSave, "doc", "v1", "--reviewer", "goat"); code != 2 || !strings.Contains(se, "--file") {
 		t.Errorf("no --file: exit %d, stderr %q", code, se)
 	}
 }
@@ -322,15 +322,15 @@ func TestReviewsShowPrintsEveryFileAndRefusesABadOne(t *testing.T) {
 	if got.Doc != "doc" || got.Version != "v1" || got.Run != runs[0] || got.Closed || got.ClosedOn != "" || len(got.Errors) != 0 {
 		t.Errorf("%+v", got)
 	}
-	if len(got.Reviewers) != 1 || got.Reviewers[0].File != "jack-of-all-trades.json" {
+	if len(got.Reviewers) != 1 || got.Reviewers[0].File != "goat.json" {
 		t.Fatalf("reviewers: %+v", got.Reviewers)
 	}
 	var file shownFindings
 	if err := json.Unmarshal(got.Reviewers[0].Findings, &file); err != nil {
 		t.Fatal(err)
 	}
-	if file.Reviewer != "jack-of-all-trades" || file.From != "manuscript" || len(file.Findings) != 2 ||
-		file.Findings[0].Severity != "could" || file.Findings[0].Where == "" {
+	if file.Reviewer != "goat" || file.From != "manuscript" || len(file.Findings) != 2 ||
+		file.Findings[0].Severity != "must" || file.Findings[0].Where == "" {
 		t.Errorf("the file's own keys: %+v", file)
 	}
 	// the text form prints the run's status and the file's own JSON, indented
@@ -338,8 +338,8 @@ func TestReviewsShowPrintsEveryFileAndRefusesABadOne(t *testing.T) {
 	if code != 0 || se != "" {
 		t.Fatalf("text: exit %d, stderr %q", code, se)
 	}
-	if !strings.HasPrefix(out, one+"  "+runs[0]+"  open\n\njack-of-all-trades.json\n{\n") ||
-		!strings.Contains(out, "\n  \"reviewer\": \"jack-of-all-trades\"\n}\n") {
+	if !strings.HasPrefix(out, one+"  "+runs[0]+"  open\n\ngoat.json\n{\n") ||
+		!strings.Contains(out, "\n  \"reviewer\": \"goat\",\n") {
 		t.Errorf("text:\n%s", out)
 	}
 	// a file that does not fit is refused with every problem named, and the run is still printed
@@ -364,8 +364,8 @@ func TestReviewsShowPrintsEveryFileAndRefusesABadOne(t *testing.T) {
 // named; a finding with no result is open.
 func TestReviewsShowChecksOffEachFinding(t *testing.T) {
 	f := workspace(t)
-	const file = "2026-12-21-093554.json"
-	b, err := os.ReadFile(filepath.Join(testutil.Workspace(), "documents", "dont-confuse-me", "v1", "iterations", file))
+	const file = "2026-12-24-225206.json"
+	b, err := os.ReadFile(filepath.Join(testutil.Root(), "testdata", "journal", "iterations", file))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -391,20 +391,20 @@ func TestReviewsShowChecksOffEachFinding(t *testing.T) {
 	}
 	write(t, filepath.Join(f.version(), "iterations", file), string(b))
 	for _, k := range read() {
-		if k.Reviewer != "jack-of-all-trades" || k.State != "done" || strings.Join(k.Rounds, " ") != file {
+		if k.Reviewer != "goat" || k.State != "done" || strings.Join(k.Rounds, " ") != file {
 			t.Errorf("with the round: %+v", k)
 		}
 	}
 	_, out, _ := f.run(t, RunShow, "doc", "v1", runs[0])
-	if !strings.Contains(out, "\nCheck-off\n  done  jack-of-all-trades: ") || !strings.Contains(out, "(iterations/"+file+")") {
+	if !strings.Contains(out, "\nCheck-off\n  done  goat: ") || !strings.Contains(out, "(iterations/"+file+")") {
 		t.Errorf("text:\n%s", out)
 	}
-	path := filepath.Join(f.runDir(runs[0]), "jack-of-all-trades.json")
+	path := filepath.Join(f.runDir(runs[0]), "goat.json")
 	raw, err := os.ReadFile(path)
 	if err != nil {
 		t.Fatal(err)
 	}
-	write(t, path, strings.Replace(string(raw), `"result": "done",`, "", 1))
+	write(t, path, strings.Replace(string(raw), "\"decision\": \"accept\",\n      \"result\": \"done\"", "\"decision\": \"accept\"", 1))
 	if got := read(); got[0].State != "open" || got[1].State != "done" {
 		t.Errorf("a finding with no result: %+v", got)
 	}

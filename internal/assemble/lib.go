@@ -356,6 +356,8 @@ func Lib(files []ImageFile, qrs []string, links map[string]string, qrSize, image
 		b.WriteString("#let todo(body) = rect[#[] <smitten-todo>*To do:* #body]\n")
 		b.WriteString("#let swatch(name) = black\n")
 		b.WriteString("#let landscape(body) = body\n")
+		// Pandoc drops the text of a #page(...)[ ] call; this keeps it, as blocks of its own.
+		b.WriteString("#show page: it => { parbreak(); it.body; parbreak() }\n")
 	}
 	return b.String()
 }

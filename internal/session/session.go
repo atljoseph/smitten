@@ -5,6 +5,7 @@ package session
 import (
 	"flag"
 	"fmt"
+	"os"
 	"path/filepath"
 	"sort"
 	"strings"
@@ -127,6 +128,35 @@ func (s *Session) RegisteredNames() []string {
 // PreviewDir is the folder, inside the temp folder, that preview and export --preview write to
 // and tidy removes.
 const PreviewDir = "smitten-preview"
+
+// GalleryDir is the temp folder the galleries and syntax try write to.
+const GalleryDir = "smitten-gallery"
+
+// GalleryOut is the help of --out of a gallery command.
+const GalleryOut = "write the PDF to this .pdf file; a file that exists is left alone and the command exits 1. Without it the PDF goes to smitten-gallery/ in the temp folder"
+
+// GalleryFile is where a gallery goes: the file --out names, or name in GalleryDir. A code that is not 0
+// ends the command, which has said why.
+func GalleryFile(c cli.IO, cmd, out, name string) (string, int) {
+	if out == "" {
+		dir := filepath.Join(TmpParent(c), GalleryDir)
+		if err := os.MkdirAll(dir, 0o755); err != nil {
+			c.Errf("%s: %v", cmd, err)
+			return "", 2
+		}
+		return filepath.Join(dir, name), 0
+	}
+	dest := settings.AbsFrom(c.HomeDir, c.WorkDir, out)
+	if !strings.EqualFold(filepath.Ext(dest), ".pdf") {
+		c.Errf("%s: --out needs a .pdf file", cmd)
+		return "", 2
+	}
+	if _, err := os.Lstat(dest); err == nil {
+		c.Errf("%s: %s already exists; nothing was written", cmd, dest)
+		return "", 1
+	}
+	return dest, 0
+}
 
 // TmpParent is the operating system's temp folder, read from the run's own environment.
 func TmpParent(c cli.IO) string {

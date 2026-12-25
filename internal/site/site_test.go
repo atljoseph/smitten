@@ -233,3 +233,71 @@ func TestUnmarkedMenuAndChat(t *testing.T) {
 		t.Errorf("the menu's pages were not followed: %+v", l.Pages)
 	}
 }
+
+// A look opens one page and lists its links, the menu's and the nested ones too. The pages picked from
+// it come in, with their pictures, and nothing else does.
+func TestLookThenPick(t *testing.T) {
+	s, hits := serve(t, map[string]string{
+		"/g/":        `<title>Guide</title><nav><ul><li><a href="one">Part one</a><ul><li><a href="one/a">Water</a></li><li><a href="one/b">Food</a></li></ul></li><li><a href="two">Part two</a></li></ul></nav><main></main><a href="https://example.org/">Other</a>`,
+		"/g/one":     `<main><h1>Part one</h1><p>Text, then <a href="two">two</a>.</p><img src="p.png"></main>`,
+		"/g/one/a":   `<main><h1>Water</h1><p><a href="b">Food</a> <a href="a/deep">Deep</a></p></main>`,
+		"/g/one/b":   `<main><h1>Food</h1><p>Eat.</p></main>`,
+		"/g/two":     `<main><h1>Part two</h1></main>`,
+		"/g/p.png":   "picture",
+		"/g/one/a/x": "",
+	})
+	dir := t.TempDir()
+	look := func(add ...string) []Looked {
+		t.Helper()
+		o := options(s.URL + "/g/")
+		for _, a := range add {
+			o.Add = append(o.Add, s.URL+a)
+		}
+		p, _, err := Look(context.Background(), dir, o)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return p
+	}
+	p := look()
+	var got []string
+	for _, k := range p[0].Links {
+		got = append(got, strings.Repeat("-", k.Level)+k.Text+" "+k.Status)
+	}
+	if want := "Part one skipped|-Water skipped|-Food skipped|Part two skipped|Other "; strings.Join(got, "|") != want || !p[0].Links[4].Other {
+		t.Errorf("links %q, want %q", strings.Join(got, "|"), want)
+	}
+	if hits["/g/one"]+hits["/g/two"]+hits["/g/one/a"] != 0 || p[0].File == "" {
+		t.Errorf("the look opened more than its page: %v", hits)
+	}
+	if p = look("/g/one"); p[0].Title != "" || len(p) != 1 || p[0].Status != In || hits["/g/p.png"] != 0 {
+		t.Errorf("the second look: %+v, %v", p[0].Page, hits)
+	}
+	if look(); hits["/g/"] != 1 {
+		t.Errorf("the page was read again: %v", hits)
+	}
+	out, l := fetch(t, dir, options(s.URL+"/g/")) // as docs new does: no --add
+	want(t, out, "Text, then", `src="images/`)
+	if strings.Contains(out, "Water") || hits["/g/two"] != 0 || !l.Done {
+		t.Errorf("a page nobody picked came in: %v", hits)
+	}
+	o := options(s.URL + "/g/")
+	o.Add = []string{s.URL + "/g/one/*"} // a whole part, and what its pages link to under it
+	out, _ = fetch(t, dir, o)
+	want(t, out, "Water", "Eat.")
+	if hits["/g/one/a/deep"] != 1 || hits["/g/two"] != 0 || hits["/g/one"] != 1 {
+		t.Errorf("the pattern: %v", hits)
+	}
+}
+
+// The limit holds for the pages a run finds, not for one that is named.
+func TestNamedPagePassesTheLimit(t *testing.T) {
+	s, _ := serve(t, map[string]string{"/g/": `<main>Here <a href="a">a</a></main>`, "/g/a": `<main>A</main>`, "/g/b": `<main>Bee</main>`})
+	o := options(s.URL + "/g/")
+	o.MaxPages, o.Add = 1, []string{s.URL + "/g/b"}
+	out, l := fetch(t, t.TempDir(), o)
+	want(t, out, "Bee")
+	if !strings.Contains(status(l, "/g/a"), "over the limit") {
+		t.Errorf("a: %s", status(l, "/g/a"))
+	}
+}

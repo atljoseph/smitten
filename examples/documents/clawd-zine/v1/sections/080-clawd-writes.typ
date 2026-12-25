@@ -29,4 +29,4 @@ clawd say "clawd write next one!"
 
 *fry say "good. fire get low."*
 
-#pic("book/burn-chapter.svg", width: 100%, caption: none)
+#pic("burn-chapter.svg", width: 100%, caption: none)

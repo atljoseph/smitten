@@ -14,7 +14,7 @@
 
   #text(size: 18pt)[fry fav place to eat.]
   #v(0.45in)
-  #pic("book/barn.svg", width: 100%, caption: none)
+  #pic("barn.svg", width: 100%, caption: none)
   #v(0.45in)
   #text(size: 18pt, weight: "bold")[clawd cook. goat taste.]
 
@@ -34,7 +34,7 @@ barn empty. fry bring table. clawd bring pot. goat already there.
 *now fry eat here every night.*
 
 #v(1fr)
-#pic("book/stone-say-door.svg", width: 100%, caption: none)
+#pic("stone-say-door.svg", width: 100%, caption: none)
 #v(1fr)
 
 #rotate(-1.5deg, box(width: 100%)[
@@ -61,7 +61,7 @@ barn empty. fry bring table. clawd bring pot. goat already there.
 #dish[one page][1 nail][goat eat whole page. so, good.]
 
 #v(1fr)
-#pic("book/three-caves.svg", width: 100%, caption: none)
+#pic("three-caves.svg", width: 100%, caption: none)
 #v(1fr)
 
 #pagebreak()
@@ -75,7 +75,7 @@ barn empty. fry bring table. clawd bring pot. goat already there.
 #dish[wet hat][2 nail][it mushroom. still wet.]
 
 #v(1fr)
-#pic("book/green-sky.svg", width: 100%, caption: none)
+#pic("green-sky.svg", width: 100%, caption: none)
 #v(1fr)
 
 #pagebreak()
@@ -114,7 +114,7 @@ barn empty. fry bring table. clawd bring pot. goat already there.
 *goat* look away. goat go down hill.
 
 #v(1fr)
-#pic("book/goat-down-hill.svg", width: 100%, caption: none)
+#pic("goat-down-hill.svg", width: 100%, caption: none)
 #v(1fr)
 
 *where barn?* up hill. goat on roof.

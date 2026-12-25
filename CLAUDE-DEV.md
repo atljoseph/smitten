@@ -52,6 +52,6 @@ go run -tags dev . <command> ...
 - Exports go only to the workspace's `exports/` folder (or `$TMPDIR` for a check). A PDF never goes into a doc's own folder, review runs included.
 - The contents page is titled "Table of Contents".
 - Headings and body text are never colored. Color never carries meaning alone. A section never writes a color literal; the theme and `colors` in `manuscript.smit.json` own them.
-- Section navigation links ("Top", "Table of Contents") live in the page footer, never at the end of a section.
+- Section navigation links ("Top", "Table of Contents") live in the page footer or header, never at the end of a section.
 - Author files are Typst. They never call `image(`, `read(`, `json(` or `plugin(` (or the other data readers), and never `#import`. Pictures go through `#pic`, and a QR code is `#pic("qr:URL")` or `#qr(url)`. vet reports a breach as `unsafe-code`.
 - In Typst markup a `;` right after `#call(...)[...]` is swallowed. Write `\;`. vet reports it as `typst-swallowed-semicolon`.

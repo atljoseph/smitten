@@ -24,6 +24,9 @@ func Get(kind, name string) ([]byte, bool) {
 	return b, err == nil
 }
 
+// Default is the built-in template of a kind that a new one is copied from: smit-header-nav or smit-footer-nav.
+func Default(kind string) string { return "smit-" + strings.TrimSuffix(kind, "s") + "-nav" }
+
 // Names lists the built-in templates of a kind, sorted, without the extension.
 func Names(kind string) []string {
 	ents, _ := files.ReadDir(kind)

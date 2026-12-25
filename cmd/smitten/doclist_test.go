@@ -51,10 +51,10 @@ func TestListDocShowsWhatTheVersionUses(t *testing.T) {
 		t.Errorf("json: %v %+v", err, rep)
 	}
 	// the header the version names and the level that named it
-	put(t, filepath.Join(ws, "work.smit.json"), `{"page":{"header":"smit-navigation"},"headers":{"mine":"H"}}`)
+	put(t, filepath.Join(ws, "work.smit.json"), `{"page":{"header":"smit-header-nav"},"headers":{"mine":"H"}}`)
 	put(t, filepath.Join(ws, "documents", "guide", "v1", "manuscript.smit.json"), `{"title":"G","page":{"header":"mine"}}`)
 	ly := run("themes", "headers", "list", "--doc", "guide")
-	if !strings.Contains(ly, "workspace (work.smit.json)\n  smit-navigation  [\"{title}\",\"{section}\"]  built-in") || !strings.Contains(ly, "manuscript (manuscript.smit.json)\n  mine  \"H\"  work.smit.json (replaces smit-navigation from work.smit.json)") {
+	if !strings.Contains(ly, "workspace (work.smit.json)\n  smit-header-nav  [\"{title}\",\"{section}\"]  built-in") || !strings.Contains(ly, "manuscript (manuscript.smit.json)\n  mine  \"H\"  work.smit.json (replaces smit-header-nav from work.smit.json)") {
 		t.Errorf("headers --doc:\n%s", ly)
 	}
 	if out := run("themes", "fonts", "list", "--doc", "guide"); !strings.Contains(out, "built-in\n  ") || !strings.Contains(out, "theme smit-card") {

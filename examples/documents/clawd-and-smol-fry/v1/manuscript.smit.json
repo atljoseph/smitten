@@ -1,8 +1,8 @@
 {
   "assets": [
     {
-      "alias": "local",
-      "path": "assets"
+      "alias": "clawd",
+      "path": "../../../clawd-assets"
     }
   ],
   "date": "2026-12-24",
@@ -24,7 +24,7 @@
   ],
   "theme": "smit-default",
   "page": {
-    "header": "smit-navigation",
+    "header": "smit-header-nav",
     "footer": "navigation-copyright",
     "skip": [
       "first",

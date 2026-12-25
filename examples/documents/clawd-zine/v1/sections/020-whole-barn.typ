@@ -19,4 +19,4 @@ nail outside. clawd hang hat.
 
 *one nail. wrong wall.* hat still get wet.
 
-#align(center, pic("book/barn.svg", width: 80%, caption: none))
+#align(center, pic("barn.svg", width: 80%, caption: none))

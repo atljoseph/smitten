@@ -42,15 +42,14 @@ type fix struct {
 	args []string
 }
 
-// workspace is a doc with one version holding the dont-confuse-me book's own iteration round, so
-// the tests read Joseph's real file and not an invented one.
+// workspace is a doc with one version holding the sample round of the Clawd book, from testdata/journal.
 func workspace(t *testing.T) fix {
 	t.Helper()
 	dir := t.TempDir()
 	write(t, filepath.Join(dir, "work.smit.json"), `{"formats": {"pdf": {}}}`)
 	write(t, filepath.Join(dir, "documents", "doc", "doc.smit.json"), `{"current": "v1"}`)
 	write(t, filepath.Join(dir, "documents", "doc", "v1", "manuscript.smit.json"), `{"title": "Doc"}`)
-	book := filepath.Join(testutil.Workspace(), "documents", "dont-confuse-me", "v1")
+	book := filepath.Join(testutil.Root(), "testdata", "journal")
 	testutil.CopyDir(t, filepath.Join(book, "iterations"), filepath.Join(dir, "documents", "doc", "v1", "iterations"))
 	return fix{ws: dir, args: []string{"--workspace", dir, "--config", testutil.Config(t)}}
 }
@@ -62,7 +61,7 @@ func (f fix) run(t *testing.T, verb func([]string, cli.IO) int, extra ...string)
 }
 
 // round is the book's round file as the fixture holds it, and dir the version's iterations folder.
-const round = "2026-12-21-093554.json"
+const round = "2026-12-24-225206.json"
 
 func (f fix) dir() string { return filepath.Join(f.ws, "documents", "doc", "v1", "iterations") }
 
@@ -135,7 +134,7 @@ func TestIterationsShowPrintsTheRound(t *testing.T) {
 	if err := json.Unmarshal(got.Round, &body); err != nil {
 		t.Fatal(err)
 	}
-	if body.Round != 1 || !body.Clean || body.Intended == "" || body.Review != "2026-12-21-081113" {
+	if body.Round != 1 || !body.Clean || body.Intended == "" || body.Review != "2026-12-24-225205" {
 		t.Errorf("the round's own keys: %+v", body)
 	}
 	// the text form prints the file's own JSON, indented
@@ -268,28 +267,28 @@ func TestIterationsSaveRefusesAFileThatDoesNotFit(t *testing.T) {
 // what it holds and reported, and the exit code says so.
 func TestIterationsListReportsABadRoundFile(t *testing.T) {
 	f := workspace(t)
-	write(t, filepath.Join(f.dir(), "2026-12-22-000000.json"), `{"round":"one","intended":"x","clean":true}`)
+	write(t, filepath.Join(f.dir(), "2026-12-25-000000.json"), `{"round":"one","intended":"x","clean":true}`)
 	code, out, se := f.run(t, RunList, "--json")
 	if code != 1 {
 		t.Fatalf("exit %d, want 1", code)
 	}
 	// stdout holds the one JSON document, so the problem behind the exit code goes to stderr
-	if !strings.Contains(se, "iterations/2026-12-22-000000.json: round: is not a whole number") {
+	if !strings.Contains(se, "iterations/2026-12-25-000000.json: round: is not a whole number") {
 		t.Errorf("stderr %q", se)
 	}
 	var rows []row
 	if err := json.Unmarshal([]byte(out), &rows); err != nil {
 		t.Fatal(err)
 	}
-	if len(rows) != 2 || rows[1].File != "2026-12-22-000000.json" || rows[1].Round != 0 || rows[1].Clean {
+	if len(rows) != 2 || rows[1].File != "2026-12-25-000000.json" || rows[1].Round != 0 || rows[1].Clean {
 		t.Fatalf("got %+v", rows)
 	}
 	code, out, _ = f.run(t, RunList)
-	if code != 1 || !strings.Contains(out, "iterations/2026-12-22-000000.json: round: is not a whole number") {
+	if code != 1 || !strings.Contains(out, "iterations/2026-12-25-000000.json: round: is not a whole number") {
 		t.Errorf("the text form: exit %d\n%s", code, out)
 	}
 	// and reviews of it: iterations show refuses the file and names the problem
-	if code, out, _ = f.run(t, RunShow, "doc", "v1", "2026-12-22-000000.json", "--json"); code != 1 || !strings.Contains(out, "round") {
+	if code, out, _ = f.run(t, RunShow, "doc", "v1", "2026-12-25-000000.json", "--json"); code != 1 || !strings.Contains(out, "round") {
 		t.Errorf("show: exit %d %s", code, out)
 	}
 }

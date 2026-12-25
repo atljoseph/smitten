@@ -408,7 +408,7 @@ func TestSampleWorkspaceVetsClean(t *testing.T) {
 func TestSampleDocListsItsReaders(t *testing.T) {
 	testutil.RequireTools(t)
 	home := testutil.Home(t)
-	args := []string{"vet", "motivational-ai", "--json", "--workspace", testutil.Workspace(), "--config", testutil.Config(t)}
+	args := []string{"vet", "chili-book", "--json", "--workspace", testutil.Workspace(), "--config", testutil.Config(t)}
 	code, out, e := call(t, home, args...)
 	if code != 0 {
 		t.Fatalf("exit %d\n%s\n%s", code, out, e)

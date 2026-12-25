@@ -19,4 +19,4 @@ fry ask who check chair. clawd say "goat."
 
 *fry give job to goat.* fry fault too.
 
-#pic("book/goat-down-hill.svg", width: 100%, caption: none)
+#pic("goat-down-hill.svg", width: 100%, caption: none)

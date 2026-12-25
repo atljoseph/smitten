@@ -14,7 +14,9 @@ import (
 type link struct {
 	to     *url.URL
 	text   string
-	inText bool // in the main content, not in a menu
+	inText bool   // in the main content, not in a menu
+	words  string // its words, in a menu too
+	level  int    // how many lists it is nested in, below the first
 }
 
 // content is one page, read: its main content without the menus, and what it links to.
@@ -84,7 +86,13 @@ func readPage(b []byte, at *url.URL) (*content, error) {
 		if n.DataAtom == atom.A || n.DataAtom == atom.Area {
 			if u := c.resolve(attr(n, "href")); u != nil {
 				t, in := text[u.String()]
-				c.links = append(c.links, link{to: u, text: t, inText: in})
+				level := -1
+				for p := n.Parent; p != nil; p = p.Parent {
+					if p.DataAtom == atom.Ul || p.DataAtom == atom.Ol {
+						level++
+					}
+				}
+				c.links = append(c.links, link{to: u, text: t, inText: in, words: textOf(n), level: max(level, 0)})
 			}
 		}
 	})

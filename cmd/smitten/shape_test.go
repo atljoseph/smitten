@@ -41,7 +41,7 @@ func TestEveryCommandSitsUnderOneHeading(t *testing.T) {
 	code, out, _ := e.run("--help")
 	last := -1
 	for _, h := range helpGroups {
-		i := strings.Index(out, "\n"+h.Title+"\n")
+		i := strings.Index(out, "\n"+h.Title+": "+h.Text+"\n")
 		if code != 0 || i <= last {
 			t.Errorf("--help lacks %q in order:\n%s", h.Title, out)
 		}

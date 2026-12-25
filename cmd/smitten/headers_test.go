@@ -6,6 +6,7 @@ import (
 	"strings"
 	"testing"
 
+	"smitten/internal/pagetext"
 	"smitten/internal/testutil"
 )
 
@@ -25,13 +26,13 @@ func headerWorkspace(t *testing.T, e *env, manuscript string) string {
 func TestThemesHeadersAndFootersList(t *testing.T) {
 	e := newEnv(t)
 	ws := headerWorkspace(t, e, `{"title":"G","page":{"header":"mine"}}`)
-	put(t, filepath.Join(ws, "work.smit.json"), `{"headers":{"mine":"H","smit-navigation":["a","b"]},"footers":{"keep":["x","y"]}}`)
-	for kind, c := range map[string]struct{ builtIn, own string }{
-		"headers": {navHeader, "mine  \"H\"  work.smit.json\n    used by: guide/v1\nsmit-navigation  [\"a\",\"b\"]  work.smit.json (replaces the built-in)\n    used by: no doc\n"},
-		"footers": {navFooter, "keep  [\"x\",\"y\"]  work.smit.json\n    used by: no doc\n"},
+	put(t, filepath.Join(ws, "work.smit.json"), `{"headers":{"mine":"H","smit-header-nav":["a","b"]},"footers":{"keep":["x","y"]}}`)
+	for kind, c := range map[string]struct{ builtIn, alt, own string }{
+		"headers": {navHeader, `["{section}","{prev} · {top} · {next} · {toc}"]`, "mine  \"H\"  work.smit.json\n    used by: guide/v1\nsmit-header-nav  [\"a\",\"b\"]  work.smit.json (replaces the built-in)\n    used by: no doc\n"},
+		"footers": {navFooter, `["{title}","{version} · {date} · Page {page} of {pages}"]`, "keep  [\"x\",\"y\"]  work.smit.json\n    used by: no doc\n"},
 	} {
 		code, out, errOut := e.run("themes", kind, "list")
-		if want := "smit-navigation  " + c.builtIn + "  built-in\n"; code != 0 || out != want {
+		if want := pagetext.Default(kind) + "  " + c.builtIn + "  built-in\n" + pagetext.Default(kind) + "-alt  " + c.alt + "  built-in\n"; code != 0 || out != want {
 			t.Fatalf("%s built-ins: %d %q %s", kind, code, out, errOut)
 		}
 		code, out, errOut = e.run("themes", kind, "list", "--workspace", ws, "--config", e.config)
@@ -39,7 +40,7 @@ func TestThemesHeadersAndFootersList(t *testing.T) {
 		if code != 0 || block != c.own {
 			t.Errorf("%s workspace block: %d %q %s", kind, code, block, errOut)
 		}
-		if code, out, _ := e.run("themes", kind, "list", "--json"); code != 0 || !strings.Contains(out, `"name":"smit-navigation"`) || !strings.Contains(out, `"source":"built-in"`) {
+		if code, out, _ := e.run("themes", kind, "list", "--json"); code != 0 || !strings.Contains(out, `"name":"`+pagetext.Default(kind)+`"`) || !strings.Contains(out, `"source":"built-in"`) {
 			t.Errorf("%s json: %d %s", kind, code, out)
 		}
 	}
@@ -137,8 +138,8 @@ func TestVetChecksHeadersAndFooters(t *testing.T) {
 	}
 }
 
-// "header":"smit-navigation" prints what the written-out lines print, and so does a template made with
-// new --from smit-navigation. The default theme prints smit-navigation without any page block, so the names
+// "header":"smit-header-nav" prints what the written-out lines print, and so does a template made with
+// new --from it. The default theme prints smit-header-nav and smit-footer-nav without any page block, so the names
 // are checked against a custom control that differs from it.
 func TestHeaderNameExportsLikeItsLines(t *testing.T) {
 	testutil.RequireTools(t)
@@ -147,14 +148,14 @@ func TestHeaderNameExportsLikeItsLines(t *testing.T) {
 	custom := `"page":{"header":["ZZZ","{title}"],"footer":["YYY","{page}"],"skip":["first"]}`
 	docs := map[string]string{
 		"navlines": `"page":{"header":` + navHeader + `,"footer":` + navFooter + `,"skip":["first"]},`,
-		"navnames": `"page":{"header":"smit-navigation","footer":"smit-navigation","skip":["first"]},`,
+		"navnames": `"page":{"header":"smit-header-nav","footer":"smit-footer-nav","skip":["first"]},`,
 		"custlist": custom + `,`,
 		"custname": `"page":{"header":"mine","footer":"mine","skip":["first"]},`,
 		"viaclub":  `"page":{"header":"club","footer":"club","skip":["first"]},`,
 	}
 	put(t, filepath.Join(ws, "work.smit.json"), `{"headers":{"mine":["ZZZ","{title}"]},"footers":{"mine":["YYY","{page}"]}}`)
 	for _, kind := range []string{"headers", "footers"} {
-		if code, _, errOut := e.run("themes", kind, "new", "club", "--from", "smit-navigation", "--workspace", ws, "--config", e.config); code != 0 {
+		if code, _, errOut := e.run("themes", kind, "new", "club", "--from", pagetext.Default(kind), "--workspace", ws, "--config", e.config); code != 0 {
 			t.Fatal(errOut)
 		}
 	}
@@ -170,7 +171,7 @@ func TestHeaderNameExportsLikeItsLines(t *testing.T) {
 		pdf[name], _ = os.ReadFile(filepath.Join(out, name, "v1", name+".pdf"))
 	}
 	if len(pdf["navlines"]) == 0 || string(pdf["custlist"]) == string(pdf["navlines"]) {
-		t.Fatal("the control makes the same pdf as smit-navigation, so the comparison proves nothing")
+		t.Fatal("the control makes the same pdf as the built-in, so the comparison proves nothing")
 	}
 	for _, c := range [][2]string{{"navnames", "navlines"}, {"viaclub", "navlines"}, {"custname", "custlist"}} {
 		if string(pdf[c[0]]) != string(pdf[c[1]]) {

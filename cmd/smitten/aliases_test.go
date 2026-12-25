@@ -136,8 +136,8 @@ func TestSmithNamesStillFindTheBuiltIns(t *testing.T) {
 		}
 	}
 	put(t, filepath.Join(ws, "documents", "guide", "v1", "manuscript.smit.json"),
-		`{"title": "G", "theme": "smith-default", "page": {"header": "smith-navigation", "footer": "smith-navigation"}}`)
-	if code, out, se := e.run("vet", "guide", "--workspace", ws, "--config", e.config); code != 0 || !strings.Contains(se, "note: \"smith-navigation\" is now \"smit-navigation\"") {
+		`{"title": "G", "theme": "smith-default", "page": {"header": "smith-navigation", "footer": "smit-navigation"}}`)
+	if code, out, se := e.run("vet", "guide", "--workspace", ws, "--config", e.config); code != 0 || !strings.Contains(se, "note: \"smith-navigation\" is now \"smit-header-nav\"") || !strings.Contains(se, "note: \"smit-navigation\" is now \"smit-footer-nav\"") {
 		t.Errorf("vet: %d\n%s\n%s", code, out, se)
 	}
 }

@@ -7,7 +7,7 @@
   = Clawd and Smol Fry
   #text(size: 15pt)[fry have help now.]
   #v(0.35in)
-  #pic("book/cover.svg", width: 100%, caption: none)
+  #pic("cover.svg", width: 100%, caption: none)
   #v(0.35in)
   #text(size: 16pt, weight: "bold")[by smol fry]
 
@@ -50,7 +50,7 @@
   #v(0.2in)
   *come sit by fire.* fry ask goat move over.
   #v(0.05in)
-  #pic("book/around-the-fire.svg", width: 100%, caption: none)
+  #pic("around-the-fire.svg", width: 100%, caption: none)
   #v(0.05in)
   goat no move. fry get you log.
   #v(0.3in)

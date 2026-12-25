@@ -9,3 +9,4 @@
 2026-12-25 · v1 · edit · the back cover says "come sit by fire." above the campfire and "goat no move." under it; not approved
 2026-12-25 · v1 · edit · the back cover says "show friend to book."; the page before it still says "show book to friend."; not approved
 2026-12-25 · v1 · edit · the characters on "this fry book" are a little smaller, like in the book; not approved
+2026-12-25 · v1 · edit · the drawings are in examples/clawd-assets, one folder for every Clawd and Smol Fry doc; every page looks the same; not approved

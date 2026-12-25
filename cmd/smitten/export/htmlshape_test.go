@@ -60,8 +60,8 @@ func TestHTMLShowsTheTitleOnceWhenTheTitleHasAnApostrophe(t *testing.T) {
 	testutil.RequireTools(t)
 	env, cfg := setup(t)
 	ws := copySample(t)
-	writeManuscript(t, ws, "= Don't Confuse Me\n\ncover text\n\n#pagebreak()\n\n#outline(title: [Table of Contents], depth: 3)\n#pagebreak()\n\n== Alpha\n\ntext\n")
-	ms := `{"title":"Don't Confuse Me","page":{"header":false,"footer":false},"formats":{"html":{}}}`
+	writeManuscript(t, ws, "= Fry's Book\n\ncover text\n\n#pagebreak()\n\n#outline(title: [Table of Contents], depth: 3)\n#pagebreak()\n\n== Alpha\n\ntext\n")
+	ms := `{"title":"Fry's Book","page":{"header":false,"footer":false},"formats":{"html":{}}}`
 	if err := os.WriteFile(filepath.Join(ws, "documents", "chili-book", "v1", "manuscript.smit.json"), []byte(ms), 0o644); err != nil {
 		t.Fatal(err)
 	}
@@ -81,7 +81,7 @@ func TestHTMLShowsTheTitleOnceWhenTheTitleHasAnApostrophe(t *testing.T) {
 	if strings.Contains(nav, "don-t-confuse-me") {
 		t.Errorf("the book title is an entry of the contents: %s", nav)
 	}
-	if !strings.Contains(page, "<title>Don&#39;t Confuse Me</title>") {
+	if !strings.Contains(page, "<title>Fry&#39;s Book</title>") {
 		t.Error("the page lost its <title>")
 	}
 }

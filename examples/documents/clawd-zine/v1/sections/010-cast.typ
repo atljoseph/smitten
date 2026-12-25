@@ -16,9 +16,9 @@
 #grid(
   columns: (1fr, 1fr, 1fr),
   column-gutter: 0.12in,
-  who("smol fry.", pic("book/fry.svg", width: 100%, caption: none))[fry have cave. \ fry have tea. \ fry have mule. \ now fry have help.],
-  who("clawd.", pic("book/clawd.svg", width: 100%, caption: none))[clawd is help. \ clawd is AI. \ clawd say book done.],
-  who("goat.", pic("book/goat.svg", width: 100%, caption: none))[goat check all work. \ goat eat some. \ fry love goat.],
+  who("smol fry.", pic("fry.svg", width: 100%, caption: none))[fry have cave. \ fry have tea. \ fry have mule. \ now fry have help.],
+  who("clawd.", pic("clawd.svg", width: 100%, caption: none))[clawd is help. \ clawd is AI. \ clawd say book done.],
+  who("goat.", pic("goat.svg", width: 100%, caption: none))[goat check all work. \ goat eat some. \ fry love goat.],
 )
 
 #v(1fr)
@@ -35,7 +35,7 @@ by Carson Gross. it good.
 #grid(
   columns: (1.17in, auto),
   column-gutter: 0.2in,
-  who("grug.", pic("book/grug.svg", width: 100%, caption: none))[],
+  who("grug.", pic("grug.svg", width: 100%, caption: none))[],
   box[
     #block(fill: swatch("bubble"), stroke: 1.5pt + swatch("bubble-edge"), radius: 14pt, inset: (x: 12pt, y: 11pt))[
       #set align(left)

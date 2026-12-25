@@ -14,10 +14,6 @@
     {
       "alias": "local",
       "path": "assets"
-    },
-    {
-      "alias": "logos",
-      "path": "../../../shared/logos"
     }
   ],
   "page": {

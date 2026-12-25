@@ -19,4 +19,4 @@ fry go look. one small door.
 
 *fry pat clawd on back.* offer clawd tea.
 
-#pic("book/small-door.svg", width: 100%, caption: none)
+#pic("small-door.svg", width: 100%, caption: none)

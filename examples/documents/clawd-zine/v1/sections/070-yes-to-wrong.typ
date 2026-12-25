@@ -19,4 +19,4 @@ clawd say "clawd pass test?"
 
 *fry say "very pass, clawd."*
 
-#pic("book/green-sky.svg", width: 100%, caption: none)
+#pic("green-sky.svg", width: 100%, caption: none)

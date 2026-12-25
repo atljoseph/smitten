@@ -436,7 +436,7 @@ func TestAssetsManpageNamesImageAndQR(t *testing.T) {
 
 func TestImageIsAGroupWithFiveVerbs(t *testing.T) {
 	e := newEnv(t)
-	if tree := commandsTree(t); !strings.Contains(tree, "├── image          list{jwad} · show{jwd} · add{alt! dw} · update{dw} · remove{dw}\n    ├── qr             list{jwad} · encode{out!} · decode{j}\n") {
+	if tree := commandsTree(t); !strings.Contains(tree, "├── image          list{jwad} · show{jwd} · add{alt! dw} · update{dw} · remove{dw}\n│   ├── qr             list{jwad} · encode{out!} · decode{j}\n") {
 		t.Errorf("the tree lacks the image line above qr:\n%s", tree)
 	}
 	if code, _, se := e.run("image"); code != 2 || !strings.Contains(se, "usage: smitten image <list|show|add|update|remove|man>") {

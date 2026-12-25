@@ -16,3 +16,4 @@
 2026-12-25 · v1 · edit · "point phone here." is gone from beside the QR code; Joseph asked; still approved
 2026-12-25 · v1 · edit · the QR code is only on the last page, not on "this fry book" too; the campfire is at the top there, under "come sit by fire."; Joseph asked; still approved
 2026-12-25 · v1 · edit · "this fry book" starts higher on the page, with a bigger campfire, "goat no move." under it, and slightly smaller characters; Joseph asked; still approved
+2026-12-25 · v1 · edit · the drawings are in examples/clawd-assets, one folder for every Clawd and Smol Fry doc; every page looks the same; still approved

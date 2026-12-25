@@ -3,12 +3,12 @@
 #place(center + horizon, rotate(-90deg, reflow: true, block(width: 9.8in, align(center)[
   #set par(spacing: 0pt)
   #set block(spacing: 0pt)
-  #pic("fry-nails.svg", width: 8.2in, caption: none)
+  #pic("nail-salon-fry-nails.svg", width: 8.2in, caption: none)
   #v(-0.24in)
   #block(width: 9.8in)[
-    #pic("sign.svg", width: 100%, caption: none)
+    #pic("nail-salon-sign.svg", width: 100%, caption: none)
     #place(top + center, dy: 0.62in, block(width: 7.7in)[
-      #pic("name.svg", width: 100%, caption: none)
+      #pic("nail-salon-name.svg", width: 100%, caption: none)
       #v(0.12in)
       #text(size: 28pt, weight: "bold")[where fry get nails done]
       #v(0.26in)

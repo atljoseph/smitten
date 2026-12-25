@@ -4,8 +4,10 @@ package extract
 
 import (
 	"errors"
+	"flag"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 
 	"smitten/internal/cli"
@@ -22,7 +24,9 @@ import (
 var Flags = []cli.Flag{
 	{Name: "config", Type: "string", Default: "", Text: "path of the user's user.smit.json, read only for a web address"},
 	{Name: "out", Type: "string", Default: "", Text: "write the layout into this folder, which must not exist or must be empty; the temp folder smitten-extract/<name> if omitted"},
-	{Name: "add", Type: "string", Default: "", Text: "for a web address: bring in these pages too, one or more addresses with a space between them"},
+	{Name: "add", Type: "string", Default: "", Text: "for a web address: bring in these pages too, one or more addresses with a space between them; one ending in * is every link that starts so"},
+	{Name: "look", Type: "bool", Default: "false", Text: "for a web address: print the links of the start page, or of the pages in --add, open none of them and stop; after that only pages named with --add come in"},
+	{Name: "max", Type: "int", Default: strconv.Itoa(site.Defaults.MaxPages), Text: "for a web address: bring in at most this many pages; a page named with --add comes in anyway"},
 	{Name: "skip", Type: "string", Default: "", Text: "for a web address: leave these pages out, one or more addresses with a space between them; one ending in * is every address that starts so"},
 }
 
@@ -35,11 +39,22 @@ func Run(args []string, c cli.IO) int {
 		return 2
 	}
 	if len(pos) != 1 {
-		c.Errf("extract: give one source; use extract <file or address> [--out <folder>] [--add <addresses>] [--skip <addresses>]")
+		c.Errf("extract: give one source; use extract <file or address> [--out <folder>] [--look] [--add <addresses>] [--skip <addresses>] [--max <n>]")
 		return 2
 	}
 	src, out := settings.AbsFrom(c.HomeDir, c.WorkDir, pos[0]), fs.Lookup("out").Value.String()
-	add, skip := strings.Fields(fs.Lookup("add").Value.String()), strings.Fields(fs.Lookup("skip").Value.String())
+	pick := Pick{Add: strings.Fields(fs.Lookup("add").Value.String()), Skip: strings.Fields(fs.Lookup("skip").Value.String())}
+	look, most := fs.Lookup("look").Value.String() == "true", fs.Lookup("max").Value.String()
+	if pick.Max, err = strconv.Atoi(most); err != nil || pick.Max < 1 {
+		c.Errf("extract: --max %q is not a number of pages, 1 or more", most)
+		return 2
+	}
+	maxGiven := false
+	fs.Visit(func(f *flag.Flag) { maxGiven = maxGiven || f.Name == "max" })
+	if look && out != "" {
+		c.Errf("extract: --look writes no folder, so it takes no --out")
+		return 2
+	}
 	if site.IsURL(pos[0]) {
 		s, err := session.Open(c, session.Options{Config: fs.Lookup("config").Value.String()})
 		if err != nil {
@@ -54,12 +69,19 @@ func Run(args []string, c cli.IO) int {
 			}
 			layers = append(layers, l)
 		}
-		if src, err = Website(c, "extract", pos[0], add, skip, layers...); err != nil {
+		if look {
+			if err := Look(c, pos[0], pick, layers...); err != nil {
+				c.Errf("extract: %v", err)
+				return 1
+			}
+			return 0
+		}
+		if src, err = Website(c, "extract", pos[0], pick, layers...); err != nil {
 			c.Errf("extract: %v", err)
 			return 1
 		}
-	} else if len(add)+len(skip) > 0 {
-		c.Errf("extract: --add and --skip go with a web address only")
+	} else if len(pick.Add)+len(pick.Skip) > 0 || look || maxGiven {
+		c.Errf("extract: --look, --add, --skip and --max go with a web address only")
 		return 2
 	}
 	ext, ok := extract.TypeOf(src)

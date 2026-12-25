@@ -1,6 +1,6 @@
 # Roles
 
-smitten 0.0.12
+smitten 0.0.13
 
 Reviewers, proofreaders and iterators are all roles: templates for the agents that read and change a document. A reviewer gives one point of view on a finished version (a parent, a fact checker) and runs when you review. A proofreader checks that no words were lost or changed by accident and runs after each iterate round, comparing the new export with the old file; it is the checker for the iterator's round. An iterator is the persona the LLM assumes when editing. All three live in roles/, one <name>.json file each, and every file says its type; list them with roles list (or with --type for one type) and make one with roles new. The built-ins are named `smit-<type>-<name>`: `smit-reviewer-fact-checker`, `smit-proofreader-intake`, `smit-proofreader-update` and `smit-proofreader-edit`. The built-in iterators are `smit-iterator-strunk-and-white` and `smit-iterator-plain-spoken`.
 

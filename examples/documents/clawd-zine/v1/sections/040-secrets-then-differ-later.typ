@@ -23,4 +23,4 @@ fry look up. goat already on roof. *roof of second barn.*
 
 *clawd smile.* pat fry on back. again. *fry look away.*
 
-#pic("book/stone-say-door.svg", width: 100%, caption: none)
+#pic("stone-say-door.svg", width: 100%, caption: none)

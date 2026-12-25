@@ -13,6 +13,7 @@ import (
 	"smitten/internal/cli"
 	"smitten/internal/rules"
 	"smitten/internal/settings"
+	"smitten/internal/snippets"
 	"smitten/internal/testutil"
 )
 
@@ -27,7 +28,7 @@ func kinds() []kind {
 	return []kind{
 		{"settings", "settings.md", []string{"config"}, len(settings.KeyDocs)},
 		{"rules", "rules.md", []string{"vet", "rules"}, len(rules.All())},
-		{"syntax", "authoring.md", []string{"syntax"}, len(assemble.LibFuncs) + 2},
+		{"syntax", "authoring.md", []string{"syntax"}, len(assemble.LibFuncs) + 2 + len(snippets.All)},
 	}
 }
 
@@ -46,9 +47,13 @@ func listNames(t *testing.T, out string) []string {
 	return names
 }
 
+// syntax list goes down by branch and type instead: TestSyntaxListGoesDownByBranchAndType.
 func TestReferenceListHasOneLinePerEntry(t *testing.T) {
 	e := newEnv(t)
 	for _, k := range kinds() {
+		if k.name == "syntax" {
+			continue
+		}
 		code, out, se := k.run(e, "list")
 		names := listNames(t, out)
 		if code != 0 || len(names) != k.count {
@@ -75,8 +80,15 @@ func TestReferenceShowIsThePageSection(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, k := range kinds() {
-		_, out, _ := k.run(e, "list")
-		names := listNames(t, out)
+		_, out, _ := k.run(e, "list", "--json")
+		var rows []struct{ Name string }
+		if err := json.Unmarshal([]byte(out), &rows); err != nil || len(rows) != k.count {
+			t.Fatalf("%s list --json: %v, %d entries, want %d", k.name, err, len(rows), k.count)
+		}
+		var names []string
+		for _, r := range rows {
+			names = append(names, r.Name)
+		}
 		for _, n := range names {
 			code, sec, se := k.run(e, "show", n)
 			if code != 0 || !strings.HasPrefix(sec, "## ") || !strings.Contains(pages[k.page]+"\n", "\n"+sec+"\n") {
@@ -147,7 +159,7 @@ func TestOldReferenceGroupsAreGone(t *testing.T) {
 func TestBareVerbsPrintUsage(t *testing.T) {
 	e := newEnv(t)
 	for args, want := range map[string]string{
-		"syntax":    "usage: smitten syntax <list|show|templates|man>",
+		"syntax":    "usage: smitten syntax <list|show|find|try|gallery|templates|man>",
 		"vet rules": "smitten vet rules list",
 	} {
 		code, out, se := e.run(strings.Fields(args)...)

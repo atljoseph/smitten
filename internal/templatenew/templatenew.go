@@ -17,12 +17,14 @@ import (
 	"smitten/internal/settings"
 )
 
-// Flags is the flag table of both commands.
-var Flags = []cli.Flag{
-	{Name: "workspace", Type: "string", Default: "", Text: "workspace name or folder"},
-	{Name: "config", Type: "string", Default: "", Text: "path of the user's user.smit.json"},
-	{Name: "from", Type: "string", Default: "smit-navigation", Text: "copy this template: one in the workspace's work.smit.json, else a built-in (smit-navigation); or <doc> (its current version) or <doc>/<version>, that version's own page.header or page.footer; a name that is a template is read as a template"},
-	session.FromWorkspaceFlag,
+// Flags is the flag table of the command of a kind.
+func Flags(kind string) []cli.Flag {
+	return []cli.Flag{
+		{Name: "workspace", Type: "string", Default: "", Text: "workspace name or folder"},
+		{Name: "config", Type: "string", Default: "", Text: "path of the user's user.smit.json"},
+		{Name: "from", Type: "string", Default: pagetext.Default(kind), Text: "copy this template: one in the workspace's work.smit.json, else a built-in (" + strings.Join(pagetext.Names(kind), ", ") + "); or <doc> (its current version) or <doc>/<version>, that version's own page." + key(kind) + "; a name that is a template is read as a template"},
+		session.FromWorkspaceFlag,
+	}
 }
 
 // key is the page key of a kind: header for headers, footer for footers.
@@ -32,7 +34,7 @@ func key(kind string) string { return strings.TrimSuffix(kind, "s") }
 // the kind already holds is exit 1 and nothing changes.
 func Run(kind string, args []string, c cli.IO) int {
 	cmd := "themes " + kind + " new"
-	fs := cli.NewFlagSet(cmd, Flags)
+	fs := cli.NewFlagSet(cmd, Flags(kind))
 	pos, err := cli.Parse(fs, args)
 	if err != nil {
 		c.Errf("%s: %v", cmd, err)

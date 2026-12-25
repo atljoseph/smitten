@@ -15,7 +15,7 @@
   #place(center + horizon, circle(radius: 0.58in, stroke: (thickness: 7pt, dash: (3.5pt, 3.79pt))))
   #place(center + horizon, circle(radius: 0.5in, stroke: 1.5pt))
   #place(center + horizon, circle(radius: 0.45in, stroke: 0.5pt))
-  #place(center + horizon, box(width: 0.88in, height: 0.88in, radius: 50%, clip: true, align(center + horizon, pic("book/goat.svg", width: 80%, caption: none))))
+  #place(center + horizon, box(width: 0.88in, height: 0.88in, radius: 50%, clip: true, align(center + horizon, pic("goat.svg", width: 80%, caption: none))))
 ]
 #let sign(label, words) = [#text(size: 20pt, style: "italic", words) #v(-12pt) #line(length: 100%, stroke: 0.6pt) #v(-6pt) #text(size: 12pt, style: "italic", label)]
 // The bite: toothmarks along a quarter oval around the top right corner of the page, with the paper gone inside it. The QR code sits in the gap.
@@ -48,7 +48,7 @@
 #text(size: 19pt)[check all work. goat eat some.]
 #v(1fr)
 #grid(columns: (1fr, 2.45in, 1fr), align: center + bottom,
-  pic("book/clawd.svg", width: 1.5in, caption: none), pic("goat-eat.svg", width: 2.45in, caption: none), pic("book/fry.svg", width: 1.5in, caption: none))
+  pic("clawd.svg", width: 1.5in, caption: none), pic("goat-eat.svg", width: 2.45in, caption: none), pic("fry.svg", width: 1.5in, caption: none))
 #v(1fr)
 #grid(columns: (1fr, auto, 1fr), column-gutter: 0.5in, align: center + bottom,
   sign[day][December 25, 2026], seal, sign[fry make mark][smol fry])

@@ -81,9 +81,9 @@ func newSchemaFixture(t *testing.T) *schemaFixture {
 	}
 	f := &schemaFixture{e: e, ws: ws, qrPNG: png, docs: t.TempDir(), config: []string{"--config", e.config}}
 	f.inWS = func(a ...string) []string { return append(a, "--workspace", ws, "--config", e.config, "--json") }
-	// The book's own review runs and iteration round, copied in whole so the review cases name a
+	// The Clawd book's sample review runs and round, copied in whole so the review cases name a
 	// run and a file the fixture really holds instead of one invented here.
-	book := filepath.Join(testutil.Workspace(), "documents", "dont-confuse-me", "v1")
+	book := filepath.Join(testutil.Root(), "testdata", "journal")
 	testutil.CopyDir(t, filepath.Join(book, "reviews"), filepath.Join(g, "v1", "reviews"))
 	testutil.CopyDir(t, filepath.Join(book, "iterations"), filepath.Join(g, "v1", "iterations"))
 	f.run = firstName(filepath.Join(g, "v1", "reviews"), true)
@@ -149,7 +149,8 @@ func schemaCases(f *schemaFixture) []schemaCase {
 		{"vet rules list", []string{"vet", "rules", "list", "--json"}, true, []string{"name", "summary"}, 0},
 		{"config", in("config"), false, []string{"docs", "feedback", "levels", "outDir", "rolesDir", "settings", "srcDir", "themesDir", "userConfig", "workspace"}, 0},
 		{"config list", []string{"config", "list", "--json"}, true, []string{"name", "summary"}, 0},
-		{"syntax list", []string{"syntax", "list", "--json"}, true, []string{"name", "summary"}, 0},
+		{"syntax list", []string{"syntax", "list", "--json"}, true, []string{"branch", "name", "summary", "type"}, 0},
+		{"syntax find", []string{"syntax", "find", "table", "--json"}, true, []string{"branch", "name", "summary", "type"}, 0},
 		{"syntax templates list", []string{"syntax", "templates", "list", "--json"}, true, []string{"bare", "kind", "license", "lines", "name", "source", "theme", "version"}, 0},
 		{"skills list", []string{"skills", "list", "--json"}, true, []string{"description", "name"}, 0},
 		{"install deps", []string{"install", "deps", "--json"}, false, []string{"pairs", "tools"}, 0},

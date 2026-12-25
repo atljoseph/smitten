@@ -19,4 +19,4 @@ clawd start fire. make tea for fry. help fry dry cave.
 
 *clawd read fry story.* tuck fry into bed.
 
-#pic("book/three-caves.svg", width: 100%, caption: none)
+#pic("three-caves.svg", width: 100%, caption: none)

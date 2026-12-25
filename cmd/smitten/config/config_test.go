@@ -46,9 +46,9 @@ func TestConfigJSONCarriesFolders(t *testing.T) {
 // when none is given; with no doc it names none.
 func TestConfigJSONNamesTheDoc(t *testing.T) {
 	ws := testutil.Workspace()
-	for _, args := range [][]string{{"dont-confuse-me"}, {"dont-confuse-me", "v1"}} {
+	for _, args := range [][]string{{"chili-book"}, {"chili-book", "v1"}} {
 		out := runConfig(t, ws, args...)
-		if out["doc"] != "dont-confuse-me" || out["version"] != "v1" {
+		if out["doc"] != "chili-book" || out["version"] != "v1" {
 			t.Errorf("config %v: doc %v, version %v", args, out["doc"], out["version"])
 		}
 	}

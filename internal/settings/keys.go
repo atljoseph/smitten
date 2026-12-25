@@ -105,7 +105,7 @@ var KeyDocs = []KeyDoc{
 	{Name: "iterator", Type: "name", Text: "The iterator iterate edits as, by name: a file in the doc's roles/, else in rolesDir, else a built-in iterator (smit-iterator-strunk-and-white or smit-iterator-plain-spoken). The most local level that sets it wins, and \"\" turns off one a less local level names. Unset, the edits have no persona. A name that is neither, or a role whose type is not iterator, is bad-option.",
 		Notes: []string{"Set it in work.smit.json for the whole workspace, in doc.smit.json for one doc or in manuscript.smit.json for one version."}},
 	{Name: "headers", Type: "object of name to text",
-		Text:  "The workspace's own header templates, each a name and the text of page.header: a string, or a list of 2 or 3 strings. A page.header names one by its name. A template with a built-in's name (smit-navigation) replaces the built-in.",
+		Text:  "The workspace's own header templates, each a name and the text of page.header: a string, or a list of 2 or 3 strings. A page.header names one by its name. A template with a built-in's name (smit-header-nav, smit-header-nav-alt) replaces the built-in.",
 		Notes: []string{"Taken in work.smit.json only; any other level rejects it as unknown-field. A template name is lowercase letters, digits and hyphens. smitten themes headers new writes one."}},
 	{Name: "footers", Type: "object of name to text",
 		Text:  "The workspace's own footer templates, as headers but for page.footer.",
@@ -126,7 +126,7 @@ var KeyDocs = []KeyDoc{
 			"The pdf, png and svg draw the header and footer from the theme. The html draws them as bars at the top and bottom of each level 2 section. The other formats have none. Of the built-in themes, only smit-default draws them.",
 		},
 		Sub: []KeyDoc{
-			{Name: "header", Type: "string, list of 2 or 3 strings, or false", Text: "A string is left-aligned. A list of 2 is left and right; a list of 3 is left, center and right. false turns it off. A string of lowercase letters, digits and hyphens is the name of a header template (headers in work.smit.json, else a built-in such as smit-navigation) and prints that template's text; a name that is nowhere is unknown-template. Any other string is the text itself."},
+			{Name: "header", Type: "string, list of 2 or 3 strings, or false", Text: "A string is left-aligned. A list of 2 is left and right; a list of 3 is left, center and right. false turns it off. A string of lowercase letters, digits and hyphens is the name of a header template (headers in work.smit.json, else a built-in such as smit-header-nav) and prints that template's text; a name that is nowhere is unknown-template. Any other string is the text itself."},
 			{Name: "footer", Type: "string, list of 2 or 3 strings, or false", Text: "As header, with footers in work.smit.json."},
 			{Name: "skip", Type: "list of first, toc", Text: "Pages left with no header and footer: first is page 1, toc is the pages the contents take (the pages of an #outline). Any other value is bad-option. The html honors first only."},
 		}},

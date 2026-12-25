@@ -1,5 +1,5 @@
 #v(1fr)
-#pic("book/by-the-fire.svg", width: 100%, caption: none)
+#pic("by-the-fire.svg", width: 100%, caption: none)
 
 #v(0.1in)
 #align(center)[

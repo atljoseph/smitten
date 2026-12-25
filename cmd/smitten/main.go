@@ -36,12 +36,16 @@ import (
 	rolleshow "smitten/cmd/smitten/roles/show"
 	roleweights "smitten/cmd/smitten/roles/weights"
 	skillscmd "smitten/cmd/smitten/skills"
+	syntaxcmd "smitten/cmd/smitten/syntax"
 	syntaxtemplates "smitten/cmd/smitten/syntax/templates"
 	newcolor "smitten/cmd/smitten/themes/colors/new"
+	fontscmd "smitten/cmd/smitten/themes/fonts"
 	newfooter "smitten/cmd/smitten/themes/footers/new"
+	themesgallery "smitten/cmd/smitten/themes/gallery"
 	newheader "smitten/cmd/smitten/themes/headers/new"
 	listthemes "smitten/cmd/smitten/themes/list"
 	newtheme "smitten/cmd/smitten/themes/new"
+	pagetextcmd "smitten/cmd/smitten/themes/pagetext"
 	showthemes "smitten/cmd/smitten/themes/show"
 	"smitten/cmd/smitten/tidy"
 	"smitten/cmd/smitten/vet"
@@ -204,8 +208,8 @@ var commands = map[string]command{
 	"extract": {
 		Summary: "Reads a source (PDF, DOCX, PPTX, HTML or a website) into text chunks, images and extract.json in a temp folder or --out",
 		Detail: "It reads a PDF in Go and a DOCX, PPTX or HTML through Pandoc, and writes extract.json, the chunk-NN.md files and images/ into the folder; for all but a PDF also draft.typ, the whole source as Typst, and sections/, the same cut at the headings into one file per part; the folder is the one line it prints. With no --out it is smitten-extract/<name> in the temp folder. A --out folder that exists and is not empty is exit 1 and nothing is written: extract never wipes a folder it did not make. A type it does not read, or a file it cannot open, is exit 2 and names the types it reads. " +
-			"A source that starts with http:// or https:// is a website. It follows the links from that page to every page under the same address (at most 500 pages, 10 links deep, one a second), keeps the main content of each without menus, header and footer, and makes one part of each page. It never logs in. The pages are kept in the temp folder smitten-website, one folder per address, with website.json: every page seen and whether it is in, failed, skipped or undecided, with the reason, and the gaps, links in the text to pages that are not in. Run it again to go on after a stop, to try the failed pages again, or with --add and --skip to settle the undecided ones; pages already in are not read again. To read a site from the start, run tidy first. A page that needs a login, or that a script draws, is saved from the browser and brought in as an HTML file. It obeys robots.txt unless the web.robots setting is false. A site with no page that can be brought in is exit 1.",
-		Usage: "extract <file or address> [--out <folder>] [--add <addresses>] [--skip <addresses>] [--config <path>]",
+			"A source that starts with http:// or https:// is a website. It follows the links from that page to every page under the same address (at most 50 pages, or --max; 10 links deep, one a second), keeps the main content of each without menus, header and footer, and makes one part of each page. It never logs in. With --look it opens only the start page, or the pages in --add, prints their links in the order of the page, nested lists indented, each with its words, its address and whether it is in, and stops; a site begun that way brings in only the pages named with --add, also with docs new --source. The pages are kept in the temp folder smitten-website, one folder per address, with website.json: every page seen and whether it is in, failed, skipped or undecided, with the reason, and the gaps, links in the text to pages that are not in. Run it again to go on after a stop, to try the failed pages again, or with --add and --skip to settle the undecided ones; pages already in are not read again. To read a site from the start, run tidy first. A page that needs a login, or that a script draws, is saved from the browser and brought in as an HTML file. It obeys robots.txt unless the web.robots setting is false. A site with no page that can be brought in is exit 1.",
+		Usage: "extract <file or address> [--out <folder>] [--look] [--add <addresses>] [--skip <addresses>] [--max <n>] [--config <path>]",
 		Flags: extract.Flags,
 		Run:   extract.Run,
 	},
@@ -294,17 +298,18 @@ var commands = map[string]command{
 	},
 }
 
-// heading is one block of the help: its title and the top-level names under it, in order.
+// heading is one block of the help: its title, what is in it, and the top-level names under it, in order.
 type heading struct {
 	Title string
+	Text  string
 	Names []string
 }
 
 // helpGroups is the order of smitten --help and of commands.md. Every command sits under one heading.
 var helpGroups = []heading{
-	{"Library", []string{"docs", "assets", "roles", "themes", "workspaces"}},
-	{"Workbench", []string{"export", "preview", "vet", "reviews", "iterations", "config", "syntax"}},
-	{"Utilities", []string{"start-here", "skills", "install", "man", "compare", "extract", "image", "qr", "tidy", "gendocs", "version"}},
+	{"Library", "what your docs use", []string{"docs", "workspaces", "assets", "image", "qr", "themes", "roles", "syntax"}},
+	{"Workbench", "working on a doc, in order", []string{"extract", "config", "preview", "vet", "reviews", "iterations", "compare", "export"}},
+	{"Utilities", "help and setup", []string{"start-here", "man", "skills", "install", "tidy", "gendocs", "version"}},
 }
 
 // group is a command with verbs (docs list, docs new, docs man): its summary, its verbs in help
@@ -323,9 +328,9 @@ var groups = map[string]group{
 	"roles":      {"The agent roles — reviewers, proofreaders and iterators: list them, show one, make your own, list the weights.", []string{"list", "show", "new", "weights", "man"}, static(manual.Roles)},
 	"reviews":    {"The review runs of a version: what each reviewer found, and whether the run is closed.", []string{"list", "show", "save", "close", "reopen", "man"}, nil},
 	"iterations": {"The rounds iterate ran on a version: what each was for, what changed and whether it was clean.", []string{"list", "show", "save", "man"}, nil},
-	"themes":     {"How a document looks: list them, show one, make your own, list the fonts, colors, headers and footers they use.", []string{"list", "show", "new", "fonts list", "fonts man", "colors list", "colors new", "colors man", "headers list", "headers new", "headers man", "footers list", "footers new", "footers man", "man"}, static(manual.Themes)},
+	"themes":     {"How a document looks: list, show or make one, see them all in a PDF, and the fonts, colors, headers and footers they use.", []string{"list", "show", "gallery", "new", "fonts list", "fonts gallery", "fonts man", "colors list", "colors new", "colors man", "headers list", "headers gallery", "headers new", "headers man", "footers list", "footers gallery", "footers new", "footers man", "man"}, static(manual.Themes)},
 	"workspaces": {"The folders that hold your docs: list them, show the docs and versions of one, make one.", []string{"list", "show", "new", "man"}, static(manual.Workspaces)},
-	"syntax":     {"The functions, label and file smitten adds to Typst for a doc's sections: list them, show one.", []string{"list", "show", "templates list", "templates show", "man"}, static(gendocs.SyntaxMan)},
+	"syntax":     {"What you can write in a section: what smitten adds to Typst, and snippets of plain Typst. List them, find one, see it.", []string{"list", "show", "find", "try", "gallery", "templates list", "templates show", "templates gallery", "man"}, static(gendocs.SyntaxMan)},
 	"qr":         {"List the QR codes of the manuscripts, encode a link into a QR image, or decode one back to its link.", []string{"list", "encode", "decode", "man"}, nil},
 	"skills":     {"The instructions Claude follows to run smitten: list them, show one; install explains how to put them in a folder.", []string{"list", "show", "man"}, skillscmd.Man},
 }
@@ -398,10 +403,10 @@ var subs = map[string]group{
 // subNouns are the nouns under themes that have a man verb: their summary, in man list,
 // and the text of their man, in the order the manual holds them (after themes).
 var subNouns = map[string]group{
-	"themes fonts":   {"The fonts a document can use: list them, with where each comes from, and download more.", nil, static(manual.Fonts)},
+	"themes fonts":   {"The fonts a document can use: list them, see them all in one PDF, and download more.", nil, static(manual.Fonts)},
 	"themes colors":  {"The colors the themes read: list them, with each default and whether a manuscript can change it; name your own.", nil, static(manual.Colors)},
-	"themes headers": {"The header templates, the text of page.header named once and used by many docs: list them, make your own.", nil, static(manual.Headers)},
-	"themes footers": {"The footer templates, the text of page.footer named once and used by many docs: list them, make your own.", nil, static(manual.Footers)},
+	"themes headers": {"The header templates, the text of page.header named once and used by many docs: list them, see them in a PDF, make your own.", nil, static(manual.Headers)},
+	"themes footers": {"The footer templates, the text of page.footer named once and used by many docs: list them, see them in a PDF, make your own.", nil, static(manual.Footers)},
 }
 
 var subNounOrder = []string{"themes fonts", "themes colors", "themes headers", "themes footers"}
@@ -559,6 +564,34 @@ func init() {
 			Run:     func(args []string, c cli.IO) int { return gendocs.RunShow(k, args, c) },
 		}
 	}
+	commands["syntax list"] = command{
+		Summary:   "Lists what you can write in a section, in two branches: what only works in smitten, and snippets of plain Typst",
+		Detail:    "Alone it prints the branches, list typst prints the types, and list typst <type>, list smitten and list all print the entries. With --json it is always the entries: all of them, or those of the branch and type named.",
+		Usage:     "syntax list [smitten | typst [<type>] | all] [--all] [--json]",
+		JSONShape: "array of {branch, type, name, summary}",
+		Flags:     syntaxcmd.ListFlags,
+		Run:       syntaxcmd.RunList,
+	}
+	commands["syntax find"] = command{
+		Summary:   "Searches both branches for entries that hold every word given, also by words the list does not show, such as checkbox or merge",
+		Detail:    "It exits 1 when nothing matches; with --json that is an empty array and exit 0.",
+		Usage:     "syntax find <words> [--json]",
+		JSONShape: "array of {branch, type, name, summary}",
+		Flags:     syntaxcmd.FindFlags,
+		Run:       syntaxcmd.RunFind,
+	}
+	commands["syntax try"] = command{
+		Summary: "Renders one entry to PNG, one file per page, in smitten-gallery/ of the temp folder, and prints the paths",
+		Detail:  "An entry of the typst branch is made by Typst alone, with nothing of smitten; one of the smitten branch by smitten export. smitten tidy removes the folder.",
+		Usage:   "syntax try <name>",
+		Run:     syntaxcmd.RunTry,
+	}
+	commands["syntax gallery"] = command{
+		Summary: "Makes a PDF of one branch or both, with the code at the left and the result at the right, and prints its path",
+		Usage:   "syntax gallery [typst|smitten|all] [--out <file.pdf>]",
+		Flags:   syntaxcmd.GalleryFlags,
+		Run:     syntaxcmd.RunGallery,
+	}
 	commands["syntax templates list"] = command{
 		Summary:   "Lists the Typst templates smitten carries, curated and Typst Universe, one line each: name, kind, lines and source; --json is the form to parse",
 		Usage:     "syntax templates list [--json]",
@@ -572,6 +605,13 @@ func init() {
 		Usage:   "syntax templates show <name> [--out <file.typ>]",
 		Flags:   syntaxtemplates.ShowFlags,
 		Run:     syntaxtemplates.RunShow,
+	}
+	commands["syntax templates gallery"] = command{
+		Summary: "Makes a PDF with every page of every template, each with the command that starts a doc from it, and prints its path",
+		Detail:  "The pages are the templates as they are, before anyone fills them in. smitten tidy removes the temp folder.",
+		Usage:   "syntax templates gallery [--out <file.pdf>]",
+		Flags:   syntaxtemplates.GalleryFlags,
+		Run:     syntaxtemplates.RunGallery,
 	}
 	commands["skills list"] = command{
 		Summary:   "Lists the skills smitten carries, each with its name and description; --json is the form to parse",
@@ -610,6 +650,27 @@ func init() {
 		Flags:     showthemes.Flags,
 		Run:       showthemes.Run,
 	}
+	commands["themes gallery"] = command{
+		Summary: "Makes a PDF that shows the same short text in every theme, each with its setting, and prints its path",
+		Detail:  "The text is a recipe. With --workspace the workspace's own themes come first, with its fonts; one that does not work shows its error and the rest are still made. Your own settings do not change the samples. smitten tidy removes the temp folder.",
+		Usage:   "themes gallery [--workspace <name or folder>] [--out <file.pdf>] [--config <path>]",
+		Flags:   themesgallery.Flags,
+		Run:     themesgallery.Run,
+	}
+	commands["themes headers gallery"] = command{
+		Summary: "Makes a PDF that shows every header template on a page, with its setting and text, and prints its path",
+		Detail:  "Each is shown on a middle page of a sample in the smit-default theme, so every placeholder has something to become; the placeholders are listed at the end. With --workspace the ones in its work.smit.json come first. smitten tidy removes the temp folder.",
+		Usage:   "themes headers gallery [--workspace <name or folder>] [--out <file.pdf>] [--config <path>]",
+		Flags:   pagetextcmd.Flags,
+		Run:     func(args []string, c cli.IO) int { return pagetextcmd.Run("headers", args, c) },
+	}
+	commands["themes footers gallery"] = command{
+		Summary: "Makes a PDF that shows every footer template on a page, with its setting and text, and prints its path",
+		Detail:  "Each is shown on a middle page of a sample in the smit-default theme, so every placeholder has something to become; the placeholders are listed at the end. With --workspace the ones in its work.smit.json come first. smitten tidy removes the temp folder.",
+		Usage:   "themes footers gallery [--workspace <name or folder>] [--out <file.pdf>] [--config <path>]",
+		Flags:   pagetextcmd.Flags,
+		Run:     func(args []string, c cli.IO) int { return pagetextcmd.Run("footers", args, c) },
+	}
 	commands["themes fonts list"] = command{
 		Summary:   "Lists the fonts a document can use, one line per font: the themes that name it and where it comes from",
 		Detail:    "Where a font comes from is the workspace's fonts folder, your smitten fonts folder, built into Typst, this computer, or not found. After the built-in themes come the five fonts of the basic set, each with its easy name, what it is good for and whether it is downloaded, then the extra fonts the same way. Built-in themes come first, with --workspace a blank line, ---, a blank line and the workspace's own themes, with --all-workspaces every registered workspace. --computer adds the fonts installed on this computer. --json is the form to parse.",
@@ -617,6 +678,13 @@ func init() {
 		JSONShape: "{builtIn, basic, extra, workspaces, computer}",
 		Flags:     catalog.FontFlags,
 		Run:       func(args []string, c cli.IO) int { return catalog.RunDetail("themes fonts list", "fonts", args, c) },
+	}
+	commands["themes fonts gallery"] = command{
+		Summary: "Makes a PDF that shows every font you have for a document, each with its setting, and prints its path; --download gets smitten's fifteen first",
+		Detail:  "It shows the basic set, the extra fonts, others you downloaded and those inside Typst, each only when it is there; with --workspace the fonts of its fonts/ folder come first. A note names the fonts of the two lists that are not downloaded. --download gets those first, into your own fonts folder, as smitten install fonts does; if one does not come, the PDF shows the others and the command exits 1. The fonts of this computer are not shown. smitten tidy removes the temp folder.",
+		Usage:   "themes fonts gallery [--download] [--workspace <name or folder>] [--out <file.pdf>] [--config <path>]",
+		Flags:   fontscmd.GalleryFlags,
+		Run:     fontscmd.RunGallery,
 	}
 	commands["themes colors list"] = command{
 		Summary:   "Lists the colors the themes read from the settings' colors, one line per color name; same --workspace, --all-workspaces and --json as the other lists",
@@ -703,7 +771,7 @@ func init() {
 		Run:       func(args []string, c cli.IO) int { return catalog.RunDetail("themes headers list", "headers", args, c) },
 	}
 	commands["themes headers new"] = command{
-		Summary: "Writes headers.<name> into the workspace's work.smit.json, copied from a header template (one in the workspace first, else a built-in; default --from smit-navigation)",
+		Summary: "Writes headers.<name> into the workspace's work.smit.json, copied from a header template (one in the workspace first, else a built-in; default --from smit-header-nav)",
 		Detail:  templateNewDetail("header", "headers"),
 		Usage:   "themes headers new <name> [--from <header> | --from <doc>[/<version>]] [--from-workspace <name or folder>] [--workspace <name or folder>] [--config <path>]",
 		Flags:   newheader.Flags,
@@ -718,7 +786,7 @@ func init() {
 		Run:       func(args []string, c cli.IO) int { return catalog.RunDetail("themes footers list", "footers", args, c) },
 	}
 	commands["themes footers new"] = command{
-		Summary: "Writes footers.<name> into the workspace's work.smit.json, copied from a footer template (one in the workspace first, else a built-in; default --from smit-navigation)",
+		Summary: "Writes footers.<name> into the workspace's work.smit.json, copied from a footer template (one in the workspace first, else a built-in; default --from smit-footer-nav)",
 		Detail:  templateNewDetail("footer", "footers"),
 		Usage:   "themes footers new <name> [--from <footer> | --from <doc>[/<version>]] [--from-workspace <name or folder>] [--workspace <name or folder>] [--config <path>]",
 		Flags:   newfooter.Flags,
@@ -740,7 +808,7 @@ func init() {
 	}
 	commands["install fonts"] = command{
 		Summary: "Downloads fonts from Google Fonts: the ones named, or the basic set of five when none is; --extra adds the ten extra fonts",
-		Detail:  "A name is an easy name of the basic set (smit-modern, smit-easy-read, smit-book, smit-headline, smit-code) or any font on fonts.google.com; a name of more than one word needs quotes. smitten themes fonts list shows both lists. Each font comes with its license. The basic set is always the same files, checked by their SHA-256 (if Google ever drops one, its version of that day is taken and a note says so); another font is the version Google has that day. The fonts go in your own fonts folder, beside user.smit.json, and every workspace can use them; --workspace puts them in that workspace's fonts/ folder instead, so they go where it goes. A font that is there already is not downloaded again. This is the only command that uses the network. A name Google does not have, or a download that fails, exits 1 and that font is not written.",
+		Detail:  "A name is an easy name of the basic set (smit-modern, smit-easy-read, smit-book, smit-headline, smit-code) or any font on fonts.google.com; a name of more than one word needs quotes. smitten themes fonts list shows both lists. Each font comes with its license. The basic set is always the same files, checked by their SHA-256 (if Google ever drops one, its version of that day is taken and a note says so); another font is the version Google has that day. The fonts go in your own fonts folder, beside user.smit.json, and every workspace can use them; --workspace puts them in that workspace's fonts/ folder instead, so they go where it goes. A font that is there already is not downloaded again. Only this command and themes fonts gallery --download get fonts from the network. A name Google does not have, or a download that fails, exits 1 and that font is not written.",
 		Usage:   "install fonts [<font>...] [--extra] [--workspace <name or folder>] [--config <path>]",
 		Flags:   install.FontsFlags,
 		Run:     install.RunFonts,
@@ -811,7 +879,7 @@ func overview() string {
 	var b strings.Builder
 	b.WriteString("# smitten manual\n\nsmitten turns Typst documents into PDF, PNG, SVG, HTML, DOCX, PPTX, EPUB, Markdown, AsciiDoc and plain text, checks them, and keeps your docs, roles and themes in a workspace folder. The words it uses in its own sense are in `smitten man show words`. The commands are in three groups:\n")
 	for _, h := range helpGroups {
-		fmt.Fprintf(&b, "\n%s: %s.\n", h.Title, strings.Join(h.Names, ", "))
+		fmt.Fprintf(&b, "\n%s, %s: %s.\n", h.Title, h.Text, strings.Join(h.Names, ", "))
 	}
 	b.WriteString("\nThe sections below are the text of each topic's man, each read with `smitten <thing> man` or `smitten man show <topic>`.\n")
 	return b.String()

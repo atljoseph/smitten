@@ -40,8 +40,8 @@ var oldNames = map[string]map[string]string{
 		"card": "smit-card", "default": "smit-default", "program": "smit-program",
 		"smith-card": "smit-card", "smith-default": "smit-default", "smith-program": "smit-program",
 	},
-	KindHeaders: {"navigation": "smit-navigation", "smith-navigation": "smit-navigation"},
-	KindFooters: {"navigation": "smit-navigation", "smith-navigation": "smit-navigation"},
+	KindHeaders: {"navigation": "smit-header-nav", "smith-navigation": "smit-header-nav", "smit-navigation": "smit-header-nav"},
+	KindFooters: {"navigation": "smit-footer-nav", "smith-navigation": "smit-footer-nav", "smit-navigation": "smit-footer-nav"},
 }
 
 var notice struct {

@@ -3,6 +3,7 @@ package assetlist
 import (
 	"os"
 	"path/filepath"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -135,23 +136,27 @@ func RunAssets(args []string, c cli.IO) int {
 
 // PictureRow is one picture in image list.
 type PictureRow struct {
-	Workspace   string `json:"workspace,omitempty"`
-	Doc         string `json:"doc"`
-	Version     string `json:"version"`
-	Alias       string `json:"alias"`
-	File        string `json:"file"`
-	Alt         string `json:"alt,omitempty"`
-	Caption     string `json:"caption,omitempty"`
-	CaptionLong string `json:"captionLong,omitempty"`
-	Source      string `json:"source,omitempty"`
-	License     string `json:"license,omitempty"`
-	Comment     string `json:"comment,omitempty"`
+	Workspace string `json:"workspace,omitempty"`
+	Alias     string `json:"alias"`
+	File      string `json:"file"`
+	// Docs are the versions that can use the picture, each as doc/version.
+	Docs        []string `json:"docs"`
+	Alt         string   `json:"alt,omitempty"`
+	Caption     string   `json:"caption,omitempty"`
+	CaptionLong string   `json:"captionLong,omitempty"`
+	Source      string   `json:"source,omitempty"`
+	License     string   `json:"license,omitempty"`
+	Comment     string   `json:"comment,omitempty"`
 	// Entry is false for a picture with no entry in assets.smit.json.
 	Entry bool `json:"entry"`
 }
 
-// RunImages is image list: one line per picture of every assets folder a version uses, filtered by
-// words that must all be in its file name, alt, caption, captionLong, source or license.
+// altLen is how much of the alt text image list prints; image show and --json have all of it.
+const altLen = 80
+
+// RunImages is image list: one line per picture of the assets folders the versions use, a folder
+// several versions share listed once, filtered by words that must all be in its file name, alt,
+// caption, captionLong, source or license.
 func RunImages(args []string, c cli.IO) int {
 	sc, code := open("image list", args, c, true)
 	if sc == nil {
@@ -162,25 +167,32 @@ func RunImages(args []string, c cli.IO) int {
 		if rc != 0 {
 			return nil, rc
 		}
-		var out []PictureRow
+		type folder struct{ alias, dir string }
+		users := map[folder][]string{}
+		var folders []folder
 		for _, res := range vs {
-			done := map[string]bool{}
 			for _, a := range res.Aliases {
-				if done[a.Name+"|"+a.Dir] {
-					continue
+				k, v := folder{a.Name, a.Dir}, res.Doc+"/"+res.Version
+				if users[k] == nil {
+					folders = append(folders, k)
 				}
-				done[a.Name+"|"+a.Dir] = true
-				m, _ := assetmeta.Load(filepath.Join(a.Dir, assetmeta.File), assetmeta.File)
-				for _, f := range imageFiles(a.Dir) {
-					e, has := m[f]
-					r := PictureRow{Doc: res.Doc, Version: res.Version, Alias: a.Name, File: f, Entry: has,
-						Caption: e.Caption, CaptionLong: e.CaptionLong, Source: e.Source, License: e.License, Comment: e.Comment}
-					if e.Alt != nil {
-						r.Alt = *e.Alt
-					}
-					if sc.matches(strings.Join([]string{f, r.Alt, r.Caption, r.CaptionLong, r.Source, r.License}, "\n")) {
-						out = append(out, r)
-					}
+				if !slices.Contains(users[k], v) {
+					users[k] = append(users[k], v)
+				}
+			}
+		}
+		var out []PictureRow
+		for _, a := range folders {
+			m, _ := assetmeta.Load(filepath.Join(a.dir, assetmeta.File), assetmeta.File)
+			for _, f := range imageFiles(a.dir) {
+				e, has := m[f]
+				r := PictureRow{Alias: a.alias, File: f, Docs: users[a], Entry: has,
+					Caption: e.Caption, CaptionLong: e.CaptionLong, Source: e.Source, License: e.License, Comment: e.Comment}
+				if e.Alt != nil {
+					r.Alt = *e.Alt
+				}
+				if sc.matches(strings.Join([]string{f, r.Alt, r.Caption, r.CaptionLong, r.Source, r.License}, "\n")) {
+					out = append(out, r)
 				}
 			}
 		}
@@ -188,14 +200,29 @@ func RunImages(args []string, c cli.IO) int {
 	}
 	return run(sc, rows, func(r *PictureRow, n string) { r.Workspace = n }, func(rs []PictureRow) {
 		t := cli.Table{Head: []string{"DOC", "PICTURE", "ALT TEXT"}, Cut: true}
+		var shared []string // one line per folder that several versions use
 		for _, r := range rs {
-			alt := r.Alt
+			alt := cli.Shorten(strings.Join(strings.Fields(r.Alt), " "), altLen)
+			doc := r.Docs[0]
+			if n := len(r.Docs) - 1; n > 0 {
+				line := r.Alias + " of " + doc + " is also in " + strings.Join(r.Docs[1:], ", ")
+				if !slices.Contains(shared, line) {
+					shared = append(shared, line)
+				}
+				doc += " and " + strconv.Itoa(n) + " more"
+			}
 			if !r.Entry {
 				alt = "(no entry in assets.smit.json)"
 			}
-			t.Rows = append(t.Rows, []string{r.Doc + "/" + r.Version, r.Alias + "/" + r.File, alt})
+			t.Rows = append(t.Rows, []string{doc, r.Alias + "/" + r.File, alt})
 		}
 		c.Table(t)
+		if len(shared) > 0 {
+			c.Outf("")
+		}
+		for _, l := range shared {
+			c.Outf("%s", l)
+		}
 	}, nil)
 }
 

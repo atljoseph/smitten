@@ -24,8 +24,14 @@
   ],
   "theme": "smit-default",
   "page": {
-    "header": "clawd-header-nav",
-    "footer": "clawd-footer-nav",
+    "header": [
+      "{title}",
+      "{prev} · {next} · {toc}"
+    ],
+    "footer": [
+      "",
+      "© 2026 Joseph Gill · {version} · {date} · Page {page} of {pages}"
+    ],
     "skip": [
       "first",
       "toc"

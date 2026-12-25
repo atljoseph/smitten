@@ -63,9 +63,9 @@ func (c IO) Table(t Table) {
 				case under && n == 0:
 					s = ""
 				case under:
-					s = "\n    " + shorten(s, c.Width-4)
+					s = "\n    " + Shorten(s, c.Width-4)
 				case cut:
-					s = shorten(s, c.Width-before)
+					s = Shorten(s, c.Width-before)
 				}
 				b.WriteString(s)
 				continue
@@ -81,8 +81,8 @@ func (c IO) Table(t Table) {
 	}
 }
 
-// shorten cuts s to n characters, the last of them an ellipsis.
-func shorten(s string, n int) string {
+// Shorten cuts s to n characters, the last of them an ellipsis.
+func Shorten(s string, n int) string {
 	if utf8.RuneCountInString(s) <= n || n < 1 {
 		return s
 	}

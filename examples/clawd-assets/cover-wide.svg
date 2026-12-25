@@ -6,7 +6,7 @@
 <circle cx="120" cy="380" r="3" fill="#fff" opacity=".85"/>
 <circle cx="40" cy="430" r="4" fill="#fff" opacity=".85"/>
 <circle cx="350" cy="215" r="3" fill="#fff" opacity=".85"/>
-<circle cx="640" cy="300" r="4" fill="#fff" opacity=".85"/>
+<g transform="translate(690 300) scale(.8)"><circle r="30" fill="#fff3c4" opacity=".1"/><circle r="17" fill="#fff3c4" opacity=".16"/><path d="M0 -34 L4 -4 L26 0 L4 4 L0 64 L-4 4 L-26 0 L-4 -4Z" fill="#fff6d6"/><path d="M-10 -10 L0 -3 L10 -10 L3 0 L10 10 L0 3 L-10 10 L-3 0Z" fill="#fff6d6"/></g>
 <circle cx="760" cy="260" r="3" fill="#fff" opacity=".85"/>
 <circle cx="720" cy="430" r="3" fill="#fff" opacity=".85"/>
 <circle cx="860" cy="250" r="4" fill="#fff" opacity=".85"/>
@@ -19,8 +19,8 @@
 <circle cx="1261" cy="661" r="3" fill="#fff" opacity=".85"/>
 <circle cx="1105" cy="655" r="4" fill="#fff" opacity=".85"/>
 <circle cx="960" cy="620" r="3" fill="#fff" opacity=".85"/>
-<g transform="translate(1080 335) scale(.755) translate(-1050 -190)"><circle cx="1050" cy="190" r="110" fill="#f6e7b4"/><circle cx="1005" cy="145" r="15" fill="#e6d49a"/><circle cx="1088" cy="256" r="20" fill="#e6d49a"/>
-<g transform="translate(1056 205) rotate(7) scale(1.4)">
+<g transform="translate(1080 335) scale(.88) translate(-1050 -190)"><circle cx="1050" cy="190" r="110" fill="#f6e7b4"/><circle cx="1005" cy="145" r="15" fill="#e6d49a"/><circle cx="1088" cy="256" r="20" fill="#e6d49a"/>
+<g transform="translate(1058 210) rotate(7) scale(1.68)">
 <path d="M-26 -4 L-92 -2" stroke="#8a5a2b" stroke-width="2.5"/>
 <path d="M-32 20 Q-42 20 -42 10 M-32 20 H34" fill="none" stroke="#c99a5b" stroke-width="4" stroke-linecap="round"/>
 <path d="M-20 10 V20 M20 10 V20" stroke="#c99a5b" stroke-width="3"/>

@@ -304,7 +304,7 @@ func (b *builder) addLink(page int, url, from string) {
 	b.m.Links = append(b.m.Links, Link{Page: page, URL: url, From: from})
 }
 
-// saveImage writes a PNG under images/ and decodes any QR code in it. A picture whose bytes
+// saveImage writes a PNG or an SVG under images/ and decodes any QR code in it. A picture whose bytes
 // are those of one saved before is not written again: it is listed with sameAs and gets the
 // first file's QR link on its page. It returns the path of
 // the file that holds the picture, relative to the extract folder.
@@ -323,6 +323,10 @@ func (b *builder) saveImage(name string, data []byte, page int) (string, error) 
 	rel := "images/" + name
 	first := saved{rel: rel}
 	b.m.Images = append(b.m.Images, ImageRef{File: rel, Page: page})
+	if path.Ext(name) == ".svg" { // shapes, with no pixels to look for a code in
+		b.seen[sum] = first
+		return rel, nil
+	}
 	u, err := qr.Decode(data, b.o.Limits.MaxPixels)
 	if err != nil {
 		b.m.Flags = append(b.m.Flags, Flag{Page: page, Issue: fmt.Sprintf("image could not be checked for a QR code: %v", err)})

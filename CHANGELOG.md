@@ -2,6 +2,13 @@
 
 What changed for people who use smitten, newest first. Until 0.0.8 it was called docsmith.
 
+## 0.0.17 (2026-12-25)
+
+- SVG pictures come in from a website or an HTML file: drawings written into the page, small icons, and pictures that link to a `.svg` file. Before, each left a To-do note. Two that are the same are saved once.
+- An icon that draws a part kept elsewhere in the page takes that part along. Scripts and links to other sites are left out of the saved file.
+- A drawing smitten cannot bring in whole still gets a To-do note, and `extract.json` says why.
+- A picture held inside the page's own HTML (a `data:` address) comes in too.
+
 ## 0.0.16 (2026-12-25)
 
 - `smitten open <doc>` opens the finished PDF, and `--print` only prints the command that would. `--format` picks another format, or `source` for the text.

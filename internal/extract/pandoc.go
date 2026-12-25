@@ -1,12 +1,19 @@
 package extract
 
 import (
+	"bytes"
+	"encoding/base64"
 	"encoding/json"
 	"fmt"
 	"net/url"
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
+
+	"golang.org/x/net/html"
+
+	"smitten/internal/svg"
 )
 
 // pandoc reads a DOCX, PPTX or HTML source: one Pandoc run to JSON (links, the image list and
@@ -38,6 +45,7 @@ func (b *builder) pandoc(ext string) error {
 	}
 	var walkErr error
 	n := 0
+	drawings := sync.OnceValue(func() map[string]*html.Node { return b.drawings(ext) })
 	walk(doc, func(m map[string]any) {
 		if walkErr != nil {
 			return
@@ -63,7 +71,13 @@ func (b *builder) pandoc(ext string) error {
 			n++
 			data := b.imageFile(ext, srcAbs, work, u)
 			if data == nil {
-				b.m.Flags = append(b.m.Flags, Flag{Issue: "image not saved: " + u})
+				b.m.Flags = append(b.m.Flags, Flag{Issue: "image not saved: " + shortAddr(u)})
+				return
+			}
+			if pic := svg.Read(data); pic != nil {
+				if err := b.drawing(m, pic, drawings(), fmt.Sprintf("image-%d.svg", n)); err != nil {
+					walkErr = err
+				}
 				return
 			}
 			pngData, lim := decodeImage(data, b.o.Limits.MaxPixels)
@@ -72,7 +86,7 @@ func (b *builder) pandoc(ext string) error {
 				return
 			}
 			if pngData == nil {
-				b.m.Flags = append(b.m.Flags, Flag{Issue: "image not saved: " + u})
+				b.m.Flags = append(b.m.Flags, Flag{Issue: "image not saved: " + shortAddr(u)})
 				return
 			}
 			name := fmt.Sprintf("image-%d.png", n)
@@ -129,6 +143,86 @@ func (b *builder) pandoc(ext string) error {
 	return nil
 }
 
+// drawings is every named part of the drawings in an HTML source, for the ones that use another's.
+func (b *builder) drawings(ext string) map[string]*html.Node {
+	if ext != ".html" && ext != ".htm" {
+		return nil
+	}
+	data, err := os.ReadFile(b.src)
+	if err != nil {
+		return nil
+	}
+	doc, err := html.Parse(bytes.NewReader(data))
+	if err != nil {
+		return nil
+	}
+	return svg.Index(doc)
+}
+
+// drawing saves an SVG as a file of its own and points the Image node m at it. One that shows
+// nothing, a store of parts for other drawings, leaves the text.
+func (b *builder) drawing(m map[string]any, pic *html.Node, page map[string]*html.Node, name string) error {
+	svg.Complete(pic, page)
+	c := m["c"].([]any)
+	if strings.TrimSpace(inlineText(c[1])) == "" {
+		if alt := svg.Label(pic); alt != "" {
+			c[1] = []any{map[string]any{"t": "Str", "c": alt}}
+			b.m.Hidden = append(b.m.Hidden, Hidden{Kind: "alt-text", Text: alt})
+		}
+	}
+	lost := svg.LostWords(pic)
+	switch svg.StateOf(pic) {
+	case svg.Empty:
+		m["t"], m["c"] = "Str", ""
+		return nil
+	case svg.Missing:
+		issue := "image not saved: a drawing whose shapes are in another file"
+		if lost != "" {
+			issue = "image not saved: a drawing only a browser can draw, with the words: " + lost
+		}
+		b.m.Flags = append(b.m.Flags, Flag{Issue: issue})
+		c[2].([]any)[0] = "drawing"
+		return nil
+	}
+	rel, err := b.saveImage(name, svg.Write(pic), 0)
+	if err != nil {
+		return err
+	}
+	if lost != "" {
+		b.m.Flags = append(b.m.Flags, Flag{Issue: rel + " lost words only a browser can draw: " + lost})
+	}
+	c[2].([]any)[0] = rel
+	return nil
+}
+
+// shortAddr is the address of a picture for a message, without the picture itself when the
+// address holds it.
+func shortAddr(u string) string {
+	if head, _, ok := strings.Cut(u, ","); ok && strings.HasPrefix(u, "data:") {
+		return head
+	}
+	return u
+}
+
+// dataImage is the picture an address holds itself, or nil.
+func dataImage(target string) []byte {
+	head, body, ok := strings.Cut(strings.TrimPrefix(target, "data:"), ",")
+	if !ok || !strings.HasPrefix(head, "image/") {
+		return nil
+	}
+	if s, err := url.PathUnescape(body); err == nil {
+		body = s
+	}
+	if !strings.HasSuffix(head, ";base64") {
+		return []byte(body)
+	}
+	data, err := base64.StdEncoding.DecodeString(strings.Join(strings.Fields(body), ""))
+	if err != nil {
+		return nil
+	}
+	return data
+}
+
 // walk calls f on every JSON object that has a "t" key, in document order.
 func walk(v any, f func(map[string]any)) {
 	switch x := v.(type) {
@@ -179,11 +273,16 @@ func inlineText(v any) string {
 
 // imageFile returns the bytes of the image an Image node points to, or nil when there is none
 // to read. For DOCX and PPTX it is the media Pandoc saved in the work folder; for HTML it is a
-// file the page names as a local path, inside the page's own folder, never a web address.
+// file the page names as a local path, inside the page's own folder, or the picture the address
+// holds, never a web address.
 func (b *builder) imageFile(ext, srcAbs, work, target string) []byte {
-	if target == "" || strings.Contains(target, "://") || strings.HasPrefix(target, "//") || strings.HasPrefix(target, "data:") {
+	if strings.HasPrefix(target, "data:") {
+		return dataImage(target)
+	}
+	if target == "" || strings.Contains(target, "://") || strings.HasPrefix(target, "//") {
 		return nil
 	}
+	target, _, _ = strings.Cut(target, "#")
 	if p, err := url.PathUnescape(target); err == nil {
 		target = p
 	}

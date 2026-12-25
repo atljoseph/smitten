@@ -7,9 +7,9 @@ CLAUDE.md imports this file, so every session sees it. The block between the smi
 - `main.go`: calls `smitten.Main` in `cmd/smitten`, so `go install .` at the root installs `smitten`.
 - `cmd/smitten/`, `internal/`, `starters/`, `testdata/`: the Go code, the themes (`internal/themes/`), the starters and the tests.
 - `skills/`: the product's skills, one flat file each (`skills/export.md`). `skills/shared/rules.md` holds the rules they share and what "the old file" is; `skills show` prints it after the skill. The binary embeds them. `skills/README.md` is a note to developers, not a skill: `skills.All()` skips it. `TestSkillLinks` in `cmd/smitten/docs_test.go` checks each skill and its links into `docs/`.
-- `art/`: the picture at the top of the README, and a PNG of it for GitHub's social preview. `art/pages/` holds page 1 of four example PDFs for the README; make one again when its example changes.
+- `art/`: the picture at the top of the README, and a PNG of it for GitHub's social preview. `art/pages/` holds page 1 of each example PDF, for the README and the examples page; make one again when its example changes.
 - `docs/`: the reference pages, generated with `go run -tags dev . gendocs --out docs` (in the repo root), never edited by hand. Regenerate after a command, flag, rule, theme, starter, setting, author lib function, placeholder, folder name or version changes. `settings.md`, `authoring.md` and `folders.md` come from tables beside the code (`internal/settings/keys.go`, `internal/assemble/libdoc.go`, `internal/layout/layout.go`); a test fails when a table lacks a key, function or name the code has.
-- `examples/`: example docs for people to look at. They can change or move at any time. Every workspace keeps its docs in `documents/` (`srcDir`).
+- `examples/`: example docs for people to look at. They can change or move at any time. `examples/README.md` shows all of them, and `examples/index.html` is that README as a web page. When the README or `head.html` changes, make the page again: `cd examples && pandoc README.md -s --metadata pagetitle="smitten examples" -H head.html -o index.html`. Every workspace keeps its docs in `documents/` (`srcDir`).
 - `workspaces/`: Joseph's private work and the source files he brought in, ignored by git on purpose. Never commit any of it, and never copy a file or any text from it into something git tracks: not `testdata/`, `examples/`, `docs/`, or a sample in Go code. Run with `--workspace workspaces/<name>`; no `--config` needed.
 - `scripts/test-all.sh`: the full test run.
 
@@ -43,7 +43,7 @@ go run -tags dev . <command> ...
 
 - No git. Joseph commits.
 - Tests read only `testdata/`, never `examples/` or `workspaces/`. When a test needs a real file, copy one from `examples/`.
-- Before you add to `internal/typsttemplates/`, `examples/` or `testdata/`, read the README.md in that folder. Templates are plain, with no brand. When Joseph asks for something made up, it is Smol Fry and goes in `examples/` or `testdata/`, never in a template.
+- Before you add to `internal/typsttemplates/` or `testdata/`, read the README.md in that folder. For `examples/`, read "Examples" below. Templates are plain, with no brand. When Joseph asks for something made up, it is Smol Fry and goes in `examples/` or `testdata/`, never in a template.
 - Never invent examples, content, or features. Use Joseph's own documents from `examples/`. Remove an invented fixture or rule when you find it.
 - Raise the version with the change. Any change a user of `smitten` can see (a command, flag, format, setting, rule, theme, fix) gets a new number in `internal/version/VERSION`, one step per commit, in the same commit, and an entry at the top of `CHANGELOG.md` that says in plain words what changed for the user.
 - Before calling work staged or ready, giving a commit message, or pushing, compare `internal/version/VERSION` with `git show origin/main:internal/version/VERSION`. If the code changed for users and the number did not, raise it first, without being asked. Say the new number in the handoff.
@@ -51,3 +51,14 @@ go run -tags dev . <command> ...
 - Exports go only to the workspace's `exports/` folder (or `$TMPDIR` for a check). A PDF never goes into a doc's own folder, review runs included.
 - The contents page is titled "Table of Contents". Section navigation links ("Top", "Table of Contents") live in the page header or footer, never at the end of a section.
 - Color never carries meaning alone.
+
+## Examples
+
+Finished docs for people to look at. They are public.
+
+- Something made up goes here, on brand: Smol Fry and Clawd. Make it new; do not copy it from another example.
+- Make one only when Joseph asks for it.
+- Clawd drawings live in `examples/clawd-assets/`, once each. Docs point there and never keep their own copies.
+- Every Clawd or Smol Fry piece has a QR code to https://github.com/atljoseph/smitten, with the address printed under it.
+- Nothing from `workspaces/` goes in here. That folder is private.
+- No test reads this folder.

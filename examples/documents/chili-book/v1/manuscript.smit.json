@@ -28,7 +28,8 @@
     "pdf": {
       "papersize": "us-letter"
     },
-    "html": false
+    "html": false,
+    "md": {}
   },
   "reviewers": [
     "first-timer",

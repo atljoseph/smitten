@@ -4,14 +4,39 @@
 
 `smitten` turns the documents you already have into finished, publishable files, and checks word for word that nothing got lost.
 
-<p>
-<a href="examples/exports/clawd-picture-book/v1/clawd-picture-book.pdf"><img src="art/pages/picture-book.png" height="190" alt="The cover of the picture book Clawd and Smol Fry: the friends by the cave at night, and Santa crossing the moon"></a>
-<a href="examples/exports/nail-salon-menu/v1/nail-salon-menu.pdf"><img src="art/pages/nail-menu.png" height="190" alt="A one-page menu for the Painted Nail Salon, with prices"></a>
-<a href="examples/exports/chili-book/v1/chili-book.pdf"><img src="art/pages/chili-book.png" height="190" alt="The cover of the Chili Recipe Book, with a pot of chili"></a>
-<a href="examples/exports/clawd-second-barn-menu/v1/clawd-second-barn-menu.pdf"><img src="art/pages/barn-menu.png" height="190" alt="The outside of a folded menu for the Second Barn, with a red barn at night on its cover"></a>
-</p>
+It works with an AI agent, and it saves tokens: the agent writes only the content in Typst, not a new script for every document.
 
-It works with an AI agent, and it saves tokens: the agent writes only the content in Typst, not a new script for every document. The skills and the man pages are inside the program, and the agent loads one only when it needs it.
+<table>
+<tr>
+<td align="center" valign="bottom">
+<a href="examples/exports/clawd-picture-book/v1/clawd-picture-book.pdf"><img src="art/pages/picture-book.png" height="190" alt="The cover of the picture book Clawd and Smol Fry: the friends by the cave at night, and Santa crossing the moon"><br>Clawd and Smol Fry Picture Book</a>
+</td>
+<td align="center" valign="bottom">
+<a href="examples/exports/clawd-and-smol-fry/v1/clawd-and-smol-fry.pdf"><img src="art/pages/clawd-and-smol-fry.png" height="190" alt="The cover of the book Clawd and Smol Fry: the goat on the cave at night, Clawd saying done, and Fry with his tea"><br>Clawd and Smol Fry</a>
+</td>
+<td align="center" valign="bottom">
+<a href="examples/exports/chili-book/v1/chili-book.pdf"><img src="art/pages/chili-book.png" height="190" alt="The cover of the Chili Recipe Book, with a pot of chili"><br>Chili Recipe Book</a>
+</td>
+<td align="center" valign="bottom">
+<a href="examples/exports/strunk-elements-of-style/v1/strunk-elements-of-style.pdf"><img src="art/pages/elements-of-style.png" height="190" alt="The title page of The Elements of Style by William Strunk, Jr."><br>The Elements of Style</a>
+</td>
+</tr>
+<tr>
+<td align="center" valign="bottom">
+<a href="examples/exports/clawd-second-barn-menu/v1/clawd-second-barn-menu.pdf"><img src="art/pages/barn-menu.png" height="190" alt="The outside of a folded menu for the Second Barn, with a red barn at night on its cover"><br>Second Barn</a>
+</td>
+<td align="center" valign="bottom">
+<a href="examples/exports/nail-salon-menu/v1/nail-salon-menu.pdf"><img src="art/pages/nail-menu.png" height="190" alt="A one-page menu for the Painted Nail Salon, with prices"><br>Painted Nail Salon</a>
+</td>
+<td colspan="2" align="center" valign="bottom">
+<a href="examples/exports/meet-smitten/v1/meet-smitten.pdf"><img src="art/pages/meet-smitten.png" height="190" alt="The first slide of Meet smitten"><br>Meet smitten</a>
+</td>
+</tr>
+</table>
+
+[See all 17 examples](examples/README.md)
+
+The skills and the man pages are inside the program, and the agent loads one only when it needs it.
 
 Each document is kept as Typst source. Typst makes the PDF, PNG and SVG. Pandoc makes the HTML, DOCX, PPTX, EPUB, Markdown, AsciiDoc and plain text. What you already have can come in as a Word, PowerPoint, HTML or PDF file, or from a web address.
 
@@ -20,8 +45,8 @@ Each document is kept as Typst source. Typst makes the PDF, PNG and SVG. Pandoc 
 Books:
 
 - [Clawd and Smol Fry](examples/exports/clawd-and-smol-fry/v1/clawd-and-smol-fry.pdf): seven short stories about working with an AI. Also as an [EPUB](examples/exports/clawd-and-smol-fry/v1/clawd-and-smol-fry.epub), [Markdown](examples/exports/clawd-and-smol-fry/v1/clawd-and-smol-fry-md/clawd-and-smol-fry.md), [AsciiDoc](examples/exports/clawd-and-smol-fry/v1/clawd-and-smol-fry-adoc/clawd-and-smol-fry.adoc), a [booklet](examples/exports/clawd-booklet/v1/clawd-booklet.pdf) to fold and staple, and a [picture book](examples/exports/clawd-picture-book/v1/clawd-picture-book.pdf).
-- [Chili Recipe Book](examples/exports/chili-book/v1/chili-book.pdf): for home cooks who want a good pot of chili without fuss.
-- [The Elements of Style](examples/exports/strunk-elements-of-style/v1/strunk-elements-of-style.pdf): Chapter II, seven rules of usage. It shows how an old document is brought in.
+- [Chili Recipe Book](examples/exports/chili-book/v1/chili-book.pdf): for home cooks who want a good pot of chili without fuss. Also as [Markdown](examples/exports/chili-book/v1/chili-book-md/chili-book.md).
+- [The Elements of Style](examples/exports/strunk-elements-of-style/v1/strunk-elements-of-style.pdf): Chapter II, seven rules of usage. It shows how an old document is brought in. Also as [Markdown](examples/exports/strunk-elements-of-style/v1/strunk-elements-of-style-md/strunk-elements-of-style.md).
 
 Smaller things:
 

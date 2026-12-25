@@ -10,3 +10,4 @@ exports/**/*.svg
 # The pictures of the Markdown and AsciiDoc copies that ship (the root .gitignore lets the folders in).
 !exports/clawd-and-smol-fry/*/clawd-and-smol-fry-md/assets/*
 !exports/clawd-and-smol-fry/*/clawd-and-smol-fry-adoc/assets/*
+!exports/chili-book/*/chili-book-md/assets/*

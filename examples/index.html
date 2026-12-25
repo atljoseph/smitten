@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>smitten examples</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="icon" href="icon.png">
+  <meta property="og:title" content="smitten examples">
+  <meta property="og:description" content="Books, menus, cards and slides made with smitten.">
+  <meta property="og:image" content="https://atljoseph.github.io/smitten/art/smitten.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+  /* The pictures sit side by side and wrap to fit the screen. */
+  body { max-width: 60rem; }
+  table, tbody { display: block; border: 0; margin: 0; overflow: visible; }
+  tr { display: contents; }
+  tbody { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: flex-end; }
+  td { display: block; padding: 0; max-width: 100%; }
+  td img { height: auto; max-height: 190px; max-width: 100%; }
+  </style>
+</head>
+<body>
+<h1 id="smitten-examples">smitten examples</h1>
+<p>Made with <a href="https://github.com/atljoseph/smitten">smitten</a>.
+Click a picture to open its PDF.</p>
+<h2 id="books">Books</h2>
+<table>
+<tr>
+<td align="center" valign="bottom">
+<a href="exports/clawd-picture-book/v1/clawd-picture-book.pdf"><img src="../art/pages/picture-book.png" height="190" alt="The cover of the picture book Clawd and Smol Fry: the friends by the cave at night, and Santa crossing the moon"><br>Clawd
+and Smol Fry Picture Book</a>
+</td>
+<td align="center" valign="bottom">
+<a href="exports/clawd-and-smol-fry/v1/clawd-and-smol-fry.pdf"><img src="../art/pages/clawd-and-smol-fry.png" height="190" alt="The cover of the book Clawd and Smol Fry: the goat on the cave at night, Clawd saying done, and Fry with his tea"><br>Clawd
+and Smol Fry</a>
+</td>
+<td align="center" valign="bottom">
+<a href="exports/chili-book/v1/chili-book.pdf"><img src="../art/pages/chili-book.png" height="190" alt="The cover of the Chili Recipe Book, with a pot of chili"><br>Chili
+Recipe Book</a>
+</td>
+<td align="center" valign="bottom">
+<a href="exports/strunk-elements-of-style/v1/strunk-elements-of-style.pdf"><img src="../art/pages/elements-of-style.png" height="190" alt="The title page of The Elements of Style by William Strunk, Jr."><br>The
+Elements of Style</a>
+</td>
+</tr>
+<tr>
+<td align="center" valign="bottom">
+<a href="exports/clawd-booklet/v1/clawd-booklet.pdf"><img src="../art/pages/clawd-booklet.png" height="190" alt="The outside sheet of the booklet Clawd and Smol Fry, with the back cover on the left and the front cover on the right"><br>Clawd
+and Smol Fry booklet</a>
+</td>
+</tr>
+</table>
+<h2 id="menus">Menus</h2>
+<table>
+<tr>
+<td align="center" valign="bottom">
+<a href="exports/clawd-second-barn-menu/v1/clawd-second-barn-menu.pdf"><img src="../art/pages/barn-menu.png" height="190" alt="The outside of a folded menu for the Second Barn, with a red barn at night on its cover"><br>Second
+Barn</a>
+</td>
+<td align="center" valign="bottom">
+<a href="exports/nail-salon-menu/v1/nail-salon-menu.pdf"><img src="../art/pages/nail-menu.png" height="190" alt="A one-page menu for the Painted Nail Salon, with prices"><br>Painted
+Nail Salon</a>
+</td>
+<td align="center" valign="bottom">
+<a href="exports/clawd-nail-salon-menu/v1/clawd-nail-salon-menu.pdf"><img src="../art/pages/nail-menu-for-fry.png" height="190" alt="A menu for the Painted Nail Salon on a slab of stone, with prices in nails"><br>Painted
+Nail Salon, for Fry</a>
+</td>
+</tr>
+</table>
+<h2 id="certificates">Certificates</h2>
+<table>
+<tr>
+<td align="center" valign="bottom">
+<a href="exports/clawd-goat-certificate/v1/clawd-goat-certificate.pdf"><img src="../art/pages/goat-certificate.png" height="190" alt="A certificate for the goat, with a bite out of one corner"><br>Goat
+certificate</a>
+</td>
+<td align="center" valign="bottom">
+<a href="exports/nail-salon-gift-certificate/v1/nail-salon-gift-certificate.pdf"><img src="../art/pages/gift-certificate.png" height="190" alt="A gift certificate for the Painted Nail Salon, with lines to fill in"><br>Painted
+Nail Salon gift certificate</a>
+</td>
+</tr>
+</table>
+<h2 id="checklists">Checklists</h2>
+<table>
+<tr>
+<td align="center" valign="bottom">
+<a href="exports/clawd-fry-travel-checklist/v1/clawd-fry-travel-checklist.pdf"><img src="../art/pages/travel-checklist.png" height="190" alt="A travel checklist on a slab of stone, with boxes to tick before the trip"><br>Clawd
+and Smol Fry Travel Checklist</a>
+</td>
+<td align="center" valign="bottom">
+<a href="exports/clawd-fry-two-lists/v1/clawd-fry-two-lists.pdf"><img src="../art/pages/two-lists.png" height="190" alt="Clawd's long plan beside Fry's list of one thing: fix door"><br>Clawd
+and Smol Fry, Two Lists</a>
+</td>
+</tr>
+</table>
+<h2 id="cards">Cards</h2>
+<table>
+<tr>
+<td align="center" valign="bottom">
+<a href="exports/chili-card/v1/chili-card.pdf"><img src="../art/pages/chili-cards.png" height="190" alt="A recipe card for Weeknight chili"><br>Chili
+Recipe Cards</a>
+</td>
+<td align="center" valign="bottom">
+<a href="exports/strunk-rule-cards/v1/strunk-rule-cards.pdf"><img src="../art/pages/strunk-rule-cards.png" height="190" alt="A page of cards to cut out, with one of Strunk's rules on each"><br>Strunk’s
+seven rules, on cards</a>
+</td>
+</tr>
+</table>
+<h2 id="for-the-wall">For the wall</h2>
+<table>
+<tr>
+<td align="center" valign="bottom">
+<a href="exports/chili-wall-chart/v1/chili-wall-chart.pdf"><img src="../art/pages/chili-wall-chart.png" height="190" alt="A wall chart of seven chilis, with the time each one takes"><br>Which
+chili tonight?</a>
+</td>
+<td align="center" valign="bottom">
+<a href="exports/strunk-rules-poster/v1/strunk-rules-poster.pdf"><img src="../art/pages/strunk-rules-poster.png" height="190" alt="A poster of seven rules of usage"><br>Elementary
+Rules of Usage</a>
+</td>
+</tr>
+</table>
+<h2 id="slides">Slides</h2>
+<table>
+<tr>
+<td align="center" valign="bottom">
+<a href="exports/meet-smitten/v1/meet-smitten.pdf"><img src="../art/pages/meet-smitten.png" height="190" alt="The first slide of Meet smitten"><br>Meet
+smitten</a>
+</td>
+</tr>
+</table>
+</body>
+</html>

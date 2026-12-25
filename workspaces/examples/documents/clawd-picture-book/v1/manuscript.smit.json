@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-25",
+  "title": "Clawd and Smol Fry Picture Book",
+  "page": {
+    "header": false,
+    "footer": false
+  },
+  "assets": [
+    {
+      "alias": "book",
+      "path": "../../clawd-and-smol-fry/v1/assets"
+    },
+    {
+      "alias": "local",
+      "path": "assets"
+    }
+  ],
+  "authors": [
+    "Joseph Gill"
+  ],
+  "formats": {
+    "pdf": {},
+    "html": false
+  }
+}

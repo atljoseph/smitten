@@ -3,9 +3,12 @@
 package themeinfo
 
 import (
+	"path/filepath"
 	"regexp"
 	"sort"
+	"strconv"
 	"strings"
+	"sync"
 
 	"smitten/internal/tools"
 )
@@ -72,60 +75,180 @@ func sorted(m map[string]bool) []string {
 	return out
 }
 
-func parseFamilies(b []byte) map[string]bool {
-	m := map[string]bool{}
-	for _, l := range strings.Split(string(b), "\n") {
-		if l = strings.TrimSpace(l); l != "" {
-			m[strings.ToLower(l)] = true
+// Face is one font file Typst found: its family, style and weight. File is "" for a font Typst
+// carries inside itself.
+type Face struct {
+	Family, File, Style string
+	Weight              int
+}
+
+var (
+	faceFile  = regexp.MustCompile(`^\s*[├└]\s(.+)$`)
+	faceStyle = regexp.MustCompile(`Style: (\w+), Weight: (\d+)`)
+)
+
+// parseFaces reads what typst fonts --variants prints: a family on a line of its own, then for each
+// face a line with its file and one with its style.
+func parseFaces(out string) []Face {
+	var faces []Face
+	family := ""
+	for _, l := range strings.Split(out, "\n") {
+		l = strings.TrimRight(l, "\r")
+		if m := faceFile.FindStringSubmatch(l); m != nil {
+			f := Face{Family: family, File: m[1]}
+			if f.File == "(Embedded)" {
+				f.File = ""
+			}
+			faces = append(faces, f)
+		} else if m := faceStyle.FindStringSubmatch(l); m != nil && len(faces) > 0 {
+			f := &faces[len(faces)-1]
+			f.Style = strings.ToLower(m[1])
+			f.Weight, _ = strconv.Atoi(m[2])
+		} else if strings.TrimSpace(l) != "" {
+			family = strings.TrimSpace(l)
 		}
 	}
-	return m
+	return faces
 }
+
+// The places Where names.
+const (
+	InWorkspace = "the workspace's fonts folder"
+	InSmitten   = "your smitten fonts folder"
+	InTypst     = "built into Typst"
+	InComputer  = "this computer"
+	NotFound    = "not found"
+)
 
 // Finder says where Typst gets a font from.
 type Finder struct {
-	ok                      bool
-	builtIn, folder, system map[string]bool
+	dirs   []string
+	ws     string
+	faces  []Face // of the font folders and of Typst itself, in the order Typst takes them
+	where  map[string]string
+	system func() map[string]string // the families of this computer by lower-case name, read when first asked for
 }
 
-// NewFinder asks Typst for its fonts three ways: its own, with the fonts folder added, and with
-// the system's. Without Typst every answer is "unknown".
-func NewFinder(h tools.Home, fontsDir string) Finder {
+// NewFinder asks Typst for the fonts of the workspace ws ("" for none), of the user's fonts folder and its own.
+// Without Typst every answer is "unknown".
+func NewFinder(h tools.Home, ws string) *Finder {
 	typst, _ := h.FindProgram("typst")
 	if typst == "" {
-		return Finder{}
+		return &Finder{}
 	}
-	list := func(args ...string) map[string]bool {
-		out, _, err := tools.Run(typst, append([]string{"fonts"}, args...), "", h.Env, nil)
-		if err != nil {
-			return nil
+	f := &Finder{dirs: h.FontDirs(ws), ws: ws}
+	out, _, err := tools.Run(typst, append([]string{"fonts", "--ignore-system-fonts", "--variants"}, tools.FontArgs(f.dirs)...), "", h.Env, nil)
+	if err != nil {
+		return &Finder{}
+	}
+	all := parseFaces(string(out))
+	rank := func(x Face) int {
+		if x.File == "" {
+			return len(f.dirs)
 		}
-		return parseFamilies(out)
+		for i, d := range f.dirs {
+			if strings.HasPrefix(x.File, d+string(filepath.Separator)) {
+				return i
+			}
+		}
+		return len(f.dirs)
 	}
-	f := Finder{ok: true, builtIn: list("--ignore-system-fonts")}
-	if f.builtIn == nil {
-		return Finder{}
+	sort.SliceStable(all, func(i, j int) bool { return rank(all[i]) < rank(all[j]) })
+	f.faces, f.where = all, map[string]string{}
+	own := 0
+	if len(f.dirs) > 0 && ws != "" && filepath.Base(f.dirs[0]) == tools.WorkspaceFonts && sameDir(filepath.Dir(f.dirs[0]), ws) {
+		own = 1
 	}
-	f.folder = map[string]bool{}
-	if fontsDir != "" {
-		f.folder = list("--ignore-system-fonts", "--font-path", fontsDir)
+	for _, x := range all {
+		n := strings.ToLower(x.Family)
+		if f.where[n] != "" {
+			continue
+		}
+		switch r := rank(x); {
+		case r < own:
+			f.where[n] = InWorkspace
+		case r < len(f.dirs):
+			f.where[n] = InSmitten
+		default:
+			f.where[n] = InTypst
+		}
 	}
-	f.system = list()
+	f.system = sync.OnceValue(func() map[string]string {
+		m := map[string]string{}
+		out, _, err := tools.Run(typst, []string{"fonts"}, "", h.Env, nil)
+		if err != nil {
+			return m
+		}
+		for _, l := range strings.Split(string(out), "\n") {
+			if l = strings.TrimSpace(l); l != "" {
+				m[strings.ToLower(l)] = l
+			}
+		}
+		return m
+	})
 	return f
 }
 
-// Where names the place of a font: built into Typst, the fonts folder, the system, or not found.
-func (f Finder) Where(name string) string {
+func sameDir(a, b string) bool {
+	b, err := filepath.Abs(b)
+	return err == nil && filepath.Clean(a) == b
+}
+
+// OK says whether Typst could be asked.
+func (f *Finder) OK() bool { return f.where != nil }
+
+// Where names the place of a font: one of the constants above.
+func (f *Finder) Where(name string) string {
 	n := strings.ToLower(name)
 	switch {
-	case !f.ok:
+	case !f.OK():
 		return "unknown (typst was not found)"
-	case f.builtIn[n]:
-		return "built into Typst"
-	case f.folder[n]:
-		return "the fonts folder"
-	case f.system[n]:
-		return "the system"
+	case f.where[n] != "":
+		return f.where[n]
+	case f.system()[n] != "":
+		return InComputer
 	}
-	return "not found"
+	return NotFound
+}
+
+// Families lists the fonts of the workspace, of the user's fonts folder and of Typst, sorted. place limits the list to one of the constants; "" is all.
+func (f *Finder) Families(place string) []string {
+	seen := map[string]bool{}
+	for _, x := range f.faces {
+		if strings.HasSuffix(x.Family, " Math") { // for formulas, not for text
+			continue
+		}
+		if place == "" || f.where[strings.ToLower(x.Family)] == place {
+			seen[x.Family] = true
+		}
+	}
+	return sorted(seen)
+}
+
+// Computer lists the fonts only this computer has, sorted: not the workspace's, the user's fonts folder's or Typst's.
+func (f *Finder) Computer() []string {
+	seen := map[string]bool{}
+	if f.OK() {
+		for n, name := range f.system() {
+			if f.where[n] == "" {
+				seen[name] = true
+			}
+		}
+	}
+	return sorted(seen)
+}
+
+// Files are the font files of a family, one for each style and weight, the workspace's before
+// the user's. It is empty for a font of Typst or of this computer.
+func (f *Finder) Files(name string) []Face {
+	var out []Face
+	seen := map[string]bool{}
+	for _, x := range f.faces {
+		k := x.Style + strconv.Itoa(x.Weight)
+		if x.File != "" && strings.EqualFold(x.Family, name) && !seen[k] {
+			seen[k] = true
+			out = append(out, x)
+		}
+	}
+	return out
 }

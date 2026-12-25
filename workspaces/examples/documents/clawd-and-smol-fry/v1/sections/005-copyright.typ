@@ -1,17 +1,20 @@
 #[
-#set page(header: none, footer: none, margin: (top: 1in, bottom: 0.8in))
+#set page(header: none, footer: none, margin: (top: 0.55in, bottom: 0.5in))
 #set text(size: 12pt)
 #set par(justify: false)
 #set align(center)
 
-#v(0.6fr)
 #text(size: 24pt, weight: "bold")[this fry book]
 #v(-0.05in)
-*come sit by fire.* fry ask goat move over. goat no move. fry get you log.
+*come sit by fire.* fry ask goat move over.
 
-#v(0.4in)
+#box(width: 4.2in, pic("around-the-fire.svg", width: 100%, caption: none))
+
+goat no move. fry get you log.
+
+#v(0.1in)
 #let who(name, drawing, words) = [
-  #box(width: 0.95in, drawing)
+  #box(width: 1.22in, drawing)
   #v(-0.05in)
   #text(size: 17pt, weight: "bold", name)
   #v(-0.08in)
@@ -25,26 +28,34 @@
   who("goat.", pic("goat.svg", width: 100%, caption: none))[goat check all work. \ goat eat some. \ fry love goat.],
 )
 
-#v(0.4in)
-#block(width: 5.4in, fill: swatch("paper"), stroke: (left: 2.5pt + swatch("stone-edge")), inset: (x: 16pt, y: 13pt))[
-#set align(left)
-#set text(size: 11pt)
-*fry not first caveman to write book.* grug first. grug is caveman in other book.
-go read #link("https://grugbrain.dev")[The Grug Brained Developer] by Carson Gross. it good.
+#v(0.1in)
+#line(length: 40%, stroke: 0.75pt + swatch("stone-edge"))
+#v(0.1in)
 
-*grug say:* fry want one nail. it go bad. grug nearly cry. goat quit job. why? grug no tell. fry take blame too. very good. fry make ten rule. grug make list once, forty rule. nobody read. heck, grug not read too.
+#block(width: 5.4in)[
+*fry not first caveman to write book.* grug first. \
+go read #link("https://grugbrain.dev")[The Grug Brained Developer] by Carson Gross. it good.
 ]
 
-#v(0.25in)
 #grid(
-  columns: (3.6in, 1.3in),
-  column-gutter: 0.35in,
-  align: center + horizon,
-  pic("around-the-fire.svg", width: 100%, caption: none),
-  [
-    #qr("https://github.com/atljoseph/smitten/blob/main/workspaces/examples/exports/clawd-and-smol-fry/v1/clawd-and-smol-fry.pdf", size: 1.2in, alt: "QR code that opens this book as a PDF on GitHub", caption: none)
-    #v(-0.08in)
-    *show friend.*
+  columns: (1.22in, auto),
+  column-gutter: 0.22in,
+  who("grug.", pic("grug.svg", width: 100%, caption: none))[],
+  box[
+    #block(fill: swatch("bubble"), stroke: 1.5pt + swatch("bubble-edge"), radius: 14pt, inset: (x: 14pt, y: 12pt))[
+      #set align(left)
+      #set text(size: 13pt)
+      fry want one nail. fry get barn. \
+      grug nearly cry. very good. \
+      fry make ten rule. grug make forty. \
+      nobody read. heck, grug not read too.
+    ]
+    // the tail: a patch that hides the edge of the bubble, then the two lines of the point
+    #place(top + left, dx: -13pt, dy: 26pt, polygon(fill: swatch("bubble"), (15pt, 0pt), (0pt, 7pt), (15pt, 14pt)))
+    #place(top + left, dx: -13pt, dy: 26pt, curve(
+      stroke: (paint: swatch("bubble-edge"), thickness: 1.5pt, join: "round"),
+      curve.move((13.4pt, 0pt)), curve.line((0pt, 7pt)), curve.line((13.4pt, 14pt)),
+    ))
   ],
 )
 

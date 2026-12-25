@@ -14,7 +14,7 @@
   #v(0.15in)
   #text(size: 20pt, weight: "bold")[by smol fry]
   #v(-0.08in)
-  #text(size: 16pt)[Joseph Gill fed goat.]
+  #text(size: 16pt)[goat fed by Joseph Gill.]
 ]
 #pagebreak()
 

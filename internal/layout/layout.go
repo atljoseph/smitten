@@ -77,6 +77,7 @@ func Groups() []Group {
 				{Name: d.Out + "/", Text: "The exports (outDir): one folder per doc and version.", Owner: "internal/settings/dirs.go"},
 				{Name: d.Roles + "/", Text: "The roles — reviewers, proofreaders and iterators — one <name>.json file each, every file saying its type (rolesDir). Built-in ones need no file.", Owner: "internal/settings/dirs.go"},
 				{Name: d.Themes + "/", Text: "The workspace's own themes, one folder each (themesDir); see themes.md.", Owner: "internal/settings/dirs.go"},
+				{Name: d.Fonts + "/", Text: "The workspace's own font files (.ttf, .otf). Make the folder when you have one to add: a font in it can be named by every doc, and wins over a font of the same name in your own fonts folder or on the computer. smitten install fonts <font> --workspace <name> downloads one into it. See themes.md.", Owner: "internal/settings/dirs.go"},
 				{Name: d.Feedback + "/", Text: "The feedback files: skill-, theme-, reviewer- or docs- followed by the target, then .json. Any other name is bad-option.", Owner: "internal/settings/dirs.go"},
 			}},
 		{Title: "doc folder", Intro: "A doc is a folder of versions, inside the workspace's srcDir.",

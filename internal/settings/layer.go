@@ -36,10 +36,10 @@ func (l Level) String() string {
 // allowed lists the top-level fields each level takes. Any other field is unknown-field.
 var allowed = map[Level][]string{
 	BuiltIn:    {"theme", "outDir", "formats"},
-	User:       {"workspaces", "systems", "default", "preview", "assets", "install", "theme", "page", "formats"},
-	Workspace:  {"theme", "srcDir", "outDir", "rolesDir", "themesDir", "headers", "footers", "assets", "preview", "page", "colors", "iterator", "formats"},
-	Doc:        {"current", "assets", "theme", "page", "iterator", "formats"},
-	Manuscript: {"title", "theme", "reviewers", "proofreaders", "iterator", "authors", "date", "assets", "page", "colors", "qr", "image", "links", "formats"},
+	User:       {"workspaces", "systems", "default", "preview", "assets", "install", "theme", "page", "text", "formats"},
+	Workspace:  {"theme", "srcDir", "outDir", "rolesDir", "themesDir", "headers", "footers", "assets", "preview", "page", "colors", "text", "iterator", "formats"},
+	Doc:        {"current", "assets", "theme", "page", "text", "iterator", "formats"},
+	Manuscript: {"title", "theme", "reviewers", "proofreaders", "iterator", "authors", "date", "assets", "page", "colors", "text", "qr", "image", "links", "formats"},
 }
 
 // System is one agent tool a user adds to smitten install: Agent the file name of its agent file.
@@ -146,6 +146,27 @@ type Colors struct {
 	Named           map[string]string `json:"named,omitempty"`
 }
 
+// TextStyle is the text object: Font is the family of the body and the headings, Size the size of the
+// body text and H1 to H3 the sizes of the first three heading levels. A key left out leaves the theme's own.
+type TextStyle struct {
+	Font *string `json:"font,omitempty"`
+	Size *string `json:"size,omitempty"`
+	H1   *string `json:"h1,omitempty"`
+	H2   *string `json:"h2,omitempty"`
+	H3   *string `json:"h3,omitempty"`
+}
+
+// Sizes are the sizes with the name of each key.
+func (t TextStyle) Sizes() []struct {
+	Key   string
+	Value *string
+} {
+	return []struct {
+		Key   string
+		Value *string
+	}{{"size", t.Size}, {"h1", t.H1}, {"h2", t.H2}, {"h3", t.H3}}
+}
+
 // QR is the qr object: Size is the width of a QR code that names none, a Typst length. CaptionSize is
 // the font size of the caption under a code, a Typst length (unset, it follows the code's width);
 // CaptionWrap says whether the caption wraps inside the code's width (unset, it does); CaptionWidth is the width it
@@ -176,9 +197,13 @@ type Image struct {
 var (
 	percentRe = regexp.MustCompile(`^([0-9]+(\.[0-9]+)?|\.[0-9]+)%$`)
 	lengthRe  = regexp.MustCompile(`^([0-9]+(\.[0-9]+)?|\.[0-9]+)(pt|mm|cm|in|em)$`)
-	hexColor  = regexp.MustCompile(`^#[0-9a-fA-F]{6}$`)
-	swatchKey = regexp.MustCompile(`^[a-z][a-z0-9-]*$`)
-	linkName  = regexp.MustCompile(`^[a-z0-9-]+$`)
+	// a text size is a fixed length: em would mean one thing in the pdf and another in the html
+	textSizeRe = regexp.MustCompile(`^([0-9]+(\.[0-9]+)?|\.[0-9]+)(pt|mm|cm|in)$`)
+	// a font's name goes into Typst code and a style sheet, so it holds nothing that ends a string
+	fontNameRe = regexp.MustCompile(`^[\p{L}\p{N}][\p{L}\p{N} ._+&'-]*$`)
+	hexColor   = regexp.MustCompile(`^#[0-9a-fA-F]{6}$`)
+	swatchKey  = regexp.MustCompile(`^[a-z][a-z0-9-]*$`)
+	linkName   = regexp.MustCompile(`^[a-z0-9-]+$`)
 )
 
 // Layer is one config file, read. Pointer and nil fields say what the file set. One shape
@@ -191,6 +216,7 @@ type Layer struct {
 	OutDir  *string           `json:"outDir,omitempty"`
 	Page    *Page             `json:"page,omitempty"`
 	Colors  *Colors           `json:"colors,omitempty"`
+	Text    *TextStyle        `json:"text,omitempty"`
 	QR      *QR               `json:"qr,omitempty"`
 	Image   *Image            `json:"image,omitempty"`
 	Links   map[string]string `json:"links,omitempty"`
@@ -359,6 +385,16 @@ func validate(l *Layer, level Level, label string) []rules.Finding {
 	}
 	checkTemplates(l.Headers, "headers", bad)
 	checkTemplates(l.Footers, "footers", bad)
+	if l.Text != nil {
+		if f := l.Text.Font; f != nil && !ValidFontName(*f) {
+			bad("text.font %q is not the name of a font, such as Inter", *f)
+		}
+		for _, s := range l.Text.Sizes() {
+			if s.Value != nil && !textSizeRe.MatchString(*s.Value) {
+				bad("text.%s %q is not a size: a number and pt, mm, cm or in, such as 11pt", s.Key, *s.Value)
+			}
+		}
+	}
 	if l.QR != nil && l.QR.Size != nil && !lengthRe.MatchString(*l.QR.Size) {
 		bad("qr.size %q is not a length: a number and pt, mm, cm, in or em, such as 3cm or 1.25in", *l.QR.Size)
 	}
@@ -411,6 +447,9 @@ func validate(l *Layer, level Level, label string) []rules.Finding {
 	}
 	return fs
 }
+
+// ValidFontName reports whether v can be the name of a font.
+func ValidFontName(v string) bool { return fontNameRe.MatchString(v) }
 
 // ValidHexColor reports whether v is a colour written #rrggbb.
 func ValidHexColor(v string) bool { return hexColor.MatchString(v) }

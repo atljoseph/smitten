@@ -623,7 +623,7 @@ func (j *job) textArgs(o *textShape) ([]string, error) {
 		}
 		return args, nil
 	case "epub":
-		css, err := j.cssArgs()
+		css, err := j.cssArgs("epub")
 		if err != nil {
 			return nil, err
 		}

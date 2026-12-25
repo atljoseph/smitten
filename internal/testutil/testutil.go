@@ -10,6 +10,11 @@ import (
 	"path/filepath"
 	"runtime"
 	"testing"
+
+	"golang.org/x/image/font/gofont/gobold"
+	"golang.org/x/image/font/gofont/gobolditalic"
+	"golang.org/x/image/font/gofont/goitalic"
+	"golang.org/x/image/font/gofont/goregular"
 )
 
 // Root is the absolute path of the repo root.
@@ -49,11 +54,23 @@ func CopyDir(t testing.TB, from, to string) {
 func Home(t testing.TB) string {
 	t.Helper()
 	h := t.TempDir()
-	for _, n := range []string{"themes", "fonts", "assets"} {
+	for _, n := range []string{"themes", "assets"} {
 		CopyDir(t, filepath.Join(Root(), "internal", n), filepath.Join(h, n))
+	}
+	if err := os.MkdirAll(filepath.Join(h, "fonts"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	for name, b := range GoFont {
+		if err := os.WriteFile(filepath.Join(h, "fonts", name), b, 0o644); err != nil {
+			t.Fatal(err)
+		}
 	}
 	return h
 }
+
+// GoFont is the font the tests use, four files of the family "Go". It comes with a Go module, so no
+// font file is in the repo and no test downloads one.
+var GoFont = map[string][]byte{"Go-Regular.ttf": goregular.TTF, "Go-Bold.ttf": gobold.TTF, "Go-Italic.ttf": goitalic.TTF, "Go-BoldItalic.ttf": gobolditalic.TTF}
 
 // Env builds the environment for one in-memory call: SMITTEN_HOME, the real PATH (Pandoc and
 // Typst come from it), a fixed SOURCE_DATE_EPOCH and a TMPDIR of its own.

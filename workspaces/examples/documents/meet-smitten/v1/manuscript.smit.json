@@ -1,0 +1,17 @@
+{
+  "assets": [
+    {
+      "alias": "local",
+      "path": "assets"
+    }
+  ],
+  "date": "2026-12-25",
+  "formats": {
+    "pdf": {}
+  },
+  "theme": "smit-slides",
+  "title": "Meet smitten",
+  "colors": {
+    "accent": "#b0305c"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-25",
+  "title": "Painted Nail Salon gift certificate",
+  "page": {
+    "header": false,
+    "footer": false
+  },
+  "assets": [
+    {
+      "alias": "local",
+      "path": "assets"
+    }
+  ],
+  "formats": {
+    "pdf": {},
+    "html": false
+  }
+}

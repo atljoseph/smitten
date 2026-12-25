@@ -44,6 +44,7 @@ func Open(c cli.IO, o Options) (*Session, error) {
 	if err != nil {
 		return nil, fmt.Errorf("cannot find the user's config folder: %v", err)
 	}
+	s.Home.Fonts = tools.UserFonts(s.UserPath)
 	var fs []rules.Finding
 	s.BuiltIn, fs = settings.LoadBuiltIn()
 	if rules.HasErrors(fs) {

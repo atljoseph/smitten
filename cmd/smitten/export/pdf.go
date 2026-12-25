@@ -99,6 +99,18 @@ func (j *job) themeSettings(format string) map[string]any {
 	if len(colors) > 0 {
 		m["colors"] = colors
 	}
+	text := map[string]any{}
+	if st.Text.Font != nil {
+		text["font"] = *st.Text.Font
+	}
+	for _, s := range st.Text.Sizes() {
+		if s.Value != nil {
+			text[s.Key] = *s.Value
+		}
+	}
+	if len(text) > 0 {
+		m["text"] = text
+	}
 	authors := make([]any, 0)
 	for _, a := range j.res.Layers.Manuscript.Authors {
 		authors = append(authors, a)
@@ -115,9 +127,7 @@ func (j *job) makeTypst(p *assemble.Prepared, format, dest string) ([]string, er
 		return nil, err
 	}
 	args := []string{"compile", "--root", "."}
-	if j.fontsDir != "" {
-		args = append(args, "--font-path", j.fontsDir)
-	}
+	args = append(args, tools.FontArgs(j.fontDirs)...)
 	switch format {
 	case "pdf":
 		args = append(args, "_main.typ", "out.pdf")

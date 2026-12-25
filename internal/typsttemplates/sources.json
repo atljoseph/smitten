@@ -5,7 +5,8 @@
     "version": "0.2.0",
     "license": "MIT-0",
     "source": "https://typst.app/universe/package/appreciated-letter",
-    "lines": 108
+    "lines": 109,
+    "bare": true
   },
   {
     "name": "charged-ieee",
@@ -25,7 +26,8 @@
     "name": "flyer",
     "kind": "flyer",
     "source": "smitten",
-    "lines": 5
+    "lines": 5,
+    "bare": true
   },
   {
     "name": "checklist",
@@ -46,5 +48,40 @@
     "source": "smitten",
     "lines": 17,
     "theme": "smit-card"
+  },
+  {
+    "name": "certificate",
+    "kind": "certificate",
+    "source": "smitten",
+    "lines": 38,
+    "bare": true
+  },
+  {
+    "name": "brochure",
+    "kind": "brochure",
+    "source": "smitten",
+    "lines": 34,
+    "theme": "smit-brochure"
+  },
+  {
+    "name": "slides",
+    "kind": "slides",
+    "source": "smitten",
+    "lines": 22,
+    "theme": "smit-slides"
+  },
+  {
+    "name": "card-sheet",
+    "kind": "cards",
+    "source": "smitten",
+    "lines": 42,
+    "bare": true
+  },
+  {
+    "name": "booklet",
+    "kind": "booklet",
+    "source": "smitten",
+    "lines": 23,
+    "theme": "smit-booklet"
   }
 ]

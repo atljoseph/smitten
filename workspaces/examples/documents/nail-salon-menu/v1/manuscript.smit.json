@@ -10,5 +10,9 @@
   "page": {
     "header": false,
     "footer": false
+  },
+  "formats": {
+    "pdf": {},
+    "html": false
   }
 }

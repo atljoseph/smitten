@@ -50,7 +50,7 @@ func TestKeyDocsCoverTheCode(t *testing.T) {
 			t.Errorf("KeyDocs describes %q, which no level takes", k)
 		}
 	}
-	subs := map[string]reflect.Type{"page": reflect.TypeOf(Page{}), "colors": reflect.TypeOf(Colors{}), "qr": reflect.TypeOf(QR{}), "image": reflect.TypeOf(Image{}), "assets": reflect.TypeOf(Alias{})}
+	subs := map[string]reflect.Type{"page": reflect.TypeOf(Page{}), "colors": reflect.TypeOf(Colors{}), "text": reflect.TypeOf(TextStyle{}), "qr": reflect.TypeOf(QR{}), "image": reflect.TypeOf(Image{}), "assets": reflect.TypeOf(Alias{})}
 	for name, typ := range subs {
 		k, _ := KeyDocFor(name)
 		have := keyNames(k.Sub)

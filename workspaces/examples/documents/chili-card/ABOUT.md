@@ -1,17 +1,20 @@
 # About this document
-Chili Recipe Card
+Chili Recipe Cards
 
 ## Who reads it
-A home cook at the stove: one recipe, White bean chili, on one card.
+A home cook at the stove, one recipe at a time.
 
 ## How they read it
-Printed one-sided on one index card. The theme is 5in x 3in in 3 columns. `manuscript.typ` sets the type to 8.2pt, larger than the theme's 5.8pt, because one recipe leaves room.
+Seven 5in x 3in index cards, printed two-sided. The pages run front, back, front, back, in the order of the book. The front has the name, the times and what you need; the back has the steps and the tips.
 
 ## Author's choices
 - 2026-12-24: The theme is `smit-card`, the second built-in theme, so the examples workspace shows a theme besides `smit-default`.
-- 2026-12-24: The card holds one recipe, White bean chili, copied word for word from chili-book v1's own recipe, except the pointer to Heat and spice, a section the card does not have, and "This is the mildest chili in the book.", since the card stands alone. The recipe's times table fits the card's columns, so it stays a table.
-- 2026-12-24: The book's `#link(<label>)` pointers are gone: those labels belong to another document.
-- 2026-12-24: `formats` names pdf only. The workspace names html as well, and `smit-card` carries a `style.css`, so the export makes an html copy too.
+- 2026-12-25: All seven recipes from chili-book v1, at Joseph's request. The words are the book's own.
+- 2026-12-25: Pointers to book sections the cards do not have are gone. Two of them now say what the section says: how to store leftovers (Weeknight chili) and how to soak the beans (Black bean chili). "This is the mildest chili in the book." and Slow beef's pointer to dried beans are left out.
+- 2026-12-25: Each card starts again at page 1, because the theme allows a front and a back and no more.
+- 2026-12-25: Black bean and Slow beef have slightly smaller type on the back, because their steps and tips are longer.
+- 2026-12-25: PDF only. A recipe card is for printing, so `formats` turns html off.
+- 2026-12-25: Front and back instead of three narrow columns on one side, which Joseph said looked bad and read like a trifold.
 
 ## Review reports
 - None yet. The readers have not run.

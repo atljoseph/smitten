@@ -3,7 +3,7 @@
   "outDir": "exports",
   "rolesDir": "roles",
   "page": {
-    "footer": "Not an official publication · {date} · Page {page} of {pages}"
+    "footer": "{date} · Page {page} of {pages}"
   },
   "formats": {
     "pdf": {

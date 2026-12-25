@@ -8,7 +8,7 @@ import (
 
 // OutDirProblem checks an export folder (--out or outDir) against the folders it must not be,
 // or sit inside: the workspace folder itself, the folder that holds the docs (srcDir),
-// rolesDir, themesDir and feedback/. Both paths are made absolute and cleaned, and compared without regard to
+// rolesDir, themesDir, feedback/ and fonts/. Both paths are made absolute and cleaned, and compared without regard to
 // letter case, since macOS and Windows treat Docs and docs as one folder. It returns "" when
 // the folder is fine, else the text of the bad-option message.
 func OutDirProblem(ws, out string) string {
@@ -19,7 +19,7 @@ func OutDirProblem(ws, out string) string {
 	}
 	banned := map[string]string{}
 	dirs := LoadDirs(ws)
-	for _, d := range []string{dirs.Src, dirs.Roles, dirs.Themes, dirs.Feedback} {
+	for _, d := range []string{dirs.Src, dirs.Roles, dirs.Themes, dirs.Feedback, dirs.Fonts} {
 		banned[low(Join(ws, d))] = d + "/"
 	}
 	for p, name := range banned {

@@ -2,6 +2,27 @@
 
 What changed for people who use smitten, newest first. Until 0.0.8 it was called docsmith.
 
+## 0.0.11 (2026-12-25)
+
+- A new setting, `text`, sets the font and the sizes of the body and the first three heading levels, for all your workspaces, one workspace or one document: `"text": {"font": "smit-modern", "size": "11pt", "h1": "24pt"}`. Every key is optional, and a size written in a section still wins.
+- Five free fonts with easy names: `smit-modern` (Inter), `smit-easy-read` (Atkinson Hyperlegible), `smit-book` (Source Serif 4), `smit-headline` (Montserrat) and `smit-code` (JetBrains Mono).
+- `install fonts` downloads those five once, for every workspace. `install fonts --extra` adds ten more, `install fonts "Lato"` downloads any other font from Google Fonts, and `--workspace` keeps it with that workspace. smitten downloads a font only when you ask.
+- Your own font files work: put them in a `fonts` folder in the workspace, or beside your `user.smit.json` for every workspace. `workspaces new --from` copies the workspace's folder.
+- The html and epub carry the font inside the file.
+- A font that is not there never stops an export: `export` and `vet` say so and give the command that gets it. `vet` also prints a note about a font that only this computer has.
+- `themes fonts list` shows every font a document can use and where it comes from. `--computer` adds the fonts installed on the computer.
+- A table in a panel of the `smit-program` theme stays a table. It came out as plain text before.
+- Five new page templates, for `docs new <doc> --as v1 --template <name>`:
+  - `certificate`: one landscape page with a double border, a seal, and lines for the name, the date and a signature.
+  - `brochure`: a tri-fold brochure on one letter sheet, printed on both sides.
+  - `slides`: wide 16:9 slides for a PDF, one idea on each, numbered after the first.
+  - `card-sheet`: eight cards on a letter page, with dashed lines to cut along. Two numbers at the top change how many.
+  - `booklet`: letter paper folded in half. Long text runs on from page to page.
+- A document made from `certificate`, `flyer`, `card-sheet` or `appreciated-letter` leaves out the header and footer the workspace prints on every page.
+- A letter made from `appreciated-letter` has a page number on each page after the first.
+- Three new built-in themes, `smit-brochure`, `smit-slides` and `smit-booklet`. You write in reading order, and the brochure and booklet themes put the pages where the folds need them. Print on both sides and flip on the short edge. They make every format but Word and PowerPoint.
+- A brochure panel or a slide that holds too much stops the export with a message that names it. Nothing is cut off.
+
 ## 0.0.10 (2026-12-25)
 
 - The built-in themes, roles and page template have shorter names that start with `smit-`: `smit-default`, `smit-program`, `smit-card`, `smit-navigation`, `smit-reviewer-fact-checker` and so on. The old names still work, and a note says the new one.

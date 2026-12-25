@@ -1,0 +1,22 @@
+{
+  "assets": [
+    {
+      "alias": "book",
+      "path": "../../clawd-and-smol-fry/v1/assets"
+    },
+    {
+      "alias": "local",
+      "path": "assets"
+    }
+  ],
+  "date": "2026-12-25",
+  "formats": {
+    "pdf": {},
+    "html": false
+  },
+  "title": "Goat certificate",
+  "page": {
+    "header": false,
+    "footer": false
+  }
+}

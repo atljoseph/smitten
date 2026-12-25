@@ -16,12 +16,14 @@ var licenseText = map[string][]string{
 
 func TestTheTemplatesAreCarried(t *testing.T) {
 	got := strings.Join(Names(), ",")
-	if want := "appreciated-letter,charged-ieee,checklist,flyer,plain-sheet,program,study-card"; got != want {
+	if want := "appreciated-letter,booklet,brochure,card-sheet,certificate,charged-ieee,checklist,flyer,plain-sheet,program,slides,study-card"; got != want {
 		t.Errorf("names = %s, want %s", got, want)
 	}
 	kinds := map[string]string{"appreciated-letter": "letter", "charged-ieee": "paper",
-		"plain-sheet": "sheet", "flyer": "flyer", "checklist": "checklist", "program": "program", "study-card": "card"}
-	themes := map[string]string{"program": "smit-program", "study-card": "smit-card"}
+		"plain-sheet": "sheet", "flyer": "flyer", "checklist": "checklist", "program": "program", "study-card": "card",
+		"certificate": "certificate", "brochure": "brochure", "slides": "slides", "card-sheet": "cards", "booklet": "booklet"}
+	themes := map[string]string{"program": "smit-program", "study-card": "smit-card",
+		"brochure": "smit-brochure", "slides": "smit-slides", "booklet": "smit-booklet"}
 	for _, i := range List() {
 		if i.Kind != kinds[i.Name] || i.Theme != themes[i.Name] {
 			t.Errorf("%+v", i)
@@ -68,7 +70,7 @@ func TestEmbeddedTemplatesAreSelfContained(t *testing.T) {
 	}
 }
 
-// A curated template is a bare skeleton of #todo placeholders: no import, no color, no styling rule.
+// A curated template is a bare skeleton of #todo placeholders: no import, no color, no set or show rule.
 func TestCuratedTemplatesAreBareSkeletons(t *testing.T) {
 	colorLit := regexp.MustCompile(`rgb\(|luma\(|cmyk\(|oklab\(|oklch\(|"#[0-9a-fA-F]{3,8}"|\b(red|blue|green|black|white|gray|orange|purple|yellow|navy|teal|maroon)\b`)
 	n := 0
@@ -95,8 +97,8 @@ func TestCuratedTemplatesAreBareSkeletons(t *testing.T) {
 			t.Errorf("%s: sources.json says %d lines, the file has %d", i.Name, i.Lines, got)
 		}
 	}
-	if n != 5 {
-		t.Errorf("%d curated templates, want 5", n)
+	if n != 10 {
+		t.Errorf("%d curated templates, want 10", n)
 	}
 }
 

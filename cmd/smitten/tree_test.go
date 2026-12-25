@@ -87,6 +87,7 @@ func TestTreeShape(t *testing.T) {
 		"│   ├── roles          list{jwad} · show{jw} · new{name! from! w d j} · weights{j}\n│   ├── themes         list{jwad} · show{jw} · new{name! from! w j}\n│   │   ├── fonts      list{jwad}\n│   │   ├── colors     list{jwad} · new{w}\n│   │   ├── headers    list{jwad} · new{w}\n│   │   └── footers    list{jwad} · new{w}\n│   └── workspaces     list{j} · show{j} · new\n│\n├── Workbench\n",
 		"│   ├── export{w}\n│   │   └── formats    list{j}\n│   ├── preview{w}\n│   ├── vet{jw}\n│   │   └── rules      list{j} · show\n",
 		"│   ├── config{jw}\n│   └── syntax         list{j} · show\n│       └── templates  list{j} · show\n│\n└── Utilities\n    ├── start-here\n",
+		"    ├── install        agent · fonts{w} · deps{j}\n",
 		"    ├── image          list{jwad} · show{jwd} · add{alt! dw} · update{dw} · remove{dw}\n    ├── qr             list{jwad} · encode{out!} · decode{j}\n    ├── tidy{jw}\n    ├── version{j}\n    └── completion     bash · zsh · fish · powershell\n",
 	} {
 		if !strings.Contains(tree, want) {

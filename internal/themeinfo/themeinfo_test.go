@@ -41,10 +41,10 @@ func TestColorsReadsKeysAndDefaults(t *testing.T) {
 	}
 }
 
-func TestSplitFontLists(t *testing.T) {
-	typst := "Alpha\nBeta\n"
-	got := parseFamilies([]byte(typst))
-	if !got["alpha"] || !got["beta"] || len(got) != 2 {
-		t.Errorf("%v", got)
+func TestParseFaces(t *testing.T) {
+	got := parseFaces("Inter\n  ├ /a b/Inter-Bold.ttf\n  │   Style: Normal, Weight: 700, Stretch: 100%\n  └ /a b/Inter-Italic.ttf\n      Style: Italic, Weight: 400, Stretch: 100%\n\nLibertinus Serif\n  └ (Embedded)\n      Style: Normal, Weight: 400, Stretch: 100%\n")
+	want := []Face{{"Inter", "/a b/Inter-Bold.ttf", "normal", 700}, {"Inter", "/a b/Inter-Italic.ttf", "italic", 400}, {"Libertinus Serif", "", "normal", 400}}
+	if !reflect.DeepEqual(got, want) {
+		t.Errorf("parseFaces = %+v, want %+v", got, want)
 	}
 }

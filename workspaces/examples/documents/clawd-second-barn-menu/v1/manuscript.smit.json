@@ -1,0 +1,28 @@
+{
+  "assets": [
+    {
+      "alias": "book",
+      "path": "../../clawd-and-smol-fry/v1/assets"
+    },
+    {
+      "alias": "local",
+      "path": "assets"
+    }
+  ],
+  "date": "2026-12-25",
+  "formats": {
+    "pdf": {},
+    "html": false
+  },
+  "theme": "smit-brochure",
+  "title": "Second Barn",
+  "authors": [
+    "Joseph Gill"
+  ],
+  "colors": {
+    "accent": "#8a7a6c",
+    "named": {
+      "clawd-ink": "#444444"
+    }
+  }
+}

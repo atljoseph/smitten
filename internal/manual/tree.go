@@ -39,7 +39,7 @@ name! required
 └── Utilities
     ├── start-here
     ├── skills         list{j} · show
-    ├── install        agent · deps{j}
+    ├── install        agent · fonts{w} · deps{j}
     ├── man            list{j} · show
     ├── compare
     ├── extract

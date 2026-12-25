@@ -32,6 +32,9 @@ func templatesPage() string {
 		if t.Theme != "" {
 			fmt.Fprintf(&b, "- Theme: %s (docs new --template sets it)\n", t.Theme)
 		}
+		if t.Bare {
+			b.WriteString("- The workspace's header and footer: off (docs new --template writes page.header and page.footer as false)\n")
+		}
 		if t.License != "" {
 			fmt.Fprintf(&b, "- License: %s\n", t.License)
 		}
@@ -39,7 +42,7 @@ func templatesPage() string {
 			fmt.Fprintf(&b, "- Lines: %d\n", t.Lines)
 		}
 	}
-	b.WriteString("\nThe templates with source smitten are curated: a bare skeleton of #todo placeholders with no styling. The others come from Typst Universe.\n")
+	b.WriteString("\nThe templates with source smitten are curated: a bare skeleton of #todo placeholders. The certificate and card-sheet templates also hold the few layout lines they need; the rest have no styling. The others come from Typst Universe.\n")
 	b.WriteString("\nMore Typst templates are at https://typst.app/universe/search/?kind=templates; smitten carries only the ones that pass vet and export.\n")
 	return b.String()
 }

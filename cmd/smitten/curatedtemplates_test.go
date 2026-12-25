@@ -12,10 +12,11 @@ import (
 )
 
 // Each curated template starts a doc that vets without an error and exports to a pdf of the
-// pages its layout needs; the program and the study card also set their theme.
+// pages its layout needs, with the theme it names.
 func TestCuratedTemplatesMakeDocsThatVetAndExport(t *testing.T) {
 	testutil.RequireTools(t)
-	pages := map[string]int{"program": 2, "study-card": 2, "flyer": 0, "checklist": 0, "plain-sheet": 0} // 0: at least 1
+	pages := map[string]int{"program": 2, "study-card": 2, "brochure": 2, "booklet": 2, "slides": 4, "certificate": 1, "card-sheet": 1,
+		"flyer": 0, "checklist": 0, "plain-sheet": 0} // 0: at least 1
 	for _, i := range typsttemplates.List() {
 		if !i.Curated() {
 			continue
@@ -53,7 +54,7 @@ func TestCuratedTemplatesMakeDocsThatVetAndExport(t *testing.T) {
 				t.Fatal(err)
 			}
 			defer d.Close()
-			if n := d.Pages(); n < 1 || (pages[i.Name] == 2 && n != 2) {
+			if n := d.Pages(); n < 1 || (pages[i.Name] > 0 && n != pages[i.Name]) {
 				t.Errorf("%d pages, want %d", n, pages[i.Name])
 			}
 		})

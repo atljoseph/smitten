@@ -136,11 +136,11 @@ func TestCardThemeIsTwoIndexCardPages(t *testing.T) {
 	}
 }
 
-// docx and pptx are not supported by the program and card themes: an export is refused as an
+// docx and pptx are not supported by the themes made for print: an export is refused as an
 // unknown theme, naming the missing file.
 func TestPrintThemesRefuseDocxAndPptx(t *testing.T) {
 	env, cfg := setup(t)
-	for _, theme := range []string{"smit-program", "smit-card"} {
+	for _, theme := range []string{"smit-program", "smit-card", "smit-brochure", "smit-slides", "smit-booklet"} {
 		for format, file := range map[string]string{"docx": "reference.docx", "pptx": "reference.pptx"} {
 			ws := themedDoc(t, theme, `{"`+format+`":{}}`, "x\n")
 			r := call(t, env, cfg, "chili-book", "--workspace", ws, "--out", t.TempDir())
@@ -151,14 +151,17 @@ func TestPrintThemesRefuseDocxAndPptx(t *testing.T) {
 	}
 }
 
-// The html of the program and card themes is one plain page: every panel in manuscript order, no
+// The html of the themes made for print is one plain page: every panel in manuscript order, no
 // folding, no bars even when the manuscript sets a header and a footer, in the one column.
 func TestPrintThemesExportHTMLInReadingOrder(t *testing.T) {
 	testutil.RequireTools(t)
 	env, cfg := setup(t)
 	for theme, body := range map[string]string{
-		"smit-program": "== Front cover\n\nfirst\n\n#pagebreak()\n\n== Inside left\n\nsecond\n\n#pagebreak()\n\n== Inside right\n\nthird\n\n#pagebreak()\n\n== Back\n\nfourth\n",
-		"smit-card":    "== Front side\n\nfirst\n\n#pagebreak()\n\n== Back side\n\nsecond\n",
+		"smit-program":  "== Front cover\n\nfirst\n\n#pagebreak()\n\n== Inside left\n\nsecond\n\n#pagebreak()\n\n== Inside right\n\nthird\n\n#pagebreak()\n\n== Back\n\nfourth\n",
+		"smit-card":     "== Front side\n\nfirst\n\n#pagebreak()\n\n== Back side\n\nsecond\n",
+		"smit-brochure": "== Front cover\n\nfirst\n\n#pagebreak()\n\n== Inside flap\n\nsecond\n\n#pagebreak()\n\n== Inside left\n\nthird\n\n#pagebreak()\n\n== Inside middle\n\nfourth\n\n#pagebreak()\n\n== Inside right\n\nfifth\n\n#pagebreak()\n\n== Back\n\nsixth\n",
+		"smit-slides":   "== First slide\n\nfirst\n\n#pagebreak()\n\n== Second slide\n\nsecond\n",
+		"smit-booklet":  "== Front cover\n\nfirst\n\n#pagebreak()\n\n== Inside\n\nsecond\n\n#pagebreak()\n\n== Back cover\n\nthird\n",
 	} {
 		ws := copySample(t)
 		writeManuscript(t, ws, body)

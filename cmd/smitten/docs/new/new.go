@@ -79,7 +79,8 @@ func Run(args []string, c cli.IO) int {
 		c.Errf("docs new: --template needs a template name (see smitten syntax templates list)")
 		return 2
 	}
-	var tmplText, tmplTheme string
+	var tmplText string
+	var tmplInfo typsttemplates.Info
 	if set["template"] {
 		if set["from"] {
 			c.Errf("docs new: --template goes with a new doc only, not with --from; the copy keeps its manuscript.typ")
@@ -89,7 +90,7 @@ func Run(args []string, c cli.IO) int {
 			c.Errf("docs new: unknown template %q; the templates are %s", tmpl, strings.Join(typsttemplates.Names(), ", "))
 			return 2
 		}
-		tmplTheme = typsttemplates.ThemeOf(tmpl)
+		tmplInfo = typsttemplates.InfoOf(tmpl)
 	}
 	source := str("source")
 	if set["source"] && source == "" {
@@ -176,10 +177,10 @@ func Run(args []string, c cli.IO) int {
 			return session.Fail(c, err)
 		}
 	}
-	return newDoc(c, s.Workspace, docDir, doc, label, title, source, tmplText, tmplTheme, dirs.All(), tl)
+	return newDoc(c, s.Workspace, docDir, doc, label, title, source, tmplText, tmplInfo, dirs.All(), tl)
 }
 
-func newDoc(c cli.IO, ws, docDir, doc, label, title, source, template, theme string, reserved []string, tl extract.Tools) int {
+func newDoc(c cli.IO, ws, docDir, doc, label, title, source, template string, info typsttemplates.Info, reserved []string, tl extract.Tools) int {
 	if _, err := os.Lstat(docDir); err == nil {
 		c.Errf("docs new: %s already exists", docDir)
 		return 1
@@ -201,8 +202,11 @@ func newDoc(c cli.IO, ws, docDir, doc, label, title, source, template, theme str
 	}
 	if template != "" {
 		msKeys["formats"] = map[string]any{"pdf": map[string]any{}} // Pandoc cannot read a template, so it exports pdf only
-		if theme != "" {
-			msKeys["theme"] = theme
+		if info.Theme != "" {
+			msKeys["theme"] = info.Theme
+		}
+		if info.Bare {
+			msKeys["page"] = map[string]any{"header": false, "footer": false}
 		}
 	}
 	ms, _ := marshal(msKeys)

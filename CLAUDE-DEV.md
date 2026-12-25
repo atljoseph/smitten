@@ -5,8 +5,9 @@ The development side of the smitten repo. CLAUDE.md points here and imports this
 ## Layout
 
 - `main.go`: the thin root `main`; it calls `smitten.Main` in `cmd/smitten`, so `go install .` at the root installs `smitten`.
-- `cmd/smitten/`, `internal/`, `starters/`, `testdata/`: the Go code, the themes (`internal/themes/`: `smit-default`, `smit-program` and `smit-card`), the starters and the tests.
+- `cmd/smitten/`, `internal/`, `starters/`, `testdata/`: the Go code, the themes (`internal/themes/`: `smit-default`, `smit-booklet`, `smit-brochure`, `smit-card`, `smit-program` and `smit-slides`), the starters and the tests.
 - `skills/`: the product's skills (approve, export, feedback, intake, intake-pdf, iterate, preview, review), one flat file each: `skills/export.md`, `skills/review.md`. `skills/shared/rules.md` holds the rules they share and what "the old file" is, once; `skills show` prints it after the skill. The binary embeds them and `smitten skills list` and `show` read them from here; nothing copies them into a workspace. `skills/README.md` is the folder's note to developers — part of the product story, not a skill: the embed carries it, `skills.All()` skips it. `smitten install agent claude <folder>` writes `<folder>/CLAUDE.md`. `TestSkillLinks` in `cmd/smitten/docs_test.go` checks each skill and its links into `docs/`.
+- `art/`: the picture at the top of the README, and the same one as a PNG for GitHub's social preview.
 - `docs/`: the reference pages, generated with `go run -tags dev . gendocs --out docs` (run in the repo root). Never edit them by hand. Regenerate after a command, flag, rule, theme, starter, setting, author lib function, placeholder or folder name changes. `settings.md`, `authoring.md` and `folders.md` are built from tables kept beside the code (`internal/settings/keys.go`, `internal/assemble/libdoc.go`, `internal/layout/layout.go`), and a test fails when the code has a key, function or name the table lacks.
 - `workspaces/examples/`: example docs for people to look at. They can change or move at any time, so no test reads them. Every workspace keeps its docs in `documents/` (`srcDir`).
 - `workspaces/examples2/` and `workspaces/personal/`: Joseph's own documents, and docs kept out of the public examples. Gitignored; never committed. Run with `--workspace workspaces/examples2`; smitten reads the workspace's own `work.smit.json`, no `--config` needed.
@@ -26,7 +27,7 @@ The development side of the smitten repo. CLAUDE.md points here and imports this
 - An end user's workspace is promised exactly one smitten artifact: the agent block in their CLAUDE.md, written by `smitten install agent`. Detail for their agent is on demand from the binary: `smitten <thing> man`.
 - The generated `docs/` folder is the dev-side reference of this repo. Never assume an end user, or an agent working in a user's workspace, looks at it, and never build a user-facing flow that depends on someone reading it.
 - The man pages are the only detail surface an end user is guaranteed to reach, because they ship inside the binary.
-- Nothing copies the skills folder or the generated `docs/` into a workspace, with any command: the skills are discovered through the CLI (`smitten skills list`, `smitten skills show <name>`, `smitten <thing> man`), which the agent block points at. The one artifact an install writes is the agent block; the generated pages are written only by `smitten gendocs`, into this repo's `docs/`.
+- Nothing copies the skills folder or the generated `docs/` into a workspace, with any command: the skills are discovered through the CLI (`smitten skills list`, `smitten skills show <name>`, `smitten <thing> man`), which the agent block points at. The one artifact `install agent` writes is the agent block, and `install fonts` writes only font folders; the generated pages are written only by `smitten gendocs`, into this repo's `docs/`.
 
 ## Running Go
 

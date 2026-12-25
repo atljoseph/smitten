@@ -33,8 +33,8 @@ func TestEveryNewVerbHasItsOwnFromText(t *testing.T) {
 	}
 }
 
-// workspaces new --from copies the donor's settings and the files of its rolesDir and themesDir
-// folders, and nothing of its documents, exports, feedback or old folders.
+// workspaces new --from copies the donor's settings and the files of its rolesDir, themesDir
+// and fonts folders, and nothing of its documents, exports, feedback or old folders.
 func TestWorkspacesNewFromCopiesSettingsAndItemFolders(t *testing.T) {
 	e := newEnv(t)
 	donor := filepath.Join(e.work, "donor")
@@ -45,6 +45,7 @@ func TestWorkspacesNewFromCopiesSettingsAndItemFolders(t *testing.T) {
 	put(t, filepath.Join(donor, "proofreaders", "p.json"), "p")
 	put(t, filepath.Join(donor, "themes", "mine", "template.typ"), "t")
 	put(t, filepath.Join(donor, "themes", "mine", "fonts", "f.txt"), "f")
+	put(t, filepath.Join(donor, "fonts", "own.ttf"), "font")
 	put(t, filepath.Join(donor, "documents", "guide", "doc.smit.json"), `{"current":"v1"}`)
 	put(t, filepath.Join(donor, "exports", "guide", "x.pdf"), "x")
 	put(t, filepath.Join(donor, "feedback", "f.json"), "{}")
@@ -65,7 +66,7 @@ func TestWorkspacesNewFromCopiesSettingsAndItemFolders(t *testing.T) {
 		t.Errorf("work.smit.json: %q", read("work.smit.json"))
 	}
 	for p, want := range map[string]string{filepath.Join("readers", "parent.json"): reviewerJSON, filepath.Join("readers", "p.json"): "mine already",
-		filepath.Join("themes", "mine", "template.typ"): "t", filepath.Join("themes", "mine", "fonts", "f.txt"): "f"} {
+		filepath.Join("themes", "mine", "template.typ"): "t", filepath.Join("themes", "mine", "fonts", "f.txt"): "f", filepath.Join("fonts", "own.ttf"): "font"} {
 		if got := read(p); got != want {
 			t.Errorf("%s: %q, want %q", p, got, want)
 		}

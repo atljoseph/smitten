@@ -15,7 +15,8 @@ import (
 var files embed.FS
 
 // Info is one template's row of sources.json. Theme is the theme a doc made from the template
-// is set to (empty when the template leaves the theme alone).
+// is set to (empty when the template leaves the theme alone). Bare is true when such a doc leaves
+// out the header and footer its workspace prints on a page: a flyer stands alone, and a letter draws its own.
 type Info struct {
 	Name    string `json:"name"`
 	Kind    string `json:"kind"`
@@ -24,6 +25,7 @@ type Info struct {
 	Source  string `json:"source"`
 	Lines   int    `json:"lines"`
 	Theme   string `json:"theme"`
+	Bare    bool   `json:"bare"`
 }
 
 // curatedSource is the source of a template smitten wrote itself: a bare skeleton of #todo
@@ -67,12 +69,12 @@ func Get(name string) (string, bool) {
 	return "", false
 }
 
-// ThemeOf returns the theme of the template named: empty when it has none, or is not there.
-func ThemeOf(name string) string {
+// InfoOf returns the row of the template named: a zero Info when it is not there.
+func InfoOf(name string) Info {
 	for _, i := range List() {
 		if i.Name == name {
-			return i.Theme
+			return i
 		}
 	}
-	return ""
+	return Info{}
 }

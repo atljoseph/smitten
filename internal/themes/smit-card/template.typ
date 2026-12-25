@@ -24,9 +24,10 @@
   set table(stroke: 0.3pt + luma(170), inset: 1.4pt)
   show heading.where(level: 1): set text(size: 8.5pt, weight: "bold")
   show heading.where(level: 1): set block(above: 0pt, below: 0.35em)
-  show heading.where(level: 2): it => block(above: 0.7em, below: 0.35em, breakable: false)[
-    #text(size: 6.3pt, weight: "bold", it.body)
-    #v(-0.55em)
+  show heading.where(level: 2): set text(size: 6.3pt, weight: "bold")
+  show heading.where(level: 2): it => block(above: 0.7733em, below: 0.3867em, breakable: false)[
+    #it.body
+    #v(-0.6076em)
     #line(length: 100%, stroke: rule)
   ]
   body

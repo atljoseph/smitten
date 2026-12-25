@@ -20,19 +20,21 @@ type Dirs struct {
 	// Themes is the folder of the workspace's own themes.
 	Themes   string
 	Feedback string
+	// Fonts is the folder of the workspace's own font files.
+	Fonts string
 }
 
 // DefaultDirs are the folder names a workspace uses when work.smit.json names none.
-// Feedback is always "feedback": no key renames it.
-var DefaultDirs = Dirs{Src: "documents", Out: "exports", Roles: "roles", Themes: "themes", Feedback: "feedback"}
+// Feedback is always "feedback" and Fonts "fonts": no key renames them.
+var DefaultDirs = Dirs{Src: "documents", Out: "exports", Roles: "roles", Themes: "themes", Feedback: "feedback", Fonts: "fonts"}
 
 // dirKeys lists the folders in the order findings report them: the workspace keys that name
-// one, then feedback, which is fixed and has no key.
-var dirKeys = []string{"srcDir", "outDir", "rolesDir", "themesDir", "feedback"}
+// one, then feedback and fonts, which are fixed and have no key.
+var dirKeys = []string{"srcDir", "outDir", "rolesDir", "themesDir", "feedback", "fonts"}
 
-// All returns the five folders in dirKeys order.
+// All returns the folders in dirKeys order.
 func (d Dirs) All() []string {
-	return []string{d.Src, d.Out, d.Roles, d.Themes, d.Feedback}
+	return []string{d.Src, d.Out, d.Roles, d.Themes, d.Feedback, d.Fonts}
 }
 
 // Of returns the folder that holds the items of a kind ("roles" or "themes").
@@ -101,7 +103,7 @@ func checkDirs(l *Layer, label string) []rules.Finding {
 	bad := func(format string, a ...any) {
 		fs = append(fs, rules.Finding{Rule: rules.BadOption, File: label, Message: fmt.Sprintf(format, a...)})
 	}
-	set := []*string{l.SrcDir, l.OutDir, l.RolesDir, l.ThemesDir, nil}
+	set := []*string{l.SrcDir, l.OutDir, l.RolesDir, l.ThemesDir, nil, nil}
 	seen := map[string]string{}
 	for i, key := range dirKeys {
 		val := DefaultDirs.All()[i]

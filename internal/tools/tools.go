@@ -79,7 +79,12 @@ func Exe(name string) string {
 type Home struct {
 	Env        []string
 	Executable string
+	// Fonts is the user's fonts folder, which every workspace shares: smitten downloads fonts into it.
+	Fonts string
 }
+
+// UserFonts is the user's fonts folder: the one beside the user's user.smit.json.
+func UserFonts(userConfig string) string { return filepath.Join(filepath.Dir(userConfig), "fonts") }
 
 // Dirs returns the download-shaped folders in lookup order, with a label for each, whether
 // or not they exist.
@@ -139,6 +144,40 @@ func embeddedThemes() (string, string) {
 		return "", "the themes bundled in the binary (" + err.Error() + ")"
 	}
 	return p, "the themes bundled in the binary (" + p + ")"
+}
+
+// FontDirs are the folders Typst reads fonts from, in the order they win when two hold a family of
+// one name: the workspace's own fonts folder (left out when ws is ""), the user's, then one in the
+// download. A folder that is not there is left out. Typst looks in them before the fonts of the computer.
+func (h Home) FontDirs(ws string) []string {
+	dirs := []string{h.Fonts}
+	if ws != "" {
+		dirs = []string{filepath.Join(ws, WorkspaceFonts), h.Fonts}
+	}
+	download, _ := h.FindItem("fonts")
+	var out []string
+	for _, d := range append(dirs, download) {
+		if d == "" || !isDir(d) {
+			continue
+		}
+		if a, err := filepath.Abs(d); err == nil { // Typst runs in another folder
+			d = a
+		}
+		out = append(out, d)
+	}
+	return out
+}
+
+// WorkspaceFonts is the folder of a workspace's own font files. No key renames it.
+const WorkspaceFonts = "fonts"
+
+// FontArgs are Typst's arguments for the folders FontDirs gives.
+func FontArgs(dirs []string) []string {
+	var out []string
+	for _, d := range dirs {
+		out = append(out, "--font-path", d)
+	}
+	return out
 }
 
 // FindProgram looks for pandoc or typst: SMITTEN_HOME, beside the binary, then PATH.

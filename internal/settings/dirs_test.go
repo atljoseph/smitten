@@ -38,7 +38,7 @@ func TestDirsDefaultsWhenTheFileSetsNone(t *testing.T) {
 		t.Errorf("%+v", got)
 	}
 	d := LoadDirs(wsWith(t, `{"srcDir":"s","outDir":"o","rolesDir":"r","themesDir":"t"}`))
-	if want := (Dirs{"s", "o", "r", "t", "feedback"}); d != want {
+	if want := (Dirs{"s", "o", "r", "t", "feedback", "fonts"}); d != want {
 		t.Errorf("%+v", d)
 	}
 }

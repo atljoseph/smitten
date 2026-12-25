@@ -10,6 +10,7 @@ import (
 	"strings"
 
 	"smitten/internal/cli"
+	"smitten/internal/fonts"
 	"smitten/internal/pagetext"
 	"smitten/internal/pool"
 	"smitten/internal/proofread"
@@ -309,11 +310,18 @@ func themeContentItems(s *session.Session, res *settings.Resolved, what string) 
 		tier = "workspace"
 	}
 	if what == "fonts" {
-		fontsDir, _ := s.Home.FindItem("fonts")
-		finder := themeinfo.NewFinder(s.Home, fontsDir)
+		finder := themeinfo.NewFinder(s.Home, s.Workspace)
 		var items []DocItem
 		for _, f := range themeinfo.Fonts(string(src)) {
 			items = append(items, DocItem{Name: f, Tier: tier, From: "theme " + theme, Value: finder.Where(f)})
+		}
+		prev := ""
+		for i, l := range layersOf(res) {
+			if l != nil && l.Text != nil && l.Text.Font != nil {
+				f := fonts.Family(*l.Text.Font)
+				items = append(items, DocItem{Name: f, Tier: tierNames[i], From: tierFile[tierNames[i]], Value: finder.Where(f), Replaces: prev})
+				prev = f + " from " + tierFile[tierNames[i]]
+			}
 		}
 		return items
 	}

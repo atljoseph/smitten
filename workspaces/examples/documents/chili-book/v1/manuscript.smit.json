@@ -27,7 +27,6 @@
     ],
     "footer": [
       "{prev} · {top} · {next} · {toc}",
-      "Not an official publication",
       "{version} · {date} · Page {page} of {pages}"
     ],
     "skip": [
@@ -39,9 +38,7 @@
     "pdf": {
       "papersize": "us-letter"
     },
-    "html": {},
-    "docx": {},
-    "pptx": {}
+    "html": false
   },
   "reviewers": [
     "first-timer",

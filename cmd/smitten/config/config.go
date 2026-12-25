@@ -223,7 +223,7 @@ func trace(layers []layer, ws, home string) map[string]any {
 		for k, v := range l.Proofreaders {
 			set(in("proofreaders"), k, valueFrom{Value: v})
 		}
-		for name, obj := range map[string]any{"page": l.Page, "colors": l.Colors, "qr": l.QR, "image": l.Image} {
+		for name, obj := range map[string]any{"page": l.Page, "colors": l.Colors, "text": l.Text, "qr": l.QR, "image": l.Image} {
 			for k, v := range keysOf(obj) {
 				if named, ok := v.(map[string]any); ok { // colors.named is merged name by name
 					for n, c := range named {

@@ -170,6 +170,7 @@ func (s *session) exportDoc(doc, version string) int {
 	if e != nil {
 		return fail(s.c, e)
 	}
+	j.noteFont()
 	out := s.o.out
 	if out == "" && s.o.preview {
 		out = filepath.Join(s.tmpParent(), sess.PreviewDir)

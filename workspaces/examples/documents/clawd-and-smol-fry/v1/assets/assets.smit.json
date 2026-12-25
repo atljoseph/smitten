@@ -19,6 +19,11 @@
     "source": "drawn for the example, from the cover",
     "license": "own work"
   },
+  "grug.svg": {
+    "alt": "Grug: a caveman with dark hair, one thick eyebrow and a spotted yellow hide, holding a club.",
+    "source": "drawn for the example, from by-the-fire.svg",
+    "license": "own work"
+  },
   "around-the-fire.svg": {
     "alt": "Night. Fry with his tea, clawd, bigfoot, grug and Santa sit on logs around a fire. The goat has a log to itself at the front. The log next to it is empty, for the reader.",
     "source": "drawn for the example",
@@ -36,11 +41,6 @@
   },
   "barn.svg": {
     "alt": "A huge red barn at night. Fry's hat hangs on one nail on the outside wall. Tiny fry stands on one side with his tea, looking tired. Clawd stands on the other, both arms up, holding a hammer.",
-    "source": "drawn for the example",
-    "license": "own work"
-  },
-  "goat-peek.svg": {
-    "alt": "The goat looks over the top edge of the stone, chewing.",
     "source": "drawn for the example",
     "license": "own work"
   },
@@ -71,6 +71,16 @@
   },
   "burn-chapter.svg": {
     "alt": "Night. A written page burns in the fire. Fry stands by it with his tea, clawd has both arms up, and the goat looks the other way.",
+    "source": "drawn for the example",
+    "license": "own work"
+  },
+  "rule-stone-wide.svg": {
+    "alt": "A big gray stone on grass. Fry stands at its corner with a hammer and chisel, still carving. The goat looks over the top, chewing.",
+    "source": "drawn for the example, from fry.svg and goat.svg",
+    "license": "own work"
+  },
+  "note-wide.svg": {
+    "alt": "A torn page, held up by one nail.",
     "source": "drawn for the example",
     "license": "own work"
   }

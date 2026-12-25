@@ -7,6 +7,7 @@ import (
 	"sort"
 	"strings"
 
+	"smitten/internal/fonts"
 	"smitten/internal/names"
 )
 
@@ -17,6 +18,7 @@ type Settings struct {
 	OutDir  string
 	Page    Page
 	Colors  Colors
+	Text    TextStyle
 	QR      QR
 	Image   Image
 	Links   map[string]string
@@ -51,6 +53,17 @@ func Merge(layers ...*Layer) Settings {
 			}
 			if l.Page.Skip != nil {
 				s.Page.Skip = l.Page.Skip
+			}
+		}
+		if t := l.Text; t != nil {
+			for _, k := range []struct{ to, from **string }{{&s.Text.Font, &t.Font}, {&s.Text.Size, &t.Size}, {&s.Text.H1, &t.H1}, {&s.Text.H2, &t.H2}, {&s.Text.H3, &t.H3}} {
+				if *k.from != nil {
+					*k.to = *k.from
+				}
+			}
+			if t.Font != nil { // an easy name, such as smit-modern, stands for a font's own
+				f := fonts.Family(*t.Font)
+				s.Text.Font = &f
 			}
 		}
 		if l.QR != nil && l.QR.Size != nil {

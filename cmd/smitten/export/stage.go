@@ -126,7 +126,7 @@ func (j *job) docFormat(p *assemble.Prepared, format, dest string) (pics map[str
 	}
 	switch format {
 	case "html":
-		css, err := j.cssArgs()
+		css, err := j.cssArgs("html")
 		if err != nil {
 			return nil, err
 		}
@@ -157,8 +157,8 @@ func (j *job) docFormat(p *assemble.Prepared, format, dest string) (pics map[str
 	return pics, nil
 }
 
-// cssArgs are the theme's style sheet and, when the manuscript sets colors, one more for them.
-func (j *job) cssArgs() ([]string, error) {
+// cssArgs are the theme's style sheet and one more for each of the colors and text settings that is set.
+func (j *job) cssArgs(format string) ([]string, error) {
 	args := []string{"--css", filepath.Join(j.themeDir, "style.css")}
 	if css := j.colorsCSS(); css != "" {
 		file := filepath.Join(j.work, "colors.css")
@@ -166,6 +166,22 @@ func (j *job) cssArgs() ([]string, error) {
 			return nil, err
 		}
 		args = append(args, "--css", file)
+	}
+	css, fonts, err := j.textCSS(format)
+	if err != nil {
+		return nil, err
+	}
+	if css != "" {
+		file := filepath.Join(j.work, "text-"+format+".css")
+		if err := writeText(file, css); err != nil {
+			return nil, err
+		}
+		args = append(args, "--css", file)
+	}
+	if format == "epub" {
+		for _, f := range fonts {
+			args = append(args, "--epub-embed-font", f)
+		}
 	}
 	return args, nil
 }
@@ -197,7 +213,7 @@ func (j *job) htmlShape(src string) htmlShape {
 		o.toc = &ol
 	}
 	page := st.PageFor("html")
-	// only a theme whose style sheet draws the bars gets them (program and card draw none)
+	// only a theme whose style sheet draws the bars gets them (of the built-in themes, only the default)
 	if css, err := os.ReadFile(filepath.Join(j.themeDir, "style.css")); err == nil && strings.Contains(string(css), ".bars") {
 		o.header, o.footer = parts(page.Header), parts(page.Footer)
 	}

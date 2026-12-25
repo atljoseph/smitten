@@ -1,6 +1,7 @@
 // Source: https://typst.app/universe/package/appreciated-letter
 // Version: 0.2.0
 // License: MIT-0
+// Changed by smitten: the pages after the first carry their number.
 //
 // MIT No Attribution
 //
@@ -45,7 +46,7 @@
   set document(date: date) if type(date) == datetime
   set page(
     header-ascent: 8pt,
-    header: context if here().page() == 1 { text(size: 9pt, sender) },
+    header: context if here().page() == 1 { text(size: 9pt, sender) } else { align(right, text(size: 9pt)[Page #here().page()]) + v(0.4cm) },
   )
   set text(font: "PT Sans", size: 11pt)
 

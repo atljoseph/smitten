@@ -22,7 +22,7 @@ var (
 // reach can draw (a plain compile prints nothing and puts a boxed "?" in the page). Each report
 // becomes a missing-glyph finding naming the file, line and character. The compile's pdf is
 // thrown away. A document Typst cannot compile at all gives an error.
-func MissingGlyphs(typst string, env []string, fontsDir, dir string, res *settings.Resolved, files []string, themeDir string, themeSettings any) ([]rules.Finding, error) {
+func MissingGlyphs(typst string, env, fontDirs []string, dir string, res *settings.Resolved, files []string, themeDir string, themeSettings any) ([]rules.Finding, error) {
 	if err := Stage(dir, res, files, themeDir, themeSettings); err != nil {
 		return nil, err
 	}
@@ -34,9 +34,7 @@ func MissingGlyphs(typst string, env []string, fontsDir, dir string, res *settin
 		return nil, err
 	}
 	args := []string{"compile", "--root", ".", "--pdf-standard", "a-2b"}
-	if fontsDir != "" {
-		args = append(args, "--font-path", fontsDir)
-	}
+	args = append(args, tools.FontArgs(fontDirs)...)
 	args = append(args, "_main.typ", "glyphs.pdf")
 	_, stderr, runErr := tools.Run(typst, args, dir, env, nil)
 	text := TypstError(dir, res.VersionDir, files, string(stderr))

@@ -21,7 +21,7 @@ import (
 var Flags = []cli.Flag{
 	{Name: "name", Type: "string", Default: "", Text: "the name to register the workspace under; the folder name if omitted"},
 	{Name: "config", Type: "string", Default: "", Text: "path of the user's user.smit.json"},
-	{Name: "from", Type: "string", Default: "", Text: "copy this workspace (a registered name or a folder): its work.smit.json settings and the files of its rolesDir and themesDir folders; never its documents, exports or feedback; files already there are skipped"},
+	{Name: "from", Type: "string", Default: "", Text: "copy this workspace (a registered name or a folder): its work.smit.json settings and the files of its rolesDir, themesDir and fonts folders; never its documents, exports or feedback; files already there are skipped"},
 	{Name: "install-agent", Type: "bool", Default: "false", Text: "write the smitten block into the workspace's agent file: the same file smitten install agent claude writes"},
 }
 
@@ -112,7 +112,7 @@ func Run(args []string, c cli.IO) int {
 	}
 	if donor != "" {
 		from := settings.LoadDirs(donor)
-		for _, kind := range [][2]string{{from.Roles, dirs.Roles}, {from.Themes, dirs.Themes}} {
+		for _, kind := range [][2]string{{from.Roles, dirs.Roles}, {from.Themes, dirs.Themes}, {from.Fonts, dirs.Fonts}} {
 			if !copyFolder(c, settings.Join(donor, kind[0]), settings.Join(dir, kind[1]), write) {
 				return 2
 			}

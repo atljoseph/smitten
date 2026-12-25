@@ -13,7 +13,7 @@ import (
 	"path/filepath"
 )
 
-//go:embed all:smit-default all:smit-card all:smit-program
+//go:embed all:smit-default all:smit-booklet all:smit-brochure all:smit-card all:smit-program all:smit-slides
 var files embed.FS
 
 // Extract writes the embedded themes to <cacheRoot>/smitten/themes-<hash>/themes and returns

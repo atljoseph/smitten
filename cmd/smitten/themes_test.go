@@ -4,8 +4,11 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
+
+	"golang.org/x/image/font/gofont/gomono"
 
 	"smitten/internal/manual"
 	"smitten/internal/settings"
@@ -141,7 +144,7 @@ func TestListThemes(t *testing.T) {
 			}
 		}
 	}
-	if err := json.Unmarshal([]byte(js), &got); err != nil || len(got.BuiltIn) != 3 || len(got.Workspaces) != 1 || len(got.Workspaces[0].Items) != 2 {
+	if err := json.Unmarshal([]byte(js), &got); err != nil || len(got.BuiltIn) != 6 || len(got.Workspaces) != 1 || len(got.Workspaces[0].Items) != 2 {
 		t.Fatalf("json: %v %s", err, js)
 	}
 	if d := got.Workspaces[0].Items[1]; d.Name != "smit-default" || !d.ReplacesBuiltIn || strings.Join(d.Formats, ",") != "pdf,png,svg,html,epub,md,adoc,txt" {
@@ -202,7 +205,7 @@ func TestThemeFormatsAreOneRule(t *testing.T) {
 			t.Errorf("the export skill lacks %q", want)
 		}
 	}
-	if n < 3 {
+	if n < 6 {
 		t.Fatalf("%d themes", n)
 	}
 	if strings.Contains(skill.Text, "PDF only") {
@@ -239,7 +242,7 @@ func TestThemesFontsList(t *testing.T) {
 	b, _ := os.ReadFile(tmpl)
 	put(t, tmpl, strings.Replace(string(b), `font: ("Libertinus Serif", "DejaVu Sans Mono")`, `font: ("Libertinus Serif", "Nonexistent Fontface")`, 1))
 	code, out, se := e.run("themes", "fonts", "list", "--config", e.config)
-	if code != 0 || !strings.Contains(out, "Libertinus Serif  themes: smit-card, smit-default, smit-program  built into Typst\n") || !strings.Contains(out, "DejaVu Sans Mono  themes: smit-card, smit-default, smit-program  built into Typst\n") || strings.Contains(out, "---") {
+	if code != 0 || !strings.Contains(out, "Libertinus Serif  themes: smit-booklet, smit-brochure, smit-card, smit-default, smit-program, smit-slides  built into Typst\n") || !strings.Contains(out, "DejaVu Sans Mono  themes: smit-booklet, smit-brochure, smit-card, smit-default, smit-program, smit-slides  built into Typst\n") || strings.Contains(out, "---") {
 		t.Errorf("built-ins: %d %q %s", code, out, se)
 	}
 	code, out, se = e.run("themes", "fonts", "list", "--workspace", ws, "--config", e.config)
@@ -257,6 +260,45 @@ func TestThemesFontsList(t *testing.T) {
 	}
 }
 
+// The list shows the user's fonts, the basic set and a workspace's own file, and with --computer the fonts
+// of this computer after them, none of them twice.
+func TestThemesFontsListShowsEveryPlace(t *testing.T) {
+	testutil.RequireTools(t)
+	e := newEnv(t)
+	ws := themeWorkspace(t, e, "w", "smit-default")
+	// a name as the font writes it, two bytes a letter
+	name := func(s string) string { return "\x00" + strings.Join(strings.Split(s, ""), "\x00") }
+	put(t, filepath.Join(ws, "fonts", "own.ttf"), strings.NewReplacer(name("Go Mono"), name("Go Mine"), "Go Mono", "Go Mine").Replace(string(gomono.TTF)))
+	code, out, se := e.run("themes", "fonts", "list", "--workspace", ws, "--config", e.config)
+	for _, want := range []string{"Go  your smitten fonts folder\n", "smit-modern  Inter  for most things  not downloaded: smitten install fonts smit-modern\n", "Go Mine  the workspace's fonts folder\n", "\nLato  for most things  not downloaded: smitten install fonts Lato\n"} {
+		if code != 0 || !strings.Contains(out, want) {
+			t.Errorf("want %q: %d\n%s%s", want, code, out, se)
+		}
+	}
+	if strings.Contains(out, "== this computer") {
+		t.Errorf("the computer's fonts are listed unasked:\n%s", out)
+	}
+	_, out, _ = e.run("themes", "fonts", "list", "--computer", "--json", "--config", e.config)
+	var got struct {
+		BuiltIn  []struct{ Name string } `json:"builtIn"`
+		Computer *[]string               `json:"computer"`
+	}
+	if err := json.Unmarshal([]byte(out), &got); err != nil || got.Computer == nil {
+		t.Fatalf("json: %v %s", err, out)
+	}
+	for _, d := range got.BuiltIn {
+		if slices.Contains(*got.Computer, d.Name) {
+			t.Errorf("%s is listed twice", d.Name)
+		}
+	}
+	if _, out, _ = e.run("themes", "fonts", "list", "--computer", "--config", e.config); !strings.Contains(out, "\n== this computer\n"+strings.Join(*got.Computer, "\n")) {
+		t.Errorf("text and json differ:\n%s", out)
+	}
+	if code, _, se := e.run("themes", "fonts", "list", "--computer", "--doc", "d", "--workspace", ws, "--config", e.config); code != 2 || !strings.Contains(se, "--computer") {
+		t.Errorf("--doc with --computer: %d %s", code, se)
+	}
+}
+
 func TestThemesColorsList(t *testing.T) {
 	e := newEnv(t)
 	ws := themeWorkspace(t, e, "w", "mine")
@@ -266,7 +308,7 @@ func TestThemesColorsList(t *testing.T) {
 	put(t, tmpl, string(b)+"\n#let brand = colors.at(\"brand\", default: none)\n")
 	code, out, se := e.run("themes", "colors", "list", "--config", e.config)
 	for _, want := range []string{
-		"accent  default none  themes: smit-card, smit-default, smit-program  manuscript can change it: yes (colors.accent in manuscript.smit.json)\n",
+		"accent  default none  themes: smit-booklet, smit-brochure, smit-card, smit-default, smit-program, smit-slides  manuscript can change it: yes (colors.accent in manuscript.smit.json)\n",
 		"note  default #cccccc  themes: smit-default  manuscript can change it: yes (colors.note in manuscript.smit.json)\n",
 		"tableRule  default #e2e2e2  themes: smit-default  manuscript can change it: yes (colors.tableRule in manuscript.smit.json)\n",
 	} {

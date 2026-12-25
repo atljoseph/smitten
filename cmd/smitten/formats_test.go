@@ -21,16 +21,16 @@ func TestExportFormatsList(t *testing.T) {
 		got = append(got, strings.Join(strings.Fields(l), " "))
 	}
 	want := []string{
-		"pdf Typst template.typ smit-card, smit-default, smit-program",
-		"png Typst template.typ smit-card, smit-default, smit-program",
-		"svg Typst template.typ smit-card, smit-default, smit-program",
-		"html Pandoc style.css smit-card, smit-default, smit-program",
+		"pdf Typst template.typ smit-booklet, smit-brochure, smit-card, smit-default, smit-program, smit-slides",
+		"png Typst template.typ smit-booklet, smit-brochure, smit-card, smit-default, smit-program, smit-slides",
+		"svg Typst template.typ smit-booklet, smit-brochure, smit-card, smit-default, smit-program, smit-slides",
+		"html Pandoc style.css smit-booklet, smit-brochure, smit-card, smit-default, smit-program, smit-slides",
 		"docx Pandoc reference.docx smit-default",
 		"pptx Pandoc reference.pptx smit-default",
-		"epub Pandoc style.css smit-card, smit-default, smit-program",
-		"md Pandoc none smit-card, smit-default, smit-program",
-		"adoc Pandoc none smit-card, smit-default, smit-program",
-		"txt Pandoc none smit-card, smit-default, smit-program",
+		"epub Pandoc style.css smit-booklet, smit-brochure, smit-card, smit-default, smit-program, smit-slides",
+		"md Pandoc none smit-booklet, smit-brochure, smit-card, smit-default, smit-program, smit-slides",
+		"adoc Pandoc none smit-booklet, smit-brochure, smit-card, smit-default, smit-program, smit-slides",
+		"txt Pandoc none smit-booklet, smit-brochure, smit-card, smit-default, smit-program, smit-slides",
 	}
 	if strings.Join(got, "\n") != strings.Join(want, "\n") {
 		t.Errorf("got\n%s\nwant\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"))

@@ -1,0 +1,21 @@
+{
+  "assets": [
+    {
+      "alias": "local",
+      "path": "assets"
+    }
+  ],
+  "date": "2026-12-25",
+  "formats": {
+    "pdf": {},
+    "html": false
+  },
+  "title": "Strunk's seven rules, on cards",
+  "page": {
+    "header": false,
+    "footer": false
+  },
+  "authors": [
+    "William Strunk, Jr."
+  ]
+}

@@ -66,6 +66,7 @@ func newSession(c cli.IO, o options) (*session, *exitErr) {
 	if err != nil {
 		return nil, could("cannot find the user's config folder: %v", err)
 	}
+	s.home.Fonts = tools.UserFonts(cfg)
 	var fs []rules.Finding
 	s.builtIn, fs = settings.LoadBuiltIn()
 	if rules.HasErrors(fs) {
@@ -102,7 +103,7 @@ type job struct {
 	pandoc   string
 	typst    string
 	themeDir string
-	fontsDir string
+	fontDirs []string
 	work     string
 }
 
@@ -195,8 +196,8 @@ func (s *session) job(doc, version string, wantFormat string) (*job, *exitErr) {
 	var themeFindings []rules.Finding
 	j.themeDir, _, themeFindings = settings.CheckTheme(s.ws, themes, res.Settings.Theme, j.formats)
 	extra = append(extra, themeFindings...)
-	j.fontsDir, _ = s.home.FindItem("fonts")
-	j.themeDir, j.fontsDir = absPath(j.themeDir), absPath(j.fontsDir)
+	j.fontDirs = s.home.FontDirs(s.ws)
+	j.themeDir = absPath(j.themeDir)
 	j.pandoc, j.typst = absPath(j.pandoc), absPath(j.typst)
 	findings := append(append([]rules.Finding{}, res.Findings...), extra...)
 	if rules.HasErrors(findings) {

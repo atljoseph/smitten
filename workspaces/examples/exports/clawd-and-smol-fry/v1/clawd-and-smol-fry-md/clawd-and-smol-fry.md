@@ -4,9 +4,13 @@ fry have help now.
 
 ![Night at the cave. A fire burns in the cave mouth. On the left clawd, a blocky orange creature, holds up a hammer and says "done!". On the right fry, small, singed and smoking, with a beard down to the ground, holds a cup of tea and looks at clawd. On top of the cave a goat chews grass and looks away. High up on the right, Santa crosses the moon in a sleigh pulled by a small goat.](assets/cover.svg)
 
-**by smol fry** Joseph Gill fed goat.
+**by smol fry** goat fed by Joseph Gill.
 
-**this fry book** **come sit by fire.** fry ask goat move over. goat no move. fry get you log.
+**this fry book** **come sit by fire.** fry ask goat move over.
+
+![Night. Fry with his tea, clawd, bigfoot, grug and Santa sit on logs around a fire. The goat has a log to itself at the front. The log next to it is empty, for the reader.](assets/around-the-fire.svg)
+
+goat no move. fry get you log.
 
 ![Fry: small, singed and smoking, with a beard down to the ground, holding a cup of tea.](assets/fry.svg) **smol fry.** fry have cave. fry have tea.\
 fry have mule.\
@@ -20,15 +24,17 @@ clawd say book done.
 goat eat some.\
 fry love goat.
 
-**fry not first caveman to write book.** grug first. grug is caveman in other book. go read [The Grug Brained Developer](https://grugbrain.dev) by Carson Gross. it good.
+------------------------------------------------------------------------
 
-**grug say:** fry want one nail. it go bad. grug nearly cry. goat quit job. why? grug no tell. fry take blame too. very good. fry make ten rule. grug make list once, forty rule. nobody read. heck, grug not read too.
+**fry not first caveman to write book.** grug first.\
+go read [The Grug Brained Developer](https://grugbrain.dev) by Carson Gross. it good.
 
-![Night. Fry with his tea, clawd, bigfoot, grug and Santa sit on logs around a fire. The goat has a log to itself at the front. The log next to it is empty, for the reader.](assets/around-the-fire.svg)
+![Grug: a caveman with dark hair, one thick eyebrow and a spotted yellow hide, holding a club.](assets/grug.svg) **grug.**
 
-![QR code that opens this book as a PDF on GitHub](assets/qr-9c921a3d.png)
-
-**show friend.**
+fry want one nail. fry get barn.\
+grug nearly cry. very good.\
+fry make ten rule. grug make forty.\
+nobody read. heck, grug not read too.
 
 Copyright © 2026 Joseph Gill. All rights reserved.\
 no copy book. goat watching.
@@ -201,6 +207,8 @@ clawd say “clawd pass test?”
 
 clawd write all night. clawd very proud.
 
+![A torn page, held up by one nail.](assets/note-wide.svg)
+
 in big fast cave world of today, hat very important. door very important. fire also very important. hat and door and fire go on big journey together. it not just hat. it journey.
 
 **that only page one.** fry read all. tea go cold.
@@ -225,7 +233,7 @@ clawd say “clawd write next one!”
 
 story done. now rule. fry carve ten. arm hurt.
 
-![The goat looks over the top edge of the stone, chewing.](assets/goat-peek.svg)
+![A big gray stone on grass. Fry stands at its corner with a hammer and chisel, still carving. The goat looks over the top, chewing.](assets/rule-stone-wide.svg)
 
 ### fry make rules
 
@@ -265,6 +273,6 @@ goat drink both.
 
 come back any time. fire still warm.
 
-![QR code that opens this book as a PDF on GitHub](assets/qr-9c921a3d.png)
+![QR code that opens the smitten page on GitHub, where the book is](assets/qr-1e73cde7.png)
 
-**show book to friend.** point phone here.
+https://github.com/atljoseph/smitten **show book to friend.**

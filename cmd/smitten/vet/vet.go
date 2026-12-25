@@ -350,7 +350,7 @@ func vetDoc(c cli.IO, s *session.Session, doc, version string, o options) (*Repo
 	} else {
 		v.typstMsg = ti.Problem()
 	}
-	v.fontsDir, _ = s.Home.FindItem("fonts")
+	v.fontDirs = s.Home.FontDirs(s.Workspace)
 	all = append(all, v.checkPool()...)
 	if v.fatal != "" {
 		return nil, nil, fmt.Errorf("%s", v.fatal)
@@ -365,6 +365,7 @@ func vetDoc(c cli.IO, s *session.Session, doc, version string, o options) (*Repo
 	}
 	all = append(all, v.checkFiles()...)
 	all = append(all, v.checkGlyphs()...)
+	all = append(all, v.checkFonts(s.Home, c)...)
 	rec, ifs := intake.Load(filepath.Join(res.VersionDir, intake.File), intake.File)
 	all = append(all, ifs...)
 	all = append(all, rec.Unchecked(intake.File)...)

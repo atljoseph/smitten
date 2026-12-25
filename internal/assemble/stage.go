@@ -15,11 +15,37 @@ import (
 	"smitten/internal/settings"
 )
 
-// MainTyp is the generated _main.typ of the stage folder.
-const MainTyp = `#import "/_theme/template.typ": conf
+// MainTyp is the generated _main.typ of the stage folder. The text setting comes after the theme, so
+// it wins over what the theme sets, and before the manuscript, so the author's own rules win over it.
+func MainTyp(t settings.TextStyle) string {
+	return `#import "/_theme/template.typ": conf
 #show: conf.with(json("/_smitten/settings.json"))
-#include "/manuscript.typ"
+` + textRules(t) + `#include "/manuscript.typ"
 `
+}
+
+// FallbackFonts draw what the font of the text setting lacks. Typst carries both inside itself.
+var FallbackFonts = []string{"Libertinus Serif", "DejaVu Sans Mono"}
+
+// textRules is the text setting as Typst set rules. The values were checked when they were read.
+func textRules(t settings.TextStyle) string {
+	var b strings.Builder
+	if t.Font != nil {
+		fmt.Fprintf(&b, "#set text(font: (%q, %q, %q))\n", *t.Font, FallbackFonts[0], FallbackFonts[1])
+	}
+	for level, s := range t.Sizes() {
+		if s.Value == nil {
+			continue
+		}
+		if level > 0 {
+			fmt.Fprintf(&b, "#show heading.where(level: %d): ", level)
+		} else {
+			b.WriteString("#")
+		}
+		fmt.Fprintf(&b, "set text(size: %s)\n", *s.Value)
+	}
+	return b.String()
+}
 
 // Stage builds the folder Typst compiles in, at dir. It holds copies of the author files
 // (each with the lib import added as line 1), every image of the declared aliases under
@@ -72,7 +98,7 @@ func Stage(dir string, res *settings.Resolved, files []string, themeDir string, 
 	if err := copyTree(themeDir, filepath.Join(dir, "_theme")); err != nil {
 		return fmt.Errorf("cannot copy the theme: %w", err)
 	}
-	return writeFile(filepath.Join(dir, "_main.typ"), MainTyp)
+	return writeFile(filepath.Join(dir, "_main.typ"), MainTyp(res.Settings.Text))
 }
 
 // qrSourcesOf lists the URL of every qr("...") call, a link name resolved through links, in the author files.

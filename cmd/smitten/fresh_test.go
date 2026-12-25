@@ -104,9 +104,11 @@ func TestNewWorkspaceRegistersAndRefuses(t *testing.T) {
 			t.Errorf("%s missing", d)
 		}
 	}
-	// feedback/ stays out of sight until something writes to it
-	if _, err := os.Stat(filepath.Join(a, "feedback")); !os.IsNotExist(err) {
-		t.Errorf("a new workspace has a feedback folder: %v", err)
+	// feedback/ stays out of sight until something writes to it, and fonts/ until someone adds a font
+	for _, d := range []string{"feedback", "fonts"} {
+		if _, err := os.Stat(filepath.Join(a, d)); !os.IsNotExist(err) {
+			t.Errorf("a new workspace has a %s folder: %v", d, err)
+		}
 	}
 	if b, _ := os.ReadFile(filepath.Join(a, "work.smit.json")); strings.TrimSpace(string(b)) != workspaceFile {
 		t.Errorf("workspace file: %q", b)

@@ -3,11 +3,15 @@
 
 clawd write all night. clawd very proud.
 
-#block(width: 100%, fill: swatch("paper"), stroke: 0.75pt + swatch("paper-edge"), inset: 16pt)[
-  #set text(font: "DejaVu Sans Mono", size: 13pt, fill: swatch("clawd-ink"))
-  #set par(justify: false)
-  in big fast cave world of today, hat very important. door very important. fire also very important. hat and door and fire go on big journey together. it not just hat. it journey.
-]
+#rotate(-1.2deg, box(width: 100%)[
+  #pic("note-wide.svg", width: 100%, caption: none)
+  #place(top + left, dx: 0.46in, dy: 0.52in, block(width: 5.72in)[
+    #set align(left)
+    #set text(font: "DejaVu Sans Mono", size: 11pt, fill: swatch("clawd-ink"))
+    #set par(justify: false)
+    in big fast cave world of today, hat very important. door very important. fire also very important. hat and door and fire go on big journey together. it not just hat. it journey.
+  ])
+])
 
 *that only page one.* fry read all. tea go cold.
 

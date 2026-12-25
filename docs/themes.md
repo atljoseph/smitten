@@ -1,16 +1,16 @@
 # Themes
 
-smitten 0.0.10
+smitten 0.0.11
 
 A theme is how a document looks: the page, the fonts, the header and footer, the tables. It is not an agent: roles read a document (see `smitten man show roles`), a theme only lays it out.
 
 ## Which theme a version uses
 
-The `theme` key of the version's `manuscript.smit.json`, else the doc, workspace or user level, else `smit-default`. A name is a folder in the workspace's `themes/` folder (`themesDir`), else a built-in theme of that name (`smit-default`, `smit-program` or `smit-card`), so a built-in needs no copy; a folder with a built-in's name replaces it for that workspace. A name that is neither is `unknown-theme`.
+The `theme` key of the version's `manuscript.smit.json`, else the doc, workspace or user level, else `smit-default`. A name is a folder in the workspace's `themes/` folder (`themesDir`), else a built-in theme of that name (`smit-default`, `smit-booklet`, `smit-brochure`, `smit-card`, `smit-program` or `smit-slides`), so a built-in needs no copy; a folder with a built-in's name replaces it for that workspace. A name that is neither is `unknown-theme`.
 
 ## Making your own theme
 
-`smitten themes new --name <name> --from <donor>` copies a theme a manuscript or doc uses, one in the workspace, or a built-in one (`smit-default`, `smit-program` or `smit-card`) to `themes/<name>/`; both flags are required, and with no `--from` nothing is written and the valid donors are listed with their source type and source name; set `"theme": "<name>"` in the manuscript and edit the copy. `smitten themes list --workspace <name>` shows the built-ins and the workspace's own, each with its files, the formats it can make and the docs that use it. The fonts, colors, headers and footers the themes name or read have their own pages: `smitten themes fonts man`, `smitten themes colors man`, `smitten themes headers man` and `smitten themes footers man`. `smitten themes show <name>` prints one in full by tier (the built-in, then the workspace's own file of that name, marked when it replaces the built-in), then the versions that use it. `themes list --doc <doc>[/<version>]` lists only what that version uses (a doc alone means its current version), by tier (built-in, global, workspace, doc, manuscript), each item with the file it comes from and what it replaced; it needs a workspace and cannot be used with `--all-workspaces`. The same `--doc` is on `themes fonts list`, `themes colors list`, `themes headers list` and `themes footers list`.
+`smitten themes new --name <name> --from <donor>` copies a theme a manuscript or doc uses, one in the workspace, or a built-in one (`smit-default`, `smit-booklet`, `smit-brochure`, `smit-card`, `smit-program` or `smit-slides`) to `themes/<name>/`; both flags are required, and with no `--from` nothing is written and the valid donors are listed with their source type and source name; set `"theme": "<name>"` in the manuscript and edit the copy. `smitten themes list --workspace <name>` shows the built-ins and the workspace's own, each with its files, the formats it can make and the docs that use it. The fonts, colors, headers and footers the themes name or read have their own pages: `smitten themes fonts man`, `smitten themes colors man`, `smitten themes headers man` and `smitten themes footers man`. `smitten themes show <name>` prints one in full by tier (the built-in, then the workspace's own file of that name, marked when it replaces the built-in), then the versions that use it. `themes list --doc <doc>[/<version>]` lists only what that version uses (a doc alone means its current version), by tier (built-in, global, workspace, doc, manuscript), each item with the file it comes from and what it replaced; it needs a workspace and cannot be used with `--all-workspaces`. The same `--doc` is on `themes fonts list`, `themes colors list`, `themes headers list` and `themes footers list`.
 
 ### What a theme folder holds
 
@@ -43,6 +43,7 @@ The keys of `s`:
 | `header` | Left out when the header is off; else a string (left-aligned) or a list of 2 (left, right) or 3 (left, center, right) strings. `{date}` is already filled; `{title}`, `{version}`, `{section}`, `{page}`, `{pages}`, `{top}`, `{prev}`, `{next}` and `{toc}` are left for the theme to fill. |
 | `footer` | As `header`. |
 | `colors` | Left out when none is set; else a dictionary of the optional keys `accent`, `tableHeader`, `tableHeaderText`, `tableRule`, `note` and `codeFill` (each `#rrggbb`) and `named` (a name-to-colour dictionary the author's `swatch()` reads). |
+| `text` | Left out when none is set; else a dictionary of the optional keys `font`, `size`, `h1`, `h2` and `h3` (text). smitten applies them after `conf`, so a theme need not read them; give a heading its size with a set rule (`show heading.where(level: 2): set text(size: 16pt)`), so the setting can change it. |
 
 ### What a workspace theme may not do
 
@@ -51,6 +52,24 @@ The template is Typst you write, so vet and export hold it to the rules for auth
 ## Built-in themes
 
 Generated by `smitten gendocs` from the themes folder and the same text `smitten themes man` prints. Do not edit.
+
+## smit-booklet
+
+Makes: pdf, png, svg, html, epub, md, adoc and txt.
+
+Files:
+
+- `style.css`
+- `template.typ`
+
+## smit-brochure
+
+Makes: pdf, png, svg, html, epub, md, adoc and txt.
+
+Files:
+
+- `style.css`
+- `template.typ`
 
 ## smit-card
 
@@ -73,6 +92,15 @@ Files:
 - `template.typ`
 
 ## smit-program
+
+Makes: pdf, png, svg, html, epub, md, adoc and txt.
+
+Files:
+
+- `style.css`
+- `template.typ`
+
+## smit-slides
 
 Makes: pdf, png, svg, html, epub, md, adoc and txt.
 

@@ -31,7 +31,7 @@ type vetter struct {
 	only       string
 	typst      string // full path; empty when Typst is missing or too old
 	typstMsg   string // why typst is empty
-	fontsDir   string
+	fontDirs   []string
 	work       string          // an existing temporary folder
 	fatal      string          // set when a check needs a program that is missing
 	extra      []rules.Finding // findings raised while composing prompts
@@ -191,7 +191,7 @@ func (v *vetter) checkGlyphs() []rules.Finding {
 		return nil
 	}
 	ms := v.res.Layers.Manuscript
-	out, err := assemble.MissingGlyphs(v.typst, v.env, v.fontsDir, filepath.Join(v.work, "stage-glyphs"), v.res, v.p.Files, themeDir,
+	out, err := assemble.MissingGlyphs(v.typst, v.env, v.fontDirs, filepath.Join(v.work, "stage-glyphs"), v.res, v.p.Files, themeDir,
 		map[string]any{"title": ms.Title, "version": v.res.Version})
 	if err != nil {
 		return []rules.Finding{{Rule: rules.TypstError, File: assemble.Manuscript, Message: "the glyph check could not compile the document: " + err.Error()}}

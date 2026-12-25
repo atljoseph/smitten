@@ -180,7 +180,7 @@ var commands = map[string]command{
 	},
 	"themes new": {
 		Summary:   "Writes --name <name> as the theme folder themes/<name>/ (themesDir) in the workspace, copied from the theme --from names",
-		Detail:    "A theme is how a document looks, not an agent. Set \"theme\": \"<name>\" in the manuscript to use it. vet and export hold its template.typ to the unsafe-code rules. --name and --from are both required. --from is looked up as a manuscript or doc's, the global, the workspace's, then a built-in (smit-default, smit-program, smit-card). " + newStopDetail,
+		Detail:    "A theme is how a document looks, not an agent. Set \"theme\": \"<name>\" in the manuscript to use it. vet and export hold its template.typ to the unsafe-code rules. --name and --from are both required. --from is looked up as a manuscript or doc's, the global, the workspace's, then a built-in (smit-default, smit-booklet, smit-brochure, smit-card, smit-program, smit-slides). " + newStopDetail,
 		Usage:     catalog.NewUsage("themes new"),
 		JSONShape: newJSONShape,
 		Flags:     newtheme.Flags,
@@ -315,7 +315,7 @@ type group struct {
 }
 
 var groups = map[string]group{
-	"install":    {"Put a few agent rules into a folder for an agent tool, or report the tool deps: install agent, install deps.", []string{"agent", "deps", "man"}, nil},
+	"install":    {"Put a few agent rules into a folder for an agent tool, download fonts, or report the tool deps: install agent, install fonts, install deps.", []string{"agent", "fonts", "deps", "man"}, nil},
 	"docs":       {"Find docs and versions, start a doc or a new draft.", []string{"list", "new", "man"}, static(manual.Docs)},
 	"assets":     {"The folders of pictures a doc draws from: list them, declare one, with the alias a doc writes in #pic.", []string{"list", "new", "man"}, static(gendocs.AssetsMan)},
 	"image":      {"The pictures in the assets folders: list them, show one with its entry and file info, add one, update its entry, remove one.", []string{"list", "show", "add", "update", "remove", "man"}, nil},
@@ -397,7 +397,7 @@ var subs = map[string]group{
 // subNouns are the nouns under themes that have a man verb: their summary, in man list,
 // and the text of their man, in the order the manual holds them (after themes).
 var subNouns = map[string]group{
-	"themes fonts":   {"The fonts the themes name: list them, with the themes that use each and where Typst finds it.", nil, static(manual.Fonts)},
+	"themes fonts":   {"The fonts a document can use: list them, with where each comes from, and download more.", nil, static(manual.Fonts)},
 	"themes colors":  {"The colors the themes read: list them, with each default and whether a manuscript can change it; name your own.", nil, static(manual.Colors)},
 	"themes headers": {"The header templates, the text of page.header named once and used by many docs: list them, make your own.", nil, static(manual.Headers)},
 	"themes footers": {"The footer templates, the text of page.footer named once and used by many docs: list them, make your own.", nil, static(manual.Footers)},
@@ -561,7 +561,7 @@ func init() {
 	commands["syntax templates list"] = command{
 		Summary:   "Lists the Typst templates smitten carries, curated and Typst Universe, one line each: name, kind, lines and source; --json is the form to parse",
 		Usage:     "syntax templates list [--json]",
-		JSONShape: "array of {name, kind, version, license, source, lines, theme}",
+		JSONShape: "array of {name, kind, version, license, source, lines, theme, bare}",
 		Flags:     syntaxtemplates.ListFlags,
 		Run:       syntaxtemplates.RunList,
 	}
@@ -610,11 +610,11 @@ func init() {
 		Run:       showthemes.Run,
 	}
 	commands["themes fonts list"] = command{
-		Summary:   "Lists the fonts the themes name in their template.typ, one line per font: the themes that use it and where Typst finds it",
-		Detail:    "Where Typst finds a font is built into Typst, the fonts folder, the system, or not found. Built-in themes come first, with --workspace a blank line, ---, a blank line and the workspace's own themes, with --all-workspaces every registered workspace. --json is the form to parse.",
-		Usage:     "themes fonts list [--workspace <name or folder> | --all-workspaces] [--doc <doc>[/<version>]] [--json] [--config <path>]",
-		JSONShape: "{builtIn, workspaces}",
-		Flags:     catalog.Flags,
+		Summary:   "Lists the fonts a document can use, one line per font: the themes that name it and where it comes from",
+		Detail:    "Where a font comes from is the workspace's fonts folder, your smitten fonts folder, built into Typst, this computer, or not found. After the built-in themes come the five fonts of the basic set, each with its easy name, what it is good for and whether it is downloaded, then the extra fonts the same way. Built-in themes come first, with --workspace a blank line, ---, a blank line and the workspace's own themes, with --all-workspaces every registered workspace. --computer adds the fonts installed on this computer. --json is the form to parse.",
+		Usage:     "themes fonts list [--workspace <name or folder> | --all-workspaces] [--doc <doc>[/<version>]] [--computer] [--json] [--config <path>]",
+		JSONShape: "{builtIn, basic, extra, workspaces, computer}",
+		Flags:     catalog.FontFlags,
 		Run:       func(args []string, c cli.IO) int { return catalog.RunDetail("themes fonts list", "fonts", args, c) },
 	}
 	commands["themes colors list"] = command{
@@ -736,6 +736,13 @@ func init() {
 		Usage:   "install agent <system> <folder> [--yes] [--config <path>]",
 		Flags:   install.Flags,
 		Run:     install.RunAgent,
+	}
+	commands["install fonts"] = command{
+		Summary: "Downloads fonts from Google Fonts: the ones named, or the basic set of five when none is; --extra adds the ten extra fonts",
+		Detail:  "A name is an easy name of the basic set (smit-modern, smit-easy-read, smit-book, smit-headline, smit-code) or any font on fonts.google.com; a name of more than one word needs quotes. smitten themes fonts list shows both lists. Each font comes with its license. The basic set is always the same files, checked by their SHA-256 (if Google ever drops one, its version of that day is taken and a note says so); another font is the version Google has that day. The fonts go in your own fonts folder, beside user.smit.json, and every workspace can use them; --workspace puts them in that workspace's fonts/ folder instead, so they go where it goes. A font that is there already is not downloaded again. This is the only command that uses the network. A name Google does not have, or a download that fails, exits 1 and that font is not written.",
+		Usage:   "install fonts [<font>...] [--extra] [--workspace <name or folder>] [--config <path>]",
+		Flags:   install.FontsFlags,
+		Run:     install.RunFonts,
 	}
 	commands["install deps"] = command{
 		Summary:   "Prints, for Pandoc and Typst, the version found and its path, the lowest version smitten accepts and whether it passes, then the first-run guide",

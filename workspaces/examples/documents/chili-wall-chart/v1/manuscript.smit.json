@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-25",
+  "title": "Which chili tonight?",
+  "page": {
+    "header": false,
+    "footer": false
+  },
+  "formats": {
+    "pdf": {},
+    "html": false
+  }
+}

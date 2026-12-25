@@ -1,0 +1,19 @@
+{
+  "assets": [
+    {
+      "alias": "local",
+      "path": "assets"
+    }
+  ],
+  "date": "2026-12-25",
+  "title": "Fonts to Pick From",
+  "page": {
+    "footer": "Page {page} of {pages}"
+  },
+  "formats": {
+    "pdf": {
+      "papersize": "us-letter"
+    },
+    "html": false
+  }
+}

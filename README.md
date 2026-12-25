@@ -1,10 +1,31 @@
 # smitten
 
+![Night. Clawd, a blocky orange creature, holds up a finished page with a heart on it. Fry, small, singed and smoking, stands by the fire with his tea. The goat chews grass on the hill and looks the other way. Above them, the word smitten.](art/smitten.svg)
+
 smitten turns the documents you already have into finished, publishable files, and checks word for word that nothing got lost.
 
 It works with an AI agent. The skills and the man pages are inside the program, and the agent loads one only when it needs it.
 
 Each document is kept as Typst source. Typst makes the PDF, PNG and SVG. Pandoc makes the HTML, DOCX, PPTX, EPUB, Markdown, AsciiDoc and plain text, and reads old DOCX, PPTX and HTML files in.
+
+## Examples
+
+Books:
+
+- [Clawd and Smol Fry](workspaces/examples/exports/clawd-and-smol-fry/v1/clawd-and-smol-fry.pdf): seven short stories about working with an AI. Also as an [EPUB](workspaces/examples/exports/clawd-and-smol-fry/v1/clawd-and-smol-fry.epub), a [zine](workspaces/examples/exports/clawd-zine/v1/clawd-zine.pdf) to fold and staple, and a [picture book](workspaces/examples/exports/clawd-picture-book/v1/clawd-picture-book.pdf).
+- [Chili Recipe Book](workspaces/examples/exports/chili-book/v1/chili-book.pdf): for home cooks who want a good pot of chili without fuss.
+- [The Elements of Style](workspaces/examples/exports/strunk-elements-of-style/v1/strunk-elements-of-style.pdf): Chapter II, seven rules of usage. It shows how an old document is brought in.
+
+Smaller things:
+
+- Menus: [Second Barn](workspaces/examples/exports/clawd-second-barn-menu/v1/clawd-second-barn-menu.pdf), where Fry likes to eat, and the [Painted Nail Salon](workspaces/examples/exports/nail-salon-menu/v1/nail-salon-menu.pdf).
+- Certificates: [Goat's](workspaces/examples/exports/clawd-goat-certificate/v1/clawd-goat-certificate.pdf) and a [gift certificate](workspaces/examples/exports/nail-salon-gift-certificate/v1/nail-salon-gift-certificate.pdf).
+- Cards: seven [recipe cards](workspaces/examples/exports/chili-card/v1/chili-card.pdf) and [Strunk's rules](workspaces/examples/exports/strunk-rule-cards/v1/strunk-rule-cards.pdf) to cut out.
+- For the wall: [Which chili tonight?](workspaces/examples/exports/chili-wall-chart/v1/chili-wall-chart.pdf) and the [rules of usage](workspaces/examples/exports/strunk-rules-poster/v1/strunk-rules-poster.pdf).
+- Slides: [Meet smitten](workspaces/examples/exports/meet-smitten/v1/meet-smitten.pdf).
+- Fonts: [Fonts to Pick From](workspaces/examples/exports/font-samples/v1/font-samples.pdf).
+
+The source of each is in [workspaces/examples/documents](workspaces/examples/documents).
 
 ## How a document is kept
 
@@ -109,4 +130,4 @@ Without the programs, the tests that need them print a skip. `SMITTEN_REQUIRE_TO
 
 ## License
 
-MIT. See [LICENSE](LICENSE). Two of the Typst templates came from elsewhere and carry their own license (MIT-0) at the top of the file. The example `elements-of-style` is a chapter of William Strunk's own book, which is in the public domain in the United States. The example `clawd-and-smol-fry` is not under the MIT license: it is © 2026 Joseph Gill, all rights reserved. See [its LICENSE](workspaces/examples/documents/clawd-and-smol-fry/LICENSE).
+MIT. See [LICENSE](LICENSE). Two of the Typst templates came from elsewhere and carry their own license (MIT-0) at the top of the file. The example `strunk-elements-of-style` is a chapter of William Strunk's own book, which is in the public domain in the United States. The example `clawd-and-smol-fry` and the four made from it, `clawd-zine`, `clawd-picture-book`, `clawd-second-barn-menu` and `clawd-goat-certificate`, and the picture in `art/`, are not under the MIT license: they are © 2026 Joseph Gill, all rights reserved. See [its LICENSE](workspaces/examples/documents/clawd-and-smol-fry/LICENSE).

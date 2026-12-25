@@ -63,9 +63,9 @@ func TestConfigJSONNamesTheDoc(t *testing.T) {
 func TestConfigSaysWhoSetWhat(t *testing.T) {
 	ws := t.TempDir()
 	for name, text := range map[string]string{
-		"work.smit.json":                          `{"theme": "smit-card", "page": {"footer": "Workspace footer"}, "colors": {"accent": "#111111", "named": {"sky": "#222222"}}}`,
+		"work.smit.json":                          `{"theme": "smit-card", "text": {"font": "Inter", "size": "10pt"}, "page": {"footer": "Workspace footer"}, "colors": {"accent": "#111111", "named": {"sky": "#222222"}}}`,
 		"documents/guide/doc.smit.json":           `{"current": "v1", "theme": "smit-program"}`,
-		"documents/guide/v1/manuscript.smit.json": `{"title": "Guide", "theme": "smit-default", "page": {"header": false}, "colors": {"accent": "#333333"}, "image": {"width": "80%"}, "qr": {"size": "3cm"}, "links": {"home": "https://example.com"}, "assets": [{"alias": "local", "path": "assets"}]}`,
+		"documents/guide/v1/manuscript.smit.json": `{"title": "Guide", "theme": "smit-default", "page": {"header": false}, "colors": {"accent": "#333333"}, "image": {"width": "80%"}, "text": {"size": "12pt"}, "qr": {"size": "3cm"}, "links": {"home": "https://example.com"}, "assets": [{"alias": "local", "path": "assets"}]}`,
 	} {
 		p := filepath.Join(ws, filepath.FromSlash(name))
 		if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
@@ -84,7 +84,7 @@ func TestConfigSaysWhoSetWhat(t *testing.T) {
 	for _, w := range []struct{ group, key, from string }{
 		{"page", "footer", "workspace"}, {"page", "header", "manuscript"},
 		{"colors", "accent", "manuscript"}, {"colors", "named.sky", "workspace"},
-		{"image", "width", "manuscript"}, {"qr", "size", "manuscript"},
+		{"image", "width", "manuscript"}, {"text", "font", "workspace"}, {"text", "size", "manuscript"}, {"qr", "size", "manuscript"},
 		{"links", "home", "manuscript"}, {"assets", "local", "manuscript"},
 	} {
 		g, _ := set[w.group].(map[string]any)

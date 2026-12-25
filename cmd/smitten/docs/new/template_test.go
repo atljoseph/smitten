@@ -98,14 +98,17 @@ func TestTemplateDocExportsPdfOnly(t *testing.T) {
 		}
 		delete(got, "formats")
 		delete(got, "theme")
+		delete(got, "page")
 		if a, b := fmt.Sprint(got), fmt.Sprint(base); a != b {
 			t.Errorf("%s: the rest of manuscript.smit.json changed:\n%s\n%s", n, a, b)
 		}
 	}
 }
 
-// A curated template that names a theme writes it into the new doc's manuscript.smit.json.
-func TestTemplateWritesItsTheme(t *testing.T) {
+// A template that names a theme, or is bare, writes that into the new doc's manuscript.smit.json. The
+// one-page templates and the letter are bare, so a workspace's footer is not printed on them.
+func TestTemplateWritesItsThemeAndPage(t *testing.T) {
+	bare := map[string]bool{"flyer": true, "certificate": true, "card-sheet": true, "appreciated-letter": true}
 	for _, i := range typsttemplates.List() {
 		ws := workspace(t)
 		code, lines, se := newDocRun(t, ws, "d", "--as", "v1", "--template", i.Name)
@@ -122,6 +125,9 @@ func TestTemplateWritesItsTheme(t *testing.T) {
 		}
 		if got, _ := m["theme"].(string); got != i.Theme {
 			t.Errorf("%s: theme = %q, want %q", i.Name, got, i.Theme)
+		}
+		if got := fmt.Sprint(m["page"]); (got == "map[footer:false header:false]") != bare[i.Name] {
+			t.Errorf("%s: page = %s, bare %v", i.Name, got, bare[i.Name])
 		}
 	}
 }

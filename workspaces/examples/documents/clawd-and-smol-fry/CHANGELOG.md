@@ -7,3 +7,12 @@
 2026-12-24 · v1 · edit · the QR codes use the new smitten address; the book has its own LICENSE file; still approved
 2026-12-24 · v1 · edit · the reader that only looks at the pages, `eye`, is now called `page-flipper`; the text did not change; still approved
 2026-12-24 · v1 · edit · export makes the PDF, the epub and the Markdown copy, and no html; the text did not change; still approved
+2026-12-25 · v1 · edit · the cover says "goat fed by Joseph Gill."; Joseph asked; still approved
+2026-12-25 · v1 · edit · each QR code has its address printed under it, so a reader sees where it goes before scanning; Joseph asked; still approved
+2026-12-25 · v1 · edit · the QR codes open the smitten page, a much shorter address; Joseph asked; still approved
+2026-12-25 · v1 · edit · clawd, fry and the goat stand on grass with no box behind them, and are larger; the goat is tan so it shows on white; same words; Joseph asked; still approved
+2026-12-25 · v1 · edit · on "this fry book", grug stands on grass and says his part in a speech bubble, under a thin line, in place of the gray box; his review is shorter; Joseph asked; still approved
+2026-12-25 · v1 · edit · the ten rules are on a real stone, with fry carving and the goat on top; clawd's story is a torn page on one nail; same words; Joseph asked; still approved
+2026-12-25 · v1 · edit · "point phone here." is gone from beside the QR code; Joseph asked; still approved
+2026-12-25 · v1 · edit · the QR code is only on the last page, not on "this fry book" too; the campfire is at the top there, under "come sit by fire."; Joseph asked; still approved
+2026-12-25 · v1 · edit · "this fry book" starts higher on the page, with a bigger campfire, "goat no move." under it, and slightly smaller characters; Joseph asked; still approved

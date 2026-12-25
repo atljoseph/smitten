@@ -87,6 +87,11 @@ func TestFindingsFromBadFiles(t *testing.T) {
 		{`{"title":"T","colors":{"named":["x"]}}`, Manuscript, rules.BadOption},
 		{`{"title":"T","qr":{"size":"4 cm"}}`, Manuscript, rules.BadOption},
 		{`{"title":"T","qr":{"size":"big"}}`, Manuscript, rules.BadOption},
+		{`{"text":{"size":"11"}}`, Workspace, rules.BadOption},
+		{`{"text":{"size":"1.2em"}}`, Doc, rules.BadOption},
+		{`{"title":"T","text":{"h1":"big"}}`, Manuscript, rules.BadOption},
+		{`{"title":"T","text":{"font":"Inter\"; x"}}`, Manuscript, rules.BadOption},
+		{`{"title":"T","text":{"font":""}}`, Manuscript, rules.BadOption},
 		{`{"title":"T","qr":{"size":"3"}}`, Manuscript, rules.BadOption},
 		{`{"title":"T","qr":{"size":3}}`, Manuscript, rules.BadOption},
 		{`{"title":"T","qr":{"labelSize":"9 pt"}}`, Manuscript, rules.BadOption},
@@ -403,8 +408,8 @@ func TestOutDirProblem(t *testing.T) {
 	os.WriteFile(filepath.Join(ws, "documents", "d", "doc.smit.json"), []byte(`{"current":"v1"}`), 0o644)
 	for p, bad := range map[string]bool{
 		ws: true, filepath.Join(ws, "documents", "D"): true, filepath.Join(ws, "documents", "d", "v1"): true,
-		filepath.Join(ws, "feedback", "x"): true,
-		filepath.Join(ws, "exports"):       false, filepath.Join(ws, "..", "elsewhere"): false,
+		filepath.Join(ws, "feedback", "x"): true, filepath.Join(ws, "fonts"): true,
+		filepath.Join(ws, "exports"): false, filepath.Join(ws, "..", "elsewhere"): false,
 	} {
 		if got := OutDirProblem(ws, filepath.Clean(p)) != ""; got != bad {
 			t.Errorf("%s: problem %v, want %v", p, got, bad)

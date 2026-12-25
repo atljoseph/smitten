@@ -28,6 +28,7 @@
     ]
   },
   "formats": {
+    "html": false,
     "pdf": {
       "papersize": "us-letter"
     }

@@ -182,8 +182,8 @@ func TestOpenIgnoresTheWorkspacesPreview(t *testing.T) {
 	ws := copySample(t)
 	writeFile(t, filepath.Join(ws, "exports", "chili-book", "v1", "chili-book.pdf"), "x")
 	editJSON(t, filepath.Join(ws, "work.smit.json"), func(m map[string]any) { m["preview"] = map[string]any{"pdf": "evil"} })
-	if code, so, _ := openRun(t, "chili-book", "--workspace", ws, "--config", testutil.Config(t)); strings.Contains(so, "evil") {
-		t.Errorf("exit %d, the workspace picked the program: %q", code, so)
+	if code, so, _ := openRun(t, "chili-book", "--workspace", ws, "--config", testutil.Config(t)); code != 0 || strings.Contains(so, "evil") {
+		t.Errorf("exit %d, want 0 and not the workspace's program: %q", code, so)
 	}
 }
 

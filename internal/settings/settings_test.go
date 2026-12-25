@@ -742,3 +742,11 @@ func TestOldTemplateNameIsAnAliasUnlessTheWorkspaceHasIt(t *testing.T) {
 		t.Errorf("a workspace template of an old name must win: %+v", tpl)
 	}
 }
+
+// A workspace that still sets preview works; the setting is left out and a warning says where it goes.
+func TestWorkspacePreviewIsMoved(t *testing.T) {
+	l, fs := ReadBytes([]byte(`{"preview": {"pdf": "evil"}, "outDir": "out"}`), Workspace, "work.smit.json", "")
+	if rules.HasErrors(fs) || len(fs) != 1 || fs[0].Rule != rules.MovedSetting || l.Preview != nil || l.OutDir == nil {
+		t.Errorf("%v, preview %v, outDir %v", fs, l.Preview, l.OutDir)
+	}
+}

@@ -82,6 +82,12 @@ Severity: error
 
 A reviewer's reference file is missing
 
+## moved-setting
+
+Severity: warning
+
+A setting that this file no longer sets; the message says where it goes now
+
 ## open-todo
 
 Severity: warning

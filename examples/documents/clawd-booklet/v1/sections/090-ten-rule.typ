@@ -1,11 +1,13 @@
 == ten rule, goat no read
-story done. now rule. fry carve ten. arm hurt.
+*story done.* now rule. fry carve ten. arm hurt.
 
+#v(-0.12in)
 #box(width: 100%)[
   #pic("rule-stone.svg", width: 100%, caption: none)
-  #place(top + left, dx: 0.36in, dy: 0.95in, block(width: 3.62in)[
+  #place(top + left, dx: 0.25in, dy: 0.92in, block(width: 3.76in)[
     #set align(left)
-    #set text(size: 11.3pt)
+    #set text(size: 11.8pt)
+    #set enum(body-indent: 0.4em)
     #set par(spacing: 0.6em)
     #align(center, text(size: 17pt, weight: "bold")[fry make rules])
     #v(0.04in)
@@ -24,10 +26,10 @@ story done. now rule. fry carve ten. arm hurt.
 
 clawd say "great rule, fry!"
 
-clawd already break two rule with three word.
+*clawd already break two rule with three word.*
 
 fry point at seven. fry point at eight.
 
-fry pour tea anyway. two cup. one for clawd.
+*fry pour tea anyway.* two cup. one for clawd.
 
-goat drink both.
+#text(size: 16pt)[*_goat drink both._*]

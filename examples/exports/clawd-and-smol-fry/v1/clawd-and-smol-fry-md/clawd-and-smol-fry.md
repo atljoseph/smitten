@@ -4,7 +4,15 @@ fry have help now.
 
 ![Night at the cave. A fire burns in the cave mouth. On the left clawd, a blocky orange creature, holds up a hammer and says "done!". On the right fry, small, singed and smoking, with a beard down to the ground, holds a cup of tea and looks at clawd. On top of the cave a goat chews grass and looks away. High up on the right, Santa crosses the moon in a sleigh pulled by a small goat.](assets/cover.svg)
 
-**by smol fry** goat fed by Joseph Gill.
+**share friend.**
+
+github.com/atljoseph/smitten
+
+![QR code that opens the smitten page on GitHub, where the book is](assets/qr-1e73cde7.png)
+
+**by smol fry**
+
+goat fed by Joseph Gill.
 
 **this fry book** **come sit by fire.** fry ask goat move over.
 
@@ -231,7 +239,7 @@ clawd say “clawd write next one!”
 
 ## ten rule, goat no read
 
-story done. now rule. fry carve ten. arm hurt.
+**story done.** now rule. fry carve ten. arm hurt.
 
 ![A big gray stone on grass. Fry stands at its corner with a hammer and chisel, still carving. The goat looks over the top, chewing.](assets/rule-stone-wide.svg)
 
@@ -259,13 +267,13 @@ story done. now rule. fry carve ten. arm hurt.
 
 clawd say “great rule, fry!”
 
-clawd already break two rule with three word.
+**clawd already break two rule with three word.**
 
 fry point at seven. fry point at eight.
 
-fry pour tea anyway. two cup. one for clawd.
+**fry pour tea anyway.** two cup. one for clawd.
 
-goat drink both.
+***goat drink both.***
 
 ![Night. Everybody stands in a row by the fire like a group photo: bigfoot, grug with his club, fry with his tea, the goat, clawd with both arms up, and Santa.](assets/by-the-fire.svg)
 

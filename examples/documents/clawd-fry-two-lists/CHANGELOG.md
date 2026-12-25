@@ -1,1 +1,2 @@
 2026-12-25 · v1 · new · Clawd and Smol Fry, Two Lists; one sideways page, clawd's plan on the left, fry's list on the right, the goat between them, a QR code to the smitten page; not approved
+2026-12-25 · v1 · edit · the bite in the goat's mouth says "door", in bold as on fry's list; fry answers clawd at the bottom; the two lines on the grass are white; the QR code is on fry's broken door, which stands beside him; not approved

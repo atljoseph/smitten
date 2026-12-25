@@ -25,10 +25,18 @@
   == fry list
   #v(0.25in)
   #set text(size: 24pt)
-  #item(pic("travel-box.svg", width: 36pt, caption: none), 36pt)[fix door]
+  #item(pic("travel-box.svg", width: 36pt, caption: none), 36pt)[fix *door*]
   #v(0.04in)
   #h(45pt)#text(size: 17pt)[for now goat is door.]
 ])
 
-#place(bottom + left, dx: 0.75in, dy: -0.3in, text(size: 19pt, weight: "bold")[clawd say "no worry. make bigger plan."])
-#place(bottom + right, dx: -0.2in, dy: -0.11in, box(width: 1.4in, qr("https://github.com/atljoseph/smitten", size: 0.65in, alt: "QR code that opens the smitten page on GitHub, where the book is", caption-size: 6.5pt, caption-width: 1.4in)))
+// the word the goat ate
+#place(top + left, dx: 4.18in, dy: 6.2in, rotate(-14deg, text(font: mono, size: 14pt)[*door*]))
+
+#let say(words) = text(size: 19pt, weight: "bold", fill: white, words)
+#place(bottom + left, dx: 0.75in, dy: -0.3in, say[clawd say "no worry. make bigger plan."])
+#place(bottom + left, dx: 7.3in, dy: -0.3in, say[fry say "door."])
+#place(bottom + right, dx: -0.2in, dy: -0.32in, text(size: 9pt, fill: white, "github.com/atljoseph/smitten"))
+
+// the QR code is nailed to the door that broke
+#place(top + left, dx: 9.64in, dy: 6.17in, rotate(-4deg, block(width: 1in, height: 1in, qr("https://github.com/atljoseph/smitten", size: 1in, alt: "QR code that opens the smitten page on GitHub, where the book is", caption: none))))

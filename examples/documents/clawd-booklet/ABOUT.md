@@ -1,5 +1,5 @@
 # About this document
-Clawd and Smol Fry, the zine
+Clawd and Smol Fry, the booklet
 
 ## Who reads it
 Anyone who would pick up a small folded book.

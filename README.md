@@ -12,7 +12,7 @@ Each document is kept as Typst source. Typst makes the PDF, PNG and SVG. Pandoc 
 
 Books:
 
-- [Clawd and Smol Fry](examples/exports/clawd-and-smol-fry/v1/clawd-and-smol-fry.pdf): seven short stories about working with an AI. Also as an [EPUB](examples/exports/clawd-and-smol-fry/v1/clawd-and-smol-fry.epub), a [zine](examples/exports/clawd-zine/v1/clawd-zine.pdf) to fold and staple, and a [picture book](examples/exports/clawd-picture-book/v1/clawd-picture-book.pdf).
+- [Clawd and Smol Fry](examples/exports/clawd-and-smol-fry/v1/clawd-and-smol-fry.pdf): seven short stories about working with an AI. Also as an [EPUB](examples/exports/clawd-and-smol-fry/v1/clawd-and-smol-fry.epub), [Markdown](examples/exports/clawd-and-smol-fry/v1/clawd-and-smol-fry-md/clawd-and-smol-fry.md), [AsciiDoc](examples/exports/clawd-and-smol-fry/v1/clawd-and-smol-fry-adoc/clawd-and-smol-fry.adoc), a [booklet](examples/exports/clawd-booklet/v1/clawd-booklet.pdf) to fold and staple, and a [picture book](examples/exports/clawd-picture-book/v1/clawd-picture-book.pdf).
 - [Chili Recipe Book](examples/exports/chili-book/v1/chili-book.pdf): for home cooks who want a good pot of chili without fuss.
 - [The Elements of Style](examples/exports/strunk-elements-of-style/v1/strunk-elements-of-style.pdf): Chapter II, seven rules of usage. It shows how an old document is brought in.
 
@@ -137,4 +137,4 @@ Without the programs, the tests that need them print a skip. `SMITTEN_REQUIRE_TO
 
 ## License
 
-MIT. See [LICENSE](LICENSE). Two of the Typst templates came from elsewhere and carry their own license (MIT-0) at the top of the file. The example `strunk-elements-of-style` is a chapter of William Strunk's own book, which is in the public domain in the United States. The example `clawd-and-smol-fry` and the seven made from it, `clawd-zine`, `clawd-picture-book`, `clawd-second-barn-menu`, `clawd-nail-salon-menu`, `clawd-goat-certificate`, `clawd-fry-travel-checklist` and `clawd-fry-two-lists`, the picture in `art/` and the book cover shown in `meet-smitten`, are not under the MIT license: they are © 2026 Joseph Gill, all rights reserved. See [its LICENSE](examples/documents/clawd-and-smol-fry/LICENSE).
+MIT. See [LICENSE](LICENSE). Two of the Typst templates came from elsewhere and carry their own license (MIT-0) at the top of the file. The example `strunk-elements-of-style` is a chapter of William Strunk's own book, which is in the public domain in the United States. The example `clawd-and-smol-fry` and the seven made from it, `clawd-booklet`, `clawd-picture-book`, `clawd-second-barn-menu`, `clawd-nail-salon-menu`, `clawd-goat-certificate`, `clawd-fry-travel-checklist` and `clawd-fry-two-lists`, the picture in `art/` and the book cover shown in `meet-smitten`, are not under the MIT license: they are © 2026 Joseph Gill, all rights reserved. See [its LICENSE](examples/documents/clawd-and-smol-fry/LICENSE).

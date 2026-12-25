@@ -12,8 +12,8 @@ import (
 	"smitten/internal/settings"
 )
 
-// setOpenCmd is config --set-open-cmd: it saves the command open runs in the user's user.smit.json and keeps the
-// file's other keys. "" takes the key out, which is the default again.
+// setOpenCmd is config --set-open-cmd: it saves the command open runs in the user's user.smit.json and leaves the
+// rest of the file as it is, comments too. "" takes the key out, which is the default again.
 func setOpenCmd(command, config string, c cli.IO) int {
 	path, err := settings.UserConfigPath(config, c.HomeDir, c.WorkDir, c.ConfigDir)
 	if err != nil {
@@ -37,35 +37,30 @@ func setOpenCmd(command, config string, c cli.IO) int {
 }
 
 func saveOpen(path, command string) error {
-	var top []ordjson.Member
 	b, err := os.ReadFile(path)
-	if err == nil {
-		if top, err = ordjson.Members(b); err != nil {
-			return err
+	if os.IsNotExist(err) {
+		b, err = []byte("{}\n"), nil
+		if command == "" {
+			return nil
 		}
-	} else if !os.IsNotExist(err) {
+	}
+	if err != nil {
 		return err
 	}
-	i := ordjson.Find(top, "open")
-	val := json.RawMessage(quoteJSON(command))
-	switch {
-	case command == "" && i < 0:
-		return nil
-	case command == "":
-		top = append(top[:i], top[i+1:]...)
-	case i < 0:
-		top = append(top, ordjson.Member{Key: "open", Val: val})
-	default:
-		top[i].Val = val
+	var val json.RawMessage
+	if command != "" {
+		val = json.RawMessage(quoteJSON(command))
 	}
-	out, err := ordjson.Object(top, "")
-	if err != nil {
+	if b, err = ordjson.Set(b, "open", val); err != nil {
+		return err
+	}
+	if _, err := ordjson.Members(b); err != nil { // never save a file smitten could not read back
 		return err
 	}
 	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
 		return err
 	}
-	return fsutil.WriteAtomic(path, append(out, '\n'))
+	return fsutil.WriteAtomic(path, b)
 }
 
 // quoteJSON is a JSON string with &, < and > as typed, so a person can read the file.

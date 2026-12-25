@@ -112,6 +112,9 @@ func Run(args []string, c cli.IO) int {
 		if rules.HasErrors(fs2) {
 			return session.Fail(c, fmt.Errorf("cannot read the workspace settings:\n%s", strings.TrimRight(rules.Lines(fs2), "\n")))
 		}
+		for _, f := range fs2 { // only warnings are left
+			fmt.Fprintln(c.Stderr, f.Line())
+		}
 		layers = append(layers, layer{"workspace", wsLayer})
 		d := settings.LoadDirs(s.Workspace)
 		out["srcDir"] = filepath.ToSlash(settings.Join(s.Workspace, d.Src))

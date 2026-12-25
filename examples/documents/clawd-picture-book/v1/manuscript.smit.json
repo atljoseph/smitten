@@ -11,6 +11,13 @@
       "path": "../../../clawd-assets"
     }
   ],
+  "colors": {
+    "named": {
+      "bubble": "#ffffff",
+      "night": "#1f2a44",
+      "grass": "#5b7a45"
+    }
+  },
   "authors": [
     "Joseph Gill"
   ],

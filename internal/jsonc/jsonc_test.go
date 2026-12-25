@@ -2,6 +2,20 @@ package jsonc
 
 import "testing"
 
+// The comments become spaces, so an offset in the cleaned text is the same place in the file.
+func TestCleanKeepsPlaces(t *testing.T) {
+	for in, want := range map[string]string{
+		"\xef\xbb\xbf{} // x\r\n1": "   {}     \r\n1",
+		`{"a//\\": 1/*é*/}`:        `{"a//\\": 1      }`,
+		"1 /* open":                "1        ",
+		"/*/ 1 */2":                "         2"[1:],
+	} {
+		if got := string(Clean([]byte(in))); got != want {
+			t.Errorf("%q: got %q, want %q", in, got, want)
+		}
+	}
+}
+
 func TestCleanAndStrict(t *testing.T) {
 	src := []byte("\xef\xbb\xbf{\n // a comment\n \"a\": \"x // not a comment\", /* block */\n \"b\": [1, 2]\n}\n")
 	var v struct {

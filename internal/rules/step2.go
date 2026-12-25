@@ -13,6 +13,7 @@ var (
 	MissingAssetEntry = register("missing-asset-entry", Warning, "An image with no assets.smit.json entry, or an entry with no image")
 	OpenTodo          = register("open-todo", Warning, "A line that starts with TODO:")
 	UnknownLink       = register("unknown-link", Error, "A #go or #qr call names a link that links in manuscript.smit.json does not define")
+	MovedSetting      = register("moved-setting", Warning, "A setting that this file no longer sets; the message says where it goes now")
 	UnusedLink        = register("unused-link", Warning, "A name in links in manuscript.smit.json that no #go, #qr or #pic(\"qr:...\") uses")
 	UncheckedIntake   = register("unchecked-intake", Warning, "A link or personal detail from intake that a person has not checked")
 )

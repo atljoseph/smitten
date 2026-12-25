@@ -8,18 +8,24 @@
   #words
 ]
 
-#align(center)[
-  #v(0.9in)
-  #text(size: 38pt, weight: "bold")[Second Barn]
+// The cover is one night picture to the edge of the page, so its words are white.
+#let edge(dx, dy, body) = place(top + left, dx: dx - 0.375in, dy: dy - 0.6in, body)
+#edge(0in, 0in, rect(width: 3.6875in, height: 8.5in, fill: swatch("night")))
+#edge(0in, 6.323in, rect(width: 3.6875in, height: 2.177in, fill: swatch("grass")))
+#edge(0in, 0in, block(width: 3.6875in, height: 8.5in, pic("barn-cover.svg", width: 3.6875in, caption: none)))
+#edge(0in, 1.0in, block(width: 3.6875in, align(center)[
+  #set text(fill: white)
+  #set par(spacing: 16pt)
+  #text(size: 40pt, weight: "bold")[Second Barn]
 
   #text(size: 18pt)[fry fav place to eat.]
-  #v(0.45in)
-  #pic("barn.svg", width: 100%, caption: none)
-  #v(0.45in)
-  #text(size: 18pt, weight: "bold")[clawd cook. goat taste.]
+]))
+#edge(0in, 7.2in, block(width: 3.6875in, align(center)[
+  #set text(fill: white)
+  #text(size: 19pt, weight: "bold")[clawd cook. goat taste.]
 
   open when fire warm.
-]
+]))
 
 #pagebreak()
 
@@ -86,12 +92,12 @@ barn empty. fry bring table. clawd bring pot. goat already there.
 #dish[tea, one cup][1 nail][warm. good for sad fry.]
 #dish[tea, two cup][2 nail][one for clawd. goat drink both.]
 
-#v(1fr)
+#v(0.3in)
 #box(width: 100%)[
   #pic("barn-rule-stone.svg", width: 100%, caption: none)
   #place(top + left, dx: 0.2in, dy: 0.82in, block(width: 2.4in)[
     #set align(left)
-    #set text(size: 13pt)
+    #set text(size: 14pt)
     #set par(justify: false, spacing: 0.6em)
     #align(center, text(size: 18pt, weight: "bold")[barn rule])
 

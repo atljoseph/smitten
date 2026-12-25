@@ -286,7 +286,7 @@ func ReadBytes(b []byte, level Level, label, dir string) (*Layer, []rules.Findin
 }
 
 func decode(b []byte, level Level, label string, l *Layer) []rules.Finding {
-	var fs []rules.Finding
+	var fs, moved []rules.Finding
 	var top map[string]json.RawMessage
 	if err := json.Unmarshal(jsonc.Clean(b), &top); err != nil {
 		return []rules.Finding{{Rule: rules.BadJSON, File: label, Message: err.Error()}}
@@ -301,6 +301,11 @@ func decode(b []byte, level Level, label string, l *Layer) []rules.Finding {
 	}
 	sort.Strings(keys)
 	for _, k := range keys {
+		if k == "preview" && level == Workspace { // a workspace could set it until 0.0.16
+			moved = append(moved, rules.Finding{Rule: rules.MovedSetting, File: label,
+				Message: "preview is not used here any more, so a workspace cannot pick the programs that run; move it to your own user.smit.json"})
+			continue
+		}
 		if !ok[k] {
 			fs = append(fs, rules.Finding{Rule: rules.UnknownField, File: label,
 				Message: fmt.Sprintf("the key %q is not a setting at the %s level", k, level)})
@@ -312,7 +317,10 @@ func decode(b []byte, level Level, label string, l *Layer) []rules.Finding {
 	if err := jsonc.Unmarshal(b, l); err != nil {
 		return []rules.Finding{DecodeFinding(err, label)}
 	}
-	return validate(l, level, label)
+	if level == Workspace {
+		l.Preview = nil
+	}
+	return append(moved, validate(l, level, label)...)
 }
 
 // DecodeFinding turns a strict decode error into the finding the plan sets: a key the struct

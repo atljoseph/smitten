@@ -984,7 +984,7 @@ extract man [--config <path>]
 
 Prints the settings the cascade gives for a doc or version, which file set each, and the docs of the workspace
 
-It names the settings files it read, least local first, then each value with the level that set it and the levels it won over: (from doc, over workspace, built-in). With a doc, --json also has doc and version, which say whose settings these are, and with a version it has nextRun. --set-open-cmd saves the command smitten open runs, as open in your own user.smit.json, and prints no settings. Put the whole command in quotes, with {file} where the path goes; without {file} the path goes at the end, and "" goes back to the default. The file's other settings stay, but not its comments.
+It names the settings files it read, least local first, then each value with the level that set it and the levels it won over: (from doc, over workspace, built-in). With a doc, --json also has doc and version, which say whose settings these are, and with a version it has nextRun. --set-open-cmd saves the command smitten open runs, as open in your own user.smit.json, and prints no settings. Put the whole command in quotes, with {file} where the path goes; without {file} the path goes at the end, and "" goes back to the default. The rest of the file stays as it is, comments too.
 
 JSON: {workspace, userConfig, levels, settings, outDir, srcDir, feedback, rolesDir, themesDir, docs}
 

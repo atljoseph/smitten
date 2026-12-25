@@ -4,6 +4,16 @@
     "source": "drawn for the example",
     "license": "own work"
   },
+  "barn-cover.svg": {
+    "alt": "Night at the second barn. Santa crosses the moon in a sleigh pulled by a small goat. The big goat stands on the barn roof. Small colored lights hang across the sky and along the roof. The barn door is open: warm light comes out, and a pot hangs over a fire inside. Fry stands on the left with his tea. Clawd is on the right with his hammer.",
+    "source": "drawn for the example, from the barn and the cover",
+    "license": "own work"
+  },
+  "cover-wide.svg": {
+    "alt": "Night at the cave. A fire burns in the cave mouth. On the left clawd, a blocky orange creature, holds up a hammer and says \"done!\". On the right fry, small, singed and smoking, with a beard down to the ground, holds a cup of tea and looks at clawd. On top of the cave a goat chews grass and looks away. High up on the right, Santa crosses the moon in a sleigh pulled by a small goat. Far back on a hill, bigfoot and grug sit on a seesaw. Bigfoot is down on the ground, and grug is stuck up in the air.",
+    "source": "drawn for the example, from the cover",
+    "license": "own work"
+  },
   "fry.svg": {
     "alt": "Fry: small, singed and smoking, with a beard down to the ground, holding a cup of tea.",
     "source": "drawn for the example, from the cover",
@@ -215,7 +225,7 @@
     "license": "own work"
   },
   "two-lists.svg": {
-    "alt": "Clawd smiles and holds up a paper much bigger than he is. The goat stands in the middle and has bitten a piece out of the paper's corner. On the right a small stone stands behind Fry, who frowns over his tea.",
+    "alt": "Clawd smiles and holds up a paper much bigger than he is. The goat stands in the middle and has bitten a piece out of the paper's corner. On the right a stone hangs over Fry, who frowns over his tea. His broken door, off its hinges, leans beside him.",
     "source": "drawn for the example, from the book's clawd, fry and goat",
     "license": "own work"
   }

@@ -1,4 +1,4 @@
-2026-12-25 · v1 · new · the book as a folded zine; its stories and drawings come from clawd-and-smol-fry v1; not approved
+2026-12-25 · v1 · new · the book as a folded booklet; its stories and drawings come from clawd-and-smol-fry v1; not approved
 2026-12-25 · v1 · edit · the QR code opens the smitten page, a much shorter address; not approved
 2026-12-25 · v1 · edit · clawd, fry and the goat stand on grass with no box behind them, and are larger; the goat is tan so it shows on white; same words; not approved
 2026-12-25 · v1 · edit · on "this fry book", each line ends where a sentence ends; same words; not approved
@@ -10,3 +10,4 @@
 2026-12-25 · v1 · edit · the back cover says "show friend to book."; the page before it still says "show book to friend."; not approved
 2026-12-25 · v1 · edit · the characters on "this fry book" are a little smaller, like in the book; not approved
 2026-12-25 · v1 · edit · the drawings are in examples/clawd-assets, one folder for every Clawd and Smol Fry doc; every page looks the same; not approved
+2026-12-25 · v1 · edit · the doc is named clawd-booklet, it was clawd-zine; the words on the rule stone are larger and the goat sits closer to the text above; "ten rule, goat no read" has bold lines like the other stories; the cover is one night picture to the edge of the page, with its words in white; "goat drink both." is bold, italic and a little bigger; the fire's glow on the cover stops at the grass; the moon and Santa on the cover are a little smaller; on the cover the goat says "share friend." with the address and a QR code in its speech bubble; not approved

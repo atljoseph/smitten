@@ -17,6 +17,8 @@
   ],
   "colors": {
     "named": {
+      "grass": "#5b7a45",
+      "night": "#1f2a44",
       "paper": "#f4f4f2",
       "paper-edge": "#b9b9b4",
       "clawd-ink": "#444444",

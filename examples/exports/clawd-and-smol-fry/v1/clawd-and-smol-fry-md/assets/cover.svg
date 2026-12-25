@@ -15,7 +15,7 @@
 <circle cx="860" cy="480" r="3" fill="#fff" opacity=".85"/>
 <circle cx="130" cy="250" r="3" fill="#fff" opacity=".85"/>
 <circle cx="30" cy="560" r="3" fill="#fff" opacity=".85"/>
-<circle cx="820" cy="190" r="110" fill="#f6e7b4"/><circle cx="775" cy="145" r="15" fill="#e6d49a"/><circle cx="858" cy="256" r="20" fill="#e6d49a"/>
+<g transform="translate(820 190) scale(.92) translate(-820 -190)"><circle cx="820" cy="190" r="110" fill="#f6e7b4"/><circle cx="775" cy="145" r="15" fill="#e6d49a"/><circle cx="858" cy="256" r="20" fill="#e6d49a"/>
 <g transform="translate(826 205) rotate(7) scale(1.4)">
 <path d="M-26 -4 L-92 -2" stroke="#8a5a2b" stroke-width="2.5"/>
 <path d="M-32 20 Q-42 20 -42 10 M-32 20 H34" fill="none" stroke="#c99a5b" stroke-width="4" stroke-linecap="round"/>
@@ -31,10 +31,11 @@
 <rect x="-17" y="-11" width="36" height="18" rx="8" fill="#f7f4ec"/><path d="M17 -7 L26 -14" stroke="#f7f4ec" stroke-width="5" stroke-linecap="round"/>
 <path d="M-8 -7 L-18 -25 L-37 -17 Q-37 -11 -28 -12 L-17 3Z" fill="#f7f4ec"/><path d="M-19 -23 Q-15 -36 -4 -34" fill="none" stroke="#a8957c" stroke-width="4" stroke-linecap="round"/>
 <circle cx="-23" cy="-18" r="2" fill="#222"/></g></g>
+</g>
 <rect y="850" width="1000" height="150" fill="#5b7a45"/>
 <g transform="translate(0 276) scale(1.65)"><path d="M-20 366 V118 Q80 76 250 88 Q350 82 396 116 Q414 134 418 166 Q406 174 396 162 L380 190 V366Z" fill="#6f9155"/><path d="M-20 366 V146 Q80 108 250 118 Q340 112 382 138 Q410 165 414 250 L424 366Z" fill="#8b7b6e"/><path d="M60 190 l24 18 M90 300 l24 -10 M350 180 l22 -14 M358 290 l24 12" stroke="#6b5d52" stroke-width="7" stroke-linecap="round" fill="none"/></g>
 <g transform="translate(-75 0)"><path d="M355 880 L355 720 Q365 562 505 556 Q645 562 655 720 L655 880Z" fill="#2b221e"/>
-<g transform="translate(270 14)"><ellipse cx="235" cy="830" rx="135" ry="60" fill="#e8762c" opacity=".22"/>
+<g transform="translate(270 14)"><path d="M127 866 A135 60 0 1 1 343 866Z" fill="#e8762c" opacity=".22"/>
 <path d="M235 660 Q290 730 296 780 Q300 846 235 850 Q168 846 174 784 Q178 750 205 728 Q208 756 222 760 Q216 700 235 660Z" fill="#ef7d2d"/>
 <path d="M238 738 Q268 780 266 812 Q262 846 235 848 Q206 844 206 812 Q208 790 222 776 Q228 790 236 790 Q232 762 238 738Z" fill="#ffd35c"/>
 <path d="M165 858 L305 832 M165 832 L305 858" stroke="#7a4b2a" stroke-width="18" stroke-linecap="round"/>

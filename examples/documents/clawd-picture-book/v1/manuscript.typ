@@ -5,18 +5,35 @@
 #show heading.where(level: 1): set text(size: 46pt)
 #show heading.where(level: 2): set text(size: 30pt)
 
-#grid(columns: (7.3in, 1fr), column-gutter: 0.3in,
-  pic("cover.svg", width: 7.3in, caption: none),
-  [
-#show heading: set text(size: 38pt)
-= Clawd and Smol Fry
-#text(size: 18pt)[fry have help now.]
-#v(0.4in)
-*by smol fry* \
-#text(size: 14pt)[goat fed by Joseph Gill.]
-  ],
-)
-#pagebreak()
+// The cover is one wide night picture to the edge of the page, so its words are white.
+#page(margin: 0pt, fill: swatch("night"))[
+  #place(top + left, pic("cover-wide.svg", width: 11in, caption: none))
+  #place(top + left, dx: 0in, dy: 0.45in, block(width: 11in)[
+    #set align(center)
+    #set text(fill: white)
+    #show heading: set text(size: 68pt)
+    #show heading: set block(below: 0.3in)
+    = Clawd and Smol~Fry
+    #text(size: 25pt)[fry have help now.]
+  ])
+  // the goat's speech bubble, drawn over the picture
+  #place(top + left, dx: 2.11in, dy: 2.585in, polygon(fill: swatch("bubble"), (0in, 0in), (0.26in, 0in), (0.7in, 0.34in)))
+  #place(top + left, dx: 1.634in, dy: 1.61in, block(width: 0.836in, height: 1.045in, inset: (bottom: 0.08in), radius: 0.11in, fill: swatch("bubble"), align(center + bottom)[
+    #set par(spacing: 3.8pt)
+    #text(size: 8.5pt, weight: "bold")[share friend.]
+
+    #text(size: 4pt, "github.com/atljoseph/smitten")
+
+    // the code's own white border is cropped, as the bubble is white
+    #box(width: 0.684in, height: 0.684in, clip: true, qr("https://github.com/atljoseph/smitten", size: 0.873in, alt: "QR code that opens the smitten page on GitHub, where the book is", caption: none))
+  ]))
+  #place(top + left, dx: 8.23in, dy: 7.52in, block(width: 3in)[
+    #set align(center)
+    #set text(fill: white)
+    *by smol fry* \
+    #text(size: 14pt)[goat fed by Joseph Gill.]
+  ])
+]
 == come sit by fire
 fry ask goat move over.
 #v(0.05in)

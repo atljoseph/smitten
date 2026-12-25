@@ -118,7 +118,7 @@ func TestSetOpenCmd(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	write(`{"workspaces": {"a": "/a"}, "default": "a"}`)
+	write("{\n  \"workspaces\": {\"a\": \"/a\"}, // mine\n  \"default\": \"a\"" + "\n}\n")
 	set := func(want int, args ...string) {
 		t.Helper()
 		var so, se bytes.Buffer
@@ -134,7 +134,7 @@ func TestSetOpenCmd(t *testing.T) {
 			t.Errorf("%v, the file is\n%s\nwant\n%s", err, b, want)
 		}
 	}
-	const rest = "{\n  \"workspaces\": {\n    \"a\": \"/a\"\n  },\n  \"default\": \"a\""
+	const rest = "{\n  \"workspaces\": {\"a\": \"/a\"}, // mine\n  \"default\": \"a\""
 	set(0, "open -a 'Google Chrome' {file} && true")
 	has(rest + ",\n  \"open\": \"open -a 'Google Chrome' {file} && true\"\n}\n")
 	set(0, "zed") // {file} is added

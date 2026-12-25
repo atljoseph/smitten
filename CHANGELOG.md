@@ -2,6 +2,14 @@
 
 What changed for people who use smitten, newest first. Until 0.0.8 it was called docsmith.
 
+## 0.0.14 (2026-12-25)
+
+- `smitten search "kidney beans"` finds words in the text of your docs. It prints the file and line, the heading and some of the text around them.
+  - It finds a phrase that has bold, a link or a line break in it, and leaves out the Typst around the words.
+  - It looks in the current version of every doc in the workspace. `--doc` picks one doc or an older version, `--workspace` another workspace and `--all-workspaces` all of them.
+  - `--in reviews`, `--in settings` or `--in notes` looks there instead of in the text.
+  - It prints 20 places and says how many there are; `--limit` changes that. It also takes `--regex` and `--json`.
+
 ## 0.0.13 (2026-12-25)
 
 - Text inside `#page(...)[ ]` now shows on the web page. It was missing, so the `certificate` template gave an empty page.

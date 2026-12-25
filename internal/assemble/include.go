@@ -63,14 +63,34 @@ func Assemble(entry string, label func(string) string) (string, []rules.Finding)
 // AssembleFiles is Assemble that also returns the absolute path of every file it read: the
 // manuscript and each included file, in the order read.
 func AssembleFiles(entry string, label func(string) string) (string, []rules.Finding, []string) {
-	a := &assembler{label: label, root: filepath.Dir(entry)}
-	lines := a.expand(entry, nil, 0)
-	text := strings.Join(lines, "\n")
+	lines, fs, files := AssembleLines(entry, label)
+	var b strings.Builder
+	for i, l := range lines {
+		if i > 0 {
+			b.WriteByte('\n')
+		}
+		b.WriteString(l.Text)
+	}
+	text := b.String()
 	if !strings.HasSuffix(text, "\n") {
 		text += "\n"
 	}
+	return text, fs, files
+}
+
+// Line is one line of an assembled text and where it is written: the absolute path of its file and its
+// number there. A blank line that joins an include to the text around it has no file.
+type Line struct {
+	Text, File string
+	N          int
+}
+
+// AssembleLines is AssembleFiles with the text as lines that know where they come from.
+func AssembleLines(entry string, label func(string) string) ([]Line, []rules.Finding, []string) {
+	a := &assembler{label: label, root: filepath.Dir(entry)}
+	lines := a.expand(entry, nil, 0)
 	rules.Sort(a.findings)
-	return text, a.findings, a.files
+	return lines, a.findings, a.files
 }
 
 func (a *assembler) add(rule, file, format string, args ...any) {
@@ -100,7 +120,7 @@ func (a *assembler) chain(stack []string, last string) string {
 	return strings.Join(names, " -> ")
 }
 
-func (a *assembler) expand(path string, stack []string, depth int) []string {
+func (a *assembler) expand(path string, stack []string, depth int) []Line {
 	text, err := ReadText(path)
 	if err != nil {
 		a.add(rules.MissingInclude, a.label(path), "cannot read the file: %v", err)
@@ -113,8 +133,9 @@ func (a *assembler) expand(path string, stack []string, depth int) []string {
 	if len(src) > 0 && src[len(src)-1] == "" {
 		src = src[:len(src)-1]
 	}
-	var out []string
+	var out []Line
 	skipBlank := false
+	at := 0
 	push := func(l string) {
 		if skipBlank {
 			skipBlank = false
@@ -122,12 +143,13 @@ func (a *assembler) expand(path string, stack []string, depth int) []string {
 				return
 			}
 		}
-		out = append(out, l)
+		out = append(out, Line{l, path, at})
 	}
 	var fenceCh byte
 	fenceLen := 0
 	for i := 0; i < len(src); i++ {
 		line := src[i]
+		at = i + 1
 		if fenceLen > 0 {
 			if isFenceClose(line, fenceCh, fenceLen) {
 				fenceLen = 0
@@ -171,14 +193,14 @@ func (a *assembler) expand(path string, stack []string, depth int) []string {
 			continue
 		}
 		child := a.expand(target, stack, depth+1)
-		for len(child) > 0 && strings.TrimSpace(child[len(child)-1]) == "" {
+		for len(child) > 0 && strings.TrimSpace(child[len(child)-1].Text) == "" {
 			child = child[:len(child)-1]
 		}
-		if len(out) > 0 && strings.TrimSpace(out[len(out)-1]) != "" {
-			out = append(out, "")
+		if len(out) > 0 && strings.TrimSpace(out[len(out)-1].Text) != "" {
+			out = append(out, Line{})
 		}
 		out = append(out, child...)
-		out = append(out, "")
+		out = append(out, Line{})
 		skipBlank = true
 	}
 	return out

@@ -130,6 +130,7 @@ func findingsOf(runDir string) (string, string) {
 func schemaCases(f *schemaFixture) []schemaCase {
 	in := f.inWS
 	return []schemaCase{
+		{"search", in("search", "Hello"), false, []string{"hits", "total"}, 0},
 		{"docs list", in("docs", "list"), true, []string{"current", "date", "doc", "exports", "formats", "title", "version"}, 0},
 		{"assets list", in("assets", "list"), true, []string{"alias", "entries", "folder", "images", "tier"}, 0},
 		{"roles list", in("roles", "list"), false, []string{"builtIn", "workspaces"}, 0},

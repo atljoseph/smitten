@@ -14,6 +14,7 @@ name! required
 │
 ├── Library            what your docs use
 │   ├── docs           list{jw} · new{as! w}
+│   ├── search{jwad}
 │   ├── workspaces     list{j} · show{j} · new
 │   ├── assets         list{jwad} · new{dw}
 │   ├── image          list{jwad} · show{jwd} · add{alt! dw} · update{dw} · remove{dw}

@@ -35,6 +35,7 @@ import (
 	rolesnew "smitten/cmd/smitten/roles/new"
 	rolleshow "smitten/cmd/smitten/roles/show"
 	roleweights "smitten/cmd/smitten/roles/weights"
+	"smitten/cmd/smitten/search"
 	skillscmd "smitten/cmd/smitten/skills"
 	syntaxcmd "smitten/cmd/smitten/syntax"
 	syntaxtemplates "smitten/cmd/smitten/syntax/templates"
@@ -242,9 +243,17 @@ var commands = map[string]command{
 		Flags:     tidy.Flags,
 		Run:       tidy.Run,
 	},
+	"search": {
+		Summary:   "Finds words in the text of your docs and prints the file, line, heading and some of the text",
+		Detail:    "It reads the text as a reader sees it, so it finds a phrase that has bold, a link or a line break in it, and leaves out the Typst around the words; strings, captions and comments are text too. Any case matches, and more than one word is one phrase. It looks in the current version of each doc and prints one place per paragraph, list item or table cell, at most 20 (--limit), then how many there are and in which docs the rest are. --in looks in the reviews, the settings or the notes instead. A doc or workspace it cannot read gets a note on stderr. It exits 0 when it finds something and 1 when it does not; --json exits 0 both ways. It takes no files and no piped text: for those, use grep.",
+		Usage:     "search <words> [--in sections|reviews|settings|notes] [--doc <doc>[/<version>]] [--workspace <name or folder> | --all-workspaces] [--regex] [--limit <n>] [--json] [--config <path>]",
+		JSONShape: "{total, hits: array of {workspace, doc, version, file, line, heading, text}}",
+		Flags:     search.Flags,
+		Run:       search.Run,
+	},
 	"docs list": {
 		Summary:   "Prints the workspace name and its work.smit.json, then each doc as a tree; --json is the form to parse",
-		Detail:    "Each doc shows its title, its folder, and per version the version (* marks the current one), its date as written (or (no date)), the formats export makes for it with no --format, its own title when that differs, and its export folder (or (not exported)). Filtered by words that must all be in the doc name or title; no match prints nothing.",
+		Detail:    "Each doc shows its title, its folder, and per version the version (* marks the current one), its date as written (or (no date)), the formats export makes for it with no --format, its own title when that differs, and its export folder (or (not exported)). Filtered by words that must all be in the doc name or title; no match prints nothing. smitten search looks in the text of the docs.",
 		Usage:     "docs list [<words>...] [--json] [--workspace <name or folder>] [--config <path>]",
 		JSONShape: "array of {doc, version, current, title, formats, date, exports}",
 		Flags:     listdocs.Flags,
@@ -307,7 +316,7 @@ type heading struct {
 
 // helpGroups is the order of smitten --help and of commands.md. Every command sits under one heading.
 var helpGroups = []heading{
-	{"Library", "what your docs use", []string{"docs", "workspaces", "assets", "image", "qr", "themes", "roles", "syntax"}},
+	{"Library", "what your docs use", []string{"docs", "search", "workspaces", "assets", "image", "qr", "themes", "roles", "syntax"}},
 	{"Workbench", "working on a doc, in order", []string{"extract", "config", "preview", "vet", "reviews", "iterations", "compare", "export"}},
 	{"Utilities", "help and setup", []string{"start-here", "man", "skills", "install", "tidy", "gendocs", "version"}},
 }

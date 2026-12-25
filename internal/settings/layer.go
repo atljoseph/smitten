@@ -95,6 +95,36 @@ func (t Text) MarshalJSON() ([]byte, error) {
 	return json.Marshal(t.Value)
 }
 
+// Format is one entry of formats: its options, or false (nil here) to turn off a format that a less
+// local level names.
+type Format map[string]any
+
+// UnmarshalJSON takes an object or false.
+func (f *Format) UnmarshalJSON(b []byte) error {
+	var on bool
+	if string(b) != "null" && json.Unmarshal(b, &on) == nil && !on {
+		*f = nil
+		return nil
+	}
+	m := map[string]any{}
+	if err := json.Unmarshal(b, &m); err != nil {
+		return errors.New("a formats entry must be an object of options, such as {}, or false to turn the format off")
+	}
+	if m == nil { // null
+		m = map[string]any{}
+	}
+	*f = m
+	return nil
+}
+
+// MarshalJSON writes the entry as it is written in a settings file: an object or false.
+func (f Format) MarshalJSON() ([]byte, error) {
+	if f == nil {
+		return []byte("false"), nil
+	}
+	return json.Marshal(map[string]any(f))
+}
+
 // Page is the page object: header and footer text and the pages left bare.
 type Page struct {
 	Header *Text     `json:"header,omitempty"`
@@ -156,17 +186,17 @@ var (
 type Layer struct {
 	Theme *string `json:"theme,omitempty"`
 	// Headers and Footers are the workspace's own header and footer templates, name to text.
-	Headers map[string]Text           `json:"headers,omitempty"`
-	Footers map[string]Text           `json:"footers,omitempty"`
-	OutDir  *string                   `json:"outDir,omitempty"`
-	Page    *Page                     `json:"page,omitempty"`
-	Colors  *Colors                   `json:"colors,omitempty"`
-	QR      *QR                       `json:"qr,omitempty"`
-	Image   *Image                    `json:"image,omitempty"`
-	Links   map[string]string         `json:"links,omitempty"`
-	Formats map[string]map[string]any `json:"formats,omitempty"`
-	Preview map[string]string         `json:"preview,omitempty"`
-	Assets  []Alias                   `json:"assets,omitempty"`
+	Headers map[string]Text   `json:"headers,omitempty"`
+	Footers map[string]Text   `json:"footers,omitempty"`
+	OutDir  *string           `json:"outDir,omitempty"`
+	Page    *Page             `json:"page,omitempty"`
+	Colors  *Colors           `json:"colors,omitempty"`
+	QR      *QR               `json:"qr,omitempty"`
+	Image   *Image            `json:"image,omitempty"`
+	Links   map[string]string `json:"links,omitempty"`
+	Formats map[string]Format `json:"formats,omitempty"`
+	Preview map[string]string `json:"preview,omitempty"`
+	Assets  []Alias           `json:"assets,omitempty"`
 	// Iterator is the name of the iterator role the edits are made as; "" is none.
 	Iterator *string `json:"iterator,omitempty"`
 
@@ -198,11 +228,6 @@ type Layer struct {
 	// Found is false when the file was not there.
 	Found bool `json:"-"`
 }
-
-var validFormats = map[string]bool{"pdf": true, "png": true, "svg": true, "html": true, "docx": true, "pptx": true}
-
-// ValidFormat reports whether name is pdf, png, svg, html, docx or pptx.
-func ValidFormat(name string) bool { return validFormats[name] }
 
 // Read reads one config file at a level. A missing file is not an error and gives an empty
 // layer with Found false. A file that does not parse is bad-json, a field the level does not
@@ -297,15 +322,15 @@ func validate(l *Layer, level Level, label string) []rules.Finding {
 		bad("title is required and is missing")
 	}
 	for k, v := range l.Formats {
-		if !validFormats[k] {
-			bad("formats key %q is not pdf, png, svg, html, docx or pptx", k)
+		if !ValidFormat(k) {
+			bad("formats key %q is not %s", k, FormatChoice())
 			continue
 		}
 		if _, has := v["page"]; !has {
 			continue
 		}
-		if k == "docx" || k == "pptx" {
-			bad("formats.%s.page is not allowed: docx and pptx have no header or footer, so a page there would be ignored", k)
+		if !PageFormat(k) {
+			bad("formats.%s.page is not allowed: %s has no header or footer, so a page there would be ignored", k, k)
 			continue
 		}
 		if p, err := FormatPage(v); err != nil {

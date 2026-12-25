@@ -122,9 +122,9 @@ func (j *job) makeTypst(p *assemble.Prepared, format, dest string) ([]string, er
 	case "pdf":
 		args = append(args, "_main.typ", "out.pdf")
 	case "png":
-		args = append(args, "--format", "png", "--ppi", "144", "_main.typ", "out-{p}.png")
+		args = append(args, "--format", "png", "--ppi", "144", "_main.typ", "out-{0p}.png")
 	default:
-		args = append(args, "--format", "svg", "_main.typ", "out-{p}.svg")
+		args = append(args, "--format", "svg", "_main.typ", "out-{0p}.svg")
 	}
 	if _, stderr, err := tools.Run(j.typst, args, stage, j.s.c.Env, nil); err != nil {
 		return nil, fmt.Errorf("typst failed: %v\n%s", err, j.typstError(stage, p, string(stderr)))
@@ -133,7 +133,7 @@ func (j *job) makeTypst(p *assemble.Prepared, format, dest string) ([]string, er
 		return nil, moveFile(filepath.Join(stage, "out.pdf"), dest)
 	}
 	pages, _ := filepath.Glob(filepath.Join(stage, "out-*."+format))
-	sort.Strings(pages) // Typst pads the page number to one width, so byte order is page order
+	sort.Strings(pages) // {0p} pads the page numbers to one width, so byte order is page order
 	var moved []string
 	for i, pg := range pages {
 		to := filepath.Join(dest, fmt.Sprintf("%s-%s-%d.%s", j.res.Doc, j.res.Version, i+1, format))

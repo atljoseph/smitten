@@ -76,7 +76,11 @@ func RunFormats(args []string, c cli.IO) int {
 		return 0
 	}
 	for _, r := range rows {
-		c.Outf("%s", fmt.Sprintf("%-5s %-7s %-14s %s", r.Format, r.Program, r.ThemeFile, strings.Join(r.Themes, ", ")))
+		file := r.ThemeFile
+		if file == "" {
+			file = "none"
+		}
+		c.Outf("%s", fmt.Sprintf("%-5s %-7s %-14s %s", r.Format, r.Program, file, strings.Join(r.Themes, ", ")))
 	}
 	return 0
 }

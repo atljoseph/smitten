@@ -6,3 +6,5 @@ exports/**/*.pptx
 exports/**/*.png
 exports/**/*.svg
 !exports/.gitkeep
+# The pictures of the Markdown copy that ships (the root .gitignore lets the folder in).
+!exports/clawd-and-smol-fry/*/clawd-and-smol-fry-md/assets/*

@@ -19,12 +19,21 @@ NEXT.md
 eh.md
 /TODO.md
 
-# Finished files. Only the PDFs ship: a clone makes the rest with `smitten export`.
+# Finished files. The PDFs ship, and the epub and Markdown copy of clawd-and-smol-fry (let back in
+# below): a clone makes the rest with `smitten export`.
 # Scoped to exports folders so the themes' reference.docx and reference.pptx and the
 # testdata fixtures are never caught.
 **/exports/**/*.html
 **/exports/**/*.docx
 **/exports/**/*.pptx
+**/exports/**/*.epub
+**/exports/**/*.md
+**/exports/**/*.adoc
+**/exports/**/*.txt
+**/exports/**/assets/
+!workspaces/examples/exports/clawd-and-smol-fry/*/clawd-and-smol-fry.epub
+!workspaces/examples/exports/clawd-and-smol-fry/*/clawd-and-smol-fry-md/*.md
+!workspaces/examples/exports/clawd-and-smol-fry/*/clawd-and-smol-fry-md/assets/
 
 # A PDF never sits in a run folder. The findings files beside them ship;
 # these leftovers do not.

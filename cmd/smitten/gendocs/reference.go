@@ -75,7 +75,7 @@ func settingSection(k settings.KeyDoc) string {
 			}
 			fmt.Fprintf(&b, "| `{%s}` | %s | %s |\n", p.Name, p.Text, html)
 		}
-		b.WriteString("\nIn the pdf and the html a piece that is empty once filled (a `{prev}` on the first section) is left out with its ` · `, and in the html a bar with nothing left is not drawn. `{section}` is plain text, `{top}` links to the section heading, `{prev}` and `{next}` to the headings around it, and `{toc}` to the contents list. The docx and pptx have no header or footer.\n")
+		b.WriteString("\nIn the pdf and the html a piece that is empty once filled (a `{prev}` on the first section) is left out with its ` · `, and in the html a bar with nothing left is not drawn. `{section}` is plain text, `{top}` links to the section heading, `{prev}` and `{next}` to the headings around it, and `{toc}` to the contents list. The other formats have no header or footer.\n")
 	}
 	if k.Name == "formats" {
 		fmt.Fprintf(&b, "\nThe formats: %s.\n", "`"+strings.Join(settings.FormatList(), "`, `")+"`")
@@ -111,7 +111,7 @@ func authoringHead() string {
 }
 
 func funcSection(f assemble.LibFunc) string {
-	return fmt.Sprintf("## %s\n\n```\n%s\n```\n\n%s\n\n- In the pdf, png and svg: %s\n- In the html, docx and pptx, and in vet: %s\n", f.Name, f.Signature, f.Text, f.Pdf, f.Other)
+	return fmt.Sprintf("## %s\n\n```\n%s\n```\n\n%s\n\n- In the pdf, png and svg: %s\n- In the other formats, and in vet: %s\n", f.Name, f.Signature, f.Text, f.Pdf, f.Other)
 }
 
 func assetsFileSection() string {

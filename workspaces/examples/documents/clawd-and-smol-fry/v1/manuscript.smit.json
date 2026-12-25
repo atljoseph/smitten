@@ -16,7 +16,7 @@
     "strunk-and-fry",
     "deadpan",
     "fact-checker",
-    "eye",
+    "page-flipper",
     "layout"
   ],
   "authors": [
@@ -35,7 +35,9 @@
     "pdf": {
       "papersize": "us-letter"
     },
-    "html": {}
+    "html": false,
+    "epub": {},
+    "md": {}
   },
   "colors": {
     "named": {

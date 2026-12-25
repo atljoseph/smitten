@@ -4,7 +4,7 @@ smitten turns the documents you already have into finished, publishable files, a
 
 It works with an AI agent. The skills and the man pages are inside the program, and the agent loads one only when it needs it.
 
-Each document is kept as Typst source. Typst makes the PDF, PNG and SVG. Pandoc makes the HTML, DOCX and PPTX, and reads old DOCX, PPTX and HTML files in.
+Each document is kept as Typst source. Typst makes the PDF, PNG and SVG. Pandoc makes the HTML, DOCX, PPTX, EPUB, Markdown, AsciiDoc and plain text, and reads old DOCX, PPTX and HTML files in.
 
 ## How a document is kept
 

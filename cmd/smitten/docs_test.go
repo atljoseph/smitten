@@ -354,7 +354,7 @@ func TestThemesPageExplainsMakingATheme(t *testing.T) {
 	if !strings.Contains(page, "\n## Making your own theme\n") || !strings.Contains(page, "smitten man show roles") {
 		t.Error("themes.md lacks the making section or its opening line pointing at the roles man topic")
 	}
-	for _, f := range []string{"pdf", "png", "svg", "html", "docx", "pptx"} {
+	for _, f := range []string{"pdf", "png", "svg", "html", "docx", "pptx", "epub"} {
 		if file := settings.ThemeFile(f); !strings.Contains(page, "| `"+file+"` |") || !strings.Contains(page, f) {
 			t.Errorf("themes.md does not name %s for %s", file, f)
 		}

@@ -99,6 +99,11 @@ func Run(args []string, c cli.IO) int {
 				if !addTmp(filepath.Join(exportDir, d, v)) {
 					return 1
 				}
+				for _, f := range []string{"md", "adoc"} { // the formats export gives a folder of their own
+					if !addTmp(filepath.Join(exportDir, d, v, d+"-"+f)) {
+						return 1
+					}
+				}
 			}
 		}
 	}

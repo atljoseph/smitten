@@ -113,8 +113,8 @@ func TestListThemes(t *testing.T) {
 	put(t, filepath.Join(ws, "themes", "smith-default", "style.css"), "")
 	code, out, errOut := e.run("themes", "list", "--config", e.config)
 	if code != 0 || strings.Contains(out, "---") || strings.Contains(out, "mine") ||
-		!strings.Contains(out, "smith-default  built-in  pdf, png, svg, html, docx, pptx  (template.typ, style.css, reference.docx, reference.pptx)") ||
-		!strings.Contains(out, "smith-card  built-in  pdf, png, svg, html  (template.typ, style.css)") {
+		!strings.Contains(out, "smith-default  built-in  pdf, png, svg, html, docx, pptx, epub, md, adoc, txt  (template.typ, style.css, reference.docx, reference.pptx)") ||
+		!strings.Contains(out, "smith-card  built-in  pdf, png, svg, html, epub, md, adoc, txt  (template.typ, style.css)") {
 		t.Fatalf("built-ins: %d\n%s%s", code, out, errOut)
 	}
 	_, out, _ = e.run("themes", "list", "--workspace", "one", "--config", e.config)
@@ -123,7 +123,7 @@ func TestListThemes(t *testing.T) {
 		t.Fatalf("no split:\n%s", out)
 	}
 	rest := out[i:]
-	for _, w := range []string{"smith-default (replaces the built-in)  themes/smith-default/  pdf, png, svg, html  (template.typ, style.css)\n    used by: no doc", "mine  themes/mine/  pdf, png, svg, html, docx, pptx  (template.typ, style.css, reference.docx, reference.pptx)\n    used by: guide/v1"} {
+	for _, w := range []string{"smith-default (replaces the built-in)  themes/smith-default/  pdf, png, svg, html, epub, md, adoc, txt  (template.typ, style.css)\n    used by: no doc", "mine  themes/mine/  pdf, png, svg, html, docx, pptx, epub, md, adoc, txt  (template.typ, style.css, reference.docx, reference.pptx)\n    used by: guide/v1"} {
 		if !strings.Contains(rest, w) {
 			t.Errorf("workspace block lacks %q:\n%s", w, rest)
 		}
@@ -144,7 +144,7 @@ func TestListThemes(t *testing.T) {
 	if err := json.Unmarshal([]byte(js), &got); err != nil || len(got.BuiltIn) != 3 || len(got.Workspaces) != 1 || len(got.Workspaces[0].Items) != 2 {
 		t.Fatalf("json: %v %s", err, js)
 	}
-	if d := got.Workspaces[0].Items[1]; d.Name != "smith-default" || !d.ReplacesBuiltIn || strings.Join(d.Formats, ",") != "pdf,png,svg,html" {
+	if d := got.Workspaces[0].Items[1]; d.Name != "smith-default" || !d.ReplacesBuiltIn || strings.Join(d.Formats, ",") != "pdf,png,svg,html,epub,md,adoc,txt" {
 		t.Errorf("default: %+v", d)
 	}
 	ws2 := themeWorkspace(t, e, "zeta", "smith-default")
@@ -223,7 +223,7 @@ func TestPreviewRefusesAThemeWithoutHTML(t *testing.T) {
 	e.run("docs", "new", "d", "--as", "v1", "--workspace", ws, "--config", e.config)
 	put(t, filepath.Join(ws, "documents", "d", "v1", "manuscript.smit.json"), `{"title": "D", "theme": "nohtml"}`)
 	code, _, se := e.run("preview", "d", "--workspace", ws, "--config", e.config)
-	if code != 2 || !strings.Contains(se, "no style.css") || !strings.Contains(se, "pdf, png, svg, docx, pptx") {
+	if code != 2 || !strings.Contains(se, "no style.css") || !strings.Contains(se, "pdf, png, svg, docx, pptx, md, adoc, txt") {
 		t.Errorf("preview: %d %s", code, se)
 	}
 }

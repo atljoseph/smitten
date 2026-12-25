@@ -687,7 +687,7 @@ func init() {
 	}
 	commands["export formats list"] = command{
 		Summary:   "Lists the formats export makes, one line per format in export order: the program that makes it (Typst or Pandoc)",
-		Detail:    "Each line also gives the theme file it needs and the built-in themes that hold that file. --json is the form to parse.",
+		Detail:    "Each line also gives the theme file it needs (none for md, adoc and txt, which any theme makes) and the built-in themes that hold that file. --json is the form to parse.",
 		Usage:     "export formats list [--json]",
 		JSONShape: "array of {format, program, themeFile, themes}",
 		Flags:     export.FormatsFlags,
@@ -801,7 +801,7 @@ func topics() []string {
 
 func overview() string {
 	var b strings.Builder
-	b.WriteString("# smitten manual\n\nsmitten turns Typst documents into PDF, PNG, SVG, HTML, DOCX and PPTX, checks them, and keeps your docs, roles and themes in a workspace folder. The words it uses in its own sense are in `smitten man show words`. The commands are in three groups:\n")
+	b.WriteString("# smitten manual\n\nsmitten turns Typst documents into PDF, PNG, SVG, HTML, DOCX, PPTX, EPUB, Markdown, AsciiDoc and plain text, checks them, and keeps your docs, roles and themes in a workspace folder. The words it uses in its own sense are in `smitten man show words`. The commands are in three groups:\n")
 	for _, h := range helpGroups {
 		fmt.Fprintf(&b, "\n%s: %s.\n", h.Title, strings.Join(h.Names, ", "))
 	}

@@ -1,5 +1,7 @@
 package settings
 
+import "slices"
+
 // KeyDoc describes one setting for the generated reference page. Name is the key as it is
 // written in a config file; Sub lists the keys inside an object. The table below sits beside
 // allowed and the struct tags of Layer, Page, Colors, QR and Alias, and TestKeyDocsCoverTheCode
@@ -41,15 +43,7 @@ func KeyLevels(key string) []Level {
 }
 
 // FormatList returns the format names the formats key accepts, in export order.
-func FormatList() []string {
-	out := make([]string, 0, len(validFormats))
-	for _, f := range FormatOrder {
-		if validFormats[f] {
-			out = append(out, f)
-		}
-	}
-	return out
-}
+func FormatList() []string { return slices.Clone(FormatOrder) }
 
 // KeyDocs is the table of every setting, top-level keys in alphabetical order.
 var KeyDocs = []KeyDoc{
@@ -85,15 +79,16 @@ var KeyDocs = []KeyDoc{
 	{Name: "current", Type: "string", Text: "The version an export or a vet uses when none is named. Required; vet reports bad-option when it is missing or names a folder with no manuscript.smit.json."},
 	{Name: "date", Type: "YYYY-MM-DD", Text: "The version's release date: {date} in the header and footer. When it is not set, {date} is the export date, or the date SOURCE_DATE_EPOCH gives. New versions start with the date they were made."},
 	{Name: "default", Type: "string", Text: "The name in workspaces that smitten uses when it is not run inside a workspace and no --workspace is given."},
-	{Name: "formats", Type: "object of format to options",
-		Text: "The formats an export makes. A format is listed to be made: pdf, png, svg, html, docx or pptx; any other name is bad-option. The built-in setting is {\"pdf\": {}, \"html\": {}}.",
+	{Name: "formats", Type: "object of format to options or false",
+		Text: "The formats an export makes. A format is listed to be made: " + FormatChoice() + "; any other name is bad-option. The built-in setting is {\"pdf\": {}, \"html\": {}}.",
 		Notes: []string{
+			"The levels add up: a doc makes the formats every level names. false in place of the options turns off one a less local level names, so {\"html\": false, \"epub\": {}} makes an epub and no html.",
 			"A format's options are replaced whole by the most local level that names the format; options from less local levels are dropped.",
-			"lang and papersize are read when the format goes through Typst, which is pdf, png and svg. The code reads neither for html, docx or pptx, and it does not check their values. page is read for every format that has a header and footer.",
+			"lang and papersize are read when the format goes through Typst, which is pdf, png and svg. epub reads lang too, for the language the book is marked with. The code reads neither for the other formats, and it does not check their values. page is read for every format that has a header and footer.",
 		},
 		Sub: []KeyDoc{
-			{Name: "page", Type: "object", Text: "A page object for this format alone, with the keys of the top-level page. It replaces the top-level page whole for this format. pdf, png, svg and html take it; docx and pptx have no header or footer, so a page there is bad-option."},
-			{Name: "lang", Type: "string", Text: "The text language Typst hyphenates and quotes by. en when unset."},
+			{Name: "page", Type: "object", Text: "A page object for this format alone, with the keys of the top-level page. It replaces the top-level page whole for this format. pdf, png, svg and html take it; the other formats have no header or footer, so a page there is bad-option."},
+			{Name: "lang", Type: "string", Text: "The text language Typst hyphenates and quotes by, and the language an epub is marked with. en when unset."},
 			{Name: "papersize", Type: "string", Text: "The paper size name Typst takes for the page. us-letter when unset. The smith-program and smith-card themes set their own page."},
 		}},
 	{Name: "image", Type: "object",
@@ -128,7 +123,7 @@ var KeyDocs = []KeyDoc{
 		Text: "The header and footer printed on each page, and the pages left bare. A placeholder in the text is filled as the Placeholders section below says.",
 		Notes: []string{
 			"header, footer and skip are each replaced on their own by the most local level that sets them. A page object under formats replaces this one whole for its format.",
-			"The pdf, png and svg draw the header and footer from the theme. The html draws them as bars at the top and bottom of each level 2 section. The docx and pptx have none. The smith-program and smith-card themes draw none.",
+			"The pdf, png and svg draw the header and footer from the theme. The html draws them as bars at the top and bottom of each level 2 section. The other formats have none. The smith-program and smith-card themes draw none.",
 		},
 		Sub: []KeyDoc{
 			{Name: "header", Type: "string, list of 2 or 3 strings, or false", Text: "A string is left-aligned. A list of 2 is left and right; a list of 3 is left, center and right. false turns it off. A string of lowercase letters, digits and hyphens is the name of a header template (headers in work.smit.json, else a built-in such as smith-navigation) and prints that template's text; a name that is nowhere is unknown-template. Any other string is the text itself."},

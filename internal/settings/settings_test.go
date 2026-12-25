@@ -325,6 +325,34 @@ func TestResolveCurrentMissingOrWrong(t *testing.T) {
 	}
 }
 
+// false turns off a format a less local level names, and a more local level can turn it on again.
+func TestCascadeFormatFalseTurnsItOff(t *testing.T) {
+	read := func(level Level, js string) *Layer {
+		l, fs := ReadBytes([]byte(js), level, "x", "")
+		if len(fs) != 0 {
+			t.Fatal(js, fs)
+		}
+		return l
+	}
+	base := read(BuiltIn, `{"formats":{"pdf":{},"html":{}}}`)
+	off := read(Doc, `{"formats":{"html":false,"epub":{},"md":{}}}`)
+	if got := strings.Join(Merge(base, off).FormatNames(), " "); got != "pdf epub md" {
+		t.Errorf("formats %q, want pdf epub md", got)
+	}
+	on := read(Manuscript, `{"title":"T","formats":{"html":{}}}`)
+	if got := strings.Join(Merge(base, off, on).FormatNames(), " "); got != "pdf html epub md" {
+		t.Errorf("formats %q, want html back", got)
+	}
+	if b, err := json.Marshal(off.Formats); err != nil || string(b) != `{"epub":{},"html":false,"md":{}}` {
+		t.Errorf("written as %s, %v", b, err)
+	}
+	for _, js := range []string{`{"formats":{"html":true}}`, `{"formats":{"html":"off"}}`, `{"formats":{"gif":false}}`} {
+		if _, fs := ReadBytes([]byte(js), Workspace, "x", ""); len(fs) != 1 || fs[0].Rule != rules.BadOption {
+			t.Errorf("%s: want bad-option, got %v", js, fs)
+		}
+	}
+}
+
 // A more local "pdf": {} replaces the whole pdf entry; it does not add to the workspace's.
 func TestCascadeFormatKeyIsReplacedWhole(t *testing.T) {
 	dir := t.TempDir()
@@ -486,6 +514,8 @@ func TestFormatPageErrors(t *testing.T) {
 	for name, c := range map[string]struct{ body, want string }{
 		"docx":        {`{"title":"T","formats":{"docx":{"page":{"footer":"x"}}}}`, "formats.docx.page"},
 		"pptx":        {`{"title":"T","formats":{"pptx":{"page":{"footer":"x"}}}}`, "formats.pptx.page"},
+		"epub":        {`{"title":"T","formats":{"epub":{"page":{"footer":"x"}}}}`, "formats.epub.page"},
+		"md":          {`{"title":"T","formats":{"md":{"page":{"footer":"x"}}}}`, "formats.md.page"},
 		"unknown key": {`{"title":"T","formats":{"html":{"page":{"bogus":"x"}}}}`, "formats.html.page"},
 		"bad skip":    {`{"title":"T","formats":{"pdf":{"page":{"skip":["last"]}}}}`, "formats.pdf.page.skip"},
 		"bad text":    {`{"title":"T","formats":{"html":{"page":{"footer":7}}}}`, "formats.html.page"},

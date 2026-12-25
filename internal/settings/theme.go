@@ -25,6 +25,9 @@ func CheckTheme(ws, builtIn, name string, formats []string) (dir, from string, o
 	needTypst := false
 	for _, f := range formats {
 		file := ThemeFile(f)
+		if file == "" {
+			continue // md, adoc and txt take nothing from the theme
+		}
 		if st, err := os.Stat(filepath.Join(dir, file)); err != nil || st.IsDir() {
 			bad("the theme %q has no %s in %s", name, file, dir)
 		}

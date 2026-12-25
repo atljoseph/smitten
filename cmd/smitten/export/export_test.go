@@ -311,13 +311,17 @@ func TestHostileTitleReachesTheHeaderAsPlainText(t *testing.T) {
 // A theme folder that lacks the file a format needs is unknown-theme.
 func TestThemeMissingAFileIsUnknownTheme(t *testing.T) {
 	testutil.RequireTools(t)
-	for _, c := range []struct{ gone, format string }{{"template.typ", "pdf"}, {"reference.docx", "docx"}, {"reference.pptx", "pptx"}, {"style.css", "html"}} {
+	for _, c := range []struct{ gone, format string }{{"template.typ", "pdf"}, {"reference.docx", "docx"}, {"reference.pptx", "pptx"}, {"style.css", "html"}, {"style.css", "epub"}} {
 		home := testutil.Home(t)
 		if err := os.Remove(filepath.Join(home, "themes", "smith-default", c.gone)); err != nil {
 			t.Fatal(err)
 		}
 		out := t.TempDir()
-		r := call(t, testutil.Env(t, home), testutil.Config(t), "chili-book", "--workspace", testutil.Workspace(), "--format", c.format, "--out", out)
+		ws := copySample(t)
+		if err := os.WriteFile(filepath.Join(ws, "documents", "chili-book", "v1", "manuscript.smit.json"), []byte(`{"title":"T","formats":{"`+c.format+`":{}}}`), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		r := call(t, testutil.Env(t, home), testutil.Config(t), "chili-book", "--workspace", ws, "--format", c.format, "--out", out)
 		if r.code != 1 || !strings.Contains(r.errOut, "error unknown-theme") || !strings.Contains(r.errOut, c.gone) {
 			t.Errorf("without %s: exit %d, stderr %q", c.gone, r.code, r.errOut)
 		}

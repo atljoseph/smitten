@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"slices"
 	"sort"
 	"strings"
 
@@ -333,12 +334,15 @@ func readsOf(raw json.RawMessage, r *Reviewer) error {
 	var o struct {
 		Export string `json:"export"`
 	}
-	if err := jsonc.Unmarshal(raw, &o); err != nil || !settings.ValidFormat(o.Export) {
+	if err := jsonc.Unmarshal(raw, &o); err != nil || !slices.Contains(readable, o.Export) {
 		return fmt.Errorf("must be \"manuscript\", \"export\" or {\"export\": pdf, html, docx or pptx}")
 	}
 	r.Export, r.Format = true, o.Export
 	return nil
 }
+
+// readable are the exports a reviewer may read: those that extract can turn back into text or pages.
+var readable = []string{"pdf", "png", "svg", "html", "docx", "pptx"}
 
 // inside reports whether rel is a relative path that stays inside its base folder.
 func inside(rel string) bool {

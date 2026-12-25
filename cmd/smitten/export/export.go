@@ -1,5 +1,5 @@
 // Package export is the export command. Typst makes pdf, png and svg from a stage folder;
-// Pandoc makes html, docx and pptx from the JSON of the sandboxed vet read.
+// Pandoc makes the other formats from the JSON of the sandboxed vet read.
 package export
 
 import (
@@ -15,6 +15,7 @@ import (
 	"syscall"
 
 	"smitten/internal/cli"
+	"smitten/internal/fsutil"
 	"smitten/internal/rules"
 	sess "smitten/internal/session"
 	"smitten/internal/settings"
@@ -25,7 +26,7 @@ import (
 var Flags = []cli.Flag{
 	{Name: "workspace", Type: "string", Default: "", Text: "workspace name or folder"},
 	{Name: "config", Type: "string", Default: "", Text: "path of the user's user.smit.json"},
-	{Name: "format", Type: "string", Default: "", Text: "one format: pdf, png, svg, html, docx or pptx. png and svg write one file per page. html, docx and pptx keep text, headings, lists, tables, links, images, alt text and captions; page layout (#grid, #align, #place, page size) is lost or flattened; html keeps the page header and footer as bars"},
+	{Name: "format", Type: "string", Default: "", Text: "one format: " + settings.FormatChoice() + ". png and svg write one file per page. The formats after svg keep text, headings, lists, tables, links, images, alt text and captions; page layout (#grid, #align, #place, page size) is lost or flattened; html keeps the page header and footer as bars. epub is an e-book, md is GitHub Markdown, adoc is AsciiDoc and txt is plain text, with the alt text in place of each picture. md and adoc link to their pictures, so they get a folder of their own: <doc>-md/ or <doc>-adoc/ holds the file and assets/, the folder of its pictures"},
 	{Name: "out", Type: "string", Default: "", Text: "output folder; the workspace outDir setting (exports/ if unset) if omitted"},
 	{Name: "preview", Type: "bool", Default: "false", Text: "export to the temp folder and open the result"},
 	{Name: "all-versions", Type: "bool", Default: "false", Text: "export every version of the doc (or of every doc with no <doc>), each to its own <doc>/<version>/ folder; a version that fails does not stop the rest; cannot be used with a <version>, --watch or --preview"},
@@ -65,7 +66,7 @@ func run(ctx context.Context, args []string, c cli.IO) int {
 		return 2
 	}
 	if o.format != "" && !settings.ValidFormat(o.format) {
-		c.Errf("export: --format must be pdf, png, svg, html, docx or pptx, not %q", o.format)
+		c.Errf("export: --format must be %s, not %q", settings.FormatChoice(), o.format)
 		return 2
 	}
 	if o.allVersions {
@@ -193,8 +194,12 @@ func (s *session) exportDoc(doc, version string) int {
 	var written []string
 	for _, f := range j.formats {
 		dest := filepath.Join(dir, j.res.Doc+"."+f)
+		if linksPictures(f) { // the file and its pictures move as one folder
+			dest = filepath.Join(dir, j.res.Doc+"-"+f, j.res.Doc+"."+f)
+		}
 		tmp := filepath.Join(dir, fmt.Sprintf(".smit-tmp-%d.%s", randSuffix(), f))
 		var files []string
+		var pics map[string]string // the pictures an md or adoc file links to
 		var err error
 		switch f {
 		case "png", "svg":
@@ -206,16 +211,22 @@ func (s *session) exportDoc(doc, version string) int {
 			if f == "pdf" {
 				_, err = j.makeTypst(p, f, tmp)
 			} else {
-				err = j.docFormat(p, f, tmp)
+				pics, err = j.docFormat(p, f, tmp)
 			}
 			if err == nil {
 				if st, serr := os.Stat(tmp); serr != nil || st.Size() == 0 {
 					err = fmt.Errorf("the %s export wrote no file", f)
-				} else {
+				} else if err = os.MkdirAll(filepath.Dir(dest), 0o755); err == nil {
 					err = os.Rename(tmp, dest)
 				}
 			}
 			files = []string{dest}
+			if err == nil && linksPictures(f) {
+				folder := filepath.Join(filepath.Dir(dest), picturesDir)
+				if err = placePictures(folder, pics); err == nil && len(pics) > 0 {
+					files = append(files, folder)
+				}
+			}
 		}
 		if err != nil {
 			os.Remove(tmp)
@@ -242,6 +253,28 @@ func (s *session) exportDoc(doc, version string) int {
 		s.open(j.formats[0], written[0], j.res.Settings.Preview)
 	}
 	return code
+}
+
+// placePictures makes folder hold the pictures, given as name to file, and nothing else: it is
+// written under a temporary name and swapped in whole. With no picture there is no folder.
+func placePictures(folder string, pics map[string]string) error {
+	if len(pics) == 0 {
+		return os.RemoveAll(folder)
+	}
+	tmp := filepath.Join(filepath.Dir(folder), fsutil.TmpName(""))
+	defer os.RemoveAll(tmp)
+	if err := os.Mkdir(tmp, 0o755); err != nil {
+		return err
+	}
+	for name, file := range pics {
+		if err := fsutil.CopyFile(file, filepath.Join(tmp, name)); err != nil {
+			return err
+		}
+	}
+	if err := os.RemoveAll(folder); err != nil {
+		return err
+	}
+	return os.Rename(tmp, folder)
 }
 
 func (s *session) resolve(doc, version string) (*settings.Resolved, error) {

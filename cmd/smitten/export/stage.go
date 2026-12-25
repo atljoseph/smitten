@@ -3,6 +3,7 @@ package export
 import (
 	"fmt"
 	"os"
+	"path"
 	"path/filepath"
 	"regexp"
 	"strconv"
@@ -25,14 +26,15 @@ func (j *job) typstError(stage string, p *assemble.Prepared, text string) string
 	return assemble.TypstError(stage, j.res.VersionDir, p.Files, text)
 }
 
-// docFormat writes html, docx or pptx with Pandoc from the JSON of the sandboxed vet read.
+// docFormat writes a format Pandoc makes from the JSON of the sandboxed vet read. md and adoc
+// cannot hold a picture, so for them pics names the ones the file links to; it is nil for the rest.
 // Every Image target must be one of the staged asset paths; then each is rewritten to its
 // file in the stage folder, and Pandoc runs without --sandbox, which would also block the
 // images. The check is what keeps this write inside the stage folder.
-func (j *job) docFormat(p *assemble.Prepared, format, dest string) error {
+func (j *job) docFormat(p *assemble.Prepared, format, dest string) (pics map[string]string, err error) {
 	stage, err := j.stage(p, format)
 	if err != nil {
-		return err
+		return nil, err
 	}
 	allowed := map[string]bool{}
 	for _, im := range assemble.ImageFiles(j.res.Aliases) {
@@ -44,7 +46,18 @@ func (j *job) docFormat(p *assemble.Prepared, format, dest string) error {
 	}
 	doc, err := assemble.Reload(p.Doc)
 	if err != nil {
-		return err
+		return nil, err
+	}
+	var text *textShape
+	if textFormats[format] != "" {
+		text = &textShape{format: format, title: j.res.Layers.Manuscript.Title}
+		if ol, ok := outlineOf(p.Text); ok {
+			text.toc = &ol
+		}
+	}
+	var beside *pictures
+	if linksPictures(format) {
+		beside = j.newPictures(qrs)
 	}
 	showTitle := true // Pandoc's title block; the html drops it when the cover prints the title
 	if format == "html" {
@@ -56,9 +69,13 @@ func (j *job) docFormat(p *assemble.Prepared, format, dest string) error {
 	}
 	if m, ok := doc.(map[string]any); ok {
 		if blocks, ok := m["blocks"].([]any); ok {
+			if text != nil {
+				blocks = text.shape(blocks)
+			}
 			m["blocks"] = dropOutlineMark(blocks)
 		}
 	}
+	pics = map[string]string{}
 	var bad []string
 	rules.Walk(doc, func(m map[string]any) {
 		markTodo(m)
@@ -78,55 +95,82 @@ func (j *job) docFormat(p *assemble.Prepared, format, dest string) error {
 			bad = append(bad, src)
 			return
 		}
-		tgt[0] = filepath.Join(stage, filepath.FromSlash(strings.TrimPrefix(src, "/")))
+		file := filepath.Join(stage, filepath.FromSlash(strings.TrimPrefix(src, "/")))
+		tgt[0] = file
+		if beside != nil {
+			link := beside.add(src)
+			tgt[0], pics[path.Base(link)] = link, file
+		}
 	})
 	if len(bad) > 0 {
-		return &exitErr{code: 1, msg: "the doc has errors", findings: []rules.Finding{{Rule: rules.UnsafeCode, File: assemble.Manuscript,
+		return nil, &exitErr{code: 1, msg: "the doc has errors", findings: []rules.Finding{{Rule: rules.UnsafeCode, File: assemble.Manuscript,
 			Message: fmt.Sprintf("an image target %q is not an image of a declared alias; nothing was written", bad[0])}}}
 	}
 	b, err := assemble.Marshal(doc)
 	if err != nil {
-		return err
+		return nil, err
 	}
 	if err := os.WriteFile(filepath.Join(j.work, "doc-"+format+".json"), b, 0o644); err != nil {
-		return err
+		return nil, err
 	}
-	args := []string{"--from", "json", "--to", format, "--standalone", "--resource-path", stage,
-		"--metadata", "pagetitle=" + j.res.Layers.Manuscript.Title}
-	if showTitle {
-		args = append(args, "--metadata", "title="+j.res.Layers.Manuscript.Title)
+	to := format
+	if text != nil {
+		to = textFormats[format]
 	}
-	if format != "html" {
-		args = append(args, outlineArgs(p.Text)...)
+	args := []string{"--from", "json", "--to", to, "--standalone", "--resource-path", stage}
+	if text == nil {
+		args = append(args, "--metadata", "pagetitle="+j.res.Layers.Manuscript.Title)
+		if showTitle {
+			args = append(args, "--metadata", "title="+j.res.Layers.Manuscript.Title)
+		}
 	}
 	switch format {
 	case "html":
-		args = append(args, "--css", filepath.Join(j.themeDir, "style.css"))
-		if css := j.colorsCSS(); css != "" {
-			path := filepath.Join(j.work, "colors.css")
-			if err := os.WriteFile(path, []byte(css), 0o644); err != nil {
-				return err
-			}
-			args = append(args, "--css", path)
+		css, err := j.cssArgs()
+		if err != nil {
+			return nil, err
 		}
+		args = append(args, css...)
 		// one column holds the whole page: the title block, the contents and the body
 		before, after := filepath.Join(j.work, "doc-before.html"), filepath.Join(j.work, "doc-after.html")
 		if err := os.WriteFile(before, []byte("<main id=\"doc\">\n"), 0o644); err != nil {
-			return err
+			return nil, err
 		}
 		if err := os.WriteFile(after, []byte("</main>\n"), 0o644); err != nil {
-			return err
+			return nil, err
 		}
 		args = append(args, "--include-before-body", before, "--include-after-body", after, "--embed-resources")
 	case "docx", "pptx":
+		args = append(args, outlineArgs(p.Text)...)
 		args = append(args, "--reference-doc", filepath.Join(j.themeDir, "reference."+format))
+	default:
+		more, err := j.textArgs(text)
+		if err != nil {
+			return nil, err
+		}
+		args = append(args, more...)
 	}
 	args = append(args, "-o", dest, filepath.Join(j.work, "doc-"+format+".json"))
 	if _, stderr, err := tools.Run(j.pandoc, args, stage, j.s.c.Env, nil); err != nil {
-		return fmt.Errorf("pandoc failed: %v\n%s", err, strings.TrimSpace(string(stderr)))
+		return nil, fmt.Errorf("pandoc failed: %v\n%s", err, strings.TrimSpace(string(stderr)))
 	}
-	return nil
+	return pics, nil
 }
+
+// cssArgs are the theme's style sheet and, when the manuscript sets colors, one more for them.
+func (j *job) cssArgs() ([]string, error) {
+	args := []string{"--css", filepath.Join(j.themeDir, "style.css")}
+	if css := j.colorsCSS(); css != "" {
+		file := filepath.Join(j.work, "colors.css")
+		if err := writeText(file, css); err != nil {
+			return nil, err
+		}
+		args = append(args, "--css", file)
+	}
+	return args, nil
+}
+
+func writeText(file, text string) error { return os.WriteFile(file, []byte(text), 0o644) }
 
 // htmlShape is what shapeHTML needs from the settings: the page header and footer as the parts
 // of their text, the skip list and the internal markBreaks option.

@@ -3,6 +3,7 @@ package settings
 import (
 	"os"
 	"path/filepath"
+	"slices"
 	"sort"
 	"strings"
 
@@ -127,6 +128,10 @@ func Merge(layers ...*Layer) Settings {
 			}
 		}
 		for k, v := range l.Formats {
+			if v == nil { // false turns off what a less local level names
+				delete(s.Formats, k)
+				continue
+			}
 			cur := map[string]any{} // the key is replaced whole: less local keys are dropped
 			for kk, vv := range v {
 				cur[kk] = vv
@@ -143,7 +148,7 @@ func Merge(layers ...*Layer) Settings {
 // PageFor is the page object for one format: the format's own "page" when its entry has one,
 // which replaces the top-level page whole, else the top-level page. A formats entry is itself
 // replaced whole at each level, so a more local "formats.html" without a page drops the page a
-// less local one had. docx and pptx never carry one (vet refuses it).
+// less local one had. Only the formats PageFormat names carry one (vet refuses it for the rest).
 func (s Settings) PageFor(format string) Page {
 	if _, has := s.Formats[format]["page"]; has {
 		if p, err := FormatPage(s.Formats[format]); err == nil {
@@ -153,10 +158,24 @@ func (s Settings) PageFor(format string) Page {
 	return s.Page
 }
 
-// FormatOrder is every format export makes, in export order.
-var FormatOrder = []string{"pdf", "png", "svg", "html", "docx", "pptx"}
+// FormatOrder is every format export makes, in export order. A format's name is the extension of its file.
+var FormatOrder = []string{"pdf", "png", "svg", "html", "docx", "pptx", "epub", "md", "adoc", "txt"}
 
-// FormatNames returns the formats the cascade names, in the order pdf, png, svg, html, docx, pptx.
+// ValidFormat reports whether name is one of FormatOrder.
+func ValidFormat(name string) bool { return slices.Contains(FormatOrder, name) }
+
+// PageFormat reports whether the format draws the page header and footer: pdf, png, svg and html do.
+func PageFormat(name string) bool { return typstFormats[name] || name == "html" }
+
+var typstFormats = map[string]bool{"pdf": true, "png": true, "svg": true}
+
+// FormatChoice is every format as prose: "pdf, png, ... or txt".
+func FormatChoice() string {
+	last := len(FormatOrder) - 1
+	return strings.Join(FormatOrder[:last], ", ") + " or " + FormatOrder[last]
+}
+
+// FormatNames returns the formats the cascade names, in export order.
 func (s Settings) FormatNames() []string {
 	var out []string
 	for _, f := range FormatOrder {
@@ -209,20 +228,23 @@ func listMarked(dir, marker string) []string {
 }
 
 // ThemeFile is the file a theme must hold for a format: the Typst template for pdf, png and
-// svg, the reference document for docx and pptx, the style sheet for html.
+// svg, the reference document for docx and pptx, the style sheet for html and epub. md, adoc and
+// txt carry no look, so they need no file and it is "".
 func ThemeFile(format string) string {
 	return map[string]string{"pdf": "template.typ", "png": "template.typ", "svg": "template.typ",
-		"docx": "reference.docx", "pptx": "reference.pptx", "html": "style.css"}[format]
+		"docx": "reference.docx", "pptx": "reference.pptx", "html": "style.css", "epub": "style.css"}[format]
 }
 
-// ThemeFormats lists the formats the theme folder dir can make, in the order pdf, png, svg, html,
-// docx, pptx: a format is there when the folder holds the file ThemeFile names for it. It is the
+// ThemeFormats lists the formats the theme folder dir can make, in export order: a format is
+// there when it needs no theme file or the folder holds the one ThemeFile names for it. It is the
 // one rule for "which formats does this theme make": export refuses a format the theme lacks a
 // file for, and themes list, preview and the themes page all report this list.
 func ThemeFormats(dir string) []string {
 	out := []string{}
 	for _, f := range FormatOrder {
-		if st, err := os.Stat(filepath.Join(dir, ThemeFile(f))); err == nil && !st.IsDir() {
+		if ThemeFile(f) == "" {
+			out = append(out, f)
+		} else if st, err := os.Stat(filepath.Join(dir, ThemeFile(f))); err == nil && !st.IsDir() {
 			out = append(out, f)
 		}
 	}

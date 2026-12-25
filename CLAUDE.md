@@ -1,6 +1,6 @@
 # smitten
 
-smitten takes Typst as its source format. Typst makes the PDF, PNG and SVG. Pandoc reads old files in and makes the HTML, DOCX and PPTX.
+smitten takes Typst as its source format. Typst makes the PDF, PNG and SVG. Pandoc reads old files in and makes the HTML, DOCX, PPTX, EPUB, Markdown, AsciiDoc and plain text.
 
 The block between the markers is the sample `smitten install agent claude <folder>` writes into an agent file. This repo keeps it word for word; a test fails when it drifts.
 

@@ -46,6 +46,8 @@ go run -tags dev . <command> ...
 - Tests read only `testdata/`, never `workspaces/`. Copy a real file into `testdata/` when a test needs one.
 - Never invent examples, content, or features. Use Joseph's own documents. Remove an invented fixture or rule when you find it.
 - No git. Joseph commits.
+- Raise the version with the change. Any change a user of `smitten` can see (a command, flag, format, setting, rule, theme, fix) gets a new number in `internal/version/VERSION`, one step per commit, in the same commit; then regenerate `docs/`, which prints the number on every page.
+- Before calling work staged or ready, giving a commit message, or pushing, compare `internal/version/VERSION` with `git show origin/main:internal/version/VERSION`. If the code changed for users and the number did not, raise it first, without being asked. Say the new number in the handoff.
 - Exports go only to the workspace's `exports/` folder (or `$TMPDIR` for a check). A PDF never goes into a doc's own folder, review runs included.
 - The contents page is titled "Table of Contents".
 - Headings and body text are never colored. Color never carries meaning alone. A section never writes a color literal; the theme and `colors` in `manuscript.smit.json` own them.

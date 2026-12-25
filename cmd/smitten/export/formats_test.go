@@ -6,6 +6,8 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"errors"
+	"image/color"
+	"image/png"
 	"io"
 	"os"
 	"path/filepath"
@@ -123,6 +125,62 @@ func TestPNGAndSVGGiveOneFilePerPage(t *testing.T) {
 	}
 }
 
+// Page 10 comes after page 9, not after page 1: with ten or more pages, every file's number is
+// still its page's number. Page n holds n teal bars, so a file tells which page it is.
+func TestPNGAndSVGNumberTenPagesAndMoreInOrder(t *testing.T) {
+	testutil.RequireTools(t)
+	env, cfg := setup(t)
+	ws := copySample(t)
+	const pages = 12
+	var bars []string
+	for n := 1; n <= pages; n++ {
+		bars = append(bars, strings.Repeat("#rect(width: 100pt, height: 20pt, fill: rgb(\"#11aa99\"))\n\n", n))
+	}
+	writeManuscript(t, ws, "= T\n\n"+strings.Join(bars, "#pagebreak()\n\n"))
+	if err := os.WriteFile(filepath.Join(ws, "documents", "chili-book", "v1", "manuscript.smit.json"),
+		[]byte(`{"title":"T","formats":{"png":{},"svg":{}}}`), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	const barPixels = 200 * 40 // 100pt by 20pt at 144 pixels an inch
+	count := map[string]func([]byte) int{
+		"svg": func(b []byte) int { return bytes.Count(b, []byte("#11aa99")) },
+		"png": func(b []byte) int {
+			img, err := png.Decode(bytes.NewReader(b))
+			if err != nil {
+				t.Fatal(err)
+			}
+			teal, r := 0, img.Bounds()
+			for y := r.Min.Y; y < r.Max.Y; y++ {
+				for x := r.Min.X; x < r.Max.X; x++ {
+					if c := color.NRGBAModel.Convert(img.At(x, y)); c == (color.NRGBA{0x11, 0xaa, 0x99, 0xff}) {
+						teal++
+					}
+				}
+			}
+			return (teal + barPixels/2) / barPixels
+		},
+	}
+	for f, bars := range count {
+		out := t.TempDir()
+		if r := call(t, env, cfg, "chili-book", "--workspace", ws, "--format", f, "--out", out); r.code != 0 {
+			t.Fatalf("%s: exit %d: %s", f, r.code, r.errOut)
+		}
+		dir := filepath.Join(out, "chili-book", "v1")
+		if ents, _ := os.ReadDir(dir); len(ents) != pages {
+			t.Errorf("%s: want %d files, got %d", f, pages, len(ents))
+		}
+		for n := 1; n <= pages; n++ {
+			b, err := os.ReadFile(filepath.Join(dir, "chili-book-v1-"+strconv.Itoa(n)+"."+f))
+			if err != nil {
+				t.Fatal(err)
+			}
+			if got := bars(b); got != n {
+				t.Errorf("%s: file %d holds page %d", f, n, got)
+			}
+		}
+	}
+}
+
 func zipText(t *testing.T, path string) map[string]string {
 	t.Helper()
 	zr, err := zip.OpenReader(path)
@@ -221,7 +279,7 @@ func TestImageTargetOutsideTheAssetSetStopsTheExport(t *testing.T) {
 	for _, src := range []string{"/etc/passwd", "../../secret.png", "/logos/nope.png"} {
 		dest := filepath.Join(t.TempDir(), "out.docx")
 		p.Doc = img(src)
-		err := j.docFormat(p, "docx", dest)
+		_, err := j.docFormat(p, "docx", dest)
 		var ee *exitErr
 		if !errors.As(err, &ee) || len(ee.findings) != 1 || ee.findings[0].Rule != rules.UnsafeCode {
 			t.Errorf("%s: want unsafe-code, got %v", src, err)
@@ -232,7 +290,7 @@ func TestImageTargetOutsideTheAssetSetStopsTheExport(t *testing.T) {
 	}
 	p.Doc = img("/logos/pot.png")
 	dest := filepath.Join(t.TempDir(), "out.docx")
-	if err := j.docFormat(p, "docx", dest); err != nil {
+	if _, err := j.docFormat(p, "docx", dest); err != nil {
 		t.Fatalf("a staged asset is fine: %v", err)
 	}
 	media := 0

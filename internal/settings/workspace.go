@@ -48,7 +48,7 @@ func LoadUser(path string) (*Layer, []rules.Finding) {
 // DevWorkspaces is the workspaces a dev build registers in code: `sample`.
 func DevWorkspaces() map[string]string {
 	if root := devpath.Root(); root != "" {
-		return map[string]string{"sample": filepath.Join(root, "workspaces", "examples")}
+		return map[string]string{"sample": filepath.Join(root, "examples")}
 	}
 	return nil
 }

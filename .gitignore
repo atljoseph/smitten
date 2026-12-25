@@ -1,6 +1,3 @@
-# Ignore imported documents
-imports/
-
 # Ignore useless Claude artifacts (the editor leaves .cc-writes folders in many .claude/ folders)
 .cc-writes/
 .claude/settings.local.json
@@ -8,9 +5,8 @@ imports/
 # macOS folder files
 .DS_Store
 
-# Some other example documents
-examples2/
-workspaces/personal/
+# Joseph's own workspaces. The slash in front keeps cmd/smitten/workspaces/, which is code.
+/workspaces/
 
 # And other planning docs noone needs but me
 BOOKS.md
@@ -31,9 +27,9 @@ eh.md
 **/exports/**/*.adoc
 **/exports/**/*.txt
 **/exports/**/assets/
-!workspaces/examples/exports/clawd-and-smol-fry/*/clawd-and-smol-fry.epub
-!workspaces/examples/exports/clawd-and-smol-fry/*/clawd-and-smol-fry-md/*.md
-!workspaces/examples/exports/clawd-and-smol-fry/*/clawd-and-smol-fry-md/assets/
+!examples/exports/clawd-and-smol-fry/*/clawd-and-smol-fry.epub
+!examples/exports/clawd-and-smol-fry/*/clawd-and-smol-fry-md/*.md
+!examples/exports/clawd-and-smol-fry/*/clawd-and-smol-fry-md/assets/
 
 # A PDF never sits in a run folder. The findings files beside them ship;
 # these leftovers do not.

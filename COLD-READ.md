@@ -8,7 +8,7 @@ You are not the author. You have never seen this project. Your job is to report 
 
 Hard limits: Do not modify any file. Do not run go build, go install, go test, gendocs, or anything that writes. Read-only, plus running the already-built smitten binary with read-only commands (--help, man, list, show, vet, config, docs list). Spend at most 20 minutes. If you are still going at 20 minutes, write the report with what you have and say what you didn't get to.
 
-Setup: Start in the root of this repo. Run export PATH="$HOME/.local/bin:$PATH" first (pandoc and typst live there). Work in a workspace, not the repo root: --workspace workspaces/examples.
+Setup: Start in the root of this repo. Run export PATH="$HOME/.local/bin:$PATH" first (pandoc and typst live there). Work in a workspace, not the repo root: --workspace examples.
 
 ## Part 1: the cold open (7 min)
 
@@ -23,7 +23,7 @@ For each: write the answer you'd give, then mark it confident / guessed / couldn
 
 ## Part 2: run it (7 min)
 
-In workspaces/examples, run smitten start-here, smitten docs list, smitten vet chili-book, smitten config chili-book --json, smitten man show export, and smitten skills list. Note every point where the output told you something you couldn't act on, or where you had to run a second command to understand the first.
+In examples, run smitten start-here, smitten docs list, smitten vet chili-book, smitten config chili-book --json, smitten man show export, and smitten skills list. Note every point where the output told you something you couldn't act on, or where you had to run a second command to understand the first.
 
 ## Part 3: the loop (6 min)
 

@@ -24,7 +24,7 @@ func Root() string {
 }
 
 // Workspace is the path of the test workspace, real docs copied into testdata. Tests never read
-// workspaces/examples, so an example can change or move without breaking one.
+// examples/, so an example can change or move without breaking one.
 func Workspace() string { return filepath.Join(Root(), "testdata", "workspace") }
 
 // CopyDir copies a folder, never symlinks it, since Windows may refuse symlinks.

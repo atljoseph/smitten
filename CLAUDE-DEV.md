@@ -9,9 +9,8 @@ The development side of the smitten repo. CLAUDE.md points here and imports this
 - `skills/`: the product's skills (approve, export, feedback, intake, intake-pdf, iterate, preview, review), one flat file each: `skills/export.md`, `skills/review.md`. `skills/shared/rules.md` holds the rules they share and what "the old file" is, once; `skills show` prints it after the skill. The binary embeds them and `smitten skills list` and `show` read them from here; nothing copies them into a workspace. `skills/README.md` is the folder's note to developers — part of the product story, not a skill: the embed carries it, `skills.All()` skips it. `smitten install agent claude <folder>` writes `<folder>/CLAUDE.md`. `TestSkillLinks` in `cmd/smitten/docs_test.go` checks each skill and its links into `docs/`.
 - `art/`: the picture at the top of the README, and the same one as a PNG for GitHub's social preview.
 - `docs/`: the reference pages, generated with `go run -tags dev . gendocs --out docs` (run in the repo root). Never edit them by hand. Regenerate after a command, flag, rule, theme, starter, setting, author lib function, placeholder or folder name changes. `settings.md`, `authoring.md` and `folders.md` are built from tables kept beside the code (`internal/settings/keys.go`, `internal/assemble/libdoc.go`, `internal/layout/layout.go`), and a test fails when the code has a key, function or name the table lacks.
-- `workspaces/examples/`: example docs for people to look at. They can change or move at any time, so no test reads them. Every workspace keeps its docs in `documents/` (`srcDir`).
-- `workspaces/examples2/` and `workspaces/personal/`: Joseph's own documents, and docs kept out of the public examples. Gitignored; never committed. Run with `--workspace workspaces/examples2`; smitten reads the workspace's own `work.smit.json`, no `--config` needed.
-- `workspaces/imports/`: the source files Joseph brought in. Gitignored; never committed.
+- `examples/`: example docs for people to look at. They can change or move at any time, so no test reads them. Every workspace keeps its docs in `documents/` (`srcDir`).
+- `workspaces/`: Joseph's own workspaces and the source files he brought in. The whole folder is gitignored; never commit any of it. Run with `--workspace workspaces/<name>`; smitten reads the workspace's own `work.smit.json`, no `--config` needed.
 - `scripts/test-all.sh`: the full test run (see "Running Go").
 
 ## How to work in this repo
@@ -44,7 +43,7 @@ go run -tags dev . <command> ...
 
 ## Rules
 
-- Tests read only `testdata/`, never `workspaces/`. Copy a real file into `testdata/` when a test needs one.
+- Tests read only `testdata/`, never `examples/` or `workspaces/`. Copy a real file into `testdata/` when a test needs one.
 - Never invent examples, content, or features. Use Joseph's own documents. Remove an invented fixture or rule when you find it.
 - No git. Joseph commits.
 - Raise the version with the change. Any change a user of `smitten` can see (a command, flag, format, setting, rule, theme, fix) gets a new number in `internal/version/VERSION`, one step per commit, in the same commit, and an entry at the top of `CHANGELOG.md` that says in plain words what changed for the user; then regenerate `docs/`, which prints the number on every page.

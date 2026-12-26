@@ -23,7 +23,7 @@ func TestWebPageAsAFolder(t *testing.T) {
 	if r := call(t, env, cfg, "chili-book", "--workspace", ws, "--format", "html"); r.code != 0 {
 		t.Fatalf("exit %d: %s", r.code, r.errOut)
 	}
-	page := filepath.Join(ws, "exports", "chili-book-v1.html")
+	page := filepath.Join(ws, "exports", "chili-book", "chili-book-v1.html")
 	b, err := os.ReadFile(page)
 	if err != nil {
 		t.Fatal(err)
@@ -55,7 +55,7 @@ func TestWebPageAsAFolder(t *testing.T) {
 	if !strings.Contains(so.String(), "/chili-book-v1.html") {
 		t.Errorf("preview made no single file: %s", so)
 	}
-	if _, err := os.Stat(filepath.Join(c.TempDir, "smitten-preview", "chili-book-v1-assets")); err == nil {
+	if _, err := os.Stat(filepath.Join(c.TempDir, "smitten-preview", "chili-book", "chili-book-v1-assets")); err == nil {
 		t.Error("preview made a pictures folder")
 	}
 }

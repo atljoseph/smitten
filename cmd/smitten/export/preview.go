@@ -74,7 +74,7 @@ func runPreview(ctx context.Context, args []string, c cli.IO) int {
 	if code == 2 || res.Version == "" {
 		return code // no version to name: the doc's errors are printed and there is no file to open
 	}
-	file := filepath.Join(out, settings.ExportName(res.Doc, res.Version)+".html")
+	file := filepath.Join(settings.ExportDir(out, res.Doc), settings.ExportName(res.Doc, res.Version)+".html")
 	c.Outf("%s", (&url.URL{Scheme: "file", Path: filepath.ToSlash(file)}).String())
 	c.Outf("%s", file)
 	if !watch {

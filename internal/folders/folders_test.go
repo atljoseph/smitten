@@ -1,4 +1,4 @@
-package layout
+package folders
 
 import (
 	"io/fs"
@@ -13,7 +13,7 @@ import (
 
 // Every item's owning source file still holds its name, so a rename in the code turns this red
 // until the page is updated.
-func TestLayoutNamesAreInTheCode(t *testing.T) {
+func TestFolderNamesAreInTheCode(t *testing.T) {
 	for _, g := range Groups() {
 		for _, it := range g.Items {
 			b, err := os.ReadFile(filepath.Join(testutil.Root(), it.Owner))
@@ -47,7 +47,7 @@ func TestSmitFilesTableNamesEveryFileTheCodeKnows(t *testing.T) {
 	found := map[string]bool{}
 	for _, top := range []string{"cmd", "internal"} {
 		filepath.WalkDir(filepath.Join(src, top), func(p string, d fs.DirEntry, err error) error {
-			if err != nil || d.IsDir() || !strings.HasSuffix(p, ".go") || strings.HasSuffix(p, "_test.go") || strings.Contains(p, "/internal/layout/") {
+			if err != nil || d.IsDir() || !strings.HasSuffix(p, ".go") || strings.HasSuffix(p, "_test.go") || strings.Contains(p, "/internal/folders/") {
 				return nil
 			}
 			b, _ := os.ReadFile(p)

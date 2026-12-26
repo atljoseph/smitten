@@ -11,13 +11,13 @@
 It works with an AI agent, and it saves tokens: the agent writes only the content in Typst, not a new script for every document.
 
 #align(center, grid(columns: 4, gutter: 10pt, align: center + bottom,
-  repo("examples/exports/clawd-picture-book-v1.pdf")[#pic("pages/picture-book.png", height: 1.25in, caption: none) Clawd and Smol Fry Picture Book],
-  repo("examples/exports/clawd-and-smol-fry-v1.pdf")[#pic("pages/clawd-and-smol-fry.png", height: 1.25in, caption: none) Clawd and Smol Fry],
-  repo("examples/exports/chili-book-v1.pdf")[#pic("pages/chili-book.png", height: 1.25in, caption: none) Chili Recipe Book],
-  repo("examples/exports/strunk-elements-of-style-v1.pdf")[#pic("pages/elements-of-style.png", height: 1.25in, caption: none) The Elements of Style],
-  repo("examples/exports/clawd-second-barn-menu-v1.pdf")[#pic("pages/barn-menu.png", height: 1.25in, caption: none) Second Barn],
-  repo("examples/exports/nail-salon-menu-v1.pdf")[#pic("pages/nail-menu.png", height: 1.25in, caption: none) Painted Nail Salon],
-  repo("guide/exports/meet-smitten-v1.pdf")[#pic("pages/meet-smitten.png", height: 0.85in, caption: none) Meet smitten],
+  repo("examples/exports/clawd-picture-book/clawd-picture-book-v1.pdf")[#pic("pages/picture-book.png", height: 1.25in, caption: none) Clawd and Smol Fry Picture Book],
+  repo("examples/exports/clawd-and-smol-fry/clawd-and-smol-fry-v1.pdf")[#pic("pages/clawd-and-smol-fry.png", height: 1.25in, caption: none) Clawd and Smol Fry],
+  repo("examples/exports/chili-book/chili-book-v1.pdf")[#pic("pages/chili-book.png", height: 1.25in, caption: none) Chili Recipe Book],
+  repo("examples/exports/strunk-elements-of-style/strunk-elements-of-style-v1.pdf")[#pic("pages/elements-of-style.png", height: 1.25in, caption: none) The Elements of Style],
+  repo("examples/exports/clawd-second-barn-menu/clawd-second-barn-menu-v1.pdf")[#pic("pages/barn-menu.png", height: 1.25in, caption: none) Second Barn],
+  repo("examples/exports/nail-salon-menu/nail-salon-menu-v1.pdf")[#pic("pages/nail-menu.png", height: 1.25in, caption: none) Painted Nail Salon],
+  repo("guide/exports/meet-smitten/meet-smitten-v1.pdf")[#pic("pages/meet-smitten.png", height: 0.85in, caption: none) Meet smitten],
 ))
 
 #repo("examples/README.md")[See all 17 examples]
@@ -30,18 +30,18 @@ Each document is kept as Typst source. Typst makes the PDF, PNG and SVG. Pandoc 
 
 Books:
 
-- #repo("examples/exports/clawd-and-smol-fry-v1.pdf")[Clawd and Smol Fry]: seven short stories about working with an AI. Also as an #repo("examples/exports/clawd-and-smol-fry-v1.epub")[EPUB], #repo("examples/exports/clawd-and-smol-fry-v1.md")[Markdown], #repo("examples/exports/clawd-and-smol-fry-v1.adoc")[AsciiDoc], a #repo("examples/exports/clawd-booklet-v1.pdf")[booklet] to fold and staple, and a #repo("examples/exports/clawd-picture-book-v1.pdf")[picture book].
-- #repo("examples/exports/chili-book-v1.pdf")[Chili Recipe Book]: for home cooks who want a good pot of chili without fuss. Also as #repo("examples/exports/chili-book-v1.md")[Markdown].
-- #repo("examples/exports/strunk-elements-of-style-v1.pdf")[The Elements of Style]: Chapter II, seven rules of usage. It shows how an old document is brought in. Also as #repo("examples/exports/strunk-elements-of-style-v1.md")[Markdown].
+- #repo("examples/exports/clawd-and-smol-fry/clawd-and-smol-fry-v1.pdf")[Clawd and Smol Fry]: seven short stories about working with an AI. Also as an #repo("examples/exports/clawd-and-smol-fry/clawd-and-smol-fry-v1.epub")[EPUB], #repo("examples/exports/clawd-and-smol-fry/clawd-and-smol-fry-v1.md")[Markdown], #repo("examples/exports/clawd-and-smol-fry/clawd-and-smol-fry-v1.adoc")[AsciiDoc], a #repo("examples/exports/clawd-booklet/clawd-booklet-v1.pdf")[booklet] to fold and staple, and a #repo("examples/exports/clawd-picture-book/clawd-picture-book-v1.pdf")[picture book].
+- #repo("examples/exports/chili-book/chili-book-v1.pdf")[Chili Recipe Book]: for home cooks who want a good pot of chili without fuss. Also as #repo("examples/exports/chili-book/chili-book-v1.md")[Markdown].
+- #repo("examples/exports/strunk-elements-of-style/strunk-elements-of-style-v1.pdf")[The Elements of Style]: Chapter II, seven rules of usage. It shows how an old document is brought in. Also as #repo("examples/exports/strunk-elements-of-style/strunk-elements-of-style-v1.md")[Markdown].
 
 Smaller things:
 
-- Menus: #repo("examples/exports/clawd-second-barn-menu-v1.pdf")[Second Barn], where Fry likes to eat, the #repo("examples/exports/nail-salon-menu-v1.pdf")[Painted Nail Salon], and #repo("examples/exports/clawd-nail-salon-menu-v1.pdf")[another] where Fry gets nails done.
-- Certificates: #repo("examples/exports/clawd-goat-certificate-v1.pdf")[Goat's] and a #repo("examples/exports/nail-salon-gift-certificate-v1.pdf")[gift certificate].
-- Checklists: the #repo("examples/exports/clawd-fry-travel-checklist-v1.pdf")[Clawd and Smol Fry Travel Checklist], and #repo("examples/exports/clawd-fry-two-lists-v1.pdf")[Two Lists], where Clawd plans and Fry waits.
-- Cards: seven #repo("examples/exports/chili-card-v1.pdf")[recipe cards] and #repo("examples/exports/strunk-rule-cards-v1.pdf")[Strunk's rules] to cut out.
-- For the wall: #repo("examples/exports/chili-wall-chart-v1.pdf")[Which chili tonight?] and the #repo("examples/exports/strunk-rules-poster-v1.pdf")[rules of usage].
-- Slides: #repo("guide/exports/meet-smitten-v1.pdf")[Meet smitten], also as #repo("guide/exports/meet-smitten-v1.pptx")[PowerPoint].
+- Menus: #repo("examples/exports/clawd-second-barn-menu/clawd-second-barn-menu-v1.pdf")[Second Barn], where Fry likes to eat, the #repo("examples/exports/nail-salon-menu/nail-salon-menu-v1.pdf")[Painted Nail Salon], and #repo("examples/exports/clawd-nail-salon-menu/clawd-nail-salon-menu-v1.pdf")[another] where Fry gets nails done.
+- Certificates: #repo("examples/exports/clawd-goat-certificate/clawd-goat-certificate-v1.pdf")[Goat's] and a #repo("examples/exports/nail-salon-gift-certificate/nail-salon-gift-certificate-v1.pdf")[gift certificate].
+- Checklists: the #repo("examples/exports/clawd-fry-travel-checklist/clawd-fry-travel-checklist-v1.pdf")[Clawd and Smol Fry Travel Checklist], and #repo("examples/exports/clawd-fry-two-lists/clawd-fry-two-lists-v1.pdf")[Two Lists], where Clawd plans and Fry waits.
+- Cards: seven #repo("examples/exports/chili-card/chili-card-v1.pdf")[recipe cards] and #repo("examples/exports/strunk-rule-cards/strunk-rule-cards-v1.pdf")[Strunk's rules] to cut out.
+- For the wall: #repo("examples/exports/chili-wall-chart/chili-wall-chart-v1.pdf")[Which chili tonight?] and the #repo("examples/exports/strunk-rules-poster/strunk-rules-poster-v1.pdf")[rules of usage].
+- Slides: #repo("guide/exports/meet-smitten/meet-smitten-v1.pdf")[Meet smitten], also as #repo("guide/exports/meet-smitten/meet-smitten-v1.pptx")[PowerPoint].
 
 The source of each is in #repo("examples/documents")[examples/documents], and of the slides in #repo("guide/meet-smitten")[guide/meet-smitten].
 
@@ -49,7 +49,7 @@ The source of each is in #repo("examples/documents")[examples/documents], and of
 
 The reviewers are AI too. Each one reads the finished version as one kind of reader, and writes down what got in the way. A review changes nothing by itself.
 
-This one is from the #repo("examples/exports/chili-book-v1.pdf")[Chili Recipe Book]. The `first-timer` has never done this before and follows each step exactly as written. It stopped at this one:
+This one is from the #repo("examples/exports/chili-book/chili-book-v1.pdf")[Chili Recipe Book]. The `first-timer` has never done this before and follows each step exactly as written. It stopped at this one:
 
 #quote(block: true)[
 Cover and cook for 2 hours, stirring now and then, until a fork pulls the beef apart.
@@ -69,7 +69,7 @@ Cover, turn the heat to low and cook for 2 hours, stirring now and then, until a
 
 That run had six findings from two reviewers, and all six were fixed. They are kept with the book: #repo("examples/documents/chili-book/v1/reviews/2026-12-17-021731/first-timer.json")[first-timer] and #repo("examples/documents/chili-book/v1/reviews/2026-12-17-021731/fact-checker.json")[fact-checker].
 
-Then there is the word check. #repo("examples/exports/strunk-elements-of-style-v1.pdf")[The Elements of Style] came in from an old web page of 2,034 words. `smitten compare` read that page and the new PDF, and found none missing.
+Then there is the word check. #repo("examples/exports/strunk-elements-of-style/strunk-elements-of-style-v1.pdf")[The Elements of Style] came in from an old web page of 2,034 words. `smitten compare` read that page and the new PDF, and found none missing.
 
 === How a document is kept
 

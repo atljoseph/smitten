@@ -8,7 +8,7 @@
   "assets": [
     {
       "alias": "clawd",
-      "path": "../../../clawd-assets"
+      "path": "../../../assets-clawd-and-fry"
     }
   ],
   "colors": {

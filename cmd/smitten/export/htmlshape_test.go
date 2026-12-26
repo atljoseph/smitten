@@ -29,7 +29,7 @@ func exportShapedHTML(t *testing.T, page string) string {
 	if r := call(t, env, cfg, "chili-book", "--workspace", ws, "--format", "html", "--out", out); r.code != 0 {
 		t.Fatalf("exit %d: %s", r.code, r.errOut)
 	}
-	b, err := os.ReadFile(filepath.Join(out, "chili-book-v1.html"))
+	b, err := os.ReadFile(filepath.Join(out, "chili-book", "chili-book-v1.html"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -69,7 +69,7 @@ func TestHTMLShowsTheTitleOnceWhenTheTitleHasAnApostrophe(t *testing.T) {
 	if r := call(t, env, cfg, "chili-book", "--workspace", ws, "--format", "html", "--out", out); r.code != 0 {
 		t.Fatalf("exit %d: %s", r.code, r.errOut)
 	}
-	b, err := os.ReadFile(filepath.Join(out, "chili-book-v1.html"))
+	b, err := os.ReadFile(filepath.Join(out, "chili-book", "chili-book-v1.html"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -100,7 +100,7 @@ func TestHTMLDropsTheTitleBlockWhenTheCoverPrintsTheTitle(t *testing.T) {
 	if r := call(t, env, cfg, "chili-book", "--workspace", ws, "--format", "html", "--out", out); r.code != 0 {
 		t.Fatalf("exit %d: %s", r.code, r.errOut)
 	}
-	b, _ := os.ReadFile(filepath.Join(out, "chili-book-v1.html"))
+	b, _ := os.ReadFile(filepath.Join(out, "chili-book", "chili-book-v1.html"))
 	if n := strings.Count(string(b), "<h1"); n != 0 || strings.Contains(string(b), "title-block-header") {
 		t.Errorf("%d <h1 and a title block, want neither: the cover prints the title", n)
 	}
@@ -272,11 +272,11 @@ func TestFormatsPageDecidesPerFormat(t *testing.T) {
 			}
 		}
 		dir := out
-		html, _ := os.ReadFile(filepath.Join(dir, "chili-book-v1.html"))
+		html, _ := os.ReadFile(filepath.Join(dir, "chili-book", "chili-book-v1.html"))
 		if !strings.Contains(string(html), c.htmlWant) || strings.Contains(string(html), c.htmlNot) {
 			t.Errorf("%s: the html footer is not right (want %q, not %q)", c.name, c.htmlWant, c.htmlNot)
 		}
-		d, err := pdf.Open(filepath.Join(dir, "chili-book-v1.pdf"))
+		d, err := pdf.Open(filepath.Join(dir, "chili-book", "chili-book-v1.pdf"))
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -348,7 +348,7 @@ func TestHTMLTocLinkFollowsTheContentsLabel(t *testing.T) {
 		if r := call(t, env, cfg, "chili-book", "--workspace", ws, "--format", "html", "--out", out); r.code != 0 {
 			t.Fatalf("%s: exit %d: %s", c.name, r.code, r.errOut)
 		}
-		b, _ := os.ReadFile(filepath.Join(out, "chili-book-v1.html"))
+		b, _ := os.ReadFile(filepath.Join(out, "chili-book", "chili-book-v1.html"))
 		foot := between(t, string(b), `<div class="bar bar-footer">`, "</div>")
 		if has := strings.Contains(foot, "Table of Contents"); has != (c.want != "") || (c.want != "" && !strings.Contains(foot, c.want)) {
 			t.Errorf("%s: footer %s, want link %q", c.name, foot, c.want)
@@ -395,7 +395,7 @@ func TestHTMLContentsSitsAtTheOutlineCall(t *testing.T) {
 	if r := call(t, env, cfg, "chili-book", "--workspace", ws, "--format", "html", "--out", out); r.code != 0 {
 		t.Fatalf("exit %d: %s", r.code, r.errOut)
 	}
-	b, _ := os.ReadFile(filepath.Join(out, "chili-book-v1.html"))
+	b, _ := os.ReadFile(filepath.Join(out, "chili-book", "chili-book-v1.html"))
 	page := string(b)
 	h, nav, next := strings.Index(page, `id="table-of-contents"`), strings.Index(page, `<nav id="TOC"`), strings.Index(page, `id="after"`)
 	if h < 0 || nav < h || next < nav {

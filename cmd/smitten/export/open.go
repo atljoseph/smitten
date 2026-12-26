@@ -105,7 +105,7 @@ func openDoc(pos []string, o options, only bool, c cli.IO) int {
 	if o.format == sourceFormat {
 		return openPath(sourceFormat, filepath.Join(res.VersionDir, assemble.Manuscript), s.user, only, c)
 	}
-	dir := settings.AbsFrom(c.HomeDir, s.ws, res.Settings.OutDir)
+	dir := settings.ExportDir(settings.AbsFrom(c.HomeDir, s.ws, res.Settings.OutDir), res.Doc)
 	formats := settings.FormatOrder // pdf is first
 	if o.format != "" {
 		formats = []string{o.format}

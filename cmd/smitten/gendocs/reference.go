@@ -7,7 +7,7 @@ import (
 
 	"smitten/internal/assemble"
 	"smitten/internal/assetmeta"
-	"smitten/internal/layout"
+	"smitten/internal/folders"
 	"smitten/internal/manual"
 	"smitten/internal/settings"
 	"smitten/internal/snippets"
@@ -207,11 +207,11 @@ func layoutHead() string {
 func layoutItems() []Item {
 	var b strings.Builder
 	b.WriteString("## The smit files\n\nThe settings live in files that end in .smit.json. Each one is named for the level it sets.\n\n| # | File | Where it lives | What it holds |\n|---|------|----------------|---------------|\n")
-	for i, f := range layout.SmitFiles() {
+	for i, f := range folders.SmitFiles() {
 		fmt.Fprintf(&b, "| %d | `%s` | %s | %s |\n", i+1, f.Name, f.Where, f.Holds)
 	}
 	out := []Item{{"smit-files", "The settings files, each named for the level it sets", b.String()}}
-	for _, g := range layout.Groups() {
+	for _, g := range folders.Groups() {
 		var b strings.Builder
 		fmt.Fprintf(&b, "## %s\n\n%s\n\n", g.Title, g.Intro)
 		for _, it := range g.Items {

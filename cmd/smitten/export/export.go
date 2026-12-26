@@ -29,7 +29,7 @@ var Flags = []cli.Flag{
 	{Name: "format", Type: "string", Default: "", Text: "one format: " + settings.FormatChoice() + ". png and svg write one file per page, in a folder of their own, <doc>-<version>-png/ or <doc>-<version>-svg/. The formats after svg keep text, headings, lists, tables, links, images, alt text and captions; page layout (#grid, #align, #place, page size) is lost or flattened; html keeps the page header and footer as bars. epub is an e-book, md is GitHub Markdown, adoc is AsciiDoc and txt is plain text, with the alt text in place of each picture. md and adoc link to their pictures, which go in one folder beside them, <doc>-<version>-assets/. html is one file with its pictures inside; with \"folder\": true in formats.html it links to that same folder"},
 	{Name: "out", Type: "string", Default: "", Text: "output folder; the workspace outDir setting (exports/ if unset) if omitted"},
 	{Name: "preview", Type: "bool", Default: "false", Text: "export to the temp folder and open the result"},
-	{Name: "all-versions", Type: "bool", Default: "false", Text: "export every version of the doc (or of every doc with no <doc>), each to its own files, <doc>-<version>.<format>; a version that fails does not stop the rest; cannot be used with a <version>, --watch or --preview"},
+	{Name: "all-versions", Type: "bool", Default: "false", Text: "export every version of the doc (or of every doc with no <doc>), each to its own files, <doc>/<doc>-<version>.<format>; a version that fails does not stop the rest; cannot be used with a <version>, --watch or --preview"},
 	{Name: "watch", Type: "bool", Default: "false", Text: "after the export, keep running: poll the doc's files once a second and rerun the export on each change; needs one doc, prints one line per rebuild, keeps the last good files when a rebuild fails, and runs until Ctrl+C"},
 }
 
@@ -184,11 +184,7 @@ func (s *session) exportDoc(doc, version string) int {
 			return fail(s.c, &exitErr{code: 1, findings: []rules.Finding{{Rule: rules.BadOption, File: "manuscript.smit.json", Message: msg}}})
 		}
 	}
-	dir, name := out, settings.ExportName(j.res.Doc, j.res.Version)
-	if other := settings.SameExportName(s.ws, j.res.Doc, j.res.Version); other != "" {
-		return fail(s.c, &exitErr{code: 1, findings: []rules.Finding{{Rule: rules.BadOption, File: "manuscript.smit.json",
-			Message: fmt.Sprintf("the files would be named %s, and so would those of %s; rename one of the two", name, other)}}})
-	}
+	dir, name := settings.ExportDir(out, j.res.Doc), settings.ExportName(j.res.Doc, j.res.Version)
 	_, statErr := os.Stat(dir)
 	newDir := statErr != nil
 	if err := os.MkdirAll(dir, 0o755); err != nil {

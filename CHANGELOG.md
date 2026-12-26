@@ -2,6 +2,12 @@
 
 What changed for people who use smitten, newest first. Until 0.0.8 it was called docsmith.
 
+## 0.0.22 (2026-12-25)
+
+- Each doc has its own folder in `exports/` again, with all its versions flat in it: `exports/menu/menu-v1.pdf` and `exports/menu/menu-v2.pdf`. 0.0.21 put the files of every doc right in `exports/`; those stay where they are.
+- Its pictures and pages are beside it: `exports/menu/menu-v1-assets/`, `menu-v1-png/` and `menu-v1-svg/`.
+- Two docs can no longer make a file with the same name, so export no longer stops for that.
+
 ## 0.0.21 (2026-12-25)
 
 - Finished files go right in `exports/`, and the name says the version: `exports/menu-v1.pdf`, where it was `exports/menu/v1/menu.pdf`. What you exported before stays where it is.

@@ -1,7 +1,7 @@
-// Package layout lists the folders and files the code names in a workspace, a doc and a
+// Package folders lists the folders and files the code names in a workspace, a doc and a
 // version, for the generated reference page. Each Item says which source file names it, and
-// TestLayoutNamesAreInTheCode fails when that file no longer holds the name.
-package layout
+// TestFolderNamesAreInTheCode fails when that file no longer holds the name.
+package folders
 
 import (
 	"strings"
@@ -27,7 +27,7 @@ type Group struct {
 	Items []Item
 }
 
-// SmitFile is one settings file, a row of the table at the top of the layout page.
+// SmitFile is one settings file, a row of the table at the top of that page.
 type SmitFile struct {
 	Name  string
 	Where string
@@ -66,7 +66,7 @@ next:
 	return strings.Join(ks[:len(ks)-1], ", ") + " and " + ks[len(ks)-1]
 }
 
-// Groups returns the layout, from the workspace down to the version.
+// Groups returns the folders, from the workspace down to the version.
 func Groups() []Group {
 	d := settings.DefaultDirs
 	return []Group{
@@ -74,7 +74,7 @@ func Groups() []Group {
 			Items: []Item{
 				{Name: "work.smit.json", Text: "The workspace's settings. Its presence is what makes the folder a workspace.", Owner: "internal/settings/workspace.go"},
 				{Name: d.Src + "/", Text: "The docs, one folder each (srcDir). A folder is a doc when it holds doc.smit.json, whatever its name; a folder beginning with a dot is never a doc. vet reports a doc folder outside it as stray-doc.", Owner: "internal/settings/dirs.go"},
-				{Name: d.Out + "/", Text: "The exports (outDir): one file per version and format, <doc>-<version>.<format>. Pictures that md, adoc or html link to are in <doc>-<version>-assets/, and the pages of a png or svg in a folder too, <doc>-<version>-png/ or -svg/.", Owner: "internal/settings/dirs.go"},
+				{Name: d.Out + "/", Text: "The exports (outDir): one folder per doc, and in it one file per version and format, <doc>-<version>.<format>. Beside them, pictures that md, adoc or html link to are in <doc>-<version>-assets/, and the pages of a png or svg in a folder too, <doc>-<version>-png/ or -svg/.", Owner: "internal/settings/dirs.go"},
 				{Name: d.Roles + "/", Text: "The roles — reviewers, proofreaders and iterators — one <name>.json file each, every file saying its type (rolesDir). Built-in ones need no file.", Owner: "internal/settings/dirs.go"},
 				{Name: d.Themes + "/", Text: "The workspace's own themes, one folder each (themesDir); see themes.md.", Owner: "internal/settings/dirs.go"},
 				{Name: d.Fonts + "/", Text: "The workspace's own font files (.ttf, .otf). Make the folder when you have one to add: a font in it can be named by every doc, and wins over a font of the same name in your own fonts folder or on the computer. smitten install fonts <font> --workspace <name> downloads one into it. See themes.md.", Owner: "internal/settings/dirs.go"},

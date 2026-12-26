@@ -28,15 +28,15 @@ eh.md
 **/exports/**/*.adoc
 **/exports/**/*.txt
 **/exports/**/*-assets/
-!examples/exports/clawd-and-smol-fry-*.epub
-!guide/exports/meet-smitten-*.pptx
-!examples/exports/clawd-and-smol-fry-*.md
-!examples/exports/clawd-and-smol-fry-*-assets/
-!examples/exports/clawd-and-smol-fry-*.adoc
-!examples/exports/chili-book-*.md
-!examples/exports/chili-book-*-assets/
-!examples/exports/strunk-elements-of-style-*.md
-!examples/exports/strunk-elements-of-style-*-assets/
+!examples/exports/clawd-and-smol-fry/clawd-and-smol-fry-*.epub
+!guide/exports/meet-smitten/meet-smitten-*.pptx
+!examples/exports/clawd-and-smol-fry/clawd-and-smol-fry-*.md
+!examples/exports/clawd-and-smol-fry/clawd-and-smol-fry-*-assets/
+!examples/exports/clawd-and-smol-fry/clawd-and-smol-fry-*.adoc
+!examples/exports/chili-book/chili-book-*.md
+!examples/exports/chili-book/chili-book-*-assets/
+!examples/exports/strunk-elements-of-style/strunk-elements-of-style-*.md
+!examples/exports/strunk-elements-of-style/strunk-elements-of-style-*-assets/
 
 # A PDF never sits in a run folder. The findings files beside them ship;
 # these leftovers do not.

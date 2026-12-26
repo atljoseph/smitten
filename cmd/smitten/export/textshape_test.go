@@ -36,7 +36,7 @@ func exportText(t *testing.T, format, body string) string {
 	if r := call(t, env, cfg, "chili-book", "--workspace", ws, "--format", format, "--out", out); r.code != 0 {
 		t.Fatalf("%s: exit %d: %s", format, r.code, r.errOut)
 	}
-	return out
+	return filepath.Join(out, "chili-book")
 }
 
 func readText(t *testing.T, format, body string) string {

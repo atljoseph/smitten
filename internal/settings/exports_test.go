@@ -5,16 +5,19 @@ import (
 	"testing"
 )
 
-// Exports of every doc share one folder, so two docs whose names run into each other are caught.
-func TestSameExportName(t *testing.T) {
-	ws := wsWith(t, `{}`)
-	for _, v := range []string{"menu/v1", "menu/kids-v1", "menu-kids/v1", "menu-kids/v2"} {
-		write(t, filepath.Join(ws, "documents", filepath.Dir(v), "doc.smit.json"), "{}")
-		write(t, filepath.Join(ws, "documents", v, "manuscript.smit.json"), "{}")
-	}
-	for v, want := range map[string]string{"menu/v1": "", "menu/kids-v1": "menu-kids/v1", "menu-kids/v1": "menu/kids-v1", "menu-kids/v2": ""} {
-		if got := SameExportName(ws, filepath.Dir(v), filepath.Base(v)); got != want {
-			t.Errorf("%s: %q, want %q", v, got, want)
+// A doc has one folder of finished files with all its versions flat in it, so a version is found by
+// its name there, and another doc's files are never taken for it.
+func TestExportsAreFlatInTheDocsFolder(t *testing.T) {
+	out := t.TempDir()
+	write(t, filepath.Join(out, "menu", "menu-v1.pdf"), "")
+	write(t, filepath.Join(out, "menu", "menu-v2-png", "menu-v2-1.png"), "")
+	write(t, filepath.Join(out, "menu-kids", "menu-kids-v3.pdf"), "")
+	for _, c := range []struct {
+		doc, version string
+		want         bool
+	}{{"menu", "v1", true}, {"menu", "v2", true}, {"menu", "v3", false}, {"menu", "kids-v3", false}, {"menu-kids", "v3", true}} {
+		if got := HasExports(ExportDir(out, c.doc), c.doc, c.version); got != c.want {
+			t.Errorf("%s/%s: %v, want %v", c.doc, c.version, got, c.want)
 		}
 	}
 }

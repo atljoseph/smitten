@@ -47,7 +47,7 @@ func TestPicAltAndCaptionReachThePDF(t *testing.T) {
 		if r := call(t, env, cfg, "chili-book", "--workspace", ws, "--format", "pdf", "--out", out); r.code != 0 {
 			t.Fatalf("%s: exit %d: %s", c.call, r.code, r.errOut)
 		}
-		file := filepath.Join(out, "chili-book-v1.pdf")
+		file := filepath.Join(out, "chili-book", "chili-book-v1.pdf")
 		b, _ := os.ReadFile(file)
 		if !bytes.Contains(b, []byte("/Alt("+c.alt+")")) {
 			t.Errorf("%s: the PDF has no alt text %q", c.call, c.alt)
@@ -75,7 +75,7 @@ func TestChiliBookPDFHasAContentsPage(t *testing.T) {
 	if r := call(t, env, cfg, "chili-book", "--workspace", testutil.Workspace(), "--format", "pdf", "--out", out); r.code != 0 {
 		t.Fatalf("exit %d: %s", r.code, r.errOut)
 	}
-	d, err := pdf.Open(filepath.Join(out, "chili-book-v1.pdf"))
+	d, err := pdf.Open(filepath.Join(out, "chili-book", "chili-book-v1.pdf"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -109,7 +109,7 @@ func TestPNGAndSVGGiveOneFilePerPage(t *testing.T) {
 		if r.code != 0 {
 			t.Fatalf("%s: exit %d: %s", f, r.code, r.errOut)
 		}
-		dir := filepath.Join(out, "chili-book-v1-"+f)
+		dir := filepath.Join(out, "chili-book", "chili-book-v1-"+f)
 		for _, n := range []string{"1", "2", "3"} {
 			b, err := os.ReadFile(filepath.Join(dir, "chili-book-v1-"+n+"."+f))
 			if err != nil || len(b) == 0 {
@@ -165,7 +165,7 @@ func TestPNGAndSVGNumberTenPagesAndMoreInOrder(t *testing.T) {
 		if r := call(t, env, cfg, "chili-book", "--workspace", ws, "--format", f, "--out", out); r.code != 0 {
 			t.Fatalf("%s: exit %d: %s", f, r.code, r.errOut)
 		}
-		dir := filepath.Join(out, "chili-book-v1-"+f)
+		dir := filepath.Join(out, "chili-book", "chili-book-v1-"+f)
 		if ents, _ := os.ReadDir(dir); len(ents) != pages {
 			t.Errorf("%s: want %d files, got %d", f, pages, len(ents))
 		}
@@ -223,14 +223,14 @@ func TestDocFormatsExportChiliBook(t *testing.T) {
 		}
 	}
 	dir := out
-	html, err := os.ReadFile(filepath.Join(dir, "chili-book-v1.html"))
+	html, err := os.ReadFile(filepath.Join(dir, "chili-book", "chili-book-v1.html"))
 	if err != nil || !strings.Contains(string(html), "Weeknight chili") || !strings.Contains(string(html), "data:image/png;base64") || !strings.Contains(string(html), "<figcaption><p>The recipe book&#39;s tile</p></figcaption>") {
 		t.Errorf("html: %v; it must hold the text, the embedded image and the caption", err)
 	}
 	if strings.Contains(string(html), "<link") {
 		t.Error("the html must be one file: no linked style sheet")
 	}
-	docx := zipText(t, filepath.Join(dir, "chili-book-v1.docx"))
+	docx := zipText(t, filepath.Join(dir, "chili-book", "chili-book-v1.docx"))
 	media := 0
 	for n := range docx {
 		if strings.HasPrefix(n, "word/media/") {
@@ -243,7 +243,7 @@ func TestDocFormatsExportChiliBook(t *testing.T) {
 	if !strings.Contains(docx["word/document.xml"], "TOC \\o") || !strings.Contains(string(html), `<nav id="TOC"`) {
 		t.Error("the contents section makes the docx hold a TOC field and the html a nav#TOC")
 	}
-	pptx := zipText(t, filepath.Join(dir, "chili-book-v1.pptx"))
+	pptx := zipText(t, filepath.Join(dir, "chili-book", "chili-book-v1.pptx"))
 	if len(pptx) == 0 {
 		t.Error("pptx: empty")
 	}
@@ -340,7 +340,7 @@ func TestEditedContentsFileReachesEveryFormat(t *testing.T) {
 		}
 	}
 	dir := out
-	d, err := pdf.Open(filepath.Join(dir, "chili-book-v1.pdf"))
+	d, err := pdf.Open(filepath.Join(dir, "chili-book", "chili-book-v1.pdf"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -350,11 +350,11 @@ func TestEditedContentsFileReachesEveryFormat(t *testing.T) {
 	if err != nil || !strings.Contains(text, "In this book") || strings.Contains(text, "Weeknight chili") || !strings.Contains(text, "Intro line") {
 		t.Errorf("page 2 must be the edited contents (depth 1, no recipes): %v %v", pg.Lines, err)
 	}
-	html, _ := os.ReadFile(filepath.Join(dir, "chili-book-v1.html"))
+	html, _ := os.ReadFile(filepath.Join(dir, "chili-book", "chili-book-v1.html"))
 	if !strings.Contains(string(html), `<nav id="TOC"`) || !strings.Contains(string(html), "In this book") {
 		t.Error("the html must carry the edited contents title")
 	}
-	if x := zipText(t, filepath.Join(dir, "chili-book-v1.docx"))["word/document.xml"]; !strings.Contains(x, "TOC \\o") || !strings.Contains(x, "In this book") {
+	if x := zipText(t, filepath.Join(dir, "chili-book", "chili-book-v1.docx"))["word/document.xml"]; !strings.Contains(x, "TOC \\o") || !strings.Contains(x, "In this book") {
 		t.Error("the docx must carry a TOC field and the edited title")
 	}
 }
@@ -374,7 +374,7 @@ func TestBareOutlineIsTitledTableOfContents(t *testing.T) {
 		}
 	}
 	dir := out
-	d, err := pdf.Open(filepath.Join(dir, "chili-book-v1.pdf"))
+	d, err := pdf.Open(filepath.Join(dir, "chili-book", "chili-book-v1.pdf"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -383,7 +383,7 @@ func TestBareOutlineIsTitledTableOfContents(t *testing.T) {
 	if err != nil || !strings.Contains(strings.Join(pg.Lines, " "), "Table of Contents") {
 		t.Errorf("page 2 must be titled Table of Contents: %v %v", pg.Lines, err)
 	}
-	html, _ := os.ReadFile(filepath.Join(dir, "chili-book-v1.html"))
+	html, _ := os.ReadFile(filepath.Join(dir, "chili-book", "chili-book-v1.html"))
 	if !strings.Contains(string(html), `<h2 id="toc-title">Table of Contents</h2>`) {
 		t.Error("the html contents title must be Table of Contents")
 	}
@@ -404,11 +404,11 @@ func TestQRDrawsTheLinkInPDFAndHTML(t *testing.T) {
 		}
 	}
 	dir := out
-	b, err := os.ReadFile(filepath.Join(dir, "chili-book-v1.pdf"))
+	b, err := os.ReadFile(filepath.Join(dir, "chili-book", "chili-book-v1.pdf"))
 	if err != nil || !bytes.Contains(b, []byte("/Alt("+url+")")) {
 		t.Errorf("the PDF must hold the QR image with the link as alt text: %v", err)
 	}
-	html, err := os.ReadFile(filepath.Join(dir, "chili-book-v1.html"))
+	html, err := os.ReadFile(filepath.Join(dir, "chili-book", "chili-book-v1.html"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -455,11 +455,11 @@ func TestQRIsAPicSource(t *testing.T) {
 		}
 	}
 	dir := out
-	b, err := os.ReadFile(filepath.Join(dir, "chili-book-v1.pdf"))
+	b, err := os.ReadFile(filepath.Join(dir, "chili-book", "chili-book-v1.pdf"))
 	if err != nil || !bytes.Contains(b, []byte("/Alt(Scan me)")) {
 		t.Errorf("the PDF must hold the QR image with the given alt text: %v", err)
 	}
-	html, err := os.ReadFile(filepath.Join(dir, "chili-book-v1.html"))
+	html, err := os.ReadFile(filepath.Join(dir, "chili-book", "chili-book-v1.html"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -488,7 +488,7 @@ func TestQRShorthandTakesAlt(t *testing.T) {
 	if r := call(t, env, cfg, "chili-book", "--workspace", ws, "--format", "pdf", "--out", out); r.code != 0 {
 		t.Fatalf("exit %d: %s", r.code, r.errOut)
 	}
-	b, err := os.ReadFile(filepath.Join(out, "chili-book-v1.pdf"))
+	b, err := os.ReadFile(filepath.Join(out, "chili-book", "chili-book-v1.pdf"))
 	if err != nil || !bytes.Contains(b, []byte("/Alt(Y)")) {
 		t.Errorf("the PDF must hold the QR image with alt Y: %v", err)
 	}
@@ -519,7 +519,7 @@ func TestQRSizeAndImageWidthReachTheHTML(t *testing.T) {
 				t.Fatalf("%s %s: exit %d: %s", c.name, f, r.code, r.errOut)
 			}
 		}
-		b, err := os.ReadFile(filepath.Join(out, "chili-book-v1.html"))
+		b, err := os.ReadFile(filepath.Join(out, "chili-book", "chili-book-v1.html"))
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -567,7 +567,7 @@ func TestNamedLinksReachTheHTMLAndThePDF(t *testing.T) {
 			t.Fatalf("%s: exit %d: %s", f, r.code, r.errOut)
 		}
 	}
-	b, err := os.ReadFile(filepath.Join(out, "chili-book-v1.html"))
+	b, err := os.ReadFile(filepath.Join(out, "chili-book", "chili-book-v1.html"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -597,7 +597,7 @@ func TestNamedLinksReachTheHTMLAndThePDF(t *testing.T) {
 	if len(decoded) != 2 || decoded[0] != url || decoded[1] != other {
 		t.Errorf("the QR codes decode to %v, want %q and %q", decoded, url, other)
 	}
-	pdf, err := os.ReadFile(filepath.Join(out, "chili-book-v1.pdf"))
+	pdf, err := os.ReadFile(filepath.Join(out, "chili-book", "chili-book-v1.pdf"))
 	if err != nil || !bytes.Contains(pdf, []byte("/URI("+url+")")) || !bytes.Contains(pdf, []byte("/Alt("+url+")")) {
 		t.Errorf("the PDF must link to the real URL and name it as the QR alt text: %v", err)
 	}
@@ -645,7 +645,7 @@ func TestQRLabelUnderTheCode(t *testing.T) {
 		}
 	}
 	dir := out
-	b, err := os.ReadFile(filepath.Join(dir, "chili-book-v1.html"))
+	b, err := os.ReadFile(filepath.Join(dir, "chili-book", "chili-book-v1.html"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -659,11 +659,11 @@ func TestQRLabelUnderTheCode(t *testing.T) {
 	if strings.Contains(h, "<figcaption") || strings.Contains(h, "Figure") {
 		t.Error("a label is not a figure caption")
 	}
-	docx := zipText(t, filepath.Join(dir, "chili-book-v1.docx"))["word/document.xml"]
+	docx := zipText(t, filepath.Join(dir, "chili-book", "chili-book-v1.docx"))["word/document.xml"]
 	if !strings.Contains(docx, "local-library-locator") || !strings.Contains(docx, "example.org/raw?a=1") {
 		t.Error("the docx lacks a label")
 	}
-	d, err := pdf.Open(filepath.Join(dir, "chili-book-v1.pdf"))
+	d, err := pdf.Open(filepath.Join(dir, "chili-book", "chili-book-v1.pdf"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -692,7 +692,7 @@ func TestQRLongLabelWraps(t *testing.T) {
 	if r := call(t, env, cfg, "chili-book", "--workspace", ws, "--format", "pdf", "--out", out); r.code != 0 {
 		t.Fatalf("exit %d: %s", r.code, r.errOut)
 	}
-	d, err := pdf.Open(filepath.Join(out, "chili-book-v1.pdf"))
+	d, err := pdf.Open(filepath.Join(out, "chili-book", "chili-book-v1.pdf"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -728,7 +728,7 @@ func TestQRLabelArgumentsAndSettingsExport(t *testing.T) {
 			t.Fatalf("%s: exit %d: %s", f, r.code, r.errOut)
 		}
 	}
-	b, err := os.ReadFile(filepath.Join(out, "chili-book-v1.html"))
+	b, err := os.ReadFile(filepath.Join(out, "chili-book", "chili-book-v1.html"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -783,14 +783,14 @@ func TestLandscapePutsTheTableOnAWidePage(t *testing.T) {
 	testutil.RequireTools(t)
 	for _, pre := range []int{0, 1} {
 		dir := landscapeDoc(t, pre, 3)
-		sizes := pageSizes(t, filepath.Join(dir, "chili-book-v1.pdf"))
+		sizes := pageSizes(t, filepath.Join(dir, "chili-book", "chili-book-v1.pdf"))
 		if len(sizes) != 3 {
 			t.Fatalf("pagebreak %d: %d pages, want 3: %v", pre, len(sizes), sizes)
 		}
 		if sizes[0][0] >= sizes[0][1] || sizes[1][0] <= sizes[1][1] || sizes[2][0] >= sizes[2][1] {
 			t.Errorf("pagebreak %d: want portrait, landscape, portrait: %v", pre, sizes)
 		}
-		b, _ := os.ReadFile(filepath.Join(dir, "chili-book-v1.html"))
+		b, _ := os.ReadFile(filepath.Join(dir, "chili-book", "chili-book-v1.html"))
 		h := string(b)
 		for _, want := range []string{"Head A", "Row3 c", "Before the table.", "After the table."} {
 			if !strings.Contains(h, want) {
@@ -807,7 +807,7 @@ func TestLandscapePutsTheTableOnAWidePage(t *testing.T) {
 func TestLandscapeTableRunsOnAndRepeatsItsHeader(t *testing.T) {
 	testutil.RequireTools(t)
 	dir := landscapeDoc(t, 0, 40)
-	file := filepath.Join(dir, "chili-book-v1.pdf")
+	file := filepath.Join(dir, "chili-book", "chili-book-v1.pdf")
 	sizes := pageSizes(t, file)
 	if len(sizes) != 4 || sizes[1][0] <= sizes[1][1] || sizes[2][0] <= sizes[2][1] || sizes[3][0] >= sizes[3][1] {
 		t.Fatalf("want portrait, 2 landscape, portrait: %v", sizes)

@@ -14,7 +14,7 @@ import (
 	"smitten/internal/assemble"
 	"smitten/internal/assetmeta"
 	"smitten/internal/cli"
-	"smitten/internal/layout"
+	"smitten/internal/folders"
 	"smitten/internal/manual"
 	"smitten/internal/pool"
 	"smitten/internal/proofread"
@@ -398,11 +398,11 @@ func TestAuthoringPageNamesEveryLibFunction(t *testing.T) {
 	}
 }
 
-// folders.md names every folder and file the layout table holds.
-func TestLayoutPageNamesEveryItem(t *testing.T) {
+// folders.md names every folder and file the folders table holds.
+func TestFoldersPageNamesEveryItem(t *testing.T) {
 	page := docsPage(t, "folders.md")
 	n := 0
-	for _, g := range layout.Groups() {
+	for _, g := range folders.Groups() {
 		if !strings.Contains(page, "\n## "+g.Title+"\n") {
 			t.Errorf("folders.md has no heading %s", g.Title)
 		}
@@ -414,12 +414,12 @@ func TestLayoutPageNamesEveryItem(t *testing.T) {
 		}
 	}
 	if n == 0 {
-		t.Error("the layout table is empty")
+		t.Error("the folders table is empty")
 	}
 	if !strings.Contains(page, "\n## The smit files\n") {
 		t.Error("folders.md has no The smit files section")
 	}
-	for i, f := range layout.SmitFiles() {
+	for i, f := range folders.SmitFiles() {
 		if !strings.Contains(page, fmt.Sprintf("| %d | `%s` |", i+1, f.Name)) {
 			t.Errorf("folders.md has no table row %d for %s", i+1, f.Name)
 		}

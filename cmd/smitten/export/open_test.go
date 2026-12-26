@@ -44,13 +44,13 @@ func TestOpenDoc(t *testing.T) {
 		t.Fatalf("no export: exit %d, stdout %q, stderr %q", code, so, se)
 	}
 
-	html := writeFile(t, filepath.Join(dir, "chili-book-v1.html"), "x")
+	html := writeFile(t, filepath.Join(dir, "chili-book", "chili-book-v1.html"), "x")
 	if _, so, _ := openRun(t, append(flags, "chili-book")...); !strings.Contains(so, html) {
 		t.Errorf("with only html: %q", so)
 	}
-	pdf := writeFile(t, filepath.Join(dir, "chili-book-v1.pdf"), "x")
-	md := writeFile(t, filepath.Join(dir, "chili-book-v1.md"), "x")
-	png := writeFile(t, filepath.Join(dir, "chili-book-v1-png", "chili-book-v1-1.png"), "x")
+	pdf := writeFile(t, filepath.Join(dir, "chili-book", "chili-book-v1.pdf"), "x")
+	md := writeFile(t, filepath.Join(dir, "chili-book", "chili-book-v1.md"), "x")
+	png := writeFile(t, filepath.Join(dir, "chili-book", "chili-book-v1-png", "chili-book-v1-1.png"), "x")
 	source := filepath.Join(ws, "documents", "chili-book", "v1", "manuscript.typ")
 	for _, tc := range []struct {
 		args []string
@@ -180,7 +180,7 @@ func TestOpenList(t *testing.T) {
 
 func TestOpenIgnoresTheWorkspacesPreview(t *testing.T) {
 	ws := copySample(t)
-	writeFile(t, filepath.Join(ws, "exports", "chili-book-v1.pdf"), "x")
+	writeFile(t, filepath.Join(ws, "exports", "chili-book", "chili-book-v1.pdf"), "x")
 	editJSON(t, filepath.Join(ws, "work.smit.json"), func(m map[string]any) { m["preview"] = map[string]any{"pdf": "evil"} })
 	if code, so, _ := openRun(t, "chili-book", "--workspace", ws, "--config", testutil.Config(t)); code != 0 || strings.Contains(so, "evil") {
 		t.Errorf("exit %d, want 0 and not the workspace's program: %q", code, so)

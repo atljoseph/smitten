@@ -155,7 +155,7 @@ func collect(s *session.Session, ws string, words []string) ([]row, map[string]s
 			if res, err := settings.Resolve(ws, d, v, s.BuiltIn, s.User, nil, assets, c.HomeDir); err == nil && res.Version != "" {
 				r.Formats = append(r.Formats, res.Settings.FormatNames()...)
 				// The folder export writes to with no --out, when it holds a file of this version.
-				if out := settings.AbsFrom(c.HomeDir, ws, res.Settings.OutDir); settings.HasExports(out, d, v) {
+				if out := settings.ExportDir(settings.AbsFrom(c.HomeDir, ws, res.Settings.OutDir), d); settings.HasExports(out, d, v) {
 					r.Exports = out
 				}
 			}

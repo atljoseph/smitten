@@ -91,12 +91,19 @@ func Run(args []string, c cli.IO) int {
 		if bad(exportDir, err) || !addTmp(exportDir) {
 			return 1
 		}
-		for _, d := range ds { // the folders of pictures and of pages
-			if i := strings.LastIndex(d, "-"); i < 0 || d[i+1:] != "assets" && !settings.ValidFormat(d[i+1:]) {
-				continue
-			}
-			if !addTmp(filepath.Join(exportDir, d)) {
+		for _, d := range ds {
+			dir := settings.ExportDir(exportDir, d)
+			fs, err := subdirs(dir)
+			if bad(dir, err) || !addTmp(dir) {
 				return 1
+			}
+			for _, f := range fs { // the folders of pictures and of pages
+				if i := strings.LastIndex(f, "-"); i < 0 || f[i+1:] != "assets" && !settings.ValidFormat(f[i+1:]) {
+					continue
+				}
+				if !addTmp(filepath.Join(dir, f)) {
+					return 1
+				}
 			}
 		}
 	}

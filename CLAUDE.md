@@ -60,4 +60,4 @@ name! required
 - In Typst markup a `;` right after `#call(...)[...]` is swallowed. Write `\;`.
 <!-- smitten:end -->
 
-The development side of this repo lives in CLAUDE-DEV.md: the layout, running Go, the proof bar and the full repo rules. @CLAUDE-DEV.md
+The development side of this repo lives in DEVELOPING.md: the layout, running Go, the proof bar and the full repo rules. @DEVELOPING.md

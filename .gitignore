@@ -29,7 +29,7 @@ eh.md
 **/exports/**/*.txt
 **/exports/**/assets/
 !examples/exports/clawd-and-smol-fry/*/clawd-and-smol-fry.epub
-!examples/exports/meet-smitten/*/meet-smitten.pptx
+!guide/exports/meet-smitten/*/meet-smitten.pptx
 !examples/exports/clawd-and-smol-fry/*/clawd-and-smol-fry-md/*.md
 !examples/exports/clawd-and-smol-fry/*/clawd-and-smol-fry-md/assets/
 !examples/exports/clawd-and-smol-fry/*/clawd-and-smol-fry-adoc/*.adoc

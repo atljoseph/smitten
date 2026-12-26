@@ -1,18 +1,21 @@
 #!/usr/bin/env python3
-"""Writes the README, the set-up guide and DEVELOPING.md from one smitten doc, guide/documents/smitten-guide,
+"""Writes the README and the set-up guide from one smitten doc, guide/smitten-guide,
 and makes its PDF. With --check it writes nothing, and exits 1 when a file is not what the doc gives.
 smitten exports the doc as Markdown; this cuts that at its main sections, one file each, and fits the
 links and pictures to where each file sits. --into <folder> writes under another folder, for a look."""
-import json, os, re, subprocess, sys, tempfile
+import datetime, json, os, re, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOC = "smitten-guide"
-FILES = {"smitten": "README.md", "Setting up your computer": "internal/manual/setup.md", "Working on smitten": "DEVELOPING.md"}
+FILES = {"smitten": "README.md", "Setting up your computer": "internal/manual/setup.md"}
 REPO = "https://github.com/atljoseph/smitten/blob/main/"
 PICTURES = ("art", "examples/pages")
 PER_ROW, HEIGHT = 4, 190  # the table of pictures
 
 env = dict(os.environ, PATH=os.path.expanduser("~/.local/bin") + os.pathsep + os.environ["PATH"])
+with open(os.path.join(ROOT, "guide", DOC, "v1/manuscript.smit.json"), encoding="utf-8") as f:
+    day = datetime.datetime.fromisoformat(json.load(f)["date"] + "T12:00:00+00:00")
+env["SOURCE_DATE_EPOCH"] = str(int(day.timestamp()))  # or the PDF changes on every run
 
 
 def run(*args, text=None):

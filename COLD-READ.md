@@ -12,7 +12,7 @@ Setup: Start in the root of this repo. Run export PATH="$HOME/.local/bin:$PATH" 
 
 ## Part 1: the cold open (7 min)
 
-Read only README.md and CLAUDE.md. CLAUDE.md pulls in CLAUDE-DEV.md, the rules for working on smitten itself: if it is already loaded, ignore it and answer from the other two. Then, without reading anything else, try to answer these in writing:
+Read only README.md and CLAUDE.md. CLAUDE.md pulls in DEVELOPING.md, the rules for working on smitten itself: if it is already loaded, ignore it and answer from the other two. Then, without reading anything else, try to answer these in writing:
 1. What is smitten for, in your own words?
 2. If someone hands you a Word file, what are the exact commands from start to a finished PDF?
 3. What is the difference between a version, a round, and a run?

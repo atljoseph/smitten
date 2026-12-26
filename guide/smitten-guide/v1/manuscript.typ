@@ -14,7 +14,3 @@
 #pagebreak()
 
 #include "sections/020-setting-up.typ"
-
-#pagebreak()
-
-#include "sections/030-working-on-smitten.typ"

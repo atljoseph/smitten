@@ -2,6 +2,11 @@
 
 What changed for people who use smitten, newest first. Until 0.0.8 it was called docsmith.
 
+## 0.0.20 (2026-12-25)
+
+- A workspace can keep its docs right in its own folder, beside `exports/`: set `"srcDir": "."` in `work.smit.json`. Export still refuses to write into a doc.
+- DEVELOPING.md is the one page for people who work on smitten itself. It is no longer part of the guide.
+
 ## 0.0.19 (2026-12-25)
 
 - The set-up guide (`smitten man show setup`) has a step for getting an AI agent: GitHub Copilot, Claude Code or another.

@@ -8,11 +8,11 @@
   "assets": [
     {
       "alias": "art",
-      "path": "../../../../art"
+      "path": "../../../art"
     },
     {
       "alias": "pages",
-      "path": "../../../../examples/pages"
+      "path": "../../../examples/pages"
     }
   ],
   "page": {

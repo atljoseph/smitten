@@ -237,7 +237,7 @@ func TestSkillWriteStepsNameTheirSchema(t *testing.T) {
 }
 
 // TestRepoClaudeMdIsTheExample: the repo's own CLAUDE.md carries the smitten block
-// install agent writes, word for word, and points to the development file CLAUDE-DEV.md.
+// install agent writes, word for word, and points to the development file DEVELOPING.md.
 func TestRepoClaudeMdIsTheExample(t *testing.T) {
 	root := testutil.Root()
 	b, err := os.ReadFile(filepath.Join(root, "CLAUDE.md"))
@@ -248,11 +248,11 @@ func TestRepoClaudeMdIsTheExample(t *testing.T) {
 	if !strings.Contains(text, manual.AgentBlock()) {
 		t.Error("CLAUDE.md does not carry the smitten block (manual.AgentBlock) word for word")
 	}
-	if !strings.Contains(text, "CLAUDE-DEV.md") {
-		t.Error("CLAUDE.md has no line pointing to CLAUDE-DEV.md")
+	if !strings.Contains(text, "DEVELOPING.md") {
+		t.Error("CLAUDE.md has no line pointing to DEVELOPING.md")
 	}
-	if _, err := os.Stat(filepath.Join(root, "CLAUDE-DEV.md")); err != nil {
-		t.Errorf("CLAUDE-DEV.md missing: %v", err)
+	if _, err := os.Stat(filepath.Join(root, "DEVELOPING.md")); err != nil {
+		t.Errorf("DEVELOPING.md missing: %v", err)
 	}
 }
 

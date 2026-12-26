@@ -3,7 +3,6 @@ extracted/
 exports/**/*.html
 exports/**/*.docx
 exports/**/*.pptx
-!exports/meet-smitten/*/meet-smitten.pptx
 exports/**/*.png
 exports/**/*.svg
 !exports/.gitkeep

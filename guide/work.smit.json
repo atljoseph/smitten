@@ -1,4 +1,4 @@
 {
-  "srcDir": "documents",
+  "srcDir": ".",
   "outDir": "exports"
 }

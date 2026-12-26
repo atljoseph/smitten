@@ -17,7 +17,7 @@ It works with an AI agent, and it saves tokens: the agent writes only the conten
   repo("examples/exports/strunk-elements-of-style/v1/strunk-elements-of-style.pdf")[#pic("pages/elements-of-style.png", height: 1.25in, caption: none) The Elements of Style],
   repo("examples/exports/clawd-second-barn-menu/v1/clawd-second-barn-menu.pdf")[#pic("pages/barn-menu.png", height: 1.25in, caption: none) Second Barn],
   repo("examples/exports/nail-salon-menu/v1/nail-salon-menu.pdf")[#pic("pages/nail-menu.png", height: 1.25in, caption: none) Painted Nail Salon],
-  repo("examples/exports/meet-smitten/v1/meet-smitten.pdf")[#pic("pages/meet-smitten.png", height: 0.85in, caption: none) Meet smitten],
+  repo("guide/exports/meet-smitten/v1/meet-smitten.pdf")[#pic("pages/meet-smitten.png", height: 0.85in, caption: none) Meet smitten],
 ))
 
 #repo("examples/README.md")[See all 17 examples]
@@ -41,9 +41,9 @@ Smaller things:
 - Checklists: the #repo("examples/exports/clawd-fry-travel-checklist/v1/clawd-fry-travel-checklist.pdf")[Clawd and Smol Fry Travel Checklist], and #repo("examples/exports/clawd-fry-two-lists/v1/clawd-fry-two-lists.pdf")[Two Lists], where Clawd plans and Fry waits.
 - Cards: seven #repo("examples/exports/chili-card/v1/chili-card.pdf")[recipe cards] and #repo("examples/exports/strunk-rule-cards/v1/strunk-rule-cards.pdf")[Strunk's rules] to cut out.
 - For the wall: #repo("examples/exports/chili-wall-chart/v1/chili-wall-chart.pdf")[Which chili tonight?] and the #repo("examples/exports/strunk-rules-poster/v1/strunk-rules-poster.pdf")[rules of usage].
-- Slides: #repo("examples/exports/meet-smitten/v1/meet-smitten.pdf")[Meet smitten], also as #repo("examples/exports/meet-smitten/v1/meet-smitten.pptx")[PowerPoint].
+- Slides: #repo("guide/exports/meet-smitten/v1/meet-smitten.pdf")[Meet smitten], also as #repo("guide/exports/meet-smitten/v1/meet-smitten.pptx")[PowerPoint].
 
-The source of each is in #repo("examples/documents")[examples/documents].
+The source of each is in #repo("examples/documents")[examples/documents], and of the slides in #repo("guide/meet-smitten")[guide/meet-smitten].
 
 === What a review looks like
 
@@ -148,7 +148,7 @@ Rounds and review runs are files, so you can stop and pick up later: tell your a
 
 From the terminal, `smitten man` prints the whole manual and `smitten man list` names its topics.
 
-What changed in each version is in #repo("CHANGELOG.md")[CHANGELOG.md]. To work on smitten itself, see #link(<working-on-smitten>)[Working on smitten].
+What changed in each version is in #repo("CHANGELOG.md")[CHANGELOG.md]. To work on smitten itself, see #repo("DEVELOPING.md")[Working on smitten].
 
 === Getting Pandoc and Typst
 

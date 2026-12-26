@@ -29,7 +29,7 @@ It works with an AI agent, and it saves tokens: the agent writes only the conten
 <a href="examples/exports/nail-salon-menu/v1/nail-salon-menu.pdf"><img src="examples/pages/nail-menu.png" height="190" alt="A one-page menu for the Painted Nail Salon, with prices"><br>Painted Nail Salon</a>
 </td>
 <td colspan="2" align="center" valign="bottom">
-<a href="examples/exports/meet-smitten/v1/meet-smitten.pdf"><img src="examples/pages/meet-smitten.png" height="190" alt="The first slide of Meet smitten"><br>Meet smitten</a>
+<a href="guide/exports/meet-smitten/v1/meet-smitten.pdf"><img src="examples/pages/meet-smitten.png" height="190" alt="The first slide of Meet smitten"><br>Meet smitten</a>
 </td>
 </tr>
 </table>
@@ -55,9 +55,9 @@ Smaller things:
 - Checklists: the [Clawd and Smol Fry Travel Checklist](examples/exports/clawd-fry-travel-checklist/v1/clawd-fry-travel-checklist.pdf), and [Two Lists](examples/exports/clawd-fry-two-lists/v1/clawd-fry-two-lists.pdf), where Clawd plans and Fry waits.
 - Cards: seven [recipe cards](examples/exports/chili-card/v1/chili-card.pdf) and [Strunk's rules](examples/exports/strunk-rule-cards/v1/strunk-rule-cards.pdf) to cut out.
 - For the wall: [Which chili tonight?](examples/exports/chili-wall-chart/v1/chili-wall-chart.pdf) and the [rules of usage](examples/exports/strunk-rules-poster/v1/strunk-rules-poster.pdf).
-- Slides: [Meet smitten](examples/exports/meet-smitten/v1/meet-smitten.pdf), also as [PowerPoint](examples/exports/meet-smitten/v1/meet-smitten.pptx).
+- Slides: [Meet smitten](guide/exports/meet-smitten/v1/meet-smitten.pdf), also as [PowerPoint](guide/exports/meet-smitten/v1/meet-smitten.pptx).
 
-The source of each is in [examples/documents](examples/documents).
+The source of each is in [examples/documents](examples/documents), and of the slides in [guide/meet-smitten](guide/meet-smitten).
 
 ## What a review looks like
 

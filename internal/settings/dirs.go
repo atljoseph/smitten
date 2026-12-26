@@ -57,7 +57,7 @@ func LoadDirs(ws string) Dirs {
 		dst *string
 		v   *string
 	}{{&d.Src, l.SrcDir}, {&d.Out, l.OutDir}, {&d.Roles, l.RolesDir}, {&d.Themes, l.ThemesDir}} {
-		if x.v != nil && dirProblem(*x.v) == "" {
+		if x.v != nil && (dirProblem(*x.v) == "" || x.dst == &d.Src && isTop(*x.v)) {
 			*x.dst = path.Clean(filepath.ToSlash(*x.v))
 		}
 	}
@@ -80,15 +80,24 @@ const DocRoles = "roles"
 func DocRolesDir(ws, doc string) string { return filepath.Join(DocDir(ws, doc), DocRoles) }
 
 // StrayDocs lists the folders at the top of the workspace that hold a doc.smit.json but sit
-// outside srcDir, so no command lists them.
-func StrayDocs(ws string) []string { return listMarked(ws, "doc.smit.json") }
+// outside srcDir, so no command lists them. With srcDir "." they are the docs, so none is stray.
+func StrayDocs(ws string) []string {
+	if LoadDirs(ws).Src == "." {
+		return nil
+	}
+	return listMarked(ws, "doc.smit.json")
+}
+
+// isTop says whether a folder setting names the workspace folder itself. Only srcDir may: a doc
+// is known by its doc.smit.json, so docs can sit beside exports/ and the other folders.
+func isTop(v string) bool { return v != "" && path.Clean(filepath.ToSlash(v)) == "." }
 
 // dirProblem says why a folder setting is not a path inside the workspace, or "".
 func dirProblem(v string) string {
 	switch {
 	case v == "":
 		return "is empty"
-	case path.Clean(filepath.ToSlash(v)) == ".":
+	case isTop(v):
 		return "is the workspace folder itself"
 	case !filepath.IsLocal(filepath.FromSlash(v)):
 		return "must be a relative path that stays inside the workspace"
@@ -97,7 +106,7 @@ func dirProblem(v string) string {
 }
 
 // checkDirs is the workspace-level check of the folder keys: each a relative path inside
-// the workspace (outDir alone may point elsewhere) and no two naming the same folder.
+// the workspace (outDir alone may point elsewhere, srcDir alone may be ".") and no two naming the same folder.
 func checkDirs(l *Layer, label string) []rules.Finding {
 	var fs []rules.Finding
 	bad := func(format string, a ...any) {
@@ -109,6 +118,9 @@ func checkDirs(l *Layer, label string) []rules.Finding {
 		val := DefaultDirs.All()[i]
 		if set[i] != nil {
 			val = *set[i]
+			if key == "srcDir" && isTop(val) {
+				continue
+			}
 			if p := dirProblem(val); p != "" {
 				if key == "outDir" && p != "is empty" && p != "is the workspace folder itself" {
 					continue // outDir may be an absolute path or sit in the user's home

@@ -4,7 +4,7 @@
   "rolesDir": "roles",
   "assets": [
     {
-      "alias": "drawings",
+      "alias": "assets",
       "path": "assets"
     }
   ],

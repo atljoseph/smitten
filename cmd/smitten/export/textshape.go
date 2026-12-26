@@ -424,7 +424,7 @@ func (o *textShape) contents(blocks []any) []any {
 		if at < 0 {
 			at = i
 		}
-		if levelOf(b) <= o.tocDepth {
+		if levelOf(b) <= o.tocDepth && !unlisted(b) {
 			entries = append(entries, b)
 		}
 	}
@@ -440,7 +440,14 @@ func (o *textShape) contents(blocks []any) []any {
 		}
 		toc = append(toc, o.tocList(entries))
 	}
-	return append(append(append([]any{}, blocks[:at]...), toc...), blocks[at:]...)
+	out := append([]any{}, blocks[:at]...)
+	for _, b := range append(toc, blocks[at:]...) {
+		if o.format == "adoc" && isHeadingAny(b) && unlisted(b) { // AsciiDoc lists every heading that is not discrete
+			out = append(out, raw("RawBlock", "asciidoc", "[discrete]\n"))
+		}
+		out = append(out, b)
+	}
+	return out
 }
 
 // tocList nests the headings under one another; in md each entry links to its heading.

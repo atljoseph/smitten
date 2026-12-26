@@ -267,3 +267,29 @@ func TestPictureFolderKeepsWhatAFileLinksTo(t *testing.T) {
 		t.Errorf("the folder stays: %v", err)
 	}
 }
+
+// A heading with outlined: false is in no contents list, as in the PDF, and stays in the text. A
+// sample of such a call in the text is shown as written.
+func TestHeadingKeptOutOfTheContents(t *testing.T) {
+	body := "= Chili Recipe Book\n\n#outline(depth: 3)\n\n== One\n\na `#heading(outlined: false)[x]`\n\n#align(center, heading(level: 3, outlined: false)[\"Aside\" *b*])\n\nb\n\n#heading(level: 3, outlined: false)[Second]\n\n=== Listed\n\nc\n"
+	md := readText(t, "md", body)
+	wantAll(t, "md", md, "\n- [One](#one)\n  - [Listed](#listed)\n\n", "\n### \u201cAside\u201d **b**\n", "\n### Second\n", "`#heading(outlined: false)[x]`")
+	adoc := readText(t, "adoc", body)
+	wantAll(t, "adoc", adoc, "[discrete]\n=== \u201cAside\u201d", "[discrete]\n=== Second\n")
+	if n := strings.Count(adoc, "[discrete]"); n != 2 {
+		t.Errorf("adoc: %d discrete headings, want 2", n)
+	}
+	page := readText(t, "html", body)
+	list, _, _ := strings.Cut(page[strings.Index(page, `role="doc-toc"`):], "</nav>")
+	epub := zipText(t, filepath.Join(exportText(t, "epub", body), "chili-book-v1.epub"))
+	for f, toc := range map[string]string{"html": list, "epub": epub["EPUB/nav.xhtml"], "epub 2": epub["EPUB/toc.ncx"]} {
+		if !strings.Contains(toc, "Listed") || strings.Contains(toc, "Aside") || strings.Contains(toc, "Second") {
+			t.Errorf("%s contents: %s", f, toc)
+		}
+	}
+	for f, text := range map[string]string{"md": md, "adoc": adoc, "html": page} {
+		if strings.Contains(text, "\uE0F7") {
+			t.Errorf("%s: the mark is left in the text", f)
+		}
+	}
+}

@@ -73,7 +73,6 @@ no copy book. goat watching.
 - [fry give clawd test](#fry-give-clawd-test)
 - [clawd write story](#clawd-write-story)
 - [ten rule, goat no read](#ten-rule-goat-no-read)
-  - [fry make rules](#fry-make-rules)
 
 ![Night. Fry with his tea and clawd with both arms up sit by the fire. On the hill behind them the goat chews and looks the other way.](clawd-and-smol-fry-v1-assets/camp.svg)
 

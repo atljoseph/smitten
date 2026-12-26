@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"html"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 	"unicode"
@@ -473,7 +474,7 @@ func dropOutlineMark(blocks []any) []any {
 // withTOC puts the contents list where the author wrote #outline(...), which the read left as a
 // paragraph of assemble.OutlineMark; with no such paragraph, where the first section starts, after
 // the cover. It is a nav whose every entry links to its heading (giveIDs gave each one an id). The book title is no entry, being
-// dropped above, and a heading deeper than the outline's depth is left out.
+// dropped above, and a heading deeper than the outline's depth, or one with outlined: false, is left out.
 func (o htmlShape) withTOC(blocks []any) []any {
 	if o.toc == nil {
 		return blocks
@@ -503,7 +504,7 @@ func (o htmlShape) withTOC(blocks []any) []any {
 		if level == 2 && at == len(blocks) {
 			at = i
 		}
-		if level > o.toc.depth+drop {
+		if level > o.toc.depth+drop || unlisted(blk) {
 			continue
 		}
 		for len(stack) > 0 && stack[len(stack)-1] > level {
@@ -598,6 +599,16 @@ func hoistLabels(blocks []any) []any {
 		}
 	}
 	return out
+}
+
+// unlisted reports whether the author keeps the heading out of the contents, with outlined: false.
+func unlisted(b any) bool {
+	attr, _ := headingParts(b)
+	if len(attr) != 3 {
+		return false
+	}
+	classes, _ := attr[1].([]any)
+	return slices.Contains(classes, any("unlisted"))
 }
 
 func isHeadingAny(b any) bool { m := asMap(b); return m != nil && m["t"] == "Header" }

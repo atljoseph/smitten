@@ -2,6 +2,10 @@
 
 What changed for people who use smitten, newest first. Until 0.0.8 it was called docsmith.
 
+## 0.0.23 (2026-12-25)
+
+- A heading written with `outlined: false` stays out of the contents in the web page, EPUB, Markdown and AsciiDoc too, as it always did in the PDF. In Word it is still listed, because Word makes its own list from every heading.
+
 ## 0.0.22 (2026-12-25)
 
 - Each doc has its own folder in `exports/` again, with all its versions flat in it: `exports/menu/menu-v1.pdf` and `exports/menu/menu-v2.pdf`. 0.0.21 put the files of every doc right in `exports/`; those stay where they are.

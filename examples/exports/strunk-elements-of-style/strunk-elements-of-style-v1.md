@@ -18,15 +18,14 @@ HARCOURT, BRACE AND COMPANY
 
 ## Table of Contents
 
-- [ELEMENTS OF STYLE](#elements-of-style)
-  - [II. ELEMENTARY RULES OF USAGE](#ii-elementary-rules-of-usage)
-    - [1. Form the possessive singular of nouns by adding ’s.](#1-form-the-possessive-singular-of-nouns-by-adding-s)
-    - [2. In a series of three or more terms with a single conjunction, use a comma after each term except the last.](#2-in-a-series-of-three-or-more-terms-with-a-single-conjunction-use-a-comma-after-each-term-except-the-last)
-    - [3. Enclose parenthetic expressions between commas.](#3-enclose-parenthetic-expressions-between-commas)
-    - [4. Place a comma before a conjunction introducing a co-ordinate clause.](#4-place-a-comma-before-a-conjunction-introducing-a-co-ordinate-clause)
-    - [5. Do not join independent clauses by a comma.](#5-do-not-join-independent-clauses-by-a-comma)
-    - [6. Do not break sentences in two.](#6-do-not-break-sentences-in-two)
-    - [7. A participial phrase at the beginning of a sentence must refer to the grammatical subject.](#7-a-participial-phrase-at-the-beginning-of-a-sentence-must-refer-to-the-grammatical-subject)
+- [II. ELEMENTARY RULES OF USAGE](#ii-elementary-rules-of-usage)
+  - [1. Form the possessive singular of nouns by adding ’s.](#1-form-the-possessive-singular-of-nouns-by-adding-s)
+  - [2. In a series of three or more terms with a single conjunction, use a comma after each term except the last.](#2-in-a-series-of-three-or-more-terms-with-a-single-conjunction-use-a-comma-after-each-term-except-the-last)
+  - [3. Enclose parenthetic expressions between commas.](#3-enclose-parenthetic-expressions-between-commas)
+  - [4. Place a comma before a conjunction introducing a co-ordinate clause.](#4-place-a-comma-before-a-conjunction-introducing-a-co-ordinate-clause)
+  - [5. Do not join independent clauses by a comma.](#5-do-not-join-independent-clauses-by-a-comma)
+  - [6. Do not break sentences in two.](#6-do-not-break-sentences-in-two)
+  - [7. A participial phrase at the beginning of a sentence must refer to the grammatical subject.](#7-a-participial-phrase-at-the-beginning-of-a-sentence-must-refer-to-the-grammatical-subject)
 
 ### II. ELEMENTARY RULES OF USAGE
 

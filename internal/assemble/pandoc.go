@@ -43,19 +43,92 @@ func OutlineCall(src string) (start, args, end int, ok bool) {
 	if loc == nil {
 		return 0, 0, 0, false
 	}
+	return loc[0], loc[1], closing(src, loc[1]), true
+}
+
+// closing is the index after the parenthesis that ends the arguments starting at i, -1 for none.
+func closing(src string, i int) int {
 	depth := 0
-	for i := loc[1]; i < len(src); i++ {
+	for ; i < len(src); i++ {
 		switch src[i] {
 		case '(':
 			depth++
 		case ')':
 			if depth == 0 {
-				return loc[0], loc[1], i + 1, true
+				return i + 1
 			}
 			depth--
 		}
 	}
-	return loc[0], loc[1], -1, true
+	return -1
+}
+
+var (
+	headingCall = regexp.MustCompile(`(?:^|[^\w.-])heading\(`)
+	notOutlined = regexp.MustCompile(`\boutlined:\s*false\b`)
+)
+
+// unlistedMark stands at the start of a heading the author keeps out of the contents. It is a
+// private-use character, so no text holds it.
+const unlistedMark = "\uE0F7"
+
+// markUnlisted puts unlistedMark in every heading(..., outlined: false)[...], since Pandoc's Typst
+// reader drops the argument. takeUnlisted turns it into a class.
+func markUnlisted(src string) string {
+	var b strings.Builder
+	at := 0
+	for _, loc := range headingCall.FindAllStringIndex(src, -1) {
+		end := closing(src, loc[1])
+		if end < 0 || end >= len(src) || src[end] != '[' || !notOutlined.MatchString(src[loc[1]:end]) {
+			continue
+		}
+		b.WriteString(src[at:end+1] + unlistedMark)
+		at = end + 1
+	}
+	return b.String() + src[at:]
+}
+
+// takeUnlisted gives each marked heading the classes by which Pandoc leaves it out of a contents
+// list, and takes the mark out of all text (a code sample may show such a call).
+func takeUnlisted(doc any) {
+	rules.Walk(doc, func(m map[string]any) {
+		c, _ := m["c"].([]any)
+		if m["t"] != "Header" || len(c) != 3 {
+			return
+		}
+		attr, _ := c[1].([]any)
+		inl, _ := c[2].([]any)
+		if len(attr) != 3 || len(inl) == 0 {
+			return
+		}
+		first, _ := inl[0].(map[string]any)
+		text, _ := first["c"].(string)
+		if !strings.HasPrefix(text, unlistedMark) {
+			return
+		}
+		classes, _ := attr[1].([]any)
+		attr[1] = append(classes, "unnumbered", "unlisted")
+		if text == unlistedMark {
+			c[2] = inl[1:]
+		}
+	})
+	var clean func(any) any
+	clean = func(v any) any {
+		switch t := v.(type) {
+		case string:
+			return strings.ReplaceAll(t, unlistedMark, "")
+		case []any:
+			for i := range t {
+				t[i] = clean(t[i])
+			}
+		case map[string]any:
+			for k := range t {
+				t[k] = clean(t[k])
+			}
+		}
+		return v
+	}
+	clean(doc)
 }
 
 // markOutline replaces the first #outline(...) call by a paragraph of its own holding OutlineMark.
@@ -143,13 +216,14 @@ func Prepare(in Input) (*Prepared, error) {
 	if in.MarkOutline {
 		text = markOutline(text)
 	}
-	flat := Lib(ImageFiles(r.Aliases), qrs, r.Settings.Links, qrSizeOf(r), imageWidthOf(r), captionsOf(r), false) + "\n" + text
-	p.Hash = Hash(flat)
-	doc, f := PandocRead(in.Pandoc, in.Env, in.Work, flat)
+	lib := Lib(ImageFiles(r.Aliases), qrs, r.Settings.Links, qrSizeOf(r), imageWidthOf(r), captionsOf(r), false) + "\n"
+	p.Hash = Hash(lib + text) // of the author's own text, so the marks never make a review look old
+	doc, f := PandocRead(in.Pandoc, in.Env, in.Work, lib+markUnlisted(text))
 	if f != nil {
 		p.Findings = append(p.Findings, *f)
 		return p, nil
 	}
+	takeUnlisted(doc)
 	p.Doc = doc
 	p.Findings = append(p.Findings, rules.CheckLinks(doc, Manuscript)...)
 	rules.Sort(p.Findings)

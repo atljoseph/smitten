@@ -33,7 +33,7 @@ func TestOpenDoc(t *testing.T) {
 	ws := copySample(t)
 	cfg := writeFile(t, filepath.Join(t.TempDir(), "user.smit.json"), `{"open": "view {file} --new"}`)
 	flags := []string{"--workspace", ws, "--config", cfg}
-	dir := filepath.Join(ws, "exports", "chili-book", "v1")
+	dir := filepath.Join(ws, "exports")
 	if err := os.RemoveAll(dir); err != nil { // the test's own copy
 		t.Fatal(err)
 	}
@@ -44,13 +44,13 @@ func TestOpenDoc(t *testing.T) {
 		t.Fatalf("no export: exit %d, stdout %q, stderr %q", code, so, se)
 	}
 
-	html := writeFile(t, filepath.Join(dir, "chili-book.html"), "x")
+	html := writeFile(t, filepath.Join(dir, "chili-book", "chili-book-v1.html"), "x")
 	if _, so, _ := openRun(t, append(flags, "chili-book")...); !strings.Contains(so, html) {
 		t.Errorf("with only html: %q", so)
 	}
-	pdf := writeFile(t, filepath.Join(dir, "chili-book.pdf"), "x")
-	md := writeFile(t, filepath.Join(dir, "chili-book-md", "chili-book.md"), "x")
-	png := writeFile(t, filepath.Join(dir, "chili-book-v1-1.png"), "x")
+	pdf := writeFile(t, filepath.Join(dir, "chili-book", "chili-book-v1.pdf"), "x")
+	md := writeFile(t, filepath.Join(dir, "chili-book", "chili-book-v1.md"), "x")
+	png := writeFile(t, filepath.Join(dir, "chili-book", "chili-book-v1-png", "chili-book-v1-1.png"), "x")
 	source := filepath.Join(ws, "documents", "chili-book", "v1", "manuscript.typ")
 	for _, tc := range []struct {
 		args []string
@@ -137,7 +137,7 @@ func TestExportPreviewUsesTheOpenSetting(t *testing.T) {
 	startApp = func(command string, _ []string) error { ran = command; return nil }
 	defer func() { startApp = old }()
 	r := call(t, testutil.Env(t, testutil.Home(t)), cfg, "chili-book", "--workspace", testutil.Workspace(), "--preview")
-	if r.code != 0 || !strings.HasPrefix(ran, "view ") || !strings.HasSuffix(ran, "chili-book.pdf --new") {
+	if r.code != 0 || !strings.HasPrefix(ran, "view ") || !strings.HasSuffix(ran, "chili-book-v1.pdf --new") {
 		t.Errorf("exit %d, ran %q", r.code, ran)
 	}
 }
@@ -180,7 +180,7 @@ func TestOpenList(t *testing.T) {
 
 func TestOpenIgnoresTheWorkspacesPreview(t *testing.T) {
 	ws := copySample(t)
-	writeFile(t, filepath.Join(ws, "exports", "chili-book", "v1", "chili-book.pdf"), "x")
+	writeFile(t, filepath.Join(ws, "exports", "chili-book", "chili-book-v1.pdf"), "x")
 	editJSON(t, filepath.Join(ws, "work.smit.json"), func(m map[string]any) { m["preview"] = map[string]any{"pdf": "evil"} })
 	if code, so, _ := openRun(t, "chili-book", "--workspace", ws, "--config", testutil.Config(t)); code != 0 || strings.Contains(so, "evil") {
 		t.Errorf("exit %d, want 0 and not the workspace's program: %q", code, so)

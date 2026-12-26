@@ -1,15 +1,22 @@
 package smitten
 
 import (
+	"bytes"
 	"encoding/json"
+	"fmt"
 	"image"
 	"image/png"
+	"io"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strconv"
 	"strings"
+	"sync"
 	"testing"
 
+	"smitten/internal/cli"
+	"smitten/internal/imageedit"
 	"smitten/internal/testutil"
 )
 
@@ -399,6 +406,148 @@ func TestImageRemove(t *testing.T) {
 	}
 	if code, _, _ := run("image", "remove", "local/dog.png"); code != 1 {
 		t.Errorf("a second remove: exit %d", code)
+	}
+}
+
+// A path that leaves the folder of the alias is refused, and remove deletes a picture and nothing else.
+func TestImageStaysInItsFolder(t *testing.T) {
+	e := newEnv(t)
+	ws := assetWorkspace(t, e)
+	v1 := filepath.Join(ws, "documents", "guide", "v1")
+	put(t, filepath.Join(v1, "beside.png"), "x")
+	put(t, filepath.Join(v1, "assets", "sub", "in.png"), "x")
+	put(t, filepath.Join(v1, "assets", "notes.txt"), "x")
+	run := func(a ...string) (int, string, string) {
+		return e.run(append(a, "--workspace", ws, "--config", e.config, "--doc", "guide/v1")...)
+	}
+	for _, file := range []string{"../beside.png", "sub/../../beside.png", "../manuscript.typ", "./cat.png", "sub//in.png", "sub/../cat.png", "..", `..\beside.png`} {
+		for _, verb := range [][]string{{"show"}, {"update", "--alt", "x"}, {"remove"}} {
+			if code, _, errOut := run(append([]string{"image", verb[0], "local/" + file}, verb[1:]...)...); code != 2 || !strings.Contains(errOut, "folder") {
+				t.Errorf("image %s local/%s: exit %d %s", verb[0], file, code, errOut)
+			}
+		}
+	}
+	for _, file := range []string{"assets.smit.json", "notes.txt"} {
+		if code, _, errOut := run("image", "remove", "local/"+file); code != 2 || !strings.Contains(errOut, "not an image file") {
+			t.Errorf("image remove local/%s: exit %d %s", file, code, errOut)
+		}
+	}
+	for _, p := range []string{"beside.png", "manuscript.typ", "assets/cat.png", "assets/sub/in.png", "assets/assets.smit.json", "assets/notes.txt"} {
+		if _, err := os.Stat(filepath.Join(v1, filepath.FromSlash(p))); err != nil {
+			t.Errorf("%s was deleted", p)
+		}
+	}
+	if code, _, errOut := run("image", "remove", "local/sub/in.png"); code != 0 {
+		t.Errorf("a picture in a folder inside: exit %d %s", code, errOut)
+	}
+}
+
+// A picture in a folder inside the alias's has its entry in the assets.smit.json beside it, the one export
+// and vet read. The file of the folder above is left alone.
+func TestImageInAFolderInside(t *testing.T) {
+	e := newEnv(t)
+	ws := assetWorkspace(t, e)
+	assets := filepath.Join(ws, "documents", "guide", "v1", "assets")
+	put(t, filepath.Join(assets, "sub", "cat.png"), "x")
+	put(t, filepath.Join(assets, "sub", "assets.smit.json"), `{"cat.png":{"alt":"A cat in a box"},"dog.png":{"alt":"Stays"}}`)
+	above := readFile(t, assets, "assets.smit.json")
+	run := func(a ...string) (int, string, string) {
+		return e.run(append(a, "--workspace", ws, "--config", e.config, "--doc", "guide/v1")...)
+	}
+	for _, more := range [][]string{nil, {"--json"}} {
+		if code, out, errOut := run(append([]string{"image", "show", "local/sub/cat.png"}, more...)...); code != 0 || !strings.Contains(out, "A cat in a box") {
+			t.Errorf("show %v: exit %d %q %s", more, code, out, errOut)
+		}
+	}
+	if code, _, errOut := run("image", "update", "local/sub/cat.png", "--alt", "A cat in a bag"); code != 0 || !strings.Contains(readFile(t, assets, "sub", "assets.smit.json"), "A cat in a bag") {
+		t.Errorf("update: exit %d %s", code, errOut)
+	}
+	if code, _, errOut := run("image", "remove", "local/Sub/cat.png"); code != 1 || !strings.Contains(readFile(t, assets, "sub", "assets.smit.json"), "A cat in a bag") {
+		t.Errorf("a folder in the wrong case: exit %d %s", code, errOut)
+	}
+	if code, _, errOut := run("image", "remove", "local/sub/cat.png"); code != 0 {
+		t.Errorf("remove: exit %d %s", code, errOut)
+	}
+	if got := readFile(t, assets, "sub", "assets.smit.json"); strings.Contains(got, "cat.png") || !strings.Contains(got, "Stays") {
+		t.Errorf("only the cat's entry goes: %s", got)
+	}
+	if got := readFile(t, assets, "assets.smit.json"); got != above {
+		t.Errorf("the file of the folder above changed: %s", got)
+	}
+}
+
+// Only a #pic that draws the picture keeps it: one in a comment or a code sample does not, one written
+// over two lines does.
+func TestImageRemoveCountsOnlyWhatIsDrawn(t *testing.T) {
+	e := newEnv(t)
+	ws := assetWorkspace(t, e)
+	one := filepath.Join(ws, "documents", "guide", "v1", "sections", "one.typ")
+	remove := func() (int, string) {
+		code, _, errOut := e.run("image", "remove", "local/cat.png", "--workspace", ws, "--config", e.config, "--doc", "guide/v1")
+		return code, errOut
+	}
+	put(t, one, "== One\n\n#pic(\n  \"cat.png\",\n)\n")
+	if code, errOut := remove(); code != 1 || !strings.Contains(errOut, "sections/one.typ:3") {
+		t.Errorf("a call over two lines: exit %d %s", code, errOut)
+	}
+	put(t, one, "== One\n\n// #pic(\"cat.png\")\n/* #pic(\"cat.png\") */\n\n`#pic(\"cat.png\")`\n\n```typ\n#pic(\"cat.png\")\n```\n")
+	if code, errOut := remove(); code != 0 {
+		t.Errorf("nothing draws it: exit %d %s", code, errOut)
+	}
+}
+
+// Only a missing assets.smit.json is an empty one. One that cannot be read stops the change, or the
+// alt text of every picture in the folder would be lost.
+func TestImageAddKeepsEntriesItCannotRead(t *testing.T) {
+	if runtime.GOOS == "windows" || os.Getuid() == 0 {
+		t.Skip("a file nobody may read cannot be made here")
+	}
+	e := newEnv(t)
+	ws := assetWorkspace(t, e)
+	photo := filepath.Join(e.work, "incoming", "photo.png")
+	writePNG(t, photo, 1, 1)
+	meta := filepath.Join(ws, "shared", "assets.smit.json")
+	before := readFile(t, meta)
+	if err := os.Chmod(meta, 0); err != nil {
+		t.Fatal(err)
+	}
+	code, _, errOut := e.run("image", "add", photo, "shared", "--alt", "A photo", "--workspace", ws, "--config", e.config)
+	os.Chmod(meta, 0o644)
+	if got := readFile(t, meta); code != 2 || !strings.Contains(errOut, "cannot read") || got != before {
+		t.Errorf("exit %d %s\n%s", code, errOut, got)
+	}
+	if _, err := os.Stat(filepath.Join(ws, "shared", "photo.png")); err == nil {
+		t.Error("the picture was copied with no entry")
+	}
+}
+
+// Pictures added at the same time each keep their entry, and no lock is left behind.
+func TestImageAddAtTheSameTime(t *testing.T) {
+	e := newEnv(t)
+	ws := assetWorkspace(t, e)
+	const n = 20
+	var wg sync.WaitGroup
+	for i := range n {
+		photo := filepath.Join(e.work, "incoming", fmt.Sprintf("photo-%d.png", i))
+		writePNG(t, photo, 1, 1)
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			var errOut bytes.Buffer
+			c := cli.IO{Stdout: io.Discard, Stderr: &errOut, WorkDir: e.work, HomeDir: e.work, ConfigDir: e.work}
+			if code := imageedit.RunAdd([]string{photo, "docpics", "--alt", fmt.Sprint("Photo ", i), "--workspace", ws, "--config", e.config, "--doc", "guide"}, c); code != 0 {
+				t.Errorf("photo %d: exit %d %s", i, code, errOut.String())
+			}
+		}()
+	}
+	wg.Wait()
+	dir := filepath.Join(ws, "documents", "guide", "pics")
+	var m map[string]map[string]string
+	if err := json.Unmarshal([]byte(readFile(t, dir, "assets.smit.json")), &m); err != nil || len(m) != n {
+		t.Errorf("%d entries, want %d: %v", len(m), n, err)
+	}
+	if ents, _ := os.ReadDir(dir); len(ents) != n+1 {
+		t.Errorf("%d files, want the pictures and assets.smit.json", len(ents))
 	}
 }
 

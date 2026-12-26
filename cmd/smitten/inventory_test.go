@@ -17,7 +17,7 @@ import (
 
 // Every skill file under skills has a section of skills.md with its description verbatim.
 func TestSkillsPageListsEverySkill(t *testing.T) {
-	page := docsPage(t, "skills.md")
+	page := referencePage(t, "skills.md")
 	dir := filepath.Join(testutil.Root(), "skills")
 	ents, err := os.ReadDir(dir)
 	if err != nil {
@@ -54,7 +54,7 @@ var nameRe = regexp.MustCompile(`(?m)^name: *(\S.*)$`)
 // Every template of sources.json has a section of templates.md with its kind, version and source,
 // and the page holds the more-templates URL.
 func TestTemplatesPageListsEveryTemplate(t *testing.T) {
-	page := docsPage(t, "templates.md")
+	page := referencePage(t, "templates.md")
 	b, err := os.ReadFile(filepath.Join(testutil.Root(), "internal", "typsttemplates", "sources.json"))
 	if err != nil {
 		t.Fatal(err)
@@ -82,47 +82,10 @@ func TestTemplatesPageListsEveryTemplate(t *testing.T) {
 	}
 }
 
-// gendocs writes no cmd/ folder of per-command pages, and --check passes without one
-// and ignores a cmd/ folder an older run left.
-func TestGendocsWritesNoCmdFolder(t *testing.T) {
-	home := testutil.Home(t)
-	out := t.TempDir()
-	if code, _, se := runDocs(t, home, "--out", out); code != 0 {
-		t.Fatal(se)
-	}
-	if _, err := os.Stat(filepath.Join(out, "cmd")); !os.IsNotExist(err) {
-		t.Errorf("gendocs wrote a cmd folder: %v", err)
-	}
-	if _, err := os.Stat(filepath.Join(out, "commands.md")); err != nil {
-		t.Errorf("commands.md is gone: %v", err)
-	}
-	if code, o, _ := runDocs(t, home, "--check", "--out", out); code != 0 || o != "" {
-		t.Fatalf("--check with no cmd folder: %d %q", code, o)
-	}
-	if err := os.MkdirAll(filepath.Join(out, "cmd"), 0o755); err != nil {
-		t.Fatal(err)
-	}
-	if err := os.WriteFile(filepath.Join(out, "cmd", "smitten_old.md"), []byte("x"), 0o644); err != nil {
-		t.Fatal(err)
-	}
-	if code, o, _ := runDocs(t, home, "--check", "--out", out); code != 0 || o != "" {
-		t.Errorf("--check reports an old cmd folder: %d %q", code, o)
-	}
-}
-
 // commands.md has a section for every visible command that is not a bare group (the tree
 // shows those), cobra's own completion included, and names every flag of the root command.
 func TestCommandsPageCoversEveryCommandAndRootFlag(t *testing.T) {
-	home := testutil.Home(t)
-	out := t.TempDir()
-	if code, _, se := runDocs(t, home, "--out", out); code != 0 {
-		t.Fatal(se)
-	}
-	b, err := os.ReadFile(filepath.Join(out, "commands.md"))
-	if err != nil {
-		t.Fatal(err)
-	}
-	page := string(b)
+	page := referencePage(t, "commands.md")
 	root := newRoot(cli.IO{})
 	n := 0
 	var walk func(cmd *cobra.Command)

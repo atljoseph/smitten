@@ -4,6 +4,7 @@ import (
 	"crypto/sha256"
 	"encoding/json"
 	"fmt"
+	"math"
 	"path"
 	"path/filepath"
 	"regexp"
@@ -14,6 +15,7 @@ import (
 
 	"smitten/internal/assemble"
 	"smitten/internal/rules"
+	"smitten/internal/settings"
 )
 
 // textFormats is what Pandoc calls each format that is a text to read or edit, not a page: a book
@@ -265,6 +267,9 @@ func (o *textShape) node(m map[string]any) []any {
 		if o.format == "md" {
 			c[0] = noAttr() // a size would turn the picture into raw html that GitHub then ignores
 		}
+		if o.format == "epub" {
+			fixedSize(c[0])
+		}
 	case "Link":
 		if url := linkTarget(m); o.format == "txt" && url != "" {
 			inl, _ := c[1].([]any)
@@ -276,6 +281,27 @@ func (o *textShape) node(m map[string]any) []any {
 		}
 	}
 	return same
+}
+
+// fixedSize turns each size of a picture in inches, centimeters, millimeters or points into pixels.
+// Pandoc writes pixels as an attribute and the rest as a style, which some readers drop.
+func fixedSize(attr any) {
+	a := asList(attr)
+	if len(a) != 3 {
+		return
+	}
+	for _, x := range asList(a[2]) {
+		kv := asList(x)
+		if len(kv) != 2 || kv[0] != "width" && kv[0] != "height" {
+			continue
+		}
+		v, _ := kv[1].(string)
+		for unit, px := range map[string]float64{"in": 96, "cm": 96 / 2.54, "mm": 96 / 25.4, "pt": 96.0 / 72} {
+			if n, err := strconv.ParseFloat(strings.TrimSuffix(v, unit), 64); err == nil && strings.HasSuffix(v, unit) {
+				kv[1] = strconv.Itoa(int(math.Round(n*px))) + "px"
+			}
+		}
+	}
 }
 
 // adocAlt quotes the text of a picture, which AsciiDoc else cuts at the first comma. The characters
@@ -423,7 +449,7 @@ func (o *textShape) contents(blocks []any) []any {
 		if at < 0 {
 			at = i
 		}
-		if levelOf(b) <= o.tocDepth {
+		if levelOf(b) <= o.tocDepth && !unlisted(b) {
 			entries = append(entries, b)
 		}
 	}
@@ -439,7 +465,14 @@ func (o *textShape) contents(blocks []any) []any {
 		}
 		toc = append(toc, o.tocList(entries))
 	}
-	return append(append(append([]any{}, blocks[:at]...), toc...), blocks[at:]...)
+	out := append([]any{}, blocks[:at]...)
+	for _, b := range append(toc, blocks[at:]...) {
+		if o.format == "adoc" && isHeadingAny(b) && unlisted(b) { // AsciiDoc lists every heading that is not discrete
+			out = append(out, raw("RawBlock", "asciidoc", "[discrete]\n"))
+		}
+		out = append(out, b)
+	}
+	return out
 }
 
 // tocList nests the headings under one another; in md each entry links to its heading.
@@ -540,22 +573,31 @@ func flatCells(v any) {
 	}
 }
 
-// picturesDir is the folder of pictures beside an md or adoc file, as the file links to it.
+// picturesDir ends the name of the folder of pictures beside a version's files: <doc>-<version>-assets.
 const picturesDir = "assets"
 
-// linksPictures says whether a file of the format links to its pictures instead of holding them.
-func linksPictures(format string) bool { return format == "md" || format == "adoc" }
+// linksPictures says whether a file of the format links to its pictures instead of holding them: md
+// and adoc always, html when formats.html.folder asks for it. They all share one folder.
+func linksPictures(format string, st settings.Settings) bool {
+	return format == "md" || format == "adoc" || format == "html" && st.HTMLFolder()
+}
 
-// pictures names the files of picturesDir: the name each one gets, by its path in the stage
+// linksPictures is the same for this job. The preview command always makes one file.
+func (j *job) linksPictures(format string) bool {
+	return !j.s.o.live && linksPictures(format, j.res.Settings)
+}
+
+// pictures names the files of that folder: the name each one gets, by its path in the stage
 // folder ("/alias/file.png").
 type pictures struct {
+	dir   string            // the folder, as a file links to it
 	names map[string]string // by stage path
 	links map[string]string // the name of a link, by its URL, which names its QR code
 	qrs   map[string]string // the URL of a QR code, by its stage path
 }
 
 func (j *job) newPictures(qrs []string) *pictures {
-	p := &pictures{names: map[string]string{}, links: map[string]string{}, qrs: map[string]string{}}
+	p := &pictures{dir: settings.ExportName(j.res.Doc, j.res.Version) + "-" + picturesDir, names: map[string]string{}, links: map[string]string{}, qrs: map[string]string{}}
 	var names []string
 	for n := range j.res.Settings.Links {
 		names = append(names, n)
@@ -573,7 +615,7 @@ func (j *job) newPictures(qrs []string) *pictures {
 // add gives the picture its name and returns the link to it.
 func (p *pictures) add(src string) string {
 	if n := p.names[src]; n != "" {
-		return picturesDir + "/" + n
+		return p.dir + "/" + n
 	}
 	name := path.Base(src)
 	if u, ok := p.qrs[src]; ok {
@@ -593,7 +635,7 @@ func (p *pictures) add(src string) string {
 		name = base + "-" + strconv.Itoa(n) + ext
 	}
 	p.names[src] = name
-	return picturesDir + "/" + name
+	return p.dir + "/" + name
 }
 
 // taken ignores case, as the file systems of macOS and Windows do.

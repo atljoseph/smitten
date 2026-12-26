@@ -6,9 +6,13 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"net/url"
 	"os"
 	"os/signal"
 	"path/filepath"
+	"slices"
+	"strconv"
+	"strings"
 	"syscall"
 
 	"smitten/internal/cli"
@@ -23,10 +27,10 @@ import (
 var Flags = []cli.Flag{
 	{Name: "workspace", Type: "string", Default: "", Text: "workspace name or folder"},
 	{Name: "config", Type: "string", Default: "", Text: "path of the user's user.smit.json"},
-	{Name: "format", Type: "string", Default: "", Text: "one format: " + settings.FormatChoice() + ". png and svg write one file per page. The formats after svg keep text, headings, lists, tables, links, images, alt text and captions; page layout (#grid, #align, #place, page size) is lost or flattened; html keeps the page header and footer as bars. epub is an e-book, md is GitHub Markdown, adoc is AsciiDoc and txt is plain text, with the alt text in place of each picture. md and adoc link to their pictures, so they get a folder of their own: <doc>-md/ or <doc>-adoc/ holds the file and assets/, the folder of its pictures"},
+	{Name: "format", Type: "string", Default: "", Text: "one format: " + settings.FormatChoice() + ". png and svg write one file per page, in a folder of their own, <doc>-<version>-png/ or <doc>-<version>-svg/. The formats after svg keep text, headings, lists, tables, links, images, alt text and captions; page layout (#grid, #align, #place, page size) is lost or flattened; html keeps the page header and footer as bars. epub is an e-book, md is GitHub Markdown, adoc is AsciiDoc and txt is plain text, with the alt text in place of each picture. md and adoc link to their pictures, which go in one folder beside them, <doc>-<version>-assets/. html is one file with its pictures inside; with \"folder\": true in formats.html it links to that same folder"},
 	{Name: "out", Type: "string", Default: "", Text: "output folder; the workspace outDir setting (exports/ if unset) if omitted"},
 	{Name: "preview", Type: "bool", Default: "false", Text: "export to the temp folder and open the result"},
-	{Name: "all-versions", Type: "bool", Default: "false", Text: "export every version of the doc (or of every doc with no <doc>), each to its own <doc>/<version>/ folder; a version that fails does not stop the rest; cannot be used with a <version>, --watch or --preview"},
+	{Name: "all-versions", Type: "bool", Default: "false", Text: "export every version of the doc (or of every doc with no <doc>), each to its own files, <doc>/<doc>-<version>.<format>; a version that fails does not stop the rest; cannot be used with a <version>, --watch or --preview"},
 	{Name: "watch", Type: "bool", Default: "false", Text: "after the export, keep running: poll the doc's files once a second and rerun the export on each change; needs one doc, prints one line per rebuild, keeps the last good files when a rebuild fails, and runs until Ctrl+C"},
 }
 
@@ -181,7 +185,7 @@ func (s *session) exportDoc(doc, version string) int {
 			return fail(s.c, &exitErr{code: 1, findings: []rules.Finding{{Rule: rules.BadOption, File: "manuscript.smit.json", Message: msg}}})
 		}
 	}
-	dir := filepath.Join(out, j.res.Doc, j.res.Version)
+	dir, name := settings.ExportDir(out, j.res.Doc), settings.ExportName(j.res.Doc, j.res.Version)
 	_, statErr := os.Stat(dir)
 	newDir := statErr != nil
 	if err := os.MkdirAll(dir, 0o755); err != nil {
@@ -191,19 +195,25 @@ func (s *session) exportDoc(doc, version string) int {
 	code := 0
 	var written []string
 	for _, f := range j.formats {
-		dest := filepath.Join(dir, j.res.Doc+"."+f)
-		if linksPictures(f) { // the file and its pictures move as one folder
-			dest = filepath.Join(dir, j.res.Doc+"-"+f, j.res.Doc+"."+f)
-		}
+		dest := filepath.Join(dir, name+"."+f)
 		tmp := filepath.Join(dir, fmt.Sprintf(".smit-tmp-%d.%s", randSuffix(), f))
 		var files []string
-		var pics map[string]string // the pictures an md or adoc file links to
+		var pics map[string]string // the pictures the file links to
 		var err error
 		switch f {
 		case "png", "svg":
-			files, err = j.makeTypst(p, f, dir)
+			folder := settings.ExportFolder(dir, name, f)
+			if err = os.MkdirAll(folder, 0o755); err == nil {
+				files, err = j.makeTypst(p, f, folder)
+			}
 			if err == nil && len(files) == 0 {
 				err = fmt.Errorf("the %s export wrote no file", f)
+			}
+			if err == nil {
+				err = removeOldPages(folder, name, f, len(files))
+			}
+			if err != nil {
+				os.Remove(folder) // fails if not empty
 			}
 		default: // one file, written under a temporary name and renamed into place
 			if f == "pdf" {
@@ -214,14 +224,14 @@ func (s *session) exportDoc(doc, version string) int {
 			if err == nil {
 				if st, serr := os.Stat(tmp); serr != nil || st.Size() == 0 {
 					err = fmt.Errorf("the %s export wrote no file", f)
-				} else if err = os.MkdirAll(filepath.Dir(dest), 0o755); err == nil {
+				} else {
 					err = os.Rename(tmp, dest)
 				}
 			}
 			files = []string{dest}
-			if err == nil && linksPictures(f) {
-				folder := filepath.Join(filepath.Dir(dest), picturesDir)
-				if err = placePictures(folder, pics); err == nil && len(pics) > 0 {
+			if err == nil && j.linksPictures(f) {
+				folder := settings.ExportFolder(dir, name, picturesDir)
+				if err = placePictures(folder, filepath.Join(dir, name), pics); err == nil && len(pics) > 0 && !slices.Contains(written, folder) {
 					files = append(files, folder)
 				}
 			}
@@ -253,26 +263,69 @@ func (s *session) exportDoc(doc, version string) int {
 	return code
 }
 
-// placePictures makes folder hold the pictures, given as name to file, and nothing else: it is
-// written under a temporary name and swapped in whole. With no picture there is no folder.
-func placePictures(folder string, pics map[string]string) error {
-	if len(pics) == 0 {
-		return os.RemoveAll(folder)
-	}
-	tmp := filepath.Join(filepath.Dir(folder), fsutil.TmpName(""))
-	defer os.RemoveAll(tmp)
-	if err := os.Mkdir(tmp, 0o755); err != nil {
+// removeOldPages deletes the pages after the last one, which a longer export of the same version left in
+// its folder. Only a file with the name of a page goes.
+func removeOldPages(folder, name, format string, pages int) error {
+	ents, err := os.ReadDir(folder)
+	if err != nil {
 		return err
 	}
-	for name, file := range pics {
-		if err := fsutil.CopyFile(file, filepath.Join(tmp, name)); err != nil {
+	for _, e := range ents {
+		mid, isPage := strings.CutPrefix(e.Name(), name+"-")
+		mid, ending := strings.CutSuffix(mid, "."+format)
+		n, err := strconv.Atoi(mid)
+		if !isPage || !ending || err != nil || mid != strconv.Itoa(n) || n <= pages || e.IsDir() {
+			continue
+		}
+		if err := os.Remove(filepath.Join(folder, e.Name())); err != nil {
 			return err
 		}
 	}
-	if err := os.RemoveAll(folder); err != nil {
-		return err
+	return nil
+}
+
+// placePictures puts the pictures, given as name to file, in the folder that the md, adoc and html
+// files of the version share. base is those files without their endings. A picture already there
+// goes only when none of them links to it, so making one format never breaks another.
+func placePictures(folder, base string, pics map[string]string) error {
+	if len(pics) > 0 {
+		if err := os.MkdirAll(folder, 0o755); err != nil {
+			return err
+		}
 	}
-	return os.Rename(tmp, folder)
+	for name, file := range pics {
+		tmp := filepath.Join(folder, fsutil.TmpName(""))
+		err := fsutil.CopyFile(file, tmp)
+		if err == nil {
+			err = os.Rename(tmp, filepath.Join(folder, name))
+		}
+		if err != nil {
+			os.Remove(tmp)
+			return err
+		}
+	}
+	var linking []string
+	for _, f := range []string{"md", "adoc", "html"} {
+		if b, err := os.ReadFile(base + "." + f); err == nil {
+			linking = append(linking, string(b))
+		}
+	}
+	ents, _ := os.ReadDir(folder)
+	for _, e := range ents {
+		if _, now := pics[e.Name()]; now || e.IsDir() {
+			continue
+		}
+		link := filepath.Base(folder) + "/"
+		if !slices.ContainsFunc(linking, func(text string) bool {
+			return strings.Contains(text, link+e.Name()) || strings.Contains(text, link+url.PathEscape(e.Name()))
+		}) {
+			if err := os.Remove(filepath.Join(folder, e.Name())); err != nil {
+				return err
+			}
+		}
+	}
+	os.Remove(folder) // fails if not empty
+	return nil
 }
 
 func (s *session) resolve(doc, version string) (*settings.Resolved, error) {

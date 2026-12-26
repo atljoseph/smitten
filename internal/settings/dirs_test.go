@@ -27,6 +27,30 @@ func TestSrcDirIsHonouredByListDocs(t *testing.T) {
 	}
 }
 
+// srcDir "." puts the docs at the top of the workspace, beside exports/: they are found, none is
+// stray, and an export can go to exports/ but not into a doc.
+func TestSrcDirCanBeTheWorkspaceItself(t *testing.T) {
+	for _, dot := range []string{".", "./"} {
+		ws := wsWith(t, `{"srcDir": "`+dot+`"}`)
+		write(t, filepath.Join(ws, "a", "doc.smit.json"), "{}")
+		write(t, filepath.Join(ws, "exports", "a", "a-v1.pdf"), "")
+		if _, fs := Read(filepath.Join(ws, "work.smit.json"), Workspace, "w"); len(fs) != 0 {
+			t.Errorf("%q: %+v", dot, fs)
+		}
+		if got := ListDocs(ws); len(got) != 1 || got[0] != "a" {
+			t.Errorf("%q: ListDocs %v", dot, got)
+		}
+		if got := StrayDocs(ws); len(got) != 0 {
+			t.Errorf("%q: StrayDocs %v", dot, got)
+		}
+		for p, bad := range map[string]bool{"": true, "a": true, "A/v1": true, "roles/x": true, "exports": false, "../elsewhere": false} {
+			if got := OutDirProblem(ws, filepath.Join(ws, filepath.FromSlash(p))) != ""; got != bad {
+				t.Errorf("%q: export to %q: problem %v, want %v", dot, p, got, bad)
+			}
+		}
+	}
+}
+
 func TestFeedbackFolderIsFixed(t *testing.T) {
 	if DefaultDirs.Feedback != "feedback" || LoadDirs(wsWith(t, `{}`)).Feedback != "feedback" {
 		t.Errorf("default feedback dir: %q", DefaultDirs.Feedback)
@@ -49,7 +73,8 @@ func TestDirKeysThatAreNotAWorkspacePathAreBadOption(t *testing.T) {
 		"absolute srcDir":      `{"srcDir": "` + abs + `"}`,
 		"leaves the workspace": `{"rolesDir": "../elsewhere"}`,
 		"leaves by a detour":   `{"rolesDir": "a/../../x"}`,
-		"the workspace itself": `{"srcDir": "."}`,
+		"the workspace itself": `{"rolesDir": "."}`,
+		"exports at the top":   `{"srcDir": ".", "outDir": "."}`,
 		"empty":                `{"srcDir": ""}`,
 		"same as feedback":     `{"srcDir": "feedback"}`,
 		"same folder twice":    `{"srcDir": "pool", "outDir": "pool"}`,

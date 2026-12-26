@@ -318,11 +318,7 @@ func TestRolesDirIsASettingAndExportRefusesIt(t *testing.T) {
 
 // Reviewers and proofreaders are told apart in the roles page and in the help of the list and new commands.
 func TestReviewersAndProofreadersAreToldApart(t *testing.T) {
-	e := newEnv(t)
-	out := t.TempDir()
-	e.run("gendocs", "--out", out)
-	b, _ := os.ReadFile(filepath.Join(out, "roles.md"))
-	if !strings.Contains(string(b), manual.Distinction) {
+	if !strings.Contains(referencePage(t, "roles.md"), manual.Distinction) {
 		t.Errorf("roles.md lacks the distinction paragraph")
 	}
 	for _, name := range []string{"roles list", "roles new"} {

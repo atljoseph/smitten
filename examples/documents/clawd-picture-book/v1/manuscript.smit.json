@@ -5,12 +5,6 @@
     "header": false,
     "footer": false
   },
-  "assets": [
-    {
-      "alias": "clawd",
-      "path": "../../../clawd-assets"
-    }
-  ],
   "colors": {
     "named": {
       "bubble": "#ffffff",

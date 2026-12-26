@@ -1,5 +1,5 @@
 // Package syntax is the syntax commands that list, search and render what an author can write: what
-// smitten adds, and snippets of plain Typst. syntax show is gendocs.RunShow, from the same table.
+// smitten adds, and snippets of plain Typst. syntax show is reference.RunShow, from the same table.
 package syntax
 
 import (
@@ -9,8 +9,8 @@ import (
 	"strconv"
 	"strings"
 
-	"smitten/cmd/smitten/gendocs"
 	"smitten/internal/cli"
+	"smitten/internal/reference"
 	"smitten/internal/snippets"
 )
 
@@ -22,7 +22,7 @@ var ListFlags = []cli.Flag{jsonFlag, {Name: "all", Type: "bool", Default: "false
 // FindFlags is the flag table of syntax find.
 var FindFlags = []cli.Flag{jsonFlag}
 
-type entry = gendocs.SyntaxEntry
+type entry = reference.SyntaxEntry
 
 var branchSays = map[string]string{snippets.Smitten: "works only in smitten", snippets.Typst: "plain Typst, with or without smitten"}
 
@@ -56,7 +56,7 @@ func RunList(args []string, c cli.IO) int {
 	if len(pos) > 1 {
 		typ = pos[1]
 	}
-	all := gendocs.SyntaxEntries()
+	all := reference.SyntaxEntries()
 	found := pick(all, branch, typ)
 	if len(pos) > 2 || len(found) == 0 || typ != "" && branch != snippets.Typst {
 		c.Errf("%s: there is no %q; use %s [smitten | typst [%s] | all]", cmd, strings.Join(pos, " "), cmd, strings.Join(snippets.Types, "|"))
@@ -111,7 +111,7 @@ func RunFind(args []string, c cli.IO) int {
 		return 2
 	}
 	found := []entry{}
-	for _, e := range gendocs.SyntaxEntries() {
+	for _, e := range reference.SyntaxEntries() {
 		text := strings.ToLower(strings.Join([]string{e.Branch, e.Type, e.Name, e.Summary, e.Words}, " "))
 		hit := true
 		for _, w := range words {

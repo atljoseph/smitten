@@ -206,4 +206,16 @@ func TestNewDocWritesIntoSrcDir(t *testing.T) {
 	if code, _, _ := newDocRun(t, ws2, "readers", "--as", "v1"); code != 1 {
 		t.Errorf("a doc named like rolesDir: exit %d", code)
 	}
+	// "." is the workspace folder itself; exports/ and the other folders keep their names
+	ws3 := t.TempDir()
+	os.WriteFile(filepath.Join(ws3, "work.smit.json"), []byte(`{"srcDir": "."}`), 0o644)
+	if code, _, se := newDocRun(t, ws3, "pamphlet", "--as", "v1"); code != 0 {
+		t.Fatalf("exit %d: %s", code, se)
+	}
+	if _, err := os.Stat(filepath.Join(ws3, "pamphlet", "doc.smit.json")); err != nil {
+		t.Error(err)
+	}
+	if code, _, _ := newDocRun(t, ws3, "exports", "--as", "v1"); code != 1 {
+		t.Errorf("a doc named exports beside exports/: exit %d", code)
+	}
 }

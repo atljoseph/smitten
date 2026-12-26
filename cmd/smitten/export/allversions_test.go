@@ -30,7 +30,7 @@ func TestAllVersionsExportsEveryVersionOfADoc(t *testing.T) {
 		t.Fatalf("exit %d: %s", r.code, r.errOut)
 	}
 	for _, v := range []string{"v1", "v2"} {
-		if _, err := os.Stat(filepath.Join(out, "chili-book", v, "chili-book.pdf")); err != nil {
+		if _, err := os.Stat(filepath.Join(out, "chili-book", "chili-book-"+v+".pdf")); err != nil {
 			t.Errorf("no PDF for %s: %v (stdout %q)", v, err, r.out)
 		}
 	}
@@ -49,7 +49,7 @@ func TestAllVersionsGoesOnAfterAFailedVersion(t *testing.T) {
 	if r.code != 1 {
 		t.Fatalf("exit %d, want 1: %s", r.code, r.errOut)
 	}
-	if _, err := os.Stat(filepath.Join(out, "chili-book", "v2", "chili-book.pdf")); err != nil {
+	if _, err := os.Stat(filepath.Join(out, "chili-book", "chili-book-v2.pdf")); err != nil {
 		t.Errorf("v2 was not exported after v1 failed: %v", err)
 	}
 }

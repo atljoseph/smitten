@@ -3,7 +3,6 @@ package smitten
 import (
 	"encoding/json"
 	"os"
-	"path/filepath"
 	"slices"
 	"strings"
 	"testing"
@@ -77,14 +76,10 @@ func TestOldNamesAreGoneAndGroupsNeedAVerb(t *testing.T) {
 // <thing> man is the generated page's text, and smitten man <thing> prints the same.
 func TestManIsThePageText(t *testing.T) {
 	e := newEnv(t)
-	out := t.TempDir()
-	if code, _, se := e.run("gendocs", "--out", out); code != 0 {
-		t.Fatal(se)
-	}
+	pages := referencePages(t)
 	for topic, page := range map[string]string{"roles": "roles.md", "themes": "themes.md"} {
-		b, _ := os.ReadFile(filepath.Join(out, page))
 		code, so, se := e.run(topic, "man")
-		if code != 0 || len(so) < 500 || !strings.Contains(string(b), strings.TrimRight(so, "\n")) {
+		if code != 0 || len(so) < 500 || !strings.Contains(pages[page], strings.TrimRight(so, "\n")) {
 			t.Errorf("%s man (exit %d) is not in %s:\n%s%s", topic, code, page, so, se)
 		}
 	}

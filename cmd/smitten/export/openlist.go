@@ -25,7 +25,7 @@ type openExample struct {
 
 const anySystem = "any"
 
-// openExamples are commands to start from. open list and docs/commands.md print them.
+// openExamples are commands to start from. open list and guides/reference/commands.md print them.
 var openExamples = []openExample{
 	{anySystem, "code {file}", "VS Code"},
 	{anySystem, "cursor {file}", "Cursor"},

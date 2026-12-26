@@ -55,7 +55,7 @@ func TestPreviewWritesHTMLUnderTheStableTempFolderForAPDFOnlyDoc(t *testing.T) {
 	editManuscriptJSON(t, ws, pdfOnly)
 	editJSON(t, filepath.Join(ws, "work.smit.json"), pdfOnly) // the workspace lists html too
 	c, so, se := ioFor(t, env)
-	want := filepath.Join(c.TempDir, "smitten-preview", "chili-book", "v1", "chili-book.html")
+	want := filepath.Join(c.TempDir, "smitten-preview", "chili-book", "chili-book-v1.html")
 	ctx, cancel := context.WithCancel(context.Background())
 	done := make(chan int)
 	go func() {
@@ -94,7 +94,7 @@ func TestPreviewWithoutWatchBuildsOnceAndExits(t *testing.T) {
 	env, cfg := setup(t)
 	ws := copySample(t)
 	c, so, se := ioFor(t, env)
-	want := filepath.Join(c.TempDir, "smitten-preview", "chili-book", "v1", "chili-book.html")
+	want := filepath.Join(c.TempDir, "smitten-preview", "chili-book", "chili-book-v1.html")
 	done := make(chan int)
 	go func() {
 		done <- runPreview(context.Background(), []string{"chili-book", "--workspace", ws, "--config", cfg}, c)

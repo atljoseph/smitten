@@ -89,6 +89,7 @@ var KeyDocs = []KeyDoc{
 		Sub: []KeyDoc{
 			{Name: "page", Type: "object", Text: "A page object for this format alone, with the keys of the top-level page. It replaces the top-level page whole for this format. pdf, png, svg and html take it; the other formats have no header or footer, so a page there is bad-option."},
 			{Name: "lang", Type: "string", Text: "The text language Typst hyphenates and quotes by, and the language an epub is marked with. en when unset."},
+			{Name: "folder", Type: "true or false", Text: "For html alone. false (the default) makes one <doc>-<version>.html with its pictures inside, easy to send. true keeps its pictures as files in the folder <doc>-<version>-assets/ beside it, for a website; md and adoc use the same folder. The style sheet and its fonts stay inside the page. smitten preview shows one file either way. In any other format it is bad-option."},
 			{Name: "papersize", Type: "string", Text: "The paper size name Typst takes for the page. us-letter when unset. The other built-in themes (smit-booklet, smit-brochure, smit-card, smit-program and smit-slides) set their own page."},
 		}},
 	{Name: "image", Type: "object",
@@ -155,7 +156,7 @@ var KeyDocs = []KeyDoc{
 	{Name: "proofreaders", Type: "object of kind to name", Text: "The proofreader iterate runs for each kind of round (intake, update or edit), by name: a file in the doc's roles/, else in rolesDir, else a built-in proofreader. A kind it does not name uses a file in one of those folders called after the kind, else the built-in smit-proofreader-<kind>. A named proofreader whose own kind differs is an error.",
 		Notes: []string{"Taken at the manuscript level only. smitten vet <doc> --proofread <kind> prints the one chosen."}},
 	{Name: "rolesDir", Type: "folder", Text: "The folder of the workspace's own role files, reviewers, proofreaders and iterators alike, one <name>.json file each. Default roles. A doc may hold roles of its own in a roles/ folder beside doc.smit.json, which this key does not rename."},
-	{Name: "srcDir", Type: "folder", Text: "The folder that holds the docs. Default documents."},
+	{Name: "srcDir", Type: "folder", Text: "The folder that holds the docs. Default documents. \".\" is the workspace folder itself: each doc sits right beside exports/ and the other folders."},
 	{Name: "systems", Type: "object of name to {skills, agent}", Text: "Agent tools smitten install can write for, beyond the built-in claude: {\"mytool\": {\"skills\": \".mytool/skills\", \"agent\": \"MYTOOL.md\"}}. skills is the folder under the install folder where the tool reads skills; agent is the file name of its agent file. A name equal to a built-in system replaces it. smitten skills man lists them all."},
 	{Name: "text", Type: "object",
 		Text: "The font and the sizes of the text, over the theme's own. Every key is optional; one left out keeps what the theme does.",

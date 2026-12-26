@@ -1,0 +1,20 @@
+{
+  "type": "reviewer",
+  "description": "Looks at the exported pages for formatting, the header and footer, and the table of contents",
+  "weight": "light",
+  "reads": {"export": "png"},
+  "who": "A reader who flips through the exported pages before they go out, looking only at how each page looks and works.",
+  "caresAbout": "Does every page look finished: clean formatting, a right header and footer on each page, and a table of contents that matches the document?",
+  "check": [
+    "Formatting: text cut off, overlapping or past the margin; a heading alone at the bottom of a page; a table or picture split, squeezed or unreadable; like parts with different spacing or fonts; an empty or nearly empty page.",
+    "Header and footer: on each page they show the title, the section the page is in, the version, date and page number the settings ask for; they are missing only where the settings skip them, such as the cover.",
+    "The footer links: Previous, Top, Next and Table of Contents appear where the settings ask; Previous is missing only on the first section, Next only on the last.",
+    "Table of contents: it has a heading, lists every level 2 heading in order with the same words, and its page numbers match the pages."
+  ],
+  "outOfScope": "The words, facts, writing style and the theme's colors.",
+  "alwaysMust": [
+    "Text that is cut off, overlaps or cannot be read.",
+    "A table of contents entry that is missing, out of order or has the wrong page number.",
+    "A header or footer that names the wrong section or page."
+  ]
+}

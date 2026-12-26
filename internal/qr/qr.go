@@ -10,6 +10,7 @@ import (
 	_ "image/gif"  // image formats the decoder reads
 	_ "image/jpeg" // image formats the decoder reads
 	"image/png"
+	"math"
 
 	"github.com/makiuchi-d/gozxing"
 	zmulti "github.com/makiuchi-d/gozxing/multi/qrcode"
@@ -23,27 +24,48 @@ var ErrNotImage = fmt.Errorf("not an image smitten can read")
 // holds none. It returns ErrNotImage for bytes that are not an image. An image over maxPixels
 // (when above 0) is not decoded and gives "".
 func Decode(data []byte, maxPixels int64) (string, error) {
+	text, _, err := decode(data, maxPixels)
+	return text, err
+}
+
+// DecodeWhole is Decode for a picture that is a QR code. A picture that only has one somewhere on it,
+// such as the picture of a page, gives "". The corners of a code, which the reader finds, are half the
+// picture apart or more in one that is nothing else, and a quarter allows for a label or a wide edge.
+func DecodeWhole(data []byte, maxPixels int64) (string, error) {
+	text, share, err := decode(data, maxPixels)
+	if share < 0.25 {
+		return "", err
+	}
+	return text, err
+}
+
+// decode gives the text and how far apart the corners of the code are, as a share of the picture's longer side.
+func decode(data []byte, maxPixels int64) (string, float64, error) {
 	cfg, _, err := image.DecodeConfig(bytes.NewReader(data))
 	if err != nil {
-		return "", ErrNotImage
+		return "", 0, ErrNotImage
 	}
 	if maxPixels > 0 && int64(cfg.Width)*int64(cfg.Height) > maxPixels {
-		return "", nil
+		return "", 0, nil
 	}
 	img, _, err := image.Decode(bytes.NewReader(data))
 	if err != nil {
-		return "", ErrNotImage
+		return "", 0, ErrNotImage
 	}
 	bmp, err := gozxing.NewBinaryBitmapFromImage(img)
 	if err != nil {
-		return "", nil
+		return "", 0, nil
 	}
 	hints := map[gozxing.DecodeHintType]interface{}{gozxing.DecodeHintType_TRY_HARDER: true}
 	res, err := zqr.NewQRCodeReader().Decode(bmp, hints)
 	if err != nil || res == nil {
-		return "", nil
+		return "", 0, nil
 	}
-	return res.GetText(), nil
+	low, high := math.Inf(1), math.Inf(-1)
+	for _, p := range res.GetResultPoints() {
+		low, high = math.Min(low, p.GetX()), math.Max(high, p.GetX())
+	}
+	return res.GetText(), math.Max(0, high-low) / float64(max(cfg.Width, cfg.Height)), nil
 }
 
 // DecodeAll returns the text of every QR code in a PNG, JPEG or GIF image, in the order the

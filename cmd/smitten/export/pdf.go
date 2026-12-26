@@ -146,7 +146,7 @@ func (j *job) makeTypst(p *assemble.Prepared, format, dest string) ([]string, er
 	sort.Strings(pages) // {0p} pads the page numbers to one width, so byte order is page order
 	var moved []string
 	for i, pg := range pages {
-		to := filepath.Join(dest, fmt.Sprintf("%s-%s-%d.%s", j.res.Doc, j.res.Version, i+1, format))
+		to := filepath.Join(dest, fmt.Sprintf("%s-%d.%s", settings.ExportName(j.res.Doc, j.res.Version), i+1, format))
 		if err := moveFile(pg, to); err != nil {
 			return moved, err
 		}

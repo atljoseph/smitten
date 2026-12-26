@@ -75,6 +75,18 @@ func want(t *testing.T, text string, parts ...string) {
 	}
 }
 
+// A drawing in the text stays, a small icon too, with the part it takes from outside the text and its
+// own ids. The icon that links to a heading, and a store of parts, stay out.
+func TestDrawingsStay(t *testing.T) {
+	s, _ := serve(t, map[string]string{"/b/": `<body><svg><symbol id="i"><path d="M0 0L9 9"/></symbol></svg><main><h1 id="t"><a href="#t"><svg><path d="M1 1"/></svg></a>Book</h1>
+<svg><defs><path id="unused"/></defs></svg><p>Yes <svg aria-hidden="true"><use href="#i"/></svg></p><svg viewBox="0 0 5 5"><title>Map</title><linearGradient id="g"/><rect fill="url(#g)"/></svg></main></body>`})
+	out, _ := fetch(t, t.TempDir(), options(s.URL+"/b/"))
+	want(t, out, `<path d="M0 0L9 9">`, `id="g"`, `url(#g)`, "<title>Map</title>")
+	if strings.Contains(out, "M1 1") || strings.Contains(out, "unused") || strings.Count(out, "<svg") != 2 {
+		t.Errorf("the wrong drawings came across:\n%s", out)
+	}
+}
+
 // Pages whose address ends in a slash: a link on one is read from that folder, so "../two/" and
 // "a.png" are found. The menu, the footer and the ¶ beside a heading stay out.
 func TestFolderPages(t *testing.T) {
@@ -86,16 +98,13 @@ func TestFolderPages(t *testing.T) {
 	})
 	out, l := fetch(t, t.TempDir(), options(s.URL+"/book/"))
 	want(t, out, `href="#p0002"`, `href="#p0003-end"`, `href="#p0003"`, `src="images/`, `<h1 id="p0003">Two</h1>`)
-	for _, no := range []string{"Foot", "¶", "Drawn", "<nav", "<main", "Trail"} {
+	for _, no := range []string{"Foot", "¶", "<nav", "<main", "Trail"} {
 		if strings.Contains(out, no) {
 			t.Errorf("%q came across", no)
 		}
 	}
 	if len(l.Gaps) != 0 || !l.Done {
 		t.Errorf("gaps %v, done %v", l.Gaps, l.Done)
-	}
-	if l.Pages[1].Note == "" {
-		t.Error("a drawing was left out and the list does not say so")
 	}
 	if a, b := strings.Index(out, "Go to"), strings.Index(out, "Back to"); a > b {
 		t.Error("the pages are not in the order of the menu")

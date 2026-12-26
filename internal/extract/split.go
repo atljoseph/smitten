@@ -450,7 +450,7 @@ func fitPictures(parts []part) {
 			if !strings.HasPrefix(u, "images/image-") {
 				what := strings.TrimSpace(inlineText(c[1]))
 				if what == "" {
-					what = path.Base(u)
+					what = path.Base(shortAddr(u))
 				}
 				m["t"], m["c"] = "RawInline", []any{"typst", "#todo(" + strconv.Quote("A picture that could not be brought in: "+what) + ")"}
 				return

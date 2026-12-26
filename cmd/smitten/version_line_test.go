@@ -4,9 +4,6 @@ import (
 	"strings"
 	"testing"
 
-	gendocs "smitten/cmd/smitten/gendocs"
-	"smitten/internal/cli"
-	"smitten/internal/testutil"
 	"smitten/internal/version"
 )
 
@@ -14,9 +11,9 @@ import (
 func TestEveryPageAndManpageCarriesTheVersion(t *testing.T) {
 	e := newEnv(t)
 	want := "smitten " + version.String()
-	pages, err := gendocs.Pages(cli.IO{Env: testutil.Env(t, e.home)})
-	if err != nil || len(pages) != 12 {
-		t.Fatalf("pages: %v, %d", err, len(pages))
+	pages := referencePages(t)
+	if len(pages) != 12 {
+		t.Fatalf("%d pages", len(pages))
 	}
 	for n, p := range pages {
 		l := strings.Split(p, "\n")

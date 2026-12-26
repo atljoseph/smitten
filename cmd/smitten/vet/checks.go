@@ -336,7 +336,7 @@ func (v *vetter) checkFiles() []rules.Finding {
 }
 
 // qrOf returns the link of the QR code in an image file, or "" when the file is not an image,
-// is too big to read, or holds no code. Each file is decoded once: usedList holds each path once.
+// is too big to read, or is not one. A page or a poster with a code on it is a picture. Each file is decoded once: usedList holds each path once.
 func qrOf(path string) string {
 	const maxBytes, maxPixels = 32 << 20, 50_000_000
 	if !imageExt[strings.ToLower(filepath.Ext(path))] {
@@ -349,7 +349,7 @@ func qrOf(path string) string {
 	if err != nil {
 		return ""
 	}
-	u, _ := qr.Decode(b, maxPixels)
+	u, _ := qr.DecodeWhole(b, maxPixels)
 	return u
 }
 

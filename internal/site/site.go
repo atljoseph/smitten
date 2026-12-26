@@ -57,7 +57,6 @@ type Page struct {
 	From   string `json:"from,omitempty"` // the page whose link was seen first
 	Depth  int    `json:"depth,omitempty"`
 	Added  bool   `json:"added,omitempty"` // named with --add
-	Note   string `json:"note,omitempty"`  // what the page held that did not come across
 
 	NoPictures bool `json:"noPictures,omitempty"` // read by Look, which leaves the pictures for Fetch
 }
@@ -526,7 +525,7 @@ func (r *run) fetch(ctx context.Context, p *Page) error {
 	if err := os.WriteFile(r.pageFile(p), utf, 0o644); err != nil {
 		return err
 	}
-	p.Title, p.Note = pg.title, pg.note()
+	p.Title = pg.title
 	p.NoPictures = r.look
 	for _, img := range pg.images {
 		if r.look {

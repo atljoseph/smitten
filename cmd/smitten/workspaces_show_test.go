@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"smitten/internal/layout"
+	"smitten/internal/folders"
 )
 
 func putFile(t *testing.T, p, body string) {
@@ -82,7 +82,7 @@ func TestFoldersManHoldsTheFolderMap(t *testing.T) {
 	if code != 0 {
 		t.Fatalf("%d %s", code, se)
 	}
-	for _, g := range layout.Groups() {
+	for _, g := range folders.Groups() {
 		for _, it := range g.Items {
 			if !strings.Contains(out, "`"+it.Name+"`") {
 				t.Errorf("the man lacks %q of %s", it.Name, g.Title)

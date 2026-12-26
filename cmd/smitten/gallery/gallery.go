@@ -20,6 +20,7 @@ import (
 	"smitten/internal/cli"
 	"smitten/internal/pdf"
 	"smitten/internal/session"
+	"smitten/internal/settings"
 	"smitten/internal/tools"
 )
 
@@ -182,7 +183,11 @@ func (m *Maker) Export(ws string, d Doc, format string) ([]string, error) {
 	if code := export.Run([]string{"example", "--workspace", ws, "--config", filepath.Join(m.Dir, config), "--format", format, "--out", out}, c); code != 0 {
 		return nil, fmt.Errorf("the export stopped: %s", strings.TrimSpace(se.String()))
 	}
-	return Made(filepath.Join(out, "example", "v1"), format)
+	out = settings.ExportDir(out, "example")
+	if format == "png" || format == "svg" { // the pages have a folder of their own
+		out = settings.ExportFolder(out, settings.ExportName("example", "v1"), format)
+	}
+	return Made(out, format)
 }
 
 // Made are the files of a format in a folder, in page order.

@@ -368,6 +368,13 @@ func validate(l *Layer, level Level, label string) []rules.Finding {
 			bad("formats key %q is not %s", k, FormatChoice())
 			continue
 		}
+		if folder, has := v["folder"]; has {
+			if _, ok := folder.(bool); k != "html" {
+				bad("formats.%s.folder is not allowed: only html takes it", k)
+			} else if !ok {
+				bad("formats.html.folder must be true or false")
+			}
+		}
 		if _, has := v["page"]; !has {
 			continue
 		}

@@ -31,7 +31,7 @@ type row struct {
 	Formats []string `json:"formats"`
 	// Date is the manuscript's date as written; omitted when the version has none.
 	Date string `json:"date,omitempty"`
-	// Exports is the absolute folder export writes the version to; omitted when it is missing.
+	// Exports is the absolute folder export writes the version to; omitted when it holds no file of the version.
 	Exports string `json:"exports,omitempty"`
 }
 
@@ -154,9 +154,8 @@ func collect(s *session.Session, ws string, words []string) ([]row, map[string]s
 			}
 			if res, err := settings.Resolve(ws, d, v, s.BuiltIn, s.User, nil, assets, c.HomeDir); err == nil && res.Version != "" {
 				r.Formats = append(r.Formats, res.Settings.FormatNames()...)
-				// The folder export writes to with no --out: <outDir>/<doc>/<version>.
-				out := filepath.Join(settings.AbsFrom(c.HomeDir, ws, res.Settings.OutDir), d, v)
-				if st, err := os.Stat(out); err == nil && st.IsDir() {
+				// The folder export writes to with no --out, when it holds a file of this version.
+				if out := settings.ExportDir(settings.AbsFrom(c.HomeDir, ws, res.Settings.OutDir), d); settings.HasExports(out, d, v) {
 					r.Exports = out
 				}
 			}

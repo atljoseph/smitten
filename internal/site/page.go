@@ -2,13 +2,14 @@ package site
 
 import (
 	"bytes"
-	"fmt"
 	"net/url"
 	"regexp"
 	"strings"
 
 	"golang.org/x/net/html"
 	"golang.org/x/net/html/atom"
+
+	"smitten/internal/svg"
 )
 
 type link struct {
@@ -27,15 +28,7 @@ type content struct {
 	images []*url.URL
 	ids    map[string]bool
 	words  int
-	drawn  int // drawings made of shapes, left out
 	base   *url.URL
-}
-
-func (c *content) note() string {
-	if c.drawn == 0 {
-		return ""
-	}
-	return fmt.Sprintf("%d drawings made of shapes, with any words in them, were left out", c.drawn)
 }
 
 func readPage(b []byte, at *url.URL) (*content, error) {
@@ -54,7 +47,13 @@ func readPage(b []byte, at *url.URL) (*content, error) {
 			}
 		}
 	})
+	parts := svg.Index(doc) // an icon in the text may draw a part kept outside it
 	main := mainOf(doc)
+	each(main, func(n *html.Node) {
+		if svg.Is(n) {
+			svg.Complete(n, parts)
+		}
+	})
 	c.clean(main)
 	// links in document order, the menus' too: that is how the pages are found
 	doc2, err := html.Parse(bytes.NewReader(b))
@@ -63,6 +62,9 @@ func readPage(b []byte, at *url.URL) (*content, error) {
 	}
 	text := map[string]string{}
 	each(main, func(n *html.Node) {
+		if inDrawing(n) {
+			return
+		}
 		if n.DataAtom == atom.A {
 			if u := c.resolve(attr(n, "href")); u != nil {
 				if _, ok := text[u.String()]; !ok {
@@ -163,16 +165,17 @@ func (c *content) clean(n *html.Node) {
 			mark := false // the sign beside a heading that links to it
 			if k.DataAtom == atom.A {
 				t := textOf(k)
-				mark = t == "¶" || t == "#"
+				mark = t == "¶" || t == "#" || t == "" && strings.Contains(attr(k, "href"), "#") && find(k, svg.Is) != nil && find(k, isImg) == nil
 			}
 			frame := body && (k.DataAtom == atom.Header || k.DataAtom == atom.Footer || k.DataAtom == atom.Aside)
 			role := attr(k, "role")
 			trail := strings.Contains(strings.ToLower(attr(k, "class")+" "+attr(k, "aria-label")), "breadcrumb") // where the page sits in the site
 			switch {
+			case svg.Is(k): // an icon is often marked as hidden from a screen reader, and still shows
+				if has(k, "hidden") || svg.StateOf(k) == svg.Empty {
+					n.RemoveChild(k)
+				}
 			case k.Type == html.CommentNode, dropped[k.DataAtom], mark, frame, trail, role == "navigation", has(k, "hidden"), attr(k, "aria-hidden") == "true", isClutter(k):
-				n.RemoveChild(k)
-			case k.Data == "svg":
-				c.drawn++
 				n.RemoveChild(k)
 			default:
 				rec(k)
@@ -263,6 +266,9 @@ func (c *content) finish(key string, to func(link) string, picture func(*url.URL
 		root.AppendChild(n)
 	}
 	each(root, func(n *html.Node) {
+		if inDrawing(n) { // its ids are its own, and the same icon stays the same on every page
+			return
+		}
 		if id := attr(n, "id"); id != "" {
 			setAttr(n, "id", key+"-"+id)
 		}
@@ -305,6 +311,18 @@ func (c *content) finish(key string, to func(link) string, picture func(*url.URL
 	c.nodes = []*html.Node{root}
 }
 
+// inDrawing reports whether n is an <svg> or inside one.
+func inDrawing(n *html.Node) bool {
+	for ; n != nil; n = n.Parent {
+		if svg.Is(n) {
+			return true
+		}
+	}
+	return false
+}
+
+func isImg(n *html.Node) bool { return n.DataAtom == atom.Img }
+
 func isHeading(n *html.Node) bool {
 	switch n.DataAtom {
 	case atom.H1, atom.H2, atom.H3, atom.H4, atom.H5, atom.H6:
@@ -343,7 +361,7 @@ func find(n *html.Node, is func(*html.Node) bool) *html.Node {
 func textOf(n *html.Node) string {
 	var sb strings.Builder
 	each(n, func(n *html.Node) {
-		if n.Type == html.TextNode {
+		if n.Type == html.TextNode && !inDrawing(n) {
 			sb.WriteString(n.Data)
 		}
 	})

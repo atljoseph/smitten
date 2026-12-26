@@ -525,6 +525,8 @@ func TestFormatPageErrors(t *testing.T) {
 		"unknown key": {`{"title":"T","formats":{"html":{"page":{"bogus":"x"}}}}`, "formats.html.page"},
 		"bad skip":    {`{"title":"T","formats":{"pdf":{"page":{"skip":["last"]}}}}`, "formats.pdf.page.skip"},
 		"bad text":    {`{"title":"T","formats":{"html":{"page":{"footer":7}}}}`, "formats.html.page"},
+		"bad folder":  {`{"title":"T","formats":{"html":{"folder":"yes"}}}`, "formats.html.folder"},
+		"docx folder": {`{"title":"T","formats":{"docx":{"folder":true}}}`, "formats.docx.folder"},
 	} {
 		dir := t.TempDir()
 		write(t, filepath.Join(dir, "ms.json"), c.body)

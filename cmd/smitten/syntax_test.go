@@ -181,7 +181,7 @@ func TestTypstSnippetsVetAndKeepTheirWords(t *testing.T) {
 	if code, _, se := e.run("export", "d", "--format", "html", "--out", o, "--workspace", ws, "--config", e.config); code != 0 {
 		t.Fatal(se)
 	}
-	b, err := os.ReadFile(filepath.Join(o, "d", "v1", "d.html"))
+	b, err := os.ReadFile(filepath.Join(o, "d", "d-v1.html"))
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -30,16 +30,17 @@ func TestTidy(t *testing.T) {
 		filepath.Join(doc, "doc.smit.json"), filepath.Join(doc, "v1", "manuscript.smit.json"),
 		filepath.Join(doc, "v1", "manuscript.typ"), filepath.Join(doc, "sources", "guide.pdf"),
 		filepath.Join(doc, "v1", "reviews", "r1", "x.json"), filepath.Join(doc, "v1", "iterations", "i.json"),
-		filepath.Join(ws, "feedback", "a.json"), filepath.Join(ws, "exports", "guide", "v1", "guide.pdf"),
-		filepath.Join(ws, "exports", "guide", "v1", "deeper", ".smit-tmp-deep"),
+		filepath.Join(ws, "feedback", "a.json"), filepath.Join(ws, "exports", "guide", "guide-v1.pdf"),
+		filepath.Join(ws, "exports", "guide", "deeper", ".smit-tmp-deep"),
 	}
 	gone := []string{
 		filepath.Join(doc, "v1", "extracted", "extract.json"),
 		filepath.Join(ws, ".smit-tmp-aaaa", "x"), filepath.Join(doc, ".smit-tmp-bbbb", "x"),
-		filepath.Join(ws, "exports", "guide", "v1", ".smit-tmp-cccc.pdf"),
-		filepath.Join(ws, "exports", "guide", "v1", "guide-md", ".smit-tmp-dddd", "pot.png"),
-		filepath.Join(ws, "exports", "guide", "v1", "guide-adoc", ".smit-tmp-eeee.adoc"),
-		filepath.Join(ws, "exports", "guide", "v1", ".smit-old-guide-x", "x"),
+		filepath.Join(ws, "exports", "guide", ".smit-tmp-cccc.pdf"),
+		filepath.Join(ws, "exports", "guide", "guide-v1-assets", ".smit-tmp-dddd", "pot.png"),
+		filepath.Join(ws, "exports", "guide", "guide-v1-svg", ".smit-tmp-eeee", "pot.png"),
+		filepath.Join(ws, "exports", "guide", "guide-v1-png", ".smit-tmp-eeee.png"),
+		filepath.Join(ws, "exports", ".smit-old-guide-x", "x"),
 	}
 	for _, p := range append(append([]string{}, keep...), gone...) {
 		write(t, p)

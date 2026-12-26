@@ -1,10 +1,4 @@
 {
-  "assets": [
-    {
-      "alias": "clawd",
-      "path": "../../../clawd-assets"
-    }
-  ],
   "date": "2026-12-24",
   "title": "Clawd and Smol Fry",
   "reviewers": [
@@ -41,7 +35,9 @@
     "pdf": {
       "papersize": "us-letter"
     },
-    "html": {},
+    "html": {
+      "folder": true
+    },
     "epub": {},
     "md": {},
     "adoc": {}

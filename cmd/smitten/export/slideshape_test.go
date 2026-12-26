@@ -1,7 +1,9 @@
 package export
 
 import (
+	"fmt"
 	"path/filepath"
+	"regexp"
 	"strings"
 	"testing"
 
@@ -20,7 +22,7 @@ func TestSlidesKeepThePicturesOfAGrid(t *testing.T) {
 	if r := call(t, env, cfg, "chili-book", "--workspace", ws, "--format", "pptx", "--out", out); r.code != 0 {
 		t.Fatalf("exit %d: %s", r.code, r.errOut)
 	}
-	z := zipText(t, filepath.Join(out, "chili-book", "v1", "chili-book.pptx"))
+	z := zipText(t, filepath.Join(out, "chili-book", "chili-book-v1.pptx"))
 	slide := func(n string) string { return z["ppt/slides/slide"+n+".xml"] }
 	for _, c := range []struct {
 		n    string
@@ -101,5 +103,43 @@ func TestGridColumns(t *testing.T) {
 	}
 	if isPictureGrid(table([]any{row([]any{text("Head")})}, row([]any{img("a")}))) {
 		t.Error("a table with a header row must stay a table")
+	}
+}
+
+// Pandoc keeps a picture only as a paragraph by itself. Wherever the doc has one, the slides show it, with
+// its caption under it, its alt text as the description, and the title on every slide it takes.
+func TestSlidesKeepEveryPicture(t *testing.T) {
+	pic := func(alt string) string { return `#pic("pot.png", alt: "` + alt + `", caption: none)` }
+	body := "= Chili Recipe Book\n\n= Words\n\nSome text.\n\n#box(width: 40%)[" + pic("W") + " #place(top)[on it]]\n\nafter\n\n" +
+		"= Alone\n\n" + pic("A") + "\n\n= Mixed\n\nLook " + pic("M") + " here.\n\n" +
+		"= Several\n\nText.\n\n" + pic("S1") + "\n" + pic("S2") + "\n\nmore\n\n= Align\n\n#align(center)[" + pic("C") + "]\n\n" +
+		"= Figure\n\ntext\n\n#pic(\"pot.png\", alt: \"F\", caption: [The cap])\n\n= List\n\n- item " + pic("L") + "\n- two\n\n" +
+		"= Link\n\n#link(\"https://example.com/a\")[" + pic("K") + "]\n\n= Code\n\nscan\n\n#qr(\"https://example.com/b\")\n\n" +
+		"= Facts\n\n#table(columns: 2, [*To*], [*Makes*], [print], [PDF])\n\n" + pic("T") + "\n\n= Frame\n\n#rect[" + pic("R") + "]\n"
+	z := zipText(t, filepath.Join(exportText(t, "pptx", body), "chili-book-v1.pptx"))
+	words, alts := regexp.MustCompile(`<a:t(?: [^>]*)?>([^<]*)`), regexp.MustCompile(`descr="([^"\n&]*)`)
+	var got []string
+	for i := 1; z[fmt.Sprintf("ppt/slides/slide%d.xml", i)] != ""; i++ {
+		slide := z[fmt.Sprintf("ppt/slides/slide%d.xml", i)]
+		var line []string
+		for _, m := range words.FindAllStringSubmatch(slide, -1) {
+			line = append(line, strings.TrimSpace(m[1]))
+		}
+		for _, m := range alts.FindAllStringSubmatch(slide, -1) {
+			line = append(line, "<"+m[1]+">")
+		}
+		if n := strings.Count(slide, "<p:pic>"); n != len(alts.FindAllString(slide, -1)) {
+			t.Errorf("slide %d holds %d pictures: %v", i, n, line)
+		}
+		if strings.Contains(slide, `descr="K`) && !strings.Contains(slide, "hlinkClick") {
+			t.Errorf("slide %d: the picture lost its link", i)
+		}
+		got = append(got, strings.Join(line, "|"))
+	}
+	want := []string{"Chili Recipe Book", "Words|Some text.|<W on it>", "Words|after", "Alone|<A>", "Mixed|Look here.|<M>",
+		"Several|Text.", "Several|<S1>|<S2>", "Several|more", "Align|<C>", "Figure|text|The cap|<F>", "List|item L|two|<L>", "Link|<K>",
+		"Code|scan|https://example.com/b|<https://example.com/b>", "Facts|To|Makes|print|PDF", "Facts|<T>", "Frame|<R>"}
+	if strings.Join(got, "\n") != strings.Join(want, "\n") {
+		t.Errorf("slides:\n%s\nwant:\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"))
 	}
 }

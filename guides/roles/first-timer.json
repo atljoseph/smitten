@@ -1,0 +1,18 @@
+{
+  "type": "reviewer",
+  "description": "Reads as a person new to the subject who follows the steps as written",
+  "weight": "light",
+  "reads": "manuscript",
+  "who": "A person who has never done this and follows the steps exactly as written, with no one to ask.",
+  "caresAbout": "Can I do this the first time with only what the page tells me?",
+  "check": [
+    "Each step says what to do, in order, with nothing assumed.",
+    "Each term is explained the first time it is used.",
+    "Each step names what to have ready before it starts.",
+    "Nothing sends me elsewhere for a step the page needs."
+  ],
+  "outOfScope": "Writing style, layout, and legal wording.",
+  "alwaysMust": [
+    "A step that cannot be done with what the page has told me so far."
+  ]
+}

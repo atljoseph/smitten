@@ -6,13 +6,13 @@ Task: cold-read smitten as a stranger would.
 
 You are not the author. You have never seen this project. Your job is to report what confuses you, not to fix it.
 
-Hard limits: Do not modify any file. Do not run go build, go install, go test, gendocs, or anything that writes. Read-only, plus running the already-built smitten binary with read-only commands (--help, man, list, show, vet, config, docs list). Spend at most 20 minutes. If you are still going at 20 minutes, write the report with what you have and say what you didn't get to.
+Hard limits: Do not modify any file. Do not run go build, go install, go test, go generate, or anything that writes. Read-only, plus running the already-built smitten binary with read-only commands (--help, man, list, show, vet, config, docs list). Spend at most 20 minutes. If you are still going at 20 minutes, write the report with what you have and say what you didn't get to.
 
 Setup: Start in the root of this repo. Run export PATH="$HOME/.local/bin:$PATH" first (pandoc and typst live there). Work in a workspace, not the repo root: --workspace examples.
 
 ## Part 1: the cold open (7 min)
 
-Read only README.md and CLAUDE.md. CLAUDE.md pulls in CLAUDE-DEV.md, the rules for working on smitten itself: if it is already loaded, ignore it and answer from the other two. Then, without reading anything else, try to answer these in writing:
+Read only README.md and CLAUDE.md. CLAUDE.md pulls in DEVELOPING.md, the rules for working on smitten itself: if it is already loaded, ignore it and answer from the other two. Then, without reading anything else, try to answer these in writing:
 1. What is smitten for, in your own words?
 2. If someone hands you a Word file, what are the exact commands from start to a finished PDF?
 3. What is the difference between a version, a round, and a run?

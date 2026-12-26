@@ -183,9 +183,7 @@ func TestThemeFormatsAreOneRule(t *testing.T) {
 	themes, _ := (tools.Home{Env: testutil.Env(t, e.home)}).FindItem("themes")
 	dirs, _ := os.ReadDir(themes)
 	skill, _ := skills.Find("export")
-	out := t.TempDir()
-	e.run("gendocs", "--out", out)
-	page, _ := os.ReadFile(filepath.Join(out, "themes.md"))
+	page := referencePage(t, "themes.md")
 	_, list, _ := e.run("themes", "list")
 	n := 0
 	for _, d := range dirs {

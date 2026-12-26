@@ -70,7 +70,7 @@ func exportOne(t *testing.T, ws, format string) string {
 	if r := call(t, env, cfg, "chili-book", "--workspace", ws, "--format", format, "--out", out); r.code != 0 {
 		t.Fatalf("exit %d: %s", r.code, r.errOut)
 	}
-	return filepath.Join(out, "chili-book", "v1", "chili-book."+format)
+	return filepath.Join(out, "chili-book", "chili-book-v1."+format)
 }
 
 func read(t *testing.T, path string) string {
@@ -104,7 +104,7 @@ func TestTextSizesReachThePage(t *testing.T) {
 		t.Fatalf("exit %d: %s", r.code, r.errOut)
 	}
 	sizes := map[string]float64{}
-	f, r, err := lp.Open(filepath.Join(out, "chili-book", "v1", "chili-book.pdf"))
+	f, r, err := lp.Open(filepath.Join(out, "chili-book", "chili-book-v1.pdf"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -192,7 +192,7 @@ func TestEasyFontNameAndTheUsersFolder(t *testing.T) {
 		if r.code != 0 {
 			t.Fatalf("exit %d: %s", r.code, r.errOut)
 		}
-		return read(t, filepath.Join(out, "chili-book", "v1", "chili-book.html")), r.errOut
+		return read(t, filepath.Join(out, "chili-book", "chili-book-v1.html")), r.errOut
 	}
 	if page, _ := run(); !strings.Contains(page, `font-family: "Inter"`) {
 		t.Error("smit-modern does not stand for Inter")

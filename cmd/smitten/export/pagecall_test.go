@@ -32,7 +32,7 @@ func TestHtmlKeepsTheTextOfAPageCall(t *testing.T) {
 		if r := call(t, env, cfg, "chili-book", "--workspace", ws, "--format", "html", "--out", out); r.code != 0 {
 			t.Fatalf("%s: exit %d: %s", name, r.code, r.errOut)
 		}
-		b, err := os.ReadFile(filepath.Join(out, "chili-book", "v1", "chili-book.html"))
+		b, err := os.ReadFile(filepath.Join(out, "chili-book", "chili-book-v1.html"))
 		if err != nil {
 			t.Fatal(err)
 		}

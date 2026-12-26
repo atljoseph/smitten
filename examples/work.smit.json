@@ -2,6 +2,12 @@
   "srcDir": "documents",
   "outDir": "exports",
   "rolesDir": "roles",
+  "assets": [
+    {
+      "alias": "assets-clawd-and-fry",
+      "path": "assets"
+    }
+  ],
   "page": {
     "footer": "{date} · Page {page} of {pages}"
   },

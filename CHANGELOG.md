@@ -2,6 +2,72 @@
 
 What changed for people who use smitten, newest first. Until 0.0.8 it was called docsmith.
 
+## 0.0.26 (2026-12-26)
+
+- `smitten image remove` deletes only pictures, and only in the folder you name. A path with `..` could delete a file outside it, and a file that is not a picture could go too.
+- `smitten image add` stops when it cannot read `assets.smit.json`. It wrote a new one, and the alt text of every other picture in the folder was lost.
+- Pictures added, changed or removed at the same time each keep their alt text.
+- An SVG picture from a website no longer keeps an address of another site in its colors, its styles or its animations.
+- Words on a picture: one in a comment can no longer stop the export, a `\]` in the words no longer undoes the drawing, and a code sample that shows such a picture or `#outline()` stays as you wrote it.
+- A narrow picture with words on it keeps its width in every format but PowerPoint. In the web page, EPUB and Word it also stays in the center or on the right. A theme of your own that has a `reference.docx` needs the styles `Centered Picture` and `Right Picture` for that in Word.
+- When a doc gets shorter, export deletes the PNG and SVG pages it no longer has.
+- In PowerPoint, a table with text under it now shows in every program. Both were in one place of the slide, and a program that shows one thing for each place left the table out.
+- PowerPoint keeps every picture. One with words on it, one in `#align(center)`, a box, a frame or a list, and one beside text came out as only its alt text. A caption now shows under its picture where the alt text stood, the alt text is the picture's description, and a slide that carries on after a picture repeats the title.
+- `smitten image show`, `update` and `remove` find the alt text of a picture in a folder inside the assets folder. They read the `assets.smit.json` of the folder above.
+- A `#pic` in a comment or a code sample no longer counts as a use of the picture in `image remove` and `vet`, and one written over two lines now does.
+
+## 0.0.25 (2026-12-25)
+
+- The set-up guide (`smitten man show setup`) says to install smitten first, that an AI agent needs an account and may need a paid plan, that `npm` comes with Node.js, and which lines of the smitten block to copy into `AGENTS.md`.
+- The word list (`smitten man show words`) says more exactly what a review run, a reviewer and an iterator are.
+- `smitten gendocs` is gone. It only made the reference pages of smitten's own repo. `smitten man` shows what it always did.
+
+## 0.0.24 (2026-12-25)
+
+- Words placed on a picture now stay on it in the web page, EPUB, Markdown, AsciiDoc, Word and PowerPoint. smitten draws the two as one picture, as the PDF shows them, and puts the words in its description. Before, the picture stood empty with the words under it. When the words hold a link, they stay under the picture so the link works.
+- In an EPUB, a picture with a fixed size, such as a QR code, now keeps it in readers that ignore styles. It could fill the page.
+
+## 0.0.23 (2026-12-25)
+
+- A heading written with `outlined: false` stays out of the contents in the web page, EPUB, Markdown and AsciiDoc too, as it always did in the PDF. In Word it is still listed, because Word makes its own list from every heading.
+
+## 0.0.22 (2026-12-25)
+
+- Each doc has its own folder in `exports/` again, with all its versions flat in it: `exports/menu/menu-v1.pdf` and `exports/menu/menu-v2.pdf`. 0.0.21 put the files of every doc right in `exports/`; those stay where they are.
+- Its pictures and pages are beside it: `exports/menu/menu-v1-assets/`, `menu-v1-png/` and `menu-v1-svg/`.
+- Two docs can no longer make a file with the same name, so export no longer stops for that.
+
+## 0.0.21 (2026-12-25)
+
+- Finished files go right in `exports/`, and the name says the version: `exports/menu-v1.pdf`, where it was `exports/menu/v1/menu.pdf`. What you exported before stays where it is.
+- Markdown, AsciiDoc and a web page with `"folder": true` share one folder of pictures, `menu-v1-assets/`. The web page is `menu-v1.html` beside it, where it was `index.html` in a folder of its own.
+- PNG and SVG pages go in a folder too: `menu-v1-png/` and `menu-v1-svg/`.
+- When two docs would make a file with the same name, export stops and names them.
+
+## 0.0.20 (2026-12-25)
+
+- A workspace can keep its docs right in its own folder, beside `exports/`: set `"srcDir": "."` in `work.smit.json`. Export still refuses to write into a doc.
+- DEVELOPING.md is the one page for people who work on smitten itself. It is no longer part of the guide.
+
+## 0.0.19 (2026-12-25)
+
+- The set-up guide (`smitten man show setup`) has a step for getting an AI agent: GitHub Copilot, Claude Code or another.
+- The README, the set-up guide and a new page for developers, DEVELOPING.md, are now one smitten doc in `guide/`, with one PDF of it all.
+- `smitten vet` no longer calls a picture of a page a QR code when the page only has one on it. A picture that is a QR code is still an error.
+
+## 0.0.18 (2026-12-25)
+
+- A web page can be exported as a folder: set `"formats": {"html": {"folder": true}}` and the export makes `<doc>-html/` with `index.html` and its pictures as files in `assets/`. The style sheet and fonts stay inside `index.html`.
+- One file with the pictures inside is still what you get when nothing is set. `smitten preview` always shows one file.
+- `smitten open` finds the page in its folder.
+
+## 0.0.17 (2026-12-25)
+
+- SVG pictures come in from a website or an HTML file: drawings written into the page, small icons, and pictures that link to a `.svg` file. Before, each left a To-do note. Two that are the same are saved once.
+- An icon that draws a part kept elsewhere in the page takes that part along. Scripts and links to other sites are left out of the saved file.
+- A drawing smitten cannot bring in whole still gets a To-do note, and `extract.json` says why.
+- A picture held inside the page's own HTML (a `data:` address) comes in too.
+
 ## 0.0.16 (2026-12-25)
 
 - `smitten open <doc>` opens the finished PDF, and `--print` only prints the command that would. `--format` picks another format, or `source` for the text.

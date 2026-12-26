@@ -760,7 +760,7 @@ func init() {
 	}
 	commands["image remove"] = command{
 		Summary: "Deletes a picture file and its entry; refuses while any manuscript of the workspace draws it with #pic",
-		Detail:  "It refuses with exit 1, names each file:line and changes nothing.",
+		Detail:  "It refuses with exit 1, names each file:line and changes nothing. It deletes only a picture (png, jpg, jpeg, gif, svg or webp) in the folder of the alias or a folder inside it: any other file, or a path with . or .. in it, exits 2.",
 		Usage:   "image remove <alias>/<file> [--doc <doc>[/<version>]] [--workspace <name or folder>] [--config <path>]",
 		Flags:   removeimage.Flags,
 		Run:     removeimage.Run,

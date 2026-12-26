@@ -11,6 +11,7 @@ import (
 	"os/signal"
 	"path/filepath"
 	"slices"
+	"strconv"
 	"strings"
 	"syscall"
 
@@ -208,6 +209,9 @@ func (s *session) exportDoc(doc, version string) int {
 			if err == nil && len(files) == 0 {
 				err = fmt.Errorf("the %s export wrote no file", f)
 			}
+			if err == nil {
+				err = removeOldPages(folder, name, f, len(files))
+			}
 			if err != nil {
 				os.Remove(folder) // fails if not empty
 			}
@@ -257,6 +261,27 @@ func (s *session) exportDoc(doc, version string) int {
 		s.open(j.formats[0], written[0])
 	}
 	return code
+}
+
+// removeOldPages deletes the pages after the last one, which a longer export of the same version left in
+// its folder. Only a file with the name of a page goes.
+func removeOldPages(folder, name, format string, pages int) error {
+	ents, err := os.ReadDir(folder)
+	if err != nil {
+		return err
+	}
+	for _, e := range ents {
+		mid, isPage := strings.CutPrefix(e.Name(), name+"-")
+		mid, ending := strings.CutSuffix(mid, "."+format)
+		n, err := strconv.Atoi(mid)
+		if !isPage || !ending || err != nil || mid != strconv.Itoa(n) || n <= pages || e.IsDir() {
+			continue
+		}
+		if err := os.Remove(filepath.Join(folder, e.Name())); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 // placePictures puts the pictures, given as name to file, in the folder that the md, adoc and html

@@ -7,6 +7,7 @@ import (
 	"testing"
 
 	"smitten/internal/rules"
+	"smitten/internal/testutil"
 	"smitten/internal/tools"
 )
 
@@ -152,9 +153,10 @@ func TestPicSources(t *testing.T) {
 
 func pandocPath(t *testing.T) string {
 	t.Helper()
+	testutil.RequireTools(t)
 	pi := tools.Inspect(tools.Home{Env: os.Environ()}, "pandoc")
 	if msg := pi.Problem(); msg != "" {
-		t.Skip(msg)
+		t.Fatal(msg)
 	}
 	return pi.Path
 }

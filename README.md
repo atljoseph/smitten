@@ -9,27 +9,27 @@ It works with an AI agent, and it saves tokens: the agent writes only the conten
 <table>
 <tr>
 <td align="center" valign="bottom">
-<a href="examples/exports/clawd-picture-book/clawd-picture-book-v1.pdf"><img src="examples/pages/picture-book.png" height="190" alt="The cover of the picture book Clawd and Smol Fry: the friends by the cave at night, and Santa crossing the moon"><br>Clawd and Smol Fry Picture Book</a>
+<a href="examples/exports/clawd-picture-book/clawd-picture-book-v1.pdf"><img src="examples/covers/picture-book.png" height="190" alt="The cover of the picture book Clawd and Smol Fry: the friends by the cave at night, and Santa crossing the moon"><br>Clawd and Smol Fry Picture Book</a>
 </td>
 <td align="center" valign="bottom">
-<a href="examples/exports/clawd-and-smol-fry/clawd-and-smol-fry-v1.pdf"><img src="examples/pages/clawd-and-smol-fry.png" height="190" alt="The cover of the book Clawd and Smol Fry: the goat on the cave at night, Clawd saying done, and Fry with his tea"><br>Clawd and Smol Fry</a>
+<a href="examples/exports/clawd-and-smol-fry/clawd-and-smol-fry-v1.pdf"><img src="examples/covers/clawd-and-smol-fry.png" height="190" alt="The cover of the book Clawd and Smol Fry: the goat on the cave at night, Clawd saying done, and Fry with his tea"><br>Clawd and Smol Fry</a>
 </td>
 <td align="center" valign="bottom">
-<a href="examples/exports/chili-book/chili-book-v1.pdf"><img src="examples/pages/chili-book.png" height="190" alt="The cover of the Chili Recipe Book, with a pot of chili"><br>Chili Recipe Book</a>
+<a href="examples/exports/chili-book/chili-book-v1.pdf"><img src="examples/covers/chili-book.png" height="190" alt="The cover of the Chili Recipe Book, with a pot of chili"><br>Chili Recipe Book</a>
 </td>
 <td align="center" valign="bottom">
-<a href="examples/exports/strunk-elements-of-style/strunk-elements-of-style-v1.pdf"><img src="examples/pages/elements-of-style.png" height="190" alt="The title page of The Elements of Style by William Strunk, Jr."><br>The Elements of Style</a>
+<a href="examples/exports/strunk-elements-of-style/strunk-elements-of-style-v1.pdf"><img src="examples/covers/elements-of-style.png" height="190" alt="The title page of The Elements of Style by William Strunk, Jr."><br>The Elements of Style</a>
 </td>
 </tr>
 <tr>
 <td align="center" valign="bottom">
-<a href="examples/exports/clawd-second-barn-menu/clawd-second-barn-menu-v1.pdf"><img src="examples/pages/barn-menu.png" height="190" alt="The outside of a folded menu for the Second Barn, with a red barn at night on its cover"><br>Second Barn</a>
+<a href="examples/exports/clawd-second-barn-menu/clawd-second-barn-menu-v1.pdf"><img src="examples/covers/barn-menu.png" height="190" alt="The outside of a folded menu for the Second Barn, with a red barn at night on its cover"><br>Second Barn</a>
 </td>
 <td align="center" valign="bottom">
-<a href="examples/exports/nail-salon-menu/nail-salon-menu-v1.pdf"><img src="examples/pages/nail-menu.png" height="190" alt="A one-page menu for the Painted Nail Salon, with prices"><br>Painted Nail Salon</a>
+<a href="examples/exports/nail-salon-menu/nail-salon-menu-v1.pdf"><img src="examples/covers/nail-menu.png" height="190" alt="A one-page menu for the Painted Nail Salon, with prices"><br>Painted Nail Salon</a>
 </td>
 <td colspan="2" align="center" valign="bottom">
-<a href="guides/exports/smitten-slides/smitten-slides-v1.pdf"><img src="examples/pages/smitten-slides.png" height="190" alt="The first slide of Meet smitten"><br>Meet smitten</a>
+<a href="guides/exports/smitten-slides/smitten-slides-v1.pdf"><img src="examples/covers/smitten-slides.png" height="190" alt="The first slide of Meet smitten"><br>Meet smitten</a>
 </td>
 </tr>
 </table>

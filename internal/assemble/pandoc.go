@@ -38,8 +38,9 @@ var outlineCall = regexp.MustCompile(`#outline\(`)
 
 // OutlineCall finds the first #outline( call of the source: start is where it begins, args where
 // its arguments begin, end the index after its closing parenthesis (-1 when it never closes).
-// ok is false for a source without the call.
+// ok is false for a source without the call; one in a comment or a code sample is none.
 func OutlineCall(src string) (start, args, end int, ok bool) {
+	src = maskText(src)
 	loc := outlineCall.FindStringIndex(src)
 	if loc == nil {
 		return 0, 0, 0, false
@@ -73,14 +74,18 @@ var (
 // private-use character, so no text holds it.
 const unlistedMark = "\uE0F7"
 
+// anyMark is each mark put in for the read, with the number of a box.
+var anyMark = regexp.MustCompile(drawnStart + `\d*|` + drawnEnd + "|" + unlistedMark)
+
 // markUnlisted puts unlistedMark in every heading(..., outlined: false)[...], since Pandoc's Typst
 // reader drops the argument. takeUnlisted turns it into a class.
 func markUnlisted(src string) string {
 	var b strings.Builder
 	at := 0
-	for _, loc := range headingCall.FindAllStringIndex(src, -1) {
-		end := closing(src, loc[1])
-		if end < 0 || end >= len(src) || src[end] != '[' || !notOutlined.MatchString(src[loc[1]:end]) {
+	code := maskText(src)
+	for _, loc := range headingCall.FindAllStringIndex(code, -1) {
+		end := closing(code, loc[1])
+		if end < 0 || end >= len(code) || code[end] != '[' || !notOutlined.MatchString(code[loc[1]:end]) {
 			continue
 		}
 		b.WriteString(src[at:end+1] + unlistedMark)
@@ -90,7 +95,7 @@ func markUnlisted(src string) string {
 }
 
 // takeUnlisted gives each marked heading the classes by which Pandoc leaves it out of a contents
-// list, and takes the mark out of all text (a code sample may show such a call).
+// list, and takes any mark that is left out of all text.
 func takeUnlisted(doc any) {
 	rules.Walk(doc, func(m map[string]any) {
 		c, _ := m["c"].([]any)
@@ -117,10 +122,7 @@ func takeUnlisted(doc any) {
 	clean = func(v any) any {
 		switch t := v.(type) {
 		case string:
-			for _, m := range []string{"\n\n" + drawnStart + "\n\n", "\n\n" + drawnEnd + "\n\n", drawnStart, drawnEnd, unlistedMark} {
-				t = strings.ReplaceAll(t, m, "")
-			}
-			return t
+			return anyMark.ReplaceAllString(t, "")
 		case []any:
 			for i := range t {
 				t[i] = clean(t[i])

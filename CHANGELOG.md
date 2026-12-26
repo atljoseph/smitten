@@ -2,6 +2,20 @@
 
 What changed for people who use smitten, newest first. Until 0.0.8 it was called docsmith.
 
+## 0.0.26 (2026-12-26)
+
+- `smitten image remove` deletes only pictures, and only in the folder you name. A path with `..` could delete a file outside it, and a file that is not a picture could go too.
+- `smitten image add` stops when it cannot read `assets.smit.json`. It wrote a new one, and the alt text of every other picture in the folder was lost.
+- Pictures added, changed or removed at the same time each keep their alt text.
+- An SVG picture from a website no longer keeps an address of another site in its colors, its styles or its animations.
+- Words on a picture: one in a comment can no longer stop the export, a `\]` in the words no longer undoes the drawing, and a code sample that shows such a picture or `#outline()` stays as you wrote it.
+- A narrow picture with words on it keeps its width in every format but PowerPoint. In the web page, EPUB and Word it also stays in the center or on the right. A theme of your own that has a `reference.docx` needs the styles `Centered Picture` and `Right Picture` for that in Word.
+- When a doc gets shorter, export deletes the PNG and SVG pages it no longer has.
+- In PowerPoint, a table with text under it now shows in every program. Both were in one place of the slide, and a program that shows one thing for each place left the table out.
+- PowerPoint keeps every picture. One with words on it, one in `#align(center)`, a box, a frame or a list, and one beside text came out as only its alt text. A caption now shows under its picture where the alt text stood, the alt text is the picture's description, and a slide that carries on after a picture repeats the title.
+- `smitten image show`, `update` and `remove` find the alt text of a picture in a folder inside the assets folder. They read the `assets.smit.json` of the folder above.
+- A `#pic` in a comment or a code sample no longer counts as a use of the picture in `image remove` and `vet`, and one written over two lines now does.
+
 ## 0.0.25 (2026-12-25)
 
 - The set-up guide (`smitten man show setup`) says to install smitten first, that an AI agent needs an account and may need a paid plan, that `npm` comes with Node.js, and which lines of the smitten block to copy into `AGENTS.md`.

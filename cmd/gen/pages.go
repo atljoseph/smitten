@@ -16,7 +16,7 @@ const (
 
 var (
 	exportLink = regexp.MustCompile(`(?:(examples|guides)/)?exports/([\w-]+)/([\w-]+)-(v\d+)\.(\w+)`)
-	shownPage  = regexp.MustCompile(`<a href="([^"]+\.pdf)"><img src="(pages/[^"]+\.png)"`)
+	shownPage  = regexp.MustCompile(`<a href="([^"]+\.pdf)"><img src="(covers/[^"]+\.png)"`)
 )
 
 // sharePicture makes art/smitten.png from the drawing, at the size GitHub shows for a shared link.

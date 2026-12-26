@@ -18,8 +18,8 @@
       "path": "../../../art"
     },
     {
-      "alias": "pages",
-      "path": "../../../examples/pages"
+      "alias": "covers",
+      "path": "../../../examples/covers"
     }
   ],
   "page": {

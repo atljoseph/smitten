@@ -231,20 +231,21 @@ type PicUse struct {
 	Line int
 }
 
-// PicUses lists the pic("...") calls of an author file's text, in order, with their lines.
+// PicUses lists the pic("...") calls of an author file's text, in order, with their lines. One in a
+// comment, a string or a code sample draws nothing and is left out.
 func PicUses(text string) []PicUse {
 	var out []PicUse
-	for i, line := range strings.Split(text, "\n") {
-		for _, m := range picRe.FindAllStringSubmatch(line, -1) {
-			src := m[1]
-			if strings.HasPrefix(src, "qr:") {
-				continue
-			}
-			if u, err := strconv.Unquote(`"` + src + `"`); err == nil {
-				src = u
-			}
-			out = append(out, PicUse{src, i + 1})
+	mask := maskText(text)
+	for _, m := range picRe.FindAllStringSubmatchIndex(text, -1) {
+		at := m[0] + strings.Index(text[m[0]:], "pic(")
+		src := text[m[2]:m[3]]
+		if !strings.HasPrefix(mask[at:], "pic(") || strings.HasPrefix(src, "qr:") {
+			continue
 		}
+		if u, err := strconv.Unquote(`"` + src + `"`); err == nil {
+			src = u
+		}
+		out = append(out, PicUse{src, 1 + strings.Count(text[:at], "\n")})
 	}
 	return out
 }

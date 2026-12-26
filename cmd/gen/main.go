@@ -1,5 +1,5 @@
 // Command gen makes every generated file of this repo: the share picture, the pictures in
-// examples/pages, README.md, the set-up page, the PDF of guides/smitten-guide, guides/reference/ and the examples
+// examples/covers, README.md, the set-up page, the PDF of guides/smitten-guide, guides/reference/ and the examples
 // page. It is not part of smitten. go generate runs it.
 package main
 

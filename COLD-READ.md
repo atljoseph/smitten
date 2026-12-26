@@ -6,7 +6,7 @@ Task: cold-read smitten as a stranger would.
 
 You are not the author. You have never seen this project. Your job is to report what confuses you, not to fix it.
 
-Hard limits: Do not modify any file. Do not run go build, go install, go test, gendocs, or anything that writes. Read-only, plus running the already-built smitten binary with read-only commands (--help, man, list, show, vet, config, docs list). Spend at most 20 minutes. If you are still going at 20 minutes, write the report with what you have and say what you didn't get to.
+Hard limits: Do not modify any file. Do not run go build, go install, go test, go generate, or anything that writes. Read-only, plus running the already-built smitten binary with read-only commands (--help, man, list, show, vet, config, docs list). Spend at most 20 minutes. If you are still going at 20 minutes, write the report with what you have and say what you didn't get to.
 
 Setup: Start in the root of this repo. Run export PATH="$HOME/.local/bin:$PATH" first (pandoc and typst live there). Work in a workspace, not the repo root: --workspace examples.
 

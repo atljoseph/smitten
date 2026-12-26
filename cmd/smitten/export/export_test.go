@@ -541,3 +541,35 @@ func TestSrcDirIsHonouredByExport(t *testing.T) {
 		}
 	}
 }
+
+// A doc that got shorter leaves no page of the longer one, and nothing else in the folder is touched. An
+// export that fails leaves the old pages.
+func TestShorterDocLeavesNoOldPages(t *testing.T) {
+	testutil.RequireTools(t)
+	env, cfg := setup(t)
+	ws, out := copySample(t), t.TempDir()
+	folder := filepath.Join(out, "chili-book", "chili-book-v1-png")
+	export := func(body string) (code int, names []string) {
+		writeManuscript(t, ws, body)
+		code = call(t, env, cfg, "chili-book", "--workspace", ws, "--out", out, "--format", "png").code
+		ents, _ := os.ReadDir(folder)
+		for _, e := range ents {
+			names = append(names, strings.TrimPrefix(e.Name(), "chili-book-v1-"))
+		}
+		return code, names
+	}
+	if code, got := export("= T\n\none\n#pagebreak()\ntwo\n#pagebreak()\nthree\n"); code != 0 || strings.Join(got, " ") != "1.png 2.png 3.png" {
+		t.Fatalf("exit %d: %v", code, got)
+	}
+	mine := []string{"9.svg", "03.png", "notes-9.png", "x9.png"}
+	for _, n := range mine {
+		writeFile(t, filepath.Join(folder, "chili-book-v1-"+n), "mine")
+	}
+	writeFile(t, filepath.Join(folder, "chili-book-v2-9.png"), "mine")
+	if code, got := export("= T\n\n#nothing-of-this-name()\n"); code == 0 || !strings.Contains(strings.Join(got, " "), "3.png 9.svg") {
+		t.Errorf("a failed export: exit %d: %v", code, got)
+	}
+	if code, got := export("= T\n\none\n"); code != 0 || strings.Join(got, " ") != "03.png 1.png 9.svg notes-9.png x9.png chili-book-v2-9.png" {
+		t.Errorf("exit %d: %v", code, got)
+	}
+}

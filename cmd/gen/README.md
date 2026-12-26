@@ -17,7 +17,7 @@ In this order:
 | File | Made from | Code |
 | --- | --- | --- |
 | `art/smitten.png`, the picture GitHub shows for a shared link | `art/smitten.svg` | `pages.go` |
-| `examples/pages/*.png`, page 1 of each example | the PDFs that `examples/README.md` shows | `pages.go` |
+| `examples/covers/*.png`, page 1 of each example | the PDFs that `examples/README.md` shows | `pages.go` |
 | `README.md` and `internal/manual/setup.md` | `guides/smitten-guide` | `guide.go` |
 | the PDF of `smitten-guide`, in `guides/exports/` | `guides/smitten-guide` | `guide.go` |
 | `guides/reference/*.md`, the reference pages | the code: commands, settings, rules, themes, starters | `reference.go` |

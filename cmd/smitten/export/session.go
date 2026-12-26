@@ -105,7 +105,7 @@ type job struct {
 	themeDir string
 	fontDirs []string
 	work     string
-	drawn    map[string][]string // the drawings of words on a picture, by ending; see drawings
+	drawn    map[string][]drawing // the drawings of words on a picture, by ending; see drawings
 }
 
 func (j *job) close() {

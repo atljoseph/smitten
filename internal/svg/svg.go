@@ -8,6 +8,7 @@ import (
 	"bytes"
 	"regexp"
 	"slices"
+	"strconv"
 	"strings"
 
 	"golang.org/x/net/html"
@@ -170,8 +171,11 @@ func LostWords(pic *html.Node) string {
 }
 
 var (
-	name     = regexp.MustCompile(`^[A-Za-z_][A-Za-z0-9_.-]*$`)
-	cssFetch = regexp.MustCompile(`(?i)@import[^;]*;?`)
+	name      = regexp.MustCompile(`^[A-Za-z_][A-Za-z0-9_.-]*$`)
+	cssImport = regexp.MustCompile(`(?i)@import[^;]*;?`)
+	cssURL    = regexp.MustCompile(`(?i)url\(\s*("[^"]*"?|'[^']*'?|[^)]*)\s*\)?`)
+	cssSet    = regexp.MustCompile(`(?i)(?:-webkit-)?image-set\((?:[^()]|\([^()]*\))*\)?`)
+	cssEscape = regexp.MustCompile(`\\(?:([0-9a-fA-F]{1,6})\s?|(.))`)
 )
 
 // kept reports whether a link inside a drawing stays: to a part of it, or a picture held in it.
@@ -180,20 +184,50 @@ func kept(href string) bool {
 	return strings.HasPrefix(href, "#") || strings.HasPrefix(href, "data:image/")
 }
 
+// ownCSS is a style sheet or the value of an attribute without what it loads from elsewhere. An address
+// becomes url(#), which points to nothing, so a color given after it still counts.
+func ownCSS(s string) string {
+	strip := func(s string) string {
+		s = cssSet.ReplaceAllString(cssImport.ReplaceAllString(s, ""), "none")
+		return cssURL.ReplaceAllStringFunc(s, func(u string) string {
+			to := strings.ToLower(strings.Trim(cssURL.FindStringSubmatch(u)[1], "\"' \t\r\n"))
+			if strings.HasPrefix(to, "#") || strings.HasPrefix(to, "data:") {
+				return u
+			}
+			return "url(#)"
+		})
+	}
+	s = strip(s)
+	// CSS may spell any letter as an escape, so what shows an address only once they are read goes whole
+	plain := cssEscape.ReplaceAllStringFunc(s, func(e string) string {
+		m := cssEscape.FindStringSubmatch(e)
+		if n, err := strconv.ParseUint(m[1], 16, 32); err == nil {
+			return string(rune(n))
+		}
+		return m[2]
+	})
+	if strip(plain) != plain {
+		return ""
+	}
+	return s
+}
+
+// changesLink reports whether n is an animation that gives a link another address.
+func changesLink(n *html.Node) bool {
+	to := strings.ToLower(strings.TrimSpace(attr(n, "attributeName")))
+	return to[strings.LastIndexByte(to, ':')+1:] == "href"
+}
+
 // Write is the drawing as an SVG file.
 func Write(pic *html.Node) []byte {
 	var out strings.Builder
 	var rec func(*html.Node, bool)
 	rec = func(n *html.Node, root bool) {
 		if n.Type == html.TextNode {
-			s := n.Data
-			if n.Parent != nil && n.Parent.Data == "style" {
-				s = cssFetch.ReplaceAllString(s, "")
-			}
-			out.WriteString(escape(s))
+			out.WriteString(escape(n.Data))
 			return
 		}
-		if n.Type != html.ElementNode || n.Namespace != "svg" || !name.MatchString(n.Data) || n.Data == "script" || n.Data == "foreignObject" {
+		if n.Type != html.ElementNode || n.Namespace != "svg" || !name.MatchString(n.Data) || n.Data == "script" || n.Data == "foreignObject" || changesLink(n) {
 			return
 		}
 		out.WriteString("<" + n.Data)
@@ -203,7 +237,7 @@ func Write(pic *html.Node) []byte {
 		seen := map[string]bool{}
 		for _, a := range n.Attr {
 			key := a.Key
-			if a.Namespace == "xlink" || a.Namespace == "xml" {
+			if a.Namespace == "xlink" || a.Namespace == "xml" && a.Key != "base" { // a base makes a link inside the drawing one to elsewhere
 				key = a.Namespace + ":" + key
 			} else if a.Namespace != "" {
 				continue
@@ -212,13 +246,23 @@ func Write(pic *html.Node) []byte {
 				continue
 			}
 			seen[key] = true
-			out.WriteString(" " + key + `="` + escape(a.Val) + `"`)
+			out.WriteString(" " + key + `="` + escape(ownCSS(a.Val)) + `"`)
 		}
 		if n.FirstChild == nil {
 			out.WriteString("/>")
 			return
 		}
 		out.WriteString(">")
+		if n.Data == "style" { // read whole, since an address may be cut in two by a comment
+			var css strings.Builder
+			for k := n.FirstChild; k != nil; k = k.NextSibling {
+				if k.Type == html.TextNode {
+					css.WriteString(k.Data)
+				}
+			}
+			out.WriteString(escape(ownCSS(css.String())) + "</style>")
+			return
+		}
 		for k := n.FirstChild; k != nil; k = k.NextSibling {
 			rec(k, false)
 		}

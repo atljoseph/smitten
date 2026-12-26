@@ -41,6 +41,10 @@ func RunShow(args []string, c cli.IO) int {
 	if code != 0 {
 		return code
 	}
+	in, name, ok := r.folder(dir, file)
+	if !ok {
+		return 1
+	}
 	path := findFile(dir, file)
 	if path == "" {
 		c.Errf("%s: there is no file %q in %s", r.cmd, file, dir)
@@ -62,13 +66,13 @@ func RunShow(args []string, c cli.IO) int {
 		}
 		f.Close()
 	}
-	ms, err := readMeta(metaPath(dir))
+	ms, err := readMeta(metaPath(in))
 	if err != nil {
-		c.Errf("%s: cannot read %s: %v", r.cmd, metaPath(dir), err)
+		c.Errf("%s: cannot read %s: %v", r.cmd, metaPath(in), err)
 		return 2
 	}
 	var entry []ordjson.Member
-	if i := ordjson.Find(ms, file); i >= 0 {
+	if i := ordjson.Find(ms, name); i >= 0 {
 		if entry, err = ordjson.Members(ms[i].Val); err != nil {
 			c.Errf("%s: the entry %q is not an object: %v", r.cmd, file, err)
 			return 2
@@ -81,7 +85,7 @@ func RunShow(args []string, c cli.IO) int {
 		}
 		if entry != nil {
 			var e map[string]json.RawMessage
-			json.Unmarshal(ms[ordjson.Find(ms, file)].Val, &e)
+			json.Unmarshal(ms[ordjson.Find(ms, name)].Val, &e)
 			out["entry"] = e
 		}
 		var b bytes.Buffer
@@ -93,7 +97,7 @@ func RunShow(args []string, c cli.IO) int {
 	}
 	c.Outf("%s/%s", alias, file)
 	if entry == nil {
-		c.Outf("  entry: none in %s", filepath.Base(metaPath(dir)))
+		c.Outf("  entry: none in %s", filepath.Base(metaPath(in)))
 	}
 	for _, m := range entry {
 		var v any
@@ -142,6 +146,15 @@ func RunAdd(args []string, c cli.IO) int {
 	if code != 0 {
 		return code
 	}
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		c.Errf("%s: %v", r.cmd, err)
+		return 2
+	}
+	unlock, ok := r.lock(dir)
+	if !ok {
+		return 2
+	}
+	defer unlock()
 	meta := metaPath(dir)
 	ms, err := readMeta(meta)
 	if err != nil {
@@ -158,10 +171,6 @@ func RunAdd(args []string, c cli.IO) int {
 	}
 	ev, err := entryJSON(r.entryMembers())
 	if err != nil {
-		c.Errf("%s: %v", r.cmd, err)
-		return 2
-	}
-	if err := os.MkdirAll(dir, 0o755); err != nil {
 		c.Errf("%s: %v", r.cmd, err)
 		return 2
 	}
@@ -209,13 +218,22 @@ func RunUpdate(args []string, c cli.IO) int {
 	if code != 0 {
 		return code
 	}
-	meta := metaPath(dir)
+	in, name, ok := r.folder(dir, file)
+	if !ok {
+		return 1
+	}
+	unlock, ok := r.lock(in)
+	if !ok {
+		return 2
+	}
+	defer unlock()
+	meta := metaPath(in)
 	ms, err := readMeta(meta)
 	if err != nil {
 		c.Errf("%s: cannot read %s: %v", r.cmd, meta, err)
 		return 2
 	}
-	i := ordjson.Find(ms, file)
+	i := ordjson.Find(ms, name)
 	if i < 0 {
 		c.Errf("%s: %s/%s has no entry in %s; image add writes one with the file", r.cmd, alias, file, filepath.Base(meta))
 		return 1
@@ -271,14 +289,27 @@ func RunRemove(args []string, c cli.IO) int {
 	if code != 0 {
 		return code
 	}
+	in, name, ok := r.folder(dir, file)
+	if !ok {
+		return 1
+	}
+	unlock, ok := r.lock(in)
+	if !ok {
+		return 2
+	}
+	defer unlock()
 	path := findFile(dir, file)
-	meta := metaPath(dir)
+	if path != "" && !imageExt[strings.ToLower(filepath.Ext(path))] {
+		c.Errf("%s: %s is not an image file (png, jpg, jpeg, gif, svg or webp); nothing was changed", r.cmd, file)
+		return 2
+	}
+	meta := metaPath(in)
 	ms, err := readMeta(meta)
 	if err != nil {
 		c.Errf("%s: cannot read %s: %v", r.cmd, meta, err)
 		return 2
 	}
-	i := ordjson.Find(ms, file)
+	i := ordjson.Find(ms, name)
 	if path == "" && i < 0 {
 		c.Errf("%s: there is no file %q in %s and no entry for it", r.cmd, file, dir)
 		return 1

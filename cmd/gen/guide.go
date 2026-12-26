@@ -26,7 +26,7 @@ const (
 var guideFiles = map[string]string{"smitten": "README.md", "Setting up your computer": "internal/manual/setup.md"}
 
 // pictureFolders is where the guide's pictures are in the repo.
-var pictureFolders = []string{"art", "examples/pages"}
+var pictureFolders = []string{"art", "examples/covers"}
 
 // guide writes README.md and the set-up page from guides/smitten-guide, and makes its PDF.
 func guide() error {

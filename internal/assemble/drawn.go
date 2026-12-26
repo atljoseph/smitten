@@ -22,7 +22,7 @@ const drawnStart, drawnEnd = "\uE0F8", "\uE0F9"
 
 var (
 	picCall   = regexp.MustCompile(`#pic\(`)
-	placeNext = regexp.MustCompile(`^(?:\s|//[^\n]*\n)*#place\(`)
+	placeNext = regexp.MustCompile(`^\s*#place\(`)
 	boxBefore = regexp.MustCompile(`(?:^|[^\w.-])(box|block|rect)$`)
 )
 
@@ -30,8 +30,9 @@ var (
 type wordBox struct{ start, open, end int }
 
 // wordBoxes finds each box, block or rect in whose content a #pic(...) is followed by a #place(...)
-// that holds content.
+// that holds content. One in a comment or a code sample is not a box.
 func wordBoxes(src string) []wordBox {
+	src = maskText(src)
 	var out []wordBox
 	for _, loc := range picCall.FindAllStringIndex(src, -1) {
 		if n := len(out); n > 0 && loc[0] < out[n-1].end {
@@ -157,25 +158,31 @@ func markOf(v any) string {
 	return text
 }
 
-// drawnLib wraps a box: it stays where it is, and is kept with its width and the look of the text
-// around it. drawnPages then gives each one a page of its own size. They go at the end of the
-// manuscript, where its own rules reach them, or after the theme when the theme puts the manuscript in
-// a container, as a folded sheet does: no page can start in there.
+// drawnLib wraps a box: it stays where it is, and is kept with its width, the room it was set in, and
+// the look and the side of the text around it. drawnPages then gives each one a page of its own size:
+// the box is set in the same room, since its width may be a part of it, and moved to the edge of the
+// page. They go at the end of the manuscript, where its own rules reach them, or after the theme when
+// the theme puts the manuscript in a container, as a folded sheet does: no page can start in there.
 const (
 	drawnPath = "/_smitten/drawn.typ"
 	drawnLib  = `#let smitten-drawn(n, body) = context {
   let look = (size: text.size, font: text.font, fill: text.fill, weight: text.weight, style: text.style)
   let lines = (leading: par.leading, spacing: par.spacing, justify: par.justify)
-  layout(room => [#metadata((n: n, body: body, width: room.width, look: look, lines: lines)) <smitten-drawn>#body])
+  let x = align.alignment.x
+  let side = if x == center { "center" } else if x == right or x == end { "right" } else { "left" }
+  layout(room => {
+    let width = calc.min(measure(body, width: room.width).width, room.width)
+    [#metadata((n: n, body: body, room: room.width, width: width, side: side, look: look, lines: lines)) <smitten-drawn>#body]
+  })
 }
 `
-	// DrawnPage labels the page number of each drawing, for typst query.
+	// DrawnPage labels the page number of each drawing and the side its box is on, for typst query.
 	DrawnPage  = "<smitten-drawn-page>"
 	drawnPages = `
 
 #context for m in query(<smitten-drawn>).sorted(key: m => m.value.n) { // a booklet prints its pages out of order
   let v = m.value
-  page(width: v.width, height: auto, margin: 0pt, columns: 1, header: none, footer: none, background: none, foreground: none, fill: none, { set text(..v.look); set par(..v.lines); context [#metadata(here().page()) <smitten-drawn-page>]; v.body })
+  page(width: v.width, height: auto, margin: 0pt, columns: 1, header: none, footer: none, background: none, foreground: none, fill: none, { set text(..v.look); set par(..v.lines); context [#metadata((page: here().page(), side: v.side)) <smitten-drawn-page>]; move(dx: (v.width - v.room) * (left: 0%, center: 50%, right: 100%).at(v.side), block(width: v.room, align(eval(v.side), v.body))) })
 }
 #counter(page).update(1) // a card counts its pages and stops at two
 `

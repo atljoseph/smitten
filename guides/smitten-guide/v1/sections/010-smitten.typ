@@ -11,13 +11,13 @@
 It works with an AI agent, and it saves tokens: the agent writes only the content in Typst, not a new script for every document.
 
 #align(center, grid(columns: 4, gutter: 10pt, align: center + bottom,
-  repo("examples/exports/clawd-picture-book/clawd-picture-book-v1.pdf")[#pic("pages/picture-book.png", height: 1.25in, caption: none) Clawd and Smol Fry Picture Book],
-  repo("examples/exports/clawd-and-smol-fry/clawd-and-smol-fry-v1.pdf")[#pic("pages/clawd-and-smol-fry.png", height: 1.25in, caption: none) Clawd and Smol Fry],
-  repo("examples/exports/chili-book/chili-book-v1.pdf")[#pic("pages/chili-book.png", height: 1.25in, caption: none) Chili Recipe Book],
-  repo("examples/exports/strunk-elements-of-style/strunk-elements-of-style-v1.pdf")[#pic("pages/elements-of-style.png", height: 1.25in, caption: none) The Elements of Style],
-  repo("examples/exports/clawd-second-barn-menu/clawd-second-barn-menu-v1.pdf")[#pic("pages/barn-menu.png", height: 1.25in, caption: none) Second Barn],
-  repo("examples/exports/nail-salon-menu/nail-salon-menu-v1.pdf")[#pic("pages/nail-menu.png", height: 1.25in, caption: none) Painted Nail Salon],
-  repo("guides/exports/smitten-slides/smitten-slides-v1.pdf")[#pic("pages/smitten-slides.png", height: 0.85in, caption: none) Meet smitten],
+  repo("examples/exports/clawd-picture-book/clawd-picture-book-v1.pdf")[#pic("covers/picture-book.png", height: 1.25in, caption: none) Clawd and Smol Fry Picture Book],
+  repo("examples/exports/clawd-and-smol-fry/clawd-and-smol-fry-v1.pdf")[#pic("covers/clawd-and-smol-fry.png", height: 1.25in, caption: none) Clawd and Smol Fry],
+  repo("examples/exports/chili-book/chili-book-v1.pdf")[#pic("covers/chili-book.png", height: 1.25in, caption: none) Chili Recipe Book],
+  repo("examples/exports/strunk-elements-of-style/strunk-elements-of-style-v1.pdf")[#pic("covers/elements-of-style.png", height: 1.25in, caption: none) The Elements of Style],
+  repo("examples/exports/clawd-second-barn-menu/clawd-second-barn-menu-v1.pdf")[#pic("covers/barn-menu.png", height: 1.25in, caption: none) Second Barn],
+  repo("examples/exports/nail-salon-menu/nail-salon-menu-v1.pdf")[#pic("covers/nail-menu.png", height: 1.25in, caption: none) Painted Nail Salon],
+  repo("guides/exports/smitten-slides/smitten-slides-v1.pdf")[#pic("covers/smitten-slides.png", height: 0.85in, caption: none) Meet smitten],
 ))
 
 #repo("examples/README.md")[See all 17 examples]

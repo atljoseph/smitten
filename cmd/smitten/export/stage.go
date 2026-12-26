@@ -83,7 +83,7 @@ func (j *job) docFormat(p *assemble.Prepared, format, dest string) (pics map[str
 				blocks = text.shape(blocks)
 			}
 			if format == "pptx" {
-				blocks, showTitle = shapeSlides(blocks, j.res.Layers.Manuscript.Title)
+				blocks, showTitle = shapeSlides(blocks, j.res.Layers.Manuscript.Title, j.res.Settings.Links)
 			}
 			m["blocks"] = dropOutlineMark(blocks)
 		}
@@ -172,6 +172,9 @@ func (j *job) docFormat(p *assemble.Prepared, format, dest string) (pics map[str
 	args = append(args, "-o", dest, filepath.Join(j.work, "doc-"+format+".json"))
 	if _, stderr, err := tools.Run(j.pandoc, args, stage, j.s.c.Env, nil); err != nil {
 		return nil, fmt.Errorf("pandoc failed: %v\n%s", err, strings.TrimSpace(string(stderr)))
+	}
+	if format == "pptx" {
+		return pics, fixSlides(dest)
 	}
 	return pics, nil
 }

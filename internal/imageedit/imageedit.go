@@ -5,10 +5,14 @@ package imageedit
 import (
 	"bytes"
 	"encoding/json"
+	"errors"
 	"flag"
 	"fmt"
+	"io/fs"
 	"os"
+	"path"
 	"path/filepath"
+	"slices"
 	"strings"
 
 	"smitten/internal/assemble"
@@ -129,14 +133,37 @@ func (r *run) aliases() ([]settings.AliasDecl, int) {
 	return al, 0
 }
 
-// picture splits <alias>/<file>.
+// picture splits <alias>/<file>. The file is one in the folder of the alias or a folder inside it: a
+// path that leaves it, or names it in a roundabout way, is refused.
 func (r *run) picture(arg string) (alias, file string, ok bool) {
 	alias, file, ok = strings.Cut(arg, "/")
 	if !ok || alias == "" || file == "" {
 		r.c.Errf("%s: %q is not <alias>/<file>", r.cmd, arg)
 		return "", "", false
 	}
+	if !fs.ValidPath(file) || file == "." || strings.Contains(file, `\`) {
+		r.c.Errf("%s: %q must name a file in the folder of the alias, with no . or .. in the path", r.cmd, arg)
+		return "", "", false
+	}
 	return alias, file, true
+}
+
+// folder is the folder a picture is in, which holds its assets.smit.json, and its name there: file may be
+// in a folder inside the one of the alias.
+func (r *run) folder(dir, file string) (in, name string, ok bool) {
+	in, sub := dir, path.Dir(file)
+	for part := range strings.SplitSeq(sub, "/") {
+		if sub == "." {
+			break
+		}
+		ents, _ := os.ReadDir(in)
+		if !slices.ContainsFunc(ents, func(e fs.DirEntry) bool { return e.Name() == part }) { // every letter's case counts, as in #pic
+			r.c.Errf("%s: there is no file %q in %s", r.cmd, file, dir)
+			return "", "", false
+		}
+		in = filepath.Join(in, part)
+	}
+	return in, path.Base(file), true
 }
 
 func quote(v string) []byte {
@@ -147,13 +174,27 @@ func quote(v string) []byte {
 	return bytes.TrimSpace(b.Bytes())
 }
 
-// readMeta reads a folder's assets.smit.json as its entries in file order; a missing file is empty.
+// readMeta reads a folder's assets.smit.json as its entries in file order. Only a missing file is empty:
+// the caller writes back what it read, so one that cannot be read must stop it.
 func readMeta(path string) ([]ordjson.Member, error) {
 	b, err := os.ReadFile(path)
-	if err != nil {
+	if errors.Is(err, fs.ErrNotExist) {
 		return nil, nil
 	}
+	if err != nil {
+		return nil, err
+	}
 	return ordjson.Members(b)
+}
+
+// lock keeps other runs from changing the folder until unlock is called.
+func (r *run) lock(dir string) (unlock func(), ok bool) {
+	unlock, err := fsutil.LockDir(dir)
+	if err != nil {
+		r.c.Errf("%s: %v", r.cmd, err)
+		return nil, false
+	}
+	return unlock, true
 }
 
 func writeMeta(path string, ms []ordjson.Member) error {

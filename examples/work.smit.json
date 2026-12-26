@@ -4,7 +4,7 @@
   "rolesDir": "roles",
   "assets": [
     {
-      "alias": "assets",
+      "alias": "assets-clawd-and-fry",
       "path": "assets"
     }
   ],

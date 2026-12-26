@@ -20,7 +20,6 @@ import (
 	newdoc "smitten/cmd/smitten/docs/new"
 	"smitten/cmd/smitten/export"
 	"smitten/cmd/smitten/extract"
-	gendocs "smitten/cmd/smitten/gendocs"
 	addimage "smitten/cmd/smitten/image/add"
 	listimages "smitten/cmd/smitten/image/list"
 	removeimage "smitten/cmd/smitten/image/remove"
@@ -56,6 +55,7 @@ import (
 	"smitten/internal/catalog"
 	"smitten/internal/cli"
 	"smitten/internal/manual"
+	"smitten/internal/reference"
 	"smitten/internal/session"
 	"smitten/internal/settings"
 	"smitten/internal/tools"
@@ -214,13 +214,6 @@ var commands = map[string]command{
 		Flags:     listthemes.Flags,
 		Run:       listthemes.Run,
 	},
-	"gendocs": {
-		Summary:   "Generates the reference docs from the code into docs/; with --check it changes nothing and fails if they are out of date",
-		Usage:     "gendocs [--out <folder>] [--check] [--json] [--config <path>]",
-		JSONShape: "{ok, differ, missing}",
-		Flags:     gendocs.Flags,
-		Run:       gendocs.Run,
-	},
 	"extract": {
 		Summary: "Reads a source (PDF, DOCX, PPTX, HTML or a website) into text chunks, images and extract.json in a temp folder or --out",
 		Detail: "It reads a PDF in Go and a DOCX, PPTX or HTML through Pandoc, and writes extract.json, the chunk-NN.md files and images/ into the folder; for all but a PDF also draft.typ, the whole source as Typst, and sections/, the same cut at the headings into one file per part; the folder is the one line it prints. With no --out it is smitten-extract/<name> in the temp folder. A --out folder that exists and is not empty is exit 1 and nothing is written: extract never wipes a folder it did not make. A type it does not read, or a file it cannot open, is exit 2 and names the types it reads. " +
@@ -333,7 +326,7 @@ type heading struct {
 var helpGroups = []heading{
 	{"Library", "what your docs use", []string{"docs", "search", "workspaces", "assets", "image", "qr", "themes", "roles", "syntax"}},
 	{"Workbench", "working on a doc, in order", []string{"extract", "config", "preview", "open", "vet", "reviews", "iterations", "compare", "export"}},
-	{"Utilities", "help and setup", []string{"start-here", "man", "skills", "install", "tidy", "gendocs", "version"}},
+	{"Utilities", "help and setup", []string{"start-here", "man", "skills", "install", "tidy", "version"}},
 }
 
 // group is a command with verbs (docs list, docs new, docs man): its summary, its verbs in help
@@ -347,14 +340,14 @@ type group struct {
 var groups = map[string]group{
 	"install":    {"Put a few agent rules into a folder for an agent tool, download fonts, or report the tool deps: install agent, install fonts, install deps.", []string{"agent", "fonts", "deps", "man"}, nil},
 	"docs":       {"Find docs and versions, start a doc or a new draft.", []string{"list", "new", "man"}, static(manual.Docs)},
-	"assets":     {"The folders of pictures a doc draws from: list them, declare one, with the alias a doc writes in #pic.", []string{"list", "new", "man"}, static(gendocs.AssetsMan)},
+	"assets":     {"The folders of pictures a doc draws from: list them, declare one, with the alias a doc writes in #pic.", []string{"list", "new", "man"}, static(reference.AssetsMan)},
 	"image":      {"The pictures in the assets folders: list them, show one with its entry and file info, add one, update its entry, remove one.", []string{"list", "show", "add", "update", "remove", "man"}, nil},
 	"roles":      {"The agent roles — reviewers, proofreaders and iterators: list them, show one, make your own, list the weights.", []string{"list", "show", "new", "weights", "man"}, static(manual.Roles)},
 	"reviews":    {"The review runs of a version: what each reviewer found, and whether the run is closed.", []string{"list", "show", "save", "close", "reopen", "man"}, nil},
 	"iterations": {"The rounds iterate ran on a version: what each was for, what changed and whether it was clean.", []string{"list", "show", "save", "man"}, nil},
 	"themes":     {"How a document looks: list, show or make one, see them all in a PDF, and the fonts, colors, headers and footers they use.", []string{"list", "show", "gallery", "new", "fonts list", "fonts gallery", "fonts man", "colors list", "colors new", "colors man", "headers list", "headers gallery", "headers new", "headers man", "footers list", "footers gallery", "footers new", "footers man", "man"}, static(manual.Themes)},
 	"workspaces": {"The folders that hold your docs: list them, show the docs and versions of one, make one.", []string{"list", "show", "new", "man"}, static(manual.Workspaces)},
-	"syntax":     {"What you can write in a section: what smitten adds to Typst, and snippets of plain Typst. List them, find one, see it.", []string{"list", "show", "find", "try", "gallery", "templates list", "templates show", "templates gallery", "man"}, static(gendocs.SyntaxMan)},
+	"syntax":     {"What you can write in a section: what smitten adds to Typst, and snippets of plain Typst. List them, find one, see it.", []string{"list", "show", "find", "try", "gallery", "templates list", "templates show", "templates gallery", "man"}, static(reference.SyntaxMan)},
 	"qr":         {"List the QR codes of the manuscripts, encode a link into a QR image, or decode one back to its link.", []string{"list", "encode", "decode", "man"}, nil},
 	"skills":     {"The instructions Claude follows to run smitten: list them, show one; install explains how to put them in a folder.", []string{"list", "show", "man"}, skillscmd.Man},
 }
@@ -411,9 +404,9 @@ func templateNewDetail(one, many string) string {
 // subs are commands that take a doc and also have verbs: vet rules list, export formats list,
 // config list. The doc names list, show, man, rules and formats are reserved for them.
 var subs = map[string]group{
-	"export": {"", []string{"formats list", "man"}, static(gendocs.ExportMan)},
-	"vet":    {"", []string{"rules list", "rules show", "man"}, static(gendocs.VetMan)},
-	"config": {"", []string{"list", "show", "man"}, static(gendocs.ConfigMan)},
+	"export": {"", []string{"formats list", "man"}, static(reference.ExportMan)},
+	"vet":    {"", []string{"rules list", "rules show", "man"}, static(reference.VetMan)},
+	"config": {"", []string{"list", "show", "man"}, static(reference.ConfigMan)},
 	// preview, open, extract, compare and tidy are single commands with no group; their man is the text
 	// the command table already holds, so --help, commands.md and the man are one text.
 	"preview": {"", []string{"man"}, commandMan("preview")},
@@ -441,11 +434,11 @@ var subNounOrder = []string{"themes fonts", "themes colors", "themes headers", "
 // `smitten settings`. So it holds no verbs and no entry of the command table: man list names it and
 // `smitten man show settings` reads it.
 var manOnly = map[string]group{
-	"settings": {"The settings smitten reads: the file of each level, the order they cascade and one line per key; config show prints a key in full.", nil, static(gendocs.SettingsMan)},
+	"settings": {"The settings smitten reads: the file of each level, the order they cascade and one line per key; config show prints a key in full.", nil, static(reference.SettingsMan)},
 	// intake is the record the intake skill writes into a version brought in from an old file. The
 	// skill writes it and vet reads it back, so there is no `smitten intake` either.
-	"intake":      {"The record intake.smit.json holds: what came in from the old file, what could not be read, and what a person has still to check.", nil, static(gendocs.IntakeMan)},
-	"folders":     {"The folders and files smitten names in a workspace, a doc and a version, and what each settings file holds.", nil, static(gendocs.FoldersMan)},
+	"intake":      {"The record intake.smit.json holds: what came in from the old file, what could not be read, and what a person has still to check.", nil, static(reference.IntakeMan)},
+	"folders":     {"The folders and files smitten names in a workspace, a doc and a version, and what each settings file holds.", nil, static(reference.FoldersMan)},
 	"role-fields": {"What a reviewer, a proofreader and an iterator file may hold, field by field, with an example of each.", nil, static(manual.RoleFields)},
 	"words":       {"The words smitten uses in its own sense, such as round and review run, and what each means.", nil, static(manual.WordsMan)},
 	"setup":       {"Setting up your computer to write docs: Pandoc and Typst, VS Code with its extensions, and LibreOffice.", nil, func(cli.IO, string) string { return manual.Setup }},
@@ -525,8 +518,8 @@ func verbMan(noun string, tail func(c cli.IO, config string) string) func(cli.IO
 // own shape: the man shows one whole file that fits the schema, so a shape is read rather than
 // guessed from what the save refuses.
 var fileTail = map[string]func(cli.IO, string) string{
-	"reviews":    static(gendocs.FindingsExample),
-	"iterations": static(gendocs.RoundExample),
+	"reviews":    static(reference.FindingsExample),
+	"iterations": static(reference.RoundExample),
 }
 
 func init() {
@@ -574,20 +567,20 @@ func init() {
 			},
 		}
 	}
-	for _, k := range gendocs.Kinds() {
+	for _, k := range reference.Kinds() {
 		k := k
 		commands[k.Cmd+" list"] = command{
 			Summary:   "Lists the " + k.Name + ", one line per entry: its name and a short summary; --json is the form to parse",
 			Usage:     k.Cmd + " list [--json]",
 			JSONShape: "array of {name, summary}",
 			Flags:     skillscmd.ListFlags,
-			Run:       func(args []string, c cli.IO) int { return gendocs.RunList(k, skillscmd.ListFlags, args, c) },
+			Run:       func(args []string, c cli.IO) int { return reference.RunList(k, skillscmd.ListFlags, args, c) },
 		}
 		commands[k.Cmd+" show"] = command{
 			Summary: "Prints the full text of each entry named, the same text the page holds (spaces or commas between names)",
 			Detail:  "A name that is not listed prints nothing and exits 2.",
 			Usage:   k.Cmd + " show <name>...",
-			Run:     func(args []string, c cli.IO) int { return gendocs.RunShow(k, args, c) },
+			Run:     func(args []string, c cli.IO) int { return reference.RunShow(k, args, c) },
 		}
 	}
 	commands["syntax list"] = command{

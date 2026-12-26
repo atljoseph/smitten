@@ -1,6 +1,6 @@
 // Package manual holds the explanation of each kind of file smitten reads (roles,
-// themes) and of the docs and workspaces lists. The generated reference pages (smitten
-// gendocs) and the man verb of each group print the same text from here, so the two
+// themes) and of the docs and workspaces lists. The generated reference pages
+// (guides/reference/) and the man verb of each group print the same text from here, so the two
 // cannot drift apart.
 package manual
 
@@ -198,10 +198,10 @@ var Words = []Word{
 	{"Workspace", "the folder that holds your documents and the settings they share."},
 	{"Version", "a folder holding one full state of a document, such as `v1`."},
 	{"Round", "one pass of editing a version and checking the result. Saved in `iterations/`."},
-	{"Review run", "one time the reviewers read a version. Saved in `reviews/`. It changes nothing."},
-	{"Reviewer", "gives an opinion on a finished version."},
+	{"Review run", "one time the reviewers read a version. Saved in `reviews/`. It never changes the document."},
+	{"Reviewer", "gives an opinion on a version."},
 	{"Proofreader", "checks that a round lost or broke no words."},
-	{"Iterator", "the voice that edits."},
+	{"Iterator", "the voice your agent edits in."},
 }
 
 // WordList is the list of Words in Markdown.

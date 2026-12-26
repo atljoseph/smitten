@@ -6,27 +6,29 @@ Everything about working on smitten itself is here, for people and for Claude. C
 
 - `main.go`: calls `smitten.Main` in `cmd/smitten`, so `go install .` at the root installs `smitten`.
 - `cmd/smitten/`, `internal/`, `starters/`, `testdata/`: the Go code, the themes (`internal/themes/`), the starters and the tests.
-- `skills/`: the product's skills, one flat file each (`skills/export.md`). `skills/shared/rules.md` holds the rules they share and what "the old file" is; `skills show` prints it after the skill. The binary embeds them. `skills/README.md` is a note to developers, not a skill: `skills.All()` skips it. Nothing is symlinked into `.claude/`. `TestSkillLinks` in `cmd/smitten/docs_test.go` checks each skill and its links into `docs/`.
-- `art/`: the picture at the top of the README, and a PNG of it for GitHub's social preview. `examples/pages/` holds page 1 of each example PDF, for the README and the examples page; make one again when its example changes.
-- `docs/`: the reference pages, generated with `go run -tags dev . gendocs --out docs` (in the repo root), never edited by hand. Regenerate after a command, flag, rule, theme, starter, setting, author lib function, placeholder, folder name or version changes. `settings.md`, `authoring.md` and `folders.md` come from tables beside the code (`internal/settings/keys.go`, `internal/assemble/libdoc.go`, `internal/folders/folders.go`); a test fails when a table lacks a key, function or name the code has.
-- `guide/`: a workspace for the docs about smitten, `smitten-guide` and the slides `meet-smitten`, which sit right in it (`srcDir` is `.`). `README.md` and `internal/manual/setup.md` are the main sections of `smitten-guide`, written by `python3 scripts/guide.py`, never edited by hand. Change the text in `guide/smitten-guide/v1/sections/`, then run it; it makes the PDF too. `--check` says whether a file is out of date, and `scripts/test-all.sh` runs that. Write a link to a file of the repo with `#repo("<path>")[text]`.
+- `skills/`: the product's skills, one flat file each (`skills/export.md`). `skills/shared/rules.md` holds the rules they share and what "the old file" is; `skills show` prints it after the skill. The binary embeds them. `skills/README.md` is a note to developers, not a skill: `skills.All()` skips it. Nothing is symlinked into `.claude/`. `TestSkillLinks` in `cmd/smitten/pages_test.go` checks each skill and its links into `guides/reference/`.
+- `art/`: the picture at the top of the README, and a PNG of it for GitHub's social preview. `examples/pages/` holds page 1 of each example PDF, for the README and the examples page. `go generate` makes them, from the version `current` names, and moves the links to that version too. It reads the PDF in `exports/`, so export a doc after you change it.
+- `guides/`: everything to read about smitten. It is a smitten workspace with two docs, `smitten-guide` and `smitten-slides`, right in it (`srcDir` is `.`). `README.md` and `internal/manual/setup.md` are the main sections of `smitten-guide`, written by `go generate`, never edited by hand. Change the text in `guides/smitten-guide/v1/sections/`, then run it; it makes the PDF too. A test fails when one of them is out of date. Write a link to a file of the repo with `#repo("<path>")[text]`.
+- `guides/reference/`: the reference pages, written by `go generate`, never edited by hand. Run it after a command, flag, rule, theme, starter, setting, author lib function, placeholder, folder name or version changes. `settings.md`, `authoring.md` and `folders.md` come from tables beside the code (`internal/settings/keys.go`, `internal/assemble/libdoc.go`, `internal/folders/folders.go`); a test fails when a table lacks a key, function or name the code has.
 - `examples/`: example docs for people to look at. They can change or move at any time. `examples/README.md` shows all of them, and `examples/index.html` is that README as a web page. It keeps its docs in `documents/` (`srcDir`).
-- `workspaces/`: Joseph's private work and the source files he brought in, ignored by git on purpose. Never commit any of it, and never copy a file or any text from it into something git tracks: not `testdata/`, `examples/`, `docs/`, or a sample in Go code. Run with `--workspace workspaces/<name>`; no `--config` needed.
-- `scripts/test-all.sh`: the full test run.
+- `workspaces/`: Joseph's private work and the source files he brought in, ignored by git on purpose. Never commit any of it, and never copy a file or any text from it into something git tracks: not `testdata/`, `examples/`, `guides/`, or a sample in Go code. Run with `--workspace workspaces/<name>`; no `--config` needed.
+- `cmd/gen/`: the Go program behind `go generate`. It is not part of smitten.
+- `go generate`: makes every generated file: the pictures, the README, the set-up page, the PDF of the guide, `guides/reference/` and the examples page.
+- `./test.sh`: every test, then `go vet`. Go, Typst and Pandoc are all this repo uses: no Python or any other tool.
 
 ## How to work in this repo
 
-- Look here first. A command: `docs/commands.md` and its folder in `cmd/smitten/`. A rule: `docs/rules.md` and `internal/rules/`. A setting: `docs/settings.md` and `internal/settings/keys.go`. A skill: `skills/<name>.md`.
-- Search the big files (`docs/commands.md`, `cmd/smitten/main.go`), then read only the part you need. Never read them whole.
+- Look here first. A command: `guides/reference/commands.md` and its folder in `cmd/smitten/`. A rule: `guides/reference/rules.md` and `internal/rules/`. A setting: `guides/reference/settings.md` and `internal/settings/keys.go`. A skill: `skills/<name>.md`.
+- Search the big files (`guides/reference/commands.md`, `cmd/smitten/main.go`), then read only the part you need. Never read them whole.
 - One task per session. End with a short handoff note: what changed, what was tested, what is left.
-- There is no decision log. What the tool does goes in the man text, which gendocs turns into `docs/`. Why code is odd goes in a comment beside it. A rule that must hold gets a test. An idea not built goes in `TODO.md`, which Git ignores.
+- There is no decision log. What the tool does goes in the man text, which `go generate` turns into `guides/reference/`. Why code is odd goes in a comment beside it. A rule that must hold gets a test. An idea not built goes in `TODO.md`, which Git ignores.
 
 ## Who reads what
 
 - This folder is the tool's source. A user's workspace is never this repo.
-- A user's workspace is promised exactly one smitten artifact: the agent block in their CLAUDE.md. No command copies the skills or `docs/` into a workspace; `install fonts` writes only font folders.
+- A user's workspace is promised exactly one smitten artifact: the agent block in their CLAUDE.md. No command copies the skills or `guides/reference/` into a workspace; `install fonts` writes only font folders.
 - The rest is on demand from the binary, the only detail a user or their agent is sure to reach: `smitten <thing> man`, `smitten skills list` and `smitten skills show <name>`.
-- `docs/` is for developers of this repo. Never build a user-facing flow that depends on someone reading it.
+- `guides/reference/` is for developers of this repo. Never build a user-facing flow that depends on someone reading it.
 
 ## Running Go
 
@@ -38,7 +40,7 @@ go run -tags dev . <command> ...
 ```
 
 - Typst and Pandoc live in `~/.local/bin`. Without them, the tests that need them print a skip; `SMITTEN_REQUIRE_TOOLS=1` turns a skip into a failure. poppler is not installed. To see a PDF page, render it with Typst (`#image("x.pdf", page: N)`, compiled to PNG).
-- A change is proven by a test that fails without it and passes with it. While working, test only the package you changed (`go test ./cmd/smitten/export`), without `-count=1`. Once, at the end of the task, run `scripts/test-all.sh`: the full suite (`go test -count=1 ./...`) and `go vet ./...`, printing only failures, unexpected skips and a total. The only allowed skips are `TestMakeJPEG` and `TestMakeFixtures`.
+- A change is proven by a test that fails without it and passes with it. While working, test only the package you changed (`go test ./cmd/smitten/export`), without `-count=1`. Once, at the end of the task, run `./test.sh`: the full suite (`go test -count=1 ./...`) and `go vet ./...`. The only allowed skips are `TestMakeJPEG` and `TestMakeFixtures`.
 
 ## Rules
 

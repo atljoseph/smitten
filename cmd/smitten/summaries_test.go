@@ -82,7 +82,7 @@ func TestSummariesAreOneShortLine(t *testing.T) {
 }
 
 // What the long summaries said before they were cut to one line is still there: in the --help of
-// the command and in docs/commands.md. The phrases are from the old text.
+// the command and in guides/reference/commands.md. The phrases are from the old text.
 func TestLongSummariesMovedToDetail(t *testing.T) {
 	cases := map[string][]string{
 		"preview": {
@@ -101,7 +101,7 @@ func TestLongSummariesMovedToDetail(t *testing.T) {
 			"none of these the built-ins only (the current folder is not read)",
 		},
 	}
-	page, err := os.ReadFile("../../docs/commands.md")
+	page, err := os.ReadFile("../../guides/reference/commands.md")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -115,14 +115,14 @@ func TestLongSummariesMovedToDetail(t *testing.T) {
 		if _, after, ok := strings.Cut(section, "\n### "+name+"\n"); ok {
 			section, _, _ = strings.Cut(after, "\n### ")
 		} else {
-			t.Fatalf("docs/commands.md has no section for %s", name)
+			t.Fatalf("guides/reference/commands.md has no section for %s", name)
 		}
 		for _, p := range phrases {
 			if !strings.Contains(out, p) {
 				t.Errorf("%s --help lost %q", name, p)
 			}
 			if !strings.Contains(section, p) {
-				t.Errorf("docs/commands.md section %s lost %q", name, p)
+				t.Errorf("guides/reference/commands.md section %s lost %q", name, p)
 			}
 		}
 		if want := commands[name].Detail; want == "" {

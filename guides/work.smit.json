@@ -1,0 +1,6 @@
+{
+  "srcDir": ".",
+  "outDir": "exports",
+  "rolesDir": "roles",
+  "iterator": "smit-iterator-plain-spoken"
+}

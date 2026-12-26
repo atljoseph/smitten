@@ -10,8 +10,8 @@ import (
 	"strings"
 
 	"smitten/cmd/smitten/gallery"
-	"smitten/cmd/smitten/gendocs"
 	"smitten/internal/cli"
+	"smitten/internal/reference"
 	"smitten/internal/session"
 	"smitten/internal/snippets"
 )
@@ -103,7 +103,7 @@ func RunTry(args []string, c cli.IO) int {
 		c.Errf("%s: name one entry; use %s <name> (see syntax list all)", cmd, cmd)
 		return 2
 	}
-	all := gendocs.SyntaxEntries()
+	all := reference.SyntaxEntries()
 	i := slices.IndexFunc(all, func(e entry) bool { return e.Name == pos[0] })
 	if i < 0 {
 		c.Errf("%s: there is no %q; smitten syntax list all shows every name, and syntax find <words> searches", cmd, pos[0])
@@ -174,7 +174,7 @@ func RunGallery(args []string, c cli.IO) int {
 		return 2
 	}
 	defer r.Close()
-	if err := r.gallery(pick(gendocs.SyntaxEntries(), branch, ""), dest); err != nil {
+	if err := r.gallery(pick(reference.SyntaxEntries(), branch, ""), dest); err != nil {
 		c.Errf("%s: %v", cmd, err)
 		return 1
 	}

@@ -10,9 +10,9 @@ import (
 	"github.com/spf13/cobra"
 	"github.com/spf13/pflag"
 
-	gendocs "smitten/cmd/smitten/gendocs"
 	"smitten/internal/cli"
 	"smitten/internal/names"
+	"smitten/internal/reference"
 )
 
 // exitError carries the exit code of a command that has already printed its own message.
@@ -339,14 +339,14 @@ func topsOf(root *cobra.Command, h heading) []*cobra.Command {
 	return out
 }
 
-// entries walks the tree for gendocs: every command that runs, and cobra's own completion
+// entries walks the tree for commands.md: every command that runs, and cobra's own completion
 // (it only holds shells, but no other word documents it), under its heading, in help order.
-func entries(root *cobra.Command) []gendocs.Entry {
+func entries(root *cobra.Command) []reference.Entry {
 	titles := map[string]string{}
 	for _, h := range helpGroups {
 		titles[groupID(h.Title)] = h.Title
 	}
-	var es []gendocs.Entry
+	var es []reference.Entry
 	var walk func(cmd *cobra.Command, heading string)
 	walk = func(cmd *cobra.Command, heading string) {
 		if cmd.Annotations[annGroup] != "1" && (cmd.Runnable() || cmd.Name() == completion) {
@@ -356,7 +356,7 @@ func entries(root *cobra.Command) []gendocs.Entry {
 					fl = append(fl, cli.Flag{Name: f.Name, Type: f.Value.Type(), Default: f.DefValue, Text: f.Usage})
 				}
 			})
-			es = append(es, gendocs.Entry{Heading: heading, Name: strings.TrimPrefix(cmd.CommandPath(), "smitten "), Summary: cmd.Short, Detail: cmd.Long, Usage: usageOf(cmd), JSONShape: cmd.Annotations[annJSON], Flags: fl})
+			es = append(es, reference.Entry{Heading: heading, Name: strings.TrimPrefix(cmd.CommandPath(), "smitten "), Summary: cmd.Short, Detail: cmd.Long, Usage: usageOf(cmd), JSONShape: cmd.Annotations[annJSON], Flags: fl})
 		}
 		for _, ch := range cmd.Commands() {
 			if !ch.Hidden && ch.Name() != "help" {
@@ -418,7 +418,7 @@ func Run(args []string, c cli.IO) int {
 }
 
 func init() {
-	gendocs.RootFlags = func() []cli.Flag {
+	reference.RootFlags = func() []cli.Flag {
 		var fl []cli.Flag
 		newRoot(cli.IO{Stdout: io.Discard, Stderr: io.Discard}).Flags().VisitAll(func(f *pflag.Flag) {
 			if f.Name != "help" {
@@ -427,7 +427,7 @@ func init() {
 		})
 		return fl
 	}
-	gendocs.Commands = func() []gendocs.Entry {
+	reference.Commands = func() []reference.Entry {
 		return entries(newRoot(cli.IO{Stdout: io.Discard, Stderr: io.Discard}))
 	}
 }

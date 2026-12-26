@@ -1,23 +1,20 @@
 package smitten
 
 import (
-	"os"
-	"path/filepath"
 	"strings"
 	"testing"
 
-	"smitten/cmd/smitten/gendocs"
 	"smitten/internal/manual"
-	"smitten/internal/testutil"
+	"smitten/internal/reference"
 	"smitten/skills"
 )
 
 // TestPayloadBudget: the always-visible payload — the smitten block of the agent file
 // and the name and description of each skill, what every session of the tool carries
-// before it does anything — stays within gendocs.PayloadBudget, and llm-budget.md carries
+// before it does anything — stays within reference.PayloadBudget, and llm-budget.md carries
 // the measured numbers in the units the page reads, KB and tokens, so the docs cannot
 // drift from what they measure. The pieces are recomputed here from the files
-// themselves, not read back from the gendocs code path.
+// themselves, not read back from the code that writes the page.
 func TestPayloadBudget(t *testing.T) {
 	var names, bodies int
 	all := skills.All()
@@ -33,7 +30,7 @@ func TestPayloadBudget(t *testing.T) {
 	wantVisible := agent + names
 
 	var visible int
-	for _, r := range gendocs.Payload() {
+	for _, r := range reference.Payload() {
 		if r.When == "every session" {
 			visible += r.Bytes
 		}
@@ -41,36 +38,24 @@ func TestPayloadBudget(t *testing.T) {
 	if visible != wantVisible {
 		t.Errorf("Payload() counts %d always-visible bytes, the files give %d", visible, wantVisible)
 	}
-	if visible > gendocs.PayloadBudget {
-		t.Errorf("the always-visible payload is %d bytes, over the %d-byte budget: trim the agent block or a skill description, or raise the budget as a decision", visible, gendocs.PayloadBudget)
+	if visible > reference.PayloadBudget {
+		t.Errorf("the always-visible payload is %d bytes, over the %d-byte budget: trim the agent block or a skill description, or raise the budget as a decision", visible, reference.PayloadBudget)
 	}
 
 	// llm-budget.md carries the measured numbers, in KB and tokens.
-	out := t.TempDir()
-	if code, _, e := runDocs(t, testutil.Home(t), "--out", out); code != 0 {
-		t.Fatal(e)
-	}
 	page, docs := "", 0
-	ents, err := os.ReadDir(out)
-	if err != nil {
-		t.Fatal(err)
-	}
-	for _, e := range ents {
-		b, err := os.ReadFile(filepath.Join(out, e.Name()))
-		if err != nil {
-			t.Fatal(err)
-		}
-		if e.Name() == "llm-budget.md" {
-			page = string(b)
+	for name, text := range referencePages(t) {
+		if name == "llm-budget.md" {
+			page = text
 			continue
 		}
-		docs += len(b)
+		docs += len(text)
 	}
 	if page == "" {
-		t.Fatal("gendocs did not write llm-budget.md")
+		t.Fatal("there is no llm-budget.md")
 	}
-	for _, n := range []int{agent, names, bodies, guide, docs, visible, gendocs.PayloadBudget} {
-		for _, unit := range []string{gendocs.PayloadSize(n), gendocs.PayloadTokens(n)} {
+	for _, n := range []int{agent, names, bodies, guide, docs, visible, reference.PayloadBudget} {
+		for _, unit := range []string{reference.PayloadSize(n), reference.PayloadTokens(n)} {
 			if !strings.Contains(page, unit) {
 				t.Errorf("llm-budget.md does not carry the measured %d bytes as %q", n, unit)
 			}
@@ -83,7 +68,7 @@ func TestPayloadBudget(t *testing.T) {
 		"`internal/manual/agent.go`",
 		"`internal/manual/first-run.md`",
 		"`skills/*.md`",
-		"`smitten gendocs`",
+		"`go generate`",
 	} {
 		if !strings.Contains(page, want) {
 			t.Errorf("llm-budget.md does not carry %q", want)
@@ -96,7 +81,7 @@ func TestPayloadBudget(t *testing.T) {
 // the name and description of each skill, one per line — so the every-session rows of the
 // budget table can be read as words, not only bytes.
 func TestPayloadPageAssemblesEverySession(t *testing.T) {
-	page := docsPage(t, "llm-payload.md")
+	page := referencePage(t, "llm-payload.md")
 	if !strings.Contains(page, manual.AgentBlock()) {
 		t.Error("llm-payload.md does not carry the agent block verbatim")
 	}

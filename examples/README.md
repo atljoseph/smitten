@@ -99,7 +99,7 @@ Made with [smitten](https://github.com/atljoseph/smitten). Click a picture to op
 <table>
 <tr>
 <td align="center" valign="bottom">
-<a href="../guide/exports/meet-smitten/meet-smitten-v1.pdf"><img src="pages/meet-smitten.png" height="190" alt="The first slide of Meet smitten"><br>Meet smitten</a>
+<a href="../guides/exports/smitten-slides/smitten-slides-v1.pdf"><img src="pages/smitten-slides.png" height="190" alt="The first slide of Meet smitten"><br>Meet smitten</a>
 </td>
 </tr>
 </table>

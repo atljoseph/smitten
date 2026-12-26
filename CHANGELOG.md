@@ -2,6 +2,12 @@
 
 What changed for people who use smitten, newest first. Until 0.0.8 it was called docsmith.
 
+## 0.0.25 (2026-12-25)
+
+- The set-up guide (`smitten man show setup`) says to install smitten first, that an AI agent needs an account and may need a paid plan, that `npm` comes with Node.js, and which lines of the smitten block to copy into `AGENTS.md`.
+- The word list (`smitten man show words`) says more exactly what a review run, a reviewer and an iterator are.
+- `smitten gendocs` is gone. It only made the reference pages of smitten's own repo. `smitten man` shows what it always did.
+
 ## 0.0.24 (2026-12-25)
 
 - Words placed on a picture now stay on it in the web page, EPUB, Markdown, AsciiDoc, Word and PowerPoint. smitten draws the two as one picture, as the PDF shows them, and puts the words in its description. Before, the picture stood empty with the words under it. When the words hold a link, they stay under the picture so the link works.

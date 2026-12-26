@@ -11,12 +11,12 @@ import (
 	"strings"
 	"testing"
 
-	gendocs "smitten/cmd/smitten/gendocs"
+	"smitten/internal/reference"
 	"smitten/internal/testutil"
 )
 
 // Every --json output is one JSON document with a fixed shape, written in
-// docs/commands.md. This file pins the top-level keys of each command that has --json (an object:
+// guides/reference/commands.md. This file pins the top-level keys of each command that has --json (an object:
 // its own keys; an array: the keys of its first row) and checks that the JSON: line each command
 // carries in commands.md says the same.
 //
@@ -34,7 +34,6 @@ import (
 //   - extract: prints the folder it wrote; the data is the extract.json file there.
 //   - man, <topic> man, man show, skills show, syntax show, syntax templates show, config show,
 //     vet rules show: they print source or prose text, which is the content, not data about it.
-//   - gendocs without --check: prints the files it wrote.
 //
 // A row's keys are those of the fixture. A key a command leaves out when it does not apply (a
 // picture with no caption, a doc with no date) is in the table only if the first row has it.
@@ -53,7 +52,6 @@ type schemaFixture struct {
 	e      *env
 	ws     string
 	qrPNG  string
-	docs   string // an empty folder for gendocs --out
 	inWS   func(a ...string) []string
 	config []string
 	// the book's own review run and iteration round, copied into guide v1: the run folder's name,
@@ -80,7 +78,7 @@ func newSchemaFixture(t *testing.T) *schemaFixture {
 	if code, _, se := e.run("qr", "encode", "https://example.org/decode", "--out", png, "--config", e.config); code != 0 {
 		t.Fatal(se)
 	}
-	f := &schemaFixture{e: e, ws: ws, qrPNG: png, docs: t.TempDir(), config: []string{"--config", e.config}}
+	f := &schemaFixture{e: e, ws: ws, qrPNG: png, config: []string{"--config", e.config}}
 	f.inWS = func(a ...string) []string { return append(a, "--workspace", ws, "--config", e.config, "--json") }
 	// The Clawd book's sample review runs and round, copied in whole so the review cases name a
 	// run and a file the fixture really holds instead of one invented here.
@@ -167,7 +165,6 @@ func schemaCases(f *schemaFixture) []schemaCase {
 		{"iterations show", in("iterations", "show", "guide", "v1", f.round), false, []string{"doc", "errors", "file", "round", "version"}, 0},
 		{"version", []string{"version", "--json"}, false, []string{"arch", "buildTime", "os", "pandoc", "smitten", "typst"}, 0},
 		{"tidy", []string{"tidy", "--dry-run", "--json", "--workspace", f.ws, "--config", f.e.config}, false, []string{"dryRun", "paths"}, 0},
-		{"gendocs", []string{"gendocs", "--check", "--json", "--out", f.docs}, false, []string{"differ", "missing", "ok"}, 0},
 		{"qr decode", []string{"qr", "decode", f.qrPNG, "--json"}, false, []string{"link"}, 0},
 		// the four that write, last so no case above reads a file they changed
 		{"reviews close", in("reviews", "close", "guide", "v1", f.run), false, []string{"closed", "closedOn", "doc", "path", "run", "version"}, 0},
@@ -235,10 +232,6 @@ func shapeKeys(shape string) []string {
 func TestJSONOutputKeepsOneShape(t *testing.T) {
 	testutil.RequireTools(t)
 	f := newSchemaFixture(t)
-	// gendocs --check needs the pages written first, so the fixture is the clean case
-	if code, _, se := f.e.run("gendocs", "--out", f.docs, "--config", f.e.config); code != 0 {
-		t.Fatal(se)
-	}
 	for _, c := range schemaCases(f) {
 		t.Run(c.name, func(t *testing.T) {
 			code, out, se := f.e.run(c.args...)
@@ -298,12 +291,12 @@ func TestEveryJSONCommandCarriesItsShape(t *testing.T) {
 		pinned[c.name] = c.keys
 		arrays[c.name] = c.array
 	}
-	page, err := os.ReadFile(filepath.Join(testutil.Root(), "docs", "commands.md"))
+	page, err := os.ReadFile(filepath.Join(testutil.Root(), "guides", "reference", "commands.md"))
 	if err != nil {
 		t.Fatal(err)
 	}
 	seen := map[string]bool{}
-	for _, e := range gendocs.Commands() {
+	for _, e := range reference.Commands() {
 		hasJSON := false
 		for _, fl := range e.Flags {
 			hasJSON = hasJSON || fl.Name == "json"
@@ -331,7 +324,7 @@ func TestEveryJSONCommandCarriesItsShape(t *testing.T) {
 			t.Errorf("%s: JSONShape %q disagrees with the table about an array", e.Name, e.JSONShape)
 		}
 		if !strings.Contains(string(page), "\n### "+e.Name+"\n") || !strings.Contains(string(page), "\nJSON: "+e.JSONShape+"\n") {
-			t.Errorf("docs/commands.md has no \"JSON: %s\" line for %s", e.JSONShape, e.Name)
+			t.Errorf("guides/reference/commands.md has no \"JSON: %s\" line for %s", e.JSONShape, e.Name)
 		}
 	}
 	for n := range pinned {
@@ -433,43 +426,6 @@ func TestTidyJSONListsPathsAndDryRunRemovesNothing(t *testing.T) {
 	code, out, _ = f.e.run(args...)
 	if code != 0 || out != "{\"dryRun\":false,\"paths\":[]}\n" {
 		t.Errorf("nothing left: %d %q", code, out)
-	}
-}
-
-func TestGendocsCheckJSONNamesWhatDiffersAndKeepsTheExitCode(t *testing.T) {
-	testutil.RequireTools(t)
-	f := newSchemaFixture(t)
-	run := func(a ...string) (int, string) {
-		code, out, _ := f.e.run(append([]string{"gendocs"}, a...)...)
-		return code, out
-	}
-	if code, _ := run("--out", f.docs); code != 0 {
-		t.Fatal(code)
-	}
-	var got struct {
-		OK              bool
-		Differ, Missing []string
-	}
-	code, out := run("--check", "--json", "--out", f.docs)
-	decodeInto(t, out, &got)
-	if code != 0 || !got.OK || len(got.Differ)+len(got.Missing) != 0 || !strings.Contains(out, `"differ":[]`) {
-		t.Errorf("clean: %d %s", code, out)
-	}
-	put(t, filepath.Join(f.docs, "rules.md"), "changed")
-	if err := os.Remove(filepath.Join(f.docs, "themes.md")); err != nil {
-		t.Fatal(err)
-	}
-	code, out = run("--check", "--json", "--out", f.docs)
-	text := func() string { _, o := run("--check", "--out", f.docs); return o }()
-	decodeInto(t, out, &got)
-	if code != 1 || got.OK || !reflect.DeepEqual(got.Differ, []string{"rules.md"}) || !reflect.DeepEqual(got.Missing, []string{"themes.md"}) {
-		t.Errorf("dirty: %d %s", code, out)
-	}
-	if text != "differs rules.md\nmissing themes.md\n" {
-		t.Errorf("the text form changed: %q", text)
-	}
-	if code, out := run("--json", "--out", f.docs); code != 2 || out != "" {
-		t.Errorf("--json without --check: %d %q", code, out)
 	}
 }
 

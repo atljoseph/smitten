@@ -8,9 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	gendocs "smitten/cmd/smitten/gendocs"
 	"smitten/internal/assemble"
-	"smitten/internal/cli"
 	"smitten/internal/rules"
 	"smitten/internal/settings"
 	"smitten/internal/snippets"
@@ -77,10 +75,7 @@ func TestReferenceListHasOneLinePerEntry(t *testing.T) {
 // show prints the section of the page it is read from: the same table builds both.
 func TestReferenceShowIsThePageSection(t *testing.T) {
 	e := newEnv(t)
-	pages, err := gendocs.Pages(cli.IO{Env: testutil.Env(t, e.home)})
-	if err != nil {
-		t.Fatal(err)
-	}
+	pages := referencePages(t)
 	for _, k := range kinds() {
 		_, out, _ := k.run(e, "list", "--json")
 		var rows []struct{ Name string }

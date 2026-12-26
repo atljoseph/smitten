@@ -9,27 +9,27 @@ It works with an AI agent, and it saves tokens: the agent writes only the conten
 <table>
 <tr>
 <td align="center" valign="bottom">
-<a href="examples/exports/clawd-picture-book/v1/clawd-picture-book.pdf"><img src="examples/pages/picture-book.png" height="190" alt="The cover of the picture book Clawd and Smol Fry: the friends by the cave at night, and Santa crossing the moon"><br>Clawd and Smol Fry Picture Book</a>
+<a href="examples/exports/clawd-picture-book-v1.pdf"><img src="examples/pages/picture-book.png" height="190" alt="The cover of the picture book Clawd and Smol Fry: the friends by the cave at night, and Santa crossing the moon"><br>Clawd and Smol Fry Picture Book</a>
 </td>
 <td align="center" valign="bottom">
-<a href="examples/exports/clawd-and-smol-fry/v1/clawd-and-smol-fry.pdf"><img src="examples/pages/clawd-and-smol-fry.png" height="190" alt="The cover of the book Clawd and Smol Fry: the goat on the cave at night, Clawd saying done, and Fry with his tea"><br>Clawd and Smol Fry</a>
+<a href="examples/exports/clawd-and-smol-fry-v1.pdf"><img src="examples/pages/clawd-and-smol-fry.png" height="190" alt="The cover of the book Clawd and Smol Fry: the goat on the cave at night, Clawd saying done, and Fry with his tea"><br>Clawd and Smol Fry</a>
 </td>
 <td align="center" valign="bottom">
-<a href="examples/exports/chili-book/v1/chili-book.pdf"><img src="examples/pages/chili-book.png" height="190" alt="The cover of the Chili Recipe Book, with a pot of chili"><br>Chili Recipe Book</a>
+<a href="examples/exports/chili-book-v1.pdf"><img src="examples/pages/chili-book.png" height="190" alt="The cover of the Chili Recipe Book, with a pot of chili"><br>Chili Recipe Book</a>
 </td>
 <td align="center" valign="bottom">
-<a href="examples/exports/strunk-elements-of-style/v1/strunk-elements-of-style.pdf"><img src="examples/pages/elements-of-style.png" height="190" alt="The title page of The Elements of Style by William Strunk, Jr."><br>The Elements of Style</a>
+<a href="examples/exports/strunk-elements-of-style-v1.pdf"><img src="examples/pages/elements-of-style.png" height="190" alt="The title page of The Elements of Style by William Strunk, Jr."><br>The Elements of Style</a>
 </td>
 </tr>
 <tr>
 <td align="center" valign="bottom">
-<a href="examples/exports/clawd-second-barn-menu/v1/clawd-second-barn-menu.pdf"><img src="examples/pages/barn-menu.png" height="190" alt="The outside of a folded menu for the Second Barn, with a red barn at night on its cover"><br>Second Barn</a>
+<a href="examples/exports/clawd-second-barn-menu-v1.pdf"><img src="examples/pages/barn-menu.png" height="190" alt="The outside of a folded menu for the Second Barn, with a red barn at night on its cover"><br>Second Barn</a>
 </td>
 <td align="center" valign="bottom">
-<a href="examples/exports/nail-salon-menu/v1/nail-salon-menu.pdf"><img src="examples/pages/nail-menu.png" height="190" alt="A one-page menu for the Painted Nail Salon, with prices"><br>Painted Nail Salon</a>
+<a href="examples/exports/nail-salon-menu-v1.pdf"><img src="examples/pages/nail-menu.png" height="190" alt="A one-page menu for the Painted Nail Salon, with prices"><br>Painted Nail Salon</a>
 </td>
 <td colspan="2" align="center" valign="bottom">
-<a href="guide/exports/meet-smitten/v1/meet-smitten.pdf"><img src="examples/pages/meet-smitten.png" height="190" alt="The first slide of Meet smitten"><br>Meet smitten</a>
+<a href="guide/exports/meet-smitten-v1.pdf"><img src="examples/pages/meet-smitten.png" height="190" alt="The first slide of Meet smitten"><br>Meet smitten</a>
 </td>
 </tr>
 </table>
@@ -44,18 +44,18 @@ Each document is kept as Typst source. Typst makes the PDF, PNG and SVG. Pandoc 
 
 Books:
 
-- [Clawd and Smol Fry](examples/exports/clawd-and-smol-fry/v1/clawd-and-smol-fry.pdf): seven short stories about working with an AI. Also as an [EPUB](examples/exports/clawd-and-smol-fry/v1/clawd-and-smol-fry.epub), [Markdown](examples/exports/clawd-and-smol-fry/v1/clawd-and-smol-fry-md/clawd-and-smol-fry.md), [AsciiDoc](examples/exports/clawd-and-smol-fry/v1/clawd-and-smol-fry-adoc/clawd-and-smol-fry.adoc), a [booklet](examples/exports/clawd-booklet/v1/clawd-booklet.pdf) to fold and staple, and a [picture book](examples/exports/clawd-picture-book/v1/clawd-picture-book.pdf).
-- [Chili Recipe Book](examples/exports/chili-book/v1/chili-book.pdf): for home cooks who want a good pot of chili without fuss. Also as [Markdown](examples/exports/chili-book/v1/chili-book-md/chili-book.md).
-- [The Elements of Style](examples/exports/strunk-elements-of-style/v1/strunk-elements-of-style.pdf): Chapter II, seven rules of usage. It shows how an old document is brought in. Also as [Markdown](examples/exports/strunk-elements-of-style/v1/strunk-elements-of-style-md/strunk-elements-of-style.md).
+- [Clawd and Smol Fry](examples/exports/clawd-and-smol-fry-v1.pdf): seven short stories about working with an AI. Also as an [EPUB](examples/exports/clawd-and-smol-fry-v1.epub), [Markdown](examples/exports/clawd-and-smol-fry-v1.md), [AsciiDoc](examples/exports/clawd-and-smol-fry-v1.adoc), a [booklet](examples/exports/clawd-booklet-v1.pdf) to fold and staple, and a [picture book](examples/exports/clawd-picture-book-v1.pdf).
+- [Chili Recipe Book](examples/exports/chili-book-v1.pdf): for home cooks who want a good pot of chili without fuss. Also as [Markdown](examples/exports/chili-book-v1.md).
+- [The Elements of Style](examples/exports/strunk-elements-of-style-v1.pdf): Chapter II, seven rules of usage. It shows how an old document is brought in. Also as [Markdown](examples/exports/strunk-elements-of-style-v1.md).
 
 Smaller things:
 
-- Menus: [Second Barn](examples/exports/clawd-second-barn-menu/v1/clawd-second-barn-menu.pdf), where Fry likes to eat, the [Painted Nail Salon](examples/exports/nail-salon-menu/v1/nail-salon-menu.pdf), and [another](examples/exports/clawd-nail-salon-menu/v1/clawd-nail-salon-menu.pdf) where Fry gets nails done.
-- Certificates: [Goat's](examples/exports/clawd-goat-certificate/v1/clawd-goat-certificate.pdf) and a [gift certificate](examples/exports/nail-salon-gift-certificate/v1/nail-salon-gift-certificate.pdf).
-- Checklists: the [Clawd and Smol Fry Travel Checklist](examples/exports/clawd-fry-travel-checklist/v1/clawd-fry-travel-checklist.pdf), and [Two Lists](examples/exports/clawd-fry-two-lists/v1/clawd-fry-two-lists.pdf), where Clawd plans and Fry waits.
-- Cards: seven [recipe cards](examples/exports/chili-card/v1/chili-card.pdf) and [Strunk's rules](examples/exports/strunk-rule-cards/v1/strunk-rule-cards.pdf) to cut out.
-- For the wall: [Which chili tonight?](examples/exports/chili-wall-chart/v1/chili-wall-chart.pdf) and the [rules of usage](examples/exports/strunk-rules-poster/v1/strunk-rules-poster.pdf).
-- Slides: [Meet smitten](guide/exports/meet-smitten/v1/meet-smitten.pdf), also as [PowerPoint](guide/exports/meet-smitten/v1/meet-smitten.pptx).
+- Menus: [Second Barn](examples/exports/clawd-second-barn-menu-v1.pdf), where Fry likes to eat, the [Painted Nail Salon](examples/exports/nail-salon-menu-v1.pdf), and [another](examples/exports/clawd-nail-salon-menu-v1.pdf) where Fry gets nails done.
+- Certificates: [Goat's](examples/exports/clawd-goat-certificate-v1.pdf) and a [gift certificate](examples/exports/nail-salon-gift-certificate-v1.pdf).
+- Checklists: the [Clawd and Smol Fry Travel Checklist](examples/exports/clawd-fry-travel-checklist-v1.pdf), and [Two Lists](examples/exports/clawd-fry-two-lists-v1.pdf), where Clawd plans and Fry waits.
+- Cards: seven [recipe cards](examples/exports/chili-card-v1.pdf) and [Strunk's rules](examples/exports/strunk-rule-cards-v1.pdf) to cut out.
+- For the wall: [Which chili tonight?](examples/exports/chili-wall-chart-v1.pdf) and the [rules of usage](examples/exports/strunk-rules-poster-v1.pdf).
+- Slides: [Meet smitten](guide/exports/meet-smitten-v1.pdf), also as [PowerPoint](guide/exports/meet-smitten-v1.pptx).
 
 The source of each is in [examples/documents](examples/documents), and of the slides in [guide/meet-smitten](guide/meet-smitten).
 
@@ -63,7 +63,7 @@ The source of each is in [examples/documents](examples/documents), and of the sl
 
 The reviewers are AI too. Each one reads the finished version as one kind of reader, and writes down what got in the way. A review changes nothing by itself.
 
-This one is from the [Chili Recipe Book](examples/exports/chili-book/v1/chili-book.pdf). The `first-timer` has never done this before and follows each step exactly as written. It stopped at this one:
+This one is from the [Chili Recipe Book](examples/exports/chili-book-v1.pdf). The `first-timer` has never done this before and follows each step exactly as written. It stopped at this one:
 
 > Cover and cook for 2 hours, stirring now and then, until a fork pulls the beef apart.
 
@@ -77,7 +77,7 @@ The book now says:
 
 That run had six findings from two reviewers, and all six were fixed. They are kept with the book: [first-timer](examples/documents/chili-book/v1/reviews/2026-12-17-021731/first-timer.json) and [fact-checker](examples/documents/chili-book/v1/reviews/2026-12-17-021731/fact-checker.json).
 
-Then there is the word check. [The Elements of Style](examples/exports/strunk-elements-of-style/v1/strunk-elements-of-style.pdf) came in from an old web page of 2,034 words. `smitten compare` read that page and the new PDF, and found none missing.
+Then there is the word check. [The Elements of Style](examples/exports/strunk-elements-of-style-v1.pdf) came in from an old web page of 2,034 words. `smitten compare` read that page and the new PDF, and found none missing.
 
 ## How a document is kept
 

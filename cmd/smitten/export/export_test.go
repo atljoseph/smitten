@@ -76,7 +76,7 @@ func TestPngIsAllowedWhenTheDocExportsPdf(t *testing.T) {
 	if r.code != 0 {
 		t.Fatalf("exit %d, stderr %q", r.code, r.errOut)
 	}
-	if pngs, _ := filepath.Glob(filepath.Join(out, "*", "*", "*.png")); len(pngs) == 0 {
+	if pngs, _ := filepath.Glob(filepath.Join(out, "chili-book-v1-png", "*.png")); len(pngs) == 0 {
 		t.Errorf("no png written under %s", out)
 	}
 }
@@ -139,7 +139,7 @@ func TestExportPDF(t *testing.T) {
 	if r.code != 0 {
 		t.Fatalf("exit %d\nstdout %s\nstderr %s", r.code, r.out, r.errOut)
 	}
-	want := filepath.Join(out, "chili-book", "v1", "chili-book.pdf")
+	want := filepath.Join(out, "chili-book-v1.pdf")
 	if strings.TrimSpace(r.out) != want {
 		t.Fatalf("stdout %q, want %q", r.out, want)
 	}
@@ -158,7 +158,7 @@ func TestExportPDF(t *testing.T) {
 	if r := call(t, env, cfg, "--workspace", testutil.Workspace(), "--out", out2); r.code != 0 {
 		t.Fatalf("export of every doc: exit %d\n%s", r.code, r.errOut)
 	}
-	if _, err := os.Stat(filepath.Join(out2, "chili-book", "v1", "chili-book.pdf")); err != nil {
+	if _, err := os.Stat(filepath.Join(out2, "chili-book-v1.pdf")); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -185,7 +185,7 @@ func TestLongTableKeepsEveryRow(t *testing.T) {
 	if r.code != 0 {
 		t.Fatalf("exit %d: %s", r.code, r.errOut)
 	}
-	b, err := os.ReadFile(filepath.Join(out, "chili-book", "v1", "chili-book.pdf"))
+	b, err := os.ReadFile(filepath.Join(out, "chili-book-v1.pdf"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -220,7 +220,7 @@ func TestPreviewOpensWithTheSettingApp(t *testing.T) {
 	if !strings.Contains(path, "tmp dir") {
 		t.Fatalf("the preview path %q should hold a space", path)
 	}
-	if !strings.Contains(path, "smitten-preview") || !strings.HasSuffix(path, filepath.Join("chili-book", "v1", "chili-book.pdf")) {
+	if !strings.Contains(path, "smitten-preview") || !strings.HasSuffix(path, "chili-book-v1.pdf") {
 		t.Fatalf("preview path %q", path)
 	}
 	var got string
@@ -290,7 +290,7 @@ func TestHostileTitleReachesTheHeaderAsPlainText(t *testing.T) {
 		if r.code != 0 {
 			t.Fatalf("title %q: exit %d\n%s", title, r.code, r.errOut)
 		}
-		if b, err := os.ReadFile(filepath.Join(out, "chili-book", "v1", "chili-book.pdf")); err != nil || !bytes.HasPrefix(b, []byte("%PDF")) {
+		if b, err := os.ReadFile(filepath.Join(out, "chili-book-v1.pdf")); err != nil || !bytes.HasPrefix(b, []byte("%PDF")) {
 			t.Fatalf("title %q: no PDF (%v)", title, err)
 		}
 		var so, se bytes.Buffer
@@ -348,7 +348,7 @@ func TestWrongCurrentGoesOnToTheNextDoc(t *testing.T) {
 	if r.code != 1 || !strings.Contains(r.errOut, "error bad-option") || !strings.Contains(r.errOut, "v9") {
 		t.Fatalf("exit %d, stderr %q", r.code, r.errOut)
 	}
-	if _, err := os.Stat(filepath.Join(out, "chili-book", "v1", "chili-book.pdf")); err != nil {
+	if _, err := os.Stat(filepath.Join(out, "chili-book-v1.pdf")); err != nil {
 		t.Fatalf("the doc after the broken one was not exported: %v", err)
 	}
 	if r := call(t, env, cfg, "aaa-broken", "v9", "--workspace", ws, "--out", t.TempDir()); r.code != 2 {
@@ -462,7 +462,7 @@ func TestExportDefaultsToOutDir(t *testing.T) {
 	if r := call(t, env, cfg, "chili-book", "v1", "--workspace", ws, "--format", "pdf"); r.code != 0 {
 		t.Fatalf("exit %d, stderr %q", r.code, r.errOut)
 	}
-	if _, err := os.Stat(filepath.Join(ws, "pubs", "chili-book", "v1", "chili-book.pdf")); err != nil {
+	if _, err := os.Stat(filepath.Join(ws, "pubs", "chili-book-v1.pdf")); err != nil {
 		t.Error(err)
 	}
 }
@@ -525,7 +525,7 @@ func TestSrcDirIsHonouredByExport(t *testing.T) {
 	if r := call(t, env, cfg, "chili-book", "--workspace", ws, "--out", out, "--format", "pdf"); r.code != 0 {
 		t.Fatalf("by name: exit %d\n%s", r.code, r.errOut)
 	}
-	if _, err := os.Stat(filepath.Join(out, "chili-book", "v1", "chili-book.pdf")); err != nil {
+	if _, err := os.Stat(filepath.Join(out, "chili-book-v1.pdf")); err != nil {
 		t.Error(err)
 	}
 	if r := call(t, env, cfg, "nonesuch", "--workspace", ws, "--out", out); r.code != 2 {
@@ -536,7 +536,7 @@ func TestSrcDirIsHonouredByExport(t *testing.T) {
 		t.Fatalf("every doc: exit %d\n%s", r.code, r.errOut)
 	}
 	for _, d := range []string{"chili-book", "chili-card"} {
-		if _, err := os.Stat(filepath.Join(all, d)); err != nil {
+		if _, err := os.Stat(filepath.Join(all, d+"-v1.pdf")); err != nil {
 			t.Errorf("%s was not exported: %v", d, err)
 		}
 	}

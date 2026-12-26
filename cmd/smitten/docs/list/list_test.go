@@ -42,7 +42,7 @@ func workspace(t *testing.T, srcDir string) string {
 	put(t, filepath.Join(d, "guide", "v2", "manuscript.smit.json"), `{"title": "Safe Cooking, second", "date": "2027-01-01", "formats": {"docx": {}}}`)
 	put(t, filepath.Join(d, "reading-list", "doc.smit.json"), `{"current": "v1"}`)
 	put(t, filepath.Join(d, "reading-list", "v1", "manuscript.smit.json"), `{"title": "Reading List"}`)
-	put(t, filepath.Join(ws, "exports", "guide", "v2", "guide.pdf"), "x") // only guide v2 has an export folder
+	put(t, filepath.Join(ws, "exports", "guide-v2.pdf"), "x") // only guide v2 is exported
 	return ws
 }
 
@@ -78,7 +78,7 @@ func TestListTable(t *testing.T) {
 	d := filepath.Join(ws, "documents")
 	want = filepath.Base(ws) + "  " + ws + "\n\nDOC  VERSION  FOLDER  EXPORTS\n" +
 		"guide  v1  " + filepath.Join(d, "guide") + "  (not exported)\n" +
-		"guide  v2 *  " + filepath.Join(d, "guide") + "  " + filepath.Join(ws, "exports", "guide", "v2") + "\n" +
+		"guide  v2 *  " + filepath.Join(d, "guide") + "  " + filepath.Join(ws, "exports") + "\n" +
 		"reading-list  v1  " + filepath.Join(d, "reading-list") + "  (not exported)\n\n* is the current version.\n"
 	if code, out, e = runList(t, ws, "--paths"); code != 0 || testutil.Cells(out) != want {
 		t.Errorf("--paths: exit %d, stderr %q\n got:\n%s\nwant:\n%s", code, e, out, want)
@@ -115,7 +115,7 @@ func TestListJSON(t *testing.T) {
 	_, out, _ = runList(t, ws, "second", "--json") // date and exports are present for guide v2
 	f2, _ := json.Marshal(append(builtIn(t), "docx"))
 	want = `[{"doc":"guide","version":"v2","current":true,"title":"Safe Cooking, second","formats":` + string(f2) +
-		`,"date":"2027-01-01","exports":` + strconv.Quote(filepath.Join(ws, "exports", "guide", "v2")) + `}]` + "\n"
+		`,"date":"2027-01-01","exports":` + strconv.Quote(filepath.Join(ws, "exports")) + `}]` + "\n"
 	if out != want {
 		t.Errorf("stdout %q, want %q", out, want)
 	}

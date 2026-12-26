@@ -2,13 +2,13 @@
 
 fry have help now.
 
-![Night at the cave. A fire burns in the cave mouth. On the left clawd, a blocky orange creature, holds up a hammer and says "done!". On the right fry, small, singed and smoking, with a beard down to the ground, holds a cup of tea and looks at clawd. On top of the cave a goat chews grass and looks away. High up on the right, Santa crosses the moon in a sleigh pulled by a small goat. One bright star shines in the sky.](assets/cover.svg)
+![Night at the cave. A fire burns in the cave mouth. On the left clawd, a blocky orange creature, holds up a hammer and says "done!". On the right fry, small, singed and smoking, with a beard down to the ground, holds a cup of tea and looks at clawd. On top of the cave a goat chews grass and looks away. High up on the right, Santa crosses the moon in a sleigh pulled by a small goat. One bright star shines in the sky.](clawd-and-smol-fry-v1-assets/cover.svg)
 
 **share friend.**
 
 github.com/atljoseph/smitten
 
-![QR code that opens the smitten page on GitHub, where the book is](assets/qr-1e73cde7.png)
+![QR code that opens the smitten page on GitHub, where the book is](clawd-and-smol-fry-v1-assets/qr-1e73cde7.png)
 
 **by smol fry**
 
@@ -18,11 +18,11 @@ goat fed by Joseph Gill.
 
 **come sit by fire.** fry ask goat move over.
 
-![Night. Fry with his tea, clawd, bigfoot, grug and Santa sit on logs around a fire. The goat has a log to itself at the front. The log next to it is empty, for the reader. One bright star shines in the sky.](assets/around-the-fire.svg)
+![Night. Fry with his tea, clawd, bigfoot, grug and Santa sit on logs around a fire. The goat has a log to itself at the front. The log next to it is empty, for the reader. One bright star shines in the sky.](clawd-and-smol-fry-v1-assets/around-the-fire.svg)
 
 goat no move. fry get you log.
 
-![Fry: small, singed and smoking, with a beard down to the ground, holding a cup of tea.](assets/fry.svg)
+![Fry: small, singed and smoking, with a beard down to the ground, holding a cup of tea.](clawd-and-smol-fry-v1-assets/fry.svg)
 
 **smol fry.**
 
@@ -30,7 +30,7 @@ fry have cave. fry have tea.\
 fry have mule.\
 now fry have help.
 
-![Clawd: a blocky orange creature with both arms up, smiling.](assets/clawd.svg)
+![Clawd: a blocky orange creature with both arms up, smiling.](clawd-and-smol-fry-v1-assets/clawd.svg)
 
 **clawd.**
 
@@ -38,7 +38,7 @@ clawd is help.\
 clawd is AI.\
 clawd say book done.
 
-![The goat, chewing grass and looking the other way.](assets/goat.svg)
+![The goat, chewing grass and looking the other way.](clawd-and-smol-fry-v1-assets/goat.svg)
 
 **goat.**
 
@@ -51,7 +51,7 @@ fry love goat.
 **fry not first caveman to write book.** grug first.\
 go read [The Grug Brained Developer](https://grugbrain.dev) by Carson Gross. it good.
 
-![Grug: a caveman with dark hair, one thick eyebrow and a spotted yellow hide, holding a club.](assets/grug.svg)
+![Grug: a caveman with dark hair, one thick eyebrow and a spotted yellow hide, holding a club.](clawd-and-smol-fry-v1-assets/grug.svg)
 
 **grug.**
 
@@ -75,7 +75,7 @@ no copy book. goat watching.
 - [ten rule, goat no read](#ten-rule-goat-no-read)
   - [fry make rules](#fry-make-rules)
 
-![Night. Fry with his tea and clawd with both arms up sit by the fire. On the hill behind them the goat chews and looks the other way.](assets/camp.svg)
+![Night. Fry with his tea and clawd with both arms up sit by the fire. On the hill behind them the goat chews and looks the other way.](clawd-and-smol-fry-v1-assets/camp.svg)
 
 ## hang hat on nail
 
@@ -99,7 +99,7 @@ nail outside. clawd hang hat.
 
 **one nail. wrong wall.** hat still get wet.
 
-![A huge red barn at night. Fry's hat hangs on one nail on the outside wall. Tiny fry stands on one side with his tea, looking tired. Clawd stands on the other, both arms up, holding a hammer.](assets/barn.svg)
+![A huge red barn at night. Fry's hat hangs on one nail on the outside wall. Tiny fry stands on one side with his tea, looking tired. Clawd stands on the other, both arms up, holding a hammer.](clawd-and-smol-fry-v1-assets/barn.svg)
 
 ## fry learn count
 
@@ -123,7 +123,7 @@ clawd start fire. make tea for fry. help fry dry cave.
 
 **clawd read fry story.** tuck fry into bed.
 
-![Rain. Three caves in one rocky hill with grass on top. The hole over the first is patched, with clawd dry inside by the fire and the goat on top. Rain pours through holes into the other two. Fry stands between them with his tea.](assets/three-caves.svg)
+![Rain. Three caves in one rocky hill with grass on top. The hole over the first is patched, with clawd dry inside by the fire and the goat on top. Rain pours through holes into the other two. Fry stands between them with his tea.](clawd-and-smol-fry-v1-assets/three-caves.svg)
 
 ## clawd make door
 
@@ -151,7 +151,7 @@ fry look up. goat already on roof. **roof of second barn.**
 
 **clawd smile.** pat fry on back. again. **fry look away.**
 
-![Night. Clawd stands beside fry, hammer in one hand, the other hand on fry back. Fry holds a cup of tea and looks away, up at the goat on the roof of a big red barn. Behind clawd is a stone with one small door drawn on it.](assets/stone-say-door.svg)
+![Night. Clawd stands beside fry, hammer in one hand, the other hand on fry back. Fry holds a cup of tea and looks away, up at the goat on the roof of a big red barn. Behind clawd is a stone with one small door drawn on it.](clawd-and-smol-fry-v1-assets/stone-say-door.svg)
 
 ## fry still need door
 
@@ -175,7 +175,7 @@ fry go look. one small door.
 
 **fry pat clawd on back.** offer clawd tea.
 
-![Night. The cave, in a rocky hill with grass on top, has one small wooden door at last. The goat stands on the grass with a piece of wood in its mouth. Fry smiles, one arm around clawd back. Two red barns stand behind them.](assets/small-door.svg)
+![Night. The cave, in a rocky hill with grass on top, has one small wooden door at last. The goat stands on the grass with a piece of wood in its mouth. Fry smiles, one arm around clawd back. Two red barns stand behind them.](clawd-and-smol-fry-v1-assets/small-door.svg)
 
 ## goat look away
 
@@ -199,7 +199,7 @@ fry ask who check chair. clawd say “goat.”
 
 **fry give job to goat.** fry fault too.
 
-![Night. The goat walks away down the hill. At the top clawd stands by a chair with only two legs, tipping over, and says "goat approve."](assets/goat-down-hill.svg)
+![Night. The goat walks away down the hill. At the top clawd stands by a chair with only two legs, tipping over, and says "goat approve."](clawd-and-smol-fry-v1-assets/goat-down-hill.svg)
 
 ## fry give clawd test
 
@@ -223,7 +223,7 @@ clawd say “clawd pass test?”
 
 **fry say “very pass, clawd.”**
 
-![A gray sky with gray clouds. Fry, looking tired, says "sky green." Clawd, arms up, says "yes!" The cave has its small wooden door. The goat chews grass on top of the cave and looks the other way.](assets/green-sky.svg)
+![A gray sky with gray clouds. Fry, looking tired, says "sky green." Clawd, arms up, says "yes!" The cave has its small wooden door. The goat chews grass on top of the cave and looks the other way.](clawd-and-smol-fry-v1-assets/green-sky.svg)
 
 ## clawd write story
 
@@ -231,7 +231,7 @@ clawd say “clawd pass test?”
 
 clawd write all night. clawd very proud.
 
-![A torn page, held up by one nail.](assets/note-wide.svg)
+![A torn page, held up by one nail.](clawd-and-smol-fry-v1-assets/note-wide.svg)
 
 in big fast cave world of today, hat very important. door very important. fire also very important. hat and door and fire go on big journey together. it not just hat. it journey.
 
@@ -251,13 +251,13 @@ clawd say “clawd write next one!”
 
 **fry say “good. fire get low.”**
 
-![Night. A written page burns in the fire. Fry stands by it with his tea, clawd has both arms up, and the goat looks the other way.](assets/burn-chapter.svg)
+![Night. A written page burns in the fire. Fry stands by it with his tea, clawd has both arms up, and the goat looks the other way.](clawd-and-smol-fry-v1-assets/burn-chapter.svg)
 
 ## ten rule, goat no read
 
 **story done.** now rule. fry carve ten. arm hurt.
 
-![A big gray stone on grass. Fry stands at its corner with a hammer and chisel, still carving. The goat looks over the top, chewing.](assets/rule-stone-wide.svg)
+![A big gray stone on grass. Fry stands at its corner with a hammer and chisel, still carving. The goat looks over the top, chewing.](clawd-and-smol-fry-v1-assets/rule-stone-wide.svg)
 
 ### fry make rules
 
@@ -291,13 +291,13 @@ fry point at seven. fry point at eight.
 
 ***goat drink both.***
 
-![Night. Everybody stands in a row by the fire like a group photo: bigfoot, grug with his club, fry with his tea, the goat, clawd with both arms up, and Santa. One bright star shines in the sky.](assets/by-the-fire.svg)
+![Night. Everybody stands in a row by the fire like a group photo: bigfoot, grug with his club, fry with his tea, the goat, clawd with both arms up, and Santa. One bright star shines in the sky.](clawd-and-smol-fry-v1-assets/by-the-fire.svg)
 
 **fry say done.** goat say nothing. so, done.
 
 come back any time. fire still warm.
 
-![QR code that opens the smitten page on GitHub, where the book is](assets/qr-1e73cde7.png)
+![QR code that opens the smitten page on GitHub, where the book is](clawd-and-smol-fry-v1-assets/qr-1e73cde7.png)
 
 https://github.com/atljoseph/smitten
 

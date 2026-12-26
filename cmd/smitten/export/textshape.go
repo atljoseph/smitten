@@ -541,40 +541,31 @@ func flatCells(v any) {
 	}
 }
 
-// picturesDir is the folder of pictures beside an md or adoc file, as the file links to it.
+// picturesDir ends the name of the folder of pictures beside a version's files: <doc>-<version>-assets.
 const picturesDir = "assets"
 
-// linksPictures says whether a file of the format links to its pictures instead of holding them.
-func linksPictures(format string) bool { return format == "md" || format == "adoc" }
-
-// ownFolder says whether the format gets a folder that holds the file and its pictures: md and adoc
-// always, html when formats.html.folder asks for it.
-func ownFolder(format string, st settings.Settings) bool {
-	return linksPictures(format) || format == "html" && st.HTMLFolder()
+// linksPictures says whether a file of the format links to its pictures instead of holding them: md
+// and adoc always, html when formats.html.folder asks for it. They all share one folder.
+func linksPictures(format string, st settings.Settings) bool {
+	return format == "md" || format == "adoc" || format == "html" && st.HTMLFolder()
 }
 
-// ownFolder is the same for this job. The preview command always makes one file.
-func (j *job) ownFolder(format string) bool { return !j.s.o.live && ownFolder(format, j.res.Settings) }
-
-// folderFile is the file in the folder of its own. A web page is index.html, the name a web server opens.
-func folderFile(dir, doc, format string) string {
-	name := doc + "." + format
-	if format == "html" {
-		name = "index.html"
-	}
-	return filepath.Join(dir, doc+"-"+format, name)
+// linksPictures is the same for this job. The preview command always makes one file.
+func (j *job) linksPictures(format string) bool {
+	return !j.s.o.live && linksPictures(format, j.res.Settings)
 }
 
-// pictures names the files of picturesDir: the name each one gets, by its path in the stage
+// pictures names the files of that folder: the name each one gets, by its path in the stage
 // folder ("/alias/file.png").
 type pictures struct {
+	dir   string            // the folder, as a file links to it
 	names map[string]string // by stage path
 	links map[string]string // the name of a link, by its URL, which names its QR code
 	qrs   map[string]string // the URL of a QR code, by its stage path
 }
 
 func (j *job) newPictures(qrs []string) *pictures {
-	p := &pictures{names: map[string]string{}, links: map[string]string{}, qrs: map[string]string{}}
+	p := &pictures{dir: settings.ExportName(j.res.Doc, j.res.Version) + "-" + picturesDir, names: map[string]string{}, links: map[string]string{}, qrs: map[string]string{}}
 	var names []string
 	for n := range j.res.Settings.Links {
 		names = append(names, n)
@@ -592,7 +583,7 @@ func (j *job) newPictures(qrs []string) *pictures {
 // add gives the picture its name and returns the link to it.
 func (p *pictures) add(src string) string {
 	if n := p.names[src]; n != "" {
-		return picturesDir + "/" + n
+		return p.dir + "/" + n
 	}
 	name := path.Base(src)
 	if u, ok := p.qrs[src]; ok {
@@ -612,7 +603,7 @@ func (p *pictures) add(src string) string {
 		name = base + "-" + strconv.Itoa(n) + ext
 	}
 	p.names[src] = name
-	return picturesDir + "/" + name
+	return p.dir + "/" + name
 }
 
 // taken ignores case, as the file systems of macOS and Windows do.

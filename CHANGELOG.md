@@ -2,6 +2,13 @@
 
 What changed for people who use smitten, newest first. Until 0.0.8 it was called docsmith.
 
+## 0.0.21 (2026-12-25)
+
+- Finished files go right in `exports/`, and the name says the version: `exports/menu-v1.pdf`, where it was `exports/menu/v1/menu.pdf`. What you exported before stays where it is.
+- Markdown, AsciiDoc and a web page with `"folder": true` share one folder of pictures, `menu-v1-assets/`. The web page is `menu-v1.html` beside it, where it was `index.html` in a folder of its own.
+- PNG and SVG pages go in a folder too: `menu-v1-png/` and `menu-v1-svg/`.
+- When two docs would make a file with the same name, export stops and names them.
+
 ## 0.0.20 (2026-12-25)
 
 - A workspace can keep its docs right in its own folder, beside `exports/`: set `"srcDir": "."` in `work.smit.json`. Export still refuses to write into a doc.

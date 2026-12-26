@@ -88,23 +88,15 @@ func Run(args []string, c cli.IO) int {
 	}
 	if exportDir != "" {
 		ds, err := subdirs(exportDir)
-		if bad(exportDir, err) {
+		if bad(exportDir, err) || !addTmp(exportDir) {
 			return 1
 		}
-		for _, d := range ds {
-			vs, err := subdirs(filepath.Join(exportDir, d))
-			if bad(filepath.Join(exportDir, d), err) {
-				return 1
+		for _, d := range ds { // the folders of pictures and of pages
+			if i := strings.LastIndex(d, "-"); i < 0 || d[i+1:] != "assets" && !settings.ValidFormat(d[i+1:]) {
+				continue
 			}
-			for _, v := range vs {
-				if !addTmp(filepath.Join(exportDir, d, v)) {
-					return 1
-				}
-				for _, f := range []string{"html", "md", "adoc"} { // the formats export gives a folder of their own
-					if !addTmp(filepath.Join(exportDir, d, v, d+"-"+f)) {
-						return 1
-					}
-				}
+			if !addTmp(filepath.Join(exportDir, d)) {
+				return 1
 			}
 		}
 	}

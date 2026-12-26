@@ -74,7 +74,7 @@ func Groups() []Group {
 			Items: []Item{
 				{Name: "work.smit.json", Text: "The workspace's settings. Its presence is what makes the folder a workspace.", Owner: "internal/settings/workspace.go"},
 				{Name: d.Src + "/", Text: "The docs, one folder each (srcDir). A folder is a doc when it holds doc.smit.json, whatever its name; a folder beginning with a dot is never a doc. vet reports a doc folder outside it as stray-doc.", Owner: "internal/settings/dirs.go"},
-				{Name: d.Out + "/", Text: "The exports (outDir): one folder per doc and version.", Owner: "internal/settings/dirs.go"},
+				{Name: d.Out + "/", Text: "The exports (outDir): one file per version and format, <doc>-<version>.<format>. Pictures that md, adoc or html link to are in <doc>-<version>-assets/, and the pages of a png or svg in a folder too, <doc>-<version>-png/ or -svg/.", Owner: "internal/settings/dirs.go"},
 				{Name: d.Roles + "/", Text: "The roles — reviewers, proofreaders and iterators — one <name>.json file each, every file saying its type (rolesDir). Built-in ones need no file.", Owner: "internal/settings/dirs.go"},
 				{Name: d.Themes + "/", Text: "The workspace's own themes, one folder each (themesDir); see themes.md.", Owner: "internal/settings/dirs.go"},
 				{Name: d.Fonts + "/", Text: "The workspace's own font files (.ttf, .otf). Make the folder when you have one to add: a font in it can be named by every doc, and wins over a font of the same name in your own fonts folder or on the computer. smitten install fonts <font> --workspace <name> downloads one into it. See themes.md.", Owner: "internal/settings/dirs.go"},

@@ -77,7 +77,7 @@ type command struct {
 var commands = map[string]command{
 	"export": {
 		Summary: "Exports every doc, one doc, or one version, in all formats or one, to the folder given with --out",
-		Detail:  "With no --out the folder is the workspace's outDir folder (exports/ when unset). The files go in <doc>/<version>/.",
+		Detail:  "With no --out the folder is the workspace's outDir folder (exports/ when unset). The files are <doc>-<version>.<format>.",
 		Usage:   "export [<doc> [<version>]] [--format pdf] [--out <folder>] [--preview] [--watch] [--all-versions] [--workspace <name or folder>] [--config <path>]",
 		Flags:   export.Flags,
 		Run:     export.Run,

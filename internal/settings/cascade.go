@@ -171,7 +171,8 @@ func (s Settings) PageFor(format string) Page {
 	return s.Page
 }
 
-// HTMLFolder says whether the html export is a folder, index.html and its pictures, and not one file.
+// HTMLFolder says whether the html export links to its pictures in the folder it shares with md and
+// adoc, and does not hold them.
 func (s Settings) HTMLFolder() bool {
 	on, _ := s.Formats["html"]["folder"].(bool)
 	return on

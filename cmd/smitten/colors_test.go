@@ -144,7 +144,7 @@ func TestWorkspaceColorServesSwatchInVetAndExport(t *testing.T) {
 	if code, so, se := e.run("export", "guide", "--format", "pdf", "--out", o, "--workspace", ws, "--config", e.config); code != 0 {
 		t.Fatalf("export: %d %s%s", code, so, se)
 	}
-	if st, err := os.Stat(filepath.Join(o, "guide", "v1", "guide.pdf")); err != nil || st.Size() == 0 {
+	if st, err := os.Stat(filepath.Join(o, "guide-v1.pdf")); err != nil || st.Size() == 0 {
 		t.Errorf("no pdf: %v", err)
 	}
 	put(t, filepath.Join(ws, "work.smit.json"), `{}`)

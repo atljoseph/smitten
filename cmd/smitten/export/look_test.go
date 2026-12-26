@@ -25,7 +25,7 @@ func TestCheckBoxGlyphsComeFromAnEmbeddedFont(t *testing.T) {
 	if r := call(t, env, cfg, "chili-book", "--workspace", ws, "--format", "pdf", "--out", out); r.code != 0 {
 		t.Fatalf("exit %d: %s", r.code, r.errOut)
 	}
-	b, err := os.ReadFile(filepath.Join(out, "chili-book", "v1", "chili-book.pdf"))
+	b, err := os.ReadFile(filepath.Join(out, "chili-book-v1.pdf"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -59,7 +59,7 @@ func TestColorsReachTheTemplate(t *testing.T) {
 		if r := call(t, env, cfg, "chili-book", "--workspace", ws, "--format", "svg", "--out", out); r.code != 0 {
 			t.Fatalf("exit %d: %s", r.code, r.errOut)
 		}
-		svg, err := os.ReadFile(filepath.Join(out, "chili-book", "v1", "chili-book-v1-1.svg"))
+		svg, err := os.ReadFile(filepath.Join(out, "chili-book-v1-svg", "chili-book-v1-1.svg"))
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -96,7 +96,7 @@ func TestColorsReachHTML(t *testing.T) {
 		if r := call(t, env, cfg, "chili-book", "--workspace", ws, "--format", "html", "--out", out); r.code != 0 {
 			t.Fatalf("exit %d: %s", r.code, r.errOut)
 		}
-		page, err := os.ReadFile(filepath.Join(out, "chili-book", "v1", "chili-book.html"))
+		page, err := os.ReadFile(filepath.Join(out, "chili-book-v1.html"))
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -169,7 +169,7 @@ func TestFooterTopAndTocAreLinks(t *testing.T) {
 	if r := call(t, env, cfg, "chili-book", "--workspace", ws, "--format", "pdf", "--out", out); r.code != 0 {
 		t.Fatalf("exit %d: %s", r.code, r.errOut)
 	}
-	got := internalLinks(t, filepath.Join(out, "chili-book", "v1", "chili-book.pdf"), 4)
+	got := internalLinks(t, filepath.Join(out, "chili-book-v1.pdf"), 4)
 	if len(got) != 2 || got[0] != 2 || got[1] != 1 {
 		t.Errorf("page 4 footer links point at pages %v, want [2 1] (the Alpha heading, the contents)", got)
 	}
@@ -189,7 +189,7 @@ func TestFooterTocIsEmptyWithoutAnOutline(t *testing.T) {
 	if r := call(t, env, cfg, "chili-book", "--workspace", ws, "--format", "pdf", "--out", out); r.code != 0 {
 		t.Fatalf("exit %d: %s", r.code, r.errOut)
 	}
-	d, err := pdf.Open(filepath.Join(out, "chili-book", "v1", "chili-book.pdf"))
+	d, err := pdf.Open(filepath.Join(out, "chili-book-v1.pdf"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -221,7 +221,7 @@ func TestFooterTocFallsBackToTheContentsLabel(t *testing.T) {
 	if r := call(t, env, cfg, "chili-book", "--workspace", ws, "--format", "pdf", "--out", out); r.code != 0 {
 		t.Fatalf("exit %d: %s", r.code, r.errOut)
 	}
-	got := internalLinks(t, filepath.Join(out, "chili-book", "v1", "chili-book.pdf"), 3)
+	got := internalLinks(t, filepath.Join(out, "chili-book-v1.pdf"), 3)
 	if len(got) != 2 || got[0] != 2 || got[1] != 1 {
 		t.Errorf("page 3 footer links point at pages %v, want [2 1] (Alpha, the contents heading)", got)
 	}
@@ -242,7 +242,7 @@ func TestFooterListIsLeftAndRight(t *testing.T) {
 	if r := call(t, env, cfg, "chili-book", "--workspace", ws, "--format", "pdf", "--out", out); r.code != 0 {
 		t.Fatalf("exit %d: %s", r.code, r.errOut)
 	}
-	f, r, err := lp.Open(filepath.Join(out, "chili-book", "v1", "chili-book.pdf"))
+	f, r, err := lp.Open(filepath.Join(out, "chili-book-v1.pdf"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -291,7 +291,7 @@ func TestManuscriptDateIsTheDateInTheFooter(t *testing.T) {
 		if r := call(t, env, cfg, "chili-book", "--workspace", ws, "--format", "pdf", "--out", out); r.code != 0 {
 			t.Fatalf("exit %d: %s", r.code, r.errOut)
 		}
-		d, err := pdf.Open(filepath.Join(out, "chili-book", "v1", "chili-book.pdf"))
+		d, err := pdf.Open(filepath.Join(out, "chili-book-v1.pdf"))
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -321,7 +321,7 @@ func TestHeaderFooterSectionPrevAndNextAreLinks(t *testing.T) {
 	if r := call(t, env, cfg, "chili-book", "--workspace", ws, "--format", "pdf", "--out", out); r.code != 0 {
 		t.Fatalf("exit %d: %s", r.code, r.errOut)
 	}
-	file := filepath.Join(out, "chili-book", "v1", "chili-book.pdf")
+	file := filepath.Join(out, "chili-book-v1.pdf")
 	// page 1 holds the title and Alpha; pages 2 and 3 hold Beta and Gamma
 	for page, want := range map[int][]int{1: {1, 2}, 2: {1, 2, 3}, 3: {2, 3}} {
 		if got := internalLinks(t, file, page); !slices.Equal(got, want) {

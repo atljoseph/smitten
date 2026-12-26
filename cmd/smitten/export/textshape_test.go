@@ -36,16 +36,12 @@ func exportText(t *testing.T, format, body string) string {
 	if r := call(t, env, cfg, "chili-book", "--workspace", ws, "--format", format, "--out", out); r.code != 0 {
 		t.Fatalf("%s: exit %d: %s", format, r.code, r.errOut)
 	}
-	dir := filepath.Join(out, "chili-book", "v1")
-	if linksPictures(format) {
-		dir = filepath.Join(dir, "chili-book-"+format)
-	}
-	return dir
+	return out
 }
 
 func readText(t *testing.T, format, body string) string {
 	t.Helper()
-	b, err := os.ReadFile(filepath.Join(exportText(t, format, body), "chili-book."+format))
+	b, err := os.ReadFile(filepath.Join(exportText(t, format, body), "chili-book-v1."+format))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -65,7 +61,7 @@ func wantAll(t *testing.T, format, got string, want ...string) {
 // a heading's anchor, every picture in the folder beside it, and no raw html.
 func TestMarkdownCopy(t *testing.T) {
 	dir := exportText(t, "md", "")
-	b, err := os.ReadFile(filepath.Join(dir, "chili-book.md"))
+	b, err := os.ReadFile(filepath.Join(dir, "chili-book-v1.md"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -90,16 +86,9 @@ func TestMarkdownCopy(t *testing.T) {
 			t.Error(err)
 		}
 	}
-	// the file and its pictures are one folder to send, with nothing beside it
-	for d, want := range map[string]string{dir: "assets chili-book.md", filepath.Dir(dir): "chili-book-md"} {
-		ents, _ := os.ReadDir(d)
-		var got []string
-		for _, e := range ents {
-			got = append(got, e.Name())
-		}
-		if s := strings.Join(got, " "); s != want {
-			t.Errorf("%s holds %q, want %q", d, s, want)
-		}
+	ents, _ := os.ReadDir(dir) // the file, and its pictures beside it
+	if len(ents) != 2 || ents[0].Name() != "chili-book-v1-assets" || ents[1].Name() != "chili-book-v1.md" {
+		t.Errorf("the export folder holds %v", ents)
 	}
 	if len(links) == 0 || len(pics) != 2 {
 		t.Errorf("%d links and %d pictures, want links and the 2 pictures", len(links), len(pics))
@@ -117,7 +106,7 @@ func TestAsciiDocCopy(t *testing.T) {
 		t.Errorf("header:\n%.300s", adoc)
 	}
 	wantAll(t, "adoc", adoc, "\ntoc::[]\n\n== Start here\n", "[[weeknight-chili]]\n=== Weeknight chili\n",
-		`image:assets/pot.png["A checkered red and yellow tile"`)
+		`image:chili-book-v1-assets/pot.png["A checkered red and yellow tile"`)
 	links := regexp.MustCompile(`<<([^,>]*),`).FindAllStringSubmatch(adoc, -1)
 	for _, l := range links {
 		if !strings.Contains(adoc, "\n[["+l[1]+"]]\n") {
@@ -152,7 +141,7 @@ func TestPlainTextCopy(t *testing.T) {
 // The epub names its author, its language and its contents; every page is well-formed; every link
 // and picture inside it is there; and the title is not on a page of its own before the cover.
 func TestEPUBCopy(t *testing.T) {
-	files := zipText(t, filepath.Join(exportText(t, "epub", ""), "chili-book.epub"))
+	files := zipText(t, filepath.Join(exportText(t, "epub", ""), "chili-book-v1.epub"))
 	opf := files["EPUB/content.opf"]
 	wantAll(t, "epub", opf, "<dc:title id=\"epub-title-1\">Chili Recipe Book<", ">Sample Author<", "<dc:language>en<", "urn:smitten:")
 	wantAll(t, "epub", files["EPUB/nav.xhtml"], "Table of Contents", ">Weeknight chili<")
@@ -208,7 +197,7 @@ func TestChaptersAtTwoLevelsStandAtOne(t *testing.T) {
 	body := "= Chili Recipe Book\n\n#outline(title: [Table of Contents], depth: 2)\n\n== One\n\na\n\n== Two\n\nb\n\n= Last\n\nc\n\n== Under last\n\nd\n"
 	wantAll(t, "md", readText(t, "md", body), "- [One](#one)\n- [Two](#two)\n- [Last](#last)\n  - [Under last]", "\n## One\n", "\n## Two\n", "\n## Last\n", "\n### Under last\n")
 	wantAll(t, "adoc", readText(t, "adoc", body), "\n== One\n", "\n== Two\n", "\n== Last\n", "\n=== Under last\n")
-	files := zipText(t, filepath.Join(exportText(t, "epub", body), "chili-book.epub"))
+	files := zipText(t, filepath.Join(exportText(t, "epub", body), "chili-book-v1.epub"))
 	for _, h := range []string{"One", "Two", "Last"} {
 		n := 0
 		for name, text := range files {
@@ -238,24 +227,41 @@ func TestTextCopiesDropTheLayout(t *testing.T) {
 	wantAll(t, "adoc", adoc, "== Left\n\nright words\n")
 }
 
-// A doc with no picture leaves no picture folder, also when an earlier export made one.
-func TestPictureFolderIsReplaced(t *testing.T) {
-	dir := filepath.Join(t.TempDir(), "assets")
-	pic := filepath.Join(t.TempDir(), "a.png")
-	if err := os.WriteFile(pic, []byte("x"), 0o644); err != nil {
+// md, adoc and html share one folder of pictures. A picture goes when no file links to it any more,
+// one that another format still links to stays, and with no picture there is no folder.
+func TestPictureFolderKeepsWhatAFileLinksTo(t *testing.T) {
+	base := filepath.Join(t.TempDir(), "d-v1")
+	dir := base + "-assets"
+	pic := writeFile(t, filepath.Join(t.TempDir(), "a.png"), "x")
+	html := writeFile(t, base+".html", `<img src="d-v1-assets/page.png">`)
+	place := func(names ...string) string {
+		pics := map[string]string{}
+		for _, n := range names {
+			pics[n] = pic
+		}
+		if err := placePictures(dir, base, pics); err != nil {
+			t.Fatal(err)
+		}
+		ents, _ := os.ReadDir(dir)
+		var got []string
+		for _, e := range ents {
+			got = append(got, e.Name())
+		}
+		return strings.Join(got, " ")
+	}
+	for _, c := range []struct {
+		names []string
+		want  string
+	}{{[]string{"old.png", "page.png"}, "old.png page.png"}, {[]string{"new.png"}, "new.png page.png"}} {
+		if got := place(c.names...); got != c.want {
+			t.Errorf("with %v the folder holds %q, want %q", c.names, got, c.want)
+		}
+	}
+	if err := os.Remove(html); err != nil { // the test's own file
 		t.Fatal(err)
 	}
-	if err := placePictures(dir, map[string]string{"old.png": pic}); err != nil {
-		t.Fatal(err)
-	}
-	if err := placePictures(dir, map[string]string{"new.png": pic}); err != nil {
-		t.Fatal(err)
-	}
-	if ents, _ := os.ReadDir(dir); len(ents) != 1 || ents[0].Name() != "new.png" {
-		t.Errorf("want only new.png: %v", ents)
-	}
-	if err := placePictures(dir, nil); err != nil {
-		t.Fatal(err)
+	if got := place(); got != "" {
+		t.Errorf("with no picture it holds %q", got)
 	}
 	if _, err := os.Stat(dir); !os.IsNotExist(err) {
 		t.Errorf("the folder stays: %v", err)

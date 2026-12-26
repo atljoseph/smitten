@@ -168,7 +168,7 @@ func TestHeaderNameExportsLikeItsLines(t *testing.T) {
 		if code, so, se := e.run("export", name, "--format", "pdf", "--out", out, "--workspace", ws, "--config", e.config); code != 0 {
 			t.Fatalf("%s: %d %s%s", name, code, so, se)
 		}
-		pdf[name], _ = os.ReadFile(filepath.Join(out, name, "v1", name+".pdf"))
+		pdf[name], _ = os.ReadFile(filepath.Join(out, name+"-v1.pdf"))
 	}
 	if len(pdf["navlines"]) == 0 || string(pdf["custlist"]) == string(pdf["navlines"]) {
 		t.Fatal("the control makes the same pdf as the built-in, so the comparison proves nothing")

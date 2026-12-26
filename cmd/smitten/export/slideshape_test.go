@@ -20,7 +20,7 @@ func TestSlidesKeepThePicturesOfAGrid(t *testing.T) {
 	if r := call(t, env, cfg, "chili-book", "--workspace", ws, "--format", "pptx", "--out", out); r.code != 0 {
 		t.Fatalf("exit %d: %s", r.code, r.errOut)
 	}
-	z := zipText(t, filepath.Join(out, "chili-book", "v1", "chili-book.pptx"))
+	z := zipText(t, filepath.Join(out, "chili-book-v1.pptx"))
 	slide := func(n string) string { return z["ppt/slides/slide"+n+".xml"] }
 	for _, c := range []struct {
 		n    string

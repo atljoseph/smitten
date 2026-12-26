@@ -80,11 +80,11 @@ func ExportMan() string {
 | Remake the files on every save, until Ctrl+C | ` + "`smitten export <doc> --watch`" + ` |
 | Make every version, or every doc | ` + "`smitten export <doc> --all-versions`, `smitten export`" + ` |
 
-The files go in ` + "`<doc>/<version>/`" + ` of the exports folder, and an export replaces the ones it made before. Markdown and AsciiDoc link to their pictures, so each goes one folder deeper: ` + "`<doc>-md/`" + ` or ` + "`<doc>-adoc/`" + ` holds the file and its ` + "`assets/`" + ` folder. A web page is one file with its pictures inside; for a website, set ` + "`\"formats\": {\"html\": {\"folder\": true}}`" + ` and it is a folder too: ` + "`<doc>-html/`" + ` with ` + "`index.html`" + ` and ` + "`assets/`" + `.
+Each file is ` + "`<doc>-<version>.<format>`" + ` in the exports folder, and an export replaces the ones it made before. Markdown and AsciiDoc link to their pictures, which are in one folder beside them, ` + "`<doc>-<version>-assets/`" + `. A web page is one file with its pictures inside; for a website, set ` + "`\"formats\": {\"html\": {\"folder\": true}}`" + ` and it links to the same folder.
 
 **Which formats.** The ` + "`formats`" + ` setting of the workspace, the doc or the version names them; ` + "`smitten config <doc>`" + ` prints the ones in use and where each was set. ` + "`--format`" + ` makes one format for this run only and changes no setting.
 
-**What each keeps.** PDF, PNG and SVG come from Typst and show the page as designed; PNG and SVG are one file per page. HTML, DOCX and PPTX come from Pandoc: they keep the text, headings, lists, tables, links and pictures, but page layout is lost or flattened.
+**What each keeps.** PDF, PNG and SVG come from Typst and show the page as designed; PNG and SVG are one file per page, in a folder of their own. HTML, DOCX and PPTX come from Pandoc: they keep the text, headings, lists, tables, links and pictures, but page layout is lost or flattened.
 
 **When it stops.** An error in the doc stops the export, and nothing is written; a warning does not stop it. ` + "`smitten vet <doc>`" + ` lists both.
 `

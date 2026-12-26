@@ -74,7 +74,7 @@ func newSchemaFixture(t *testing.T) *schemaFixture {
 	put(t, filepath.Join(ws, "roles", "parent.json"), reviewerJSON)
 	put(t, filepath.Join(ws, "roles", "crew.json"), `{"type": "reviewer", "description": "d", "members": [{"reviewer": "parent", "weight": 1}]}`)
 	put(t, filepath.Join(ws, "roles", "gu.json"), strings.Replace(proofreaderJSON, "KIND", "update", 1))
-	put(t, filepath.Join(ws, "exports", "guide", "v1", "guide.pdf"), "x")
+	put(t, filepath.Join(ws, "exports", "guide-v1.pdf"), "x")
 	put(t, filepath.Join(g, ".smit-tmp-left"), "x")
 	png := filepath.Join(e.work, "qr.png")
 	if code, _, se := e.run("qr", "encode", "https://example.org/decode", "--out", png, "--config", e.config); code != 0 {

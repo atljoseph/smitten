@@ -65,7 +65,7 @@ func TestOldBuiltInNamesStillWorkWithANoticeOnStderr(t *testing.T) {
 	if strings.Contains(out, "note:") || strings.Count(se, programNote+"\n") != 1 {
 		t.Errorf("export: the notice belongs once on stderr only\nstdout: %q\nstderr: %q", out, se)
 	}
-	if _, err := os.Stat(filepath.Join(o, "d", "v1", "d.pdf")); err != nil {
+	if _, err := os.Stat(filepath.Join(o, "d-v1.pdf")); err != nil {
 		t.Error(err)
 	}
 }

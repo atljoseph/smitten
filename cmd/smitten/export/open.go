@@ -105,13 +105,13 @@ func openDoc(pos []string, o options, only bool, c cli.IO) int {
 	if o.format == sourceFormat {
 		return openPath(sourceFormat, filepath.Join(res.VersionDir, assemble.Manuscript), s.user, only, c)
 	}
-	dir := filepath.Join(settings.AbsFrom(c.HomeDir, s.ws, res.Settings.OutDir), res.Doc, res.Version)
+	dir := settings.AbsFrom(c.HomeDir, s.ws, res.Settings.OutDir)
 	formats := settings.FormatOrder // pdf is first
 	if o.format != "" {
 		formats = []string{o.format}
 	}
 	for _, f := range formats {
-		if path := exported(dir, res.Doc, res.Version, f, res.Settings); path != "" {
+		if path := exported(dir, settings.ExportName(res.Doc, res.Version), f); path != "" {
 			return openPath(f, path, s.user, only, c)
 		}
 	}
@@ -128,13 +128,10 @@ func openDoc(pos []string, o options, only bool, c cli.IO) int {
 
 // exported is the file export wrote for the format, the first page of a png or svg, or "" when
 // there is none.
-func exported(dir, doc, version, format string, st settings.Settings) string {
-	path := filepath.Join(dir, doc+"."+format)
-	switch {
-	case ownFolder(format, st):
-		path = folderFile(dir, doc, format)
-	case format == "png" || format == "svg":
-		path = filepath.Join(dir, fmt.Sprintf("%s-%s-1.%s", doc, version, format))
+func exported(dir, name, format string) string {
+	path := filepath.Join(dir, name+"."+format)
+	if format == "png" || format == "svg" {
+		path = filepath.Join(settings.ExportFolder(dir, name, format), name+"-1."+format)
 	}
 	if !fileExists(path) {
 		return ""

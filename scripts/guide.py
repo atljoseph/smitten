@@ -170,7 +170,7 @@ def main(args):
             f.write("{}")
         export = ["go", "run", "-tags", "dev", ".", "export", DOC, "--workspace", "guide", "--config", config]
         run(*export, "--format", "md", "--out", tmp)
-        with open(os.path.join(tmp, DOC, "v1", DOC + "-md", DOC + ".md"), encoding="utf-8") as f:
+        with open(os.path.join(tmp, DOC + "-v1.md"), encoding="utf-8") as f:
             files = build(f.read())
         if not check and into == ROOT:
             print(run(*export, "--format", "pdf"), end="")

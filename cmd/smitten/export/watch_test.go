@@ -30,7 +30,7 @@ func watchedPDF(t *testing.T) (w *watcher, sec, pdf string, stdout, stderr func(
 	if code := s.exportDoc("chili-book", ""); code != 0 {
 		t.Fatalf("first export: exit %d, stderr %q", code, se.String())
 	}
-	return w, sec, filepath.Join(out, "chili-book", "v1", "chili-book.pdf"), so.String, se.String
+	return w, sec, filepath.Join(out, "chili-book-v1.pdf"), so.String, se.String
 }
 
 func writeSection(t *testing.T, path, body string) {

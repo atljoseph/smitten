@@ -49,7 +49,7 @@ func TestCuratedTemplatesMakeDocsThatVetAndExport(t *testing.T) {
 			if code, out, se := e.run("export", "d", "--format", "pdf", "--out", o, "--workspace", ws, "--config", e.config); code != 0 {
 				t.Fatalf("export: %d %s%s", code, out, se)
 			}
-			d, err := pdf.Open(filepath.Join(o, "d", "v1", "d.pdf"))
+			d, err := pdf.Open(filepath.Join(o, "d-v1.pdf"))
 			if err != nil {
 				t.Fatal(err)
 			}

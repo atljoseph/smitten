@@ -42,7 +42,7 @@ func TestThemeColorsReachThePDFPage(t *testing.T) {
 		if r := call(t, env, cfg, "chili-book", "--workspace", ws, "--format", "svg", "--out", out); r.code != 0 {
 			t.Fatalf("exit %d: %s", r.code, r.errOut)
 		}
-		svg, err := os.ReadFile(filepath.Join(out, "chili-book", "v1", "chili-book-v1-1.svg"))
+		svg, err := os.ReadFile(filepath.Join(out, "chili-book-v1-svg", "chili-book-v1-1.svg"))
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -78,8 +78,8 @@ func TestTodoKeepsItsBarInHTMLAndDocx(t *testing.T) {
 			t.Fatalf("%s: exit %d: %s", f, r.code, r.errOut)
 		}
 	}
-	dir := filepath.Join(out, "chili-book", "v1")
-	page, err := os.ReadFile(filepath.Join(dir, "chili-book.html"))
+	dir := out
+	page, err := os.ReadFile(filepath.Join(dir, "chili-book-v1.html"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -91,7 +91,7 @@ func TestTodoKeepsItsBarInHTMLAndDocx(t *testing.T) {
 	if strings.Contains(string(page), "smitten-todo") {
 		t.Error("the html keeps the lib's marker")
 	}
-	zr, err := zip.OpenReader(filepath.Join(dir, "chili-book.docx"))
+	zr, err := zip.OpenReader(filepath.Join(dir, "chili-book-v1.docx"))
 	if err != nil {
 		t.Fatal(err)
 	}

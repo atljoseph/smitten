@@ -1,6 +1,6 @@
 # Chili Recipe Book
 
-![A steaming pot of chili with beans, sour cream and herbs, a wooden spoon, and a red chili pepper on the front](assets/pot.png)
+![A steaming pot of chili with beans, sour cream and herbs, a wooden spoon, and a red chili pepper on the front](chili-book-v1-assets/pot.png)
 
 ## Table of Contents
 
@@ -547,6 +547,6 @@ Start with [Weeknight chili](#weeknight-chili). It teaches the base that every o
 
 Cook a recipe twice before you change it, then change one thing at a time.
 
-![https://en.wikipedia.org/wiki/Chili_con_carne](assets/qr-more-about-chili.png)
+![https://en.wikipedia.org/wiki/Chili_con_carne](chili-book-v1-assets/qr-more-about-chili.png)
 
 more-about-chili

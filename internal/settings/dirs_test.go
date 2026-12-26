@@ -33,7 +33,7 @@ func TestSrcDirCanBeTheWorkspaceItself(t *testing.T) {
 	for _, dot := range []string{".", "./"} {
 		ws := wsWith(t, `{"srcDir": "`+dot+`"}`)
 		write(t, filepath.Join(ws, "a", "doc.smit.json"), "{}")
-		write(t, filepath.Join(ws, "exports", "a", "v1", "a.pdf"), "")
+		write(t, filepath.Join(ws, "exports", "a-v1.pdf"), "")
 		if _, fs := Read(filepath.Join(ws, "work.smit.json"), Workspace, "w"); len(fs) != 0 {
 			t.Errorf("%q: %+v", dot, fs)
 		}

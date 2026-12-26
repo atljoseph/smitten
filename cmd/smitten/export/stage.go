@@ -56,8 +56,17 @@ func (j *job) docFormat(p *assemble.Prepared, format, dest string) (pics map[str
 		}
 	}
 	var beside *pictures
-	if j.ownFolder(format) {
+	if j.linksPictures(format) {
 		beside = j.newPictures(qrs)
+		rules.Walk(doc, func(m map[string]any) { // named in the doc's own order, so every format gives a picture the same name
+			if c, _ := m["c"].([]any); m["t"] == "Image" && len(c) == 3 {
+				if tgt, _ := c[2].([]any); len(tgt) > 0 {
+					if src, _ := tgt[0].(string); allowed[src] {
+						beside.add(src)
+					}
+				}
+			}
+		})
 	}
 	showTitle := true // Pandoc's title block; the html drops it when the cover prints the title, the pptx when the first slide does
 	if format == "html" {

@@ -30,7 +30,7 @@ func exportThemed(t *testing.T, ws string) (string, result) {
 	env, cfg := setup(t)
 	out := t.TempDir()
 	r := call(t, env, cfg, "chili-book", "--workspace", ws, "--format", "pdf", "--out", out)
-	return filepath.Join(out, "chili-book", "v1", "chili-book.pdf"), r
+	return filepath.Join(out, "chili-book-v1.pdf"), r
 }
 
 // pageBox is the width and height of a pdf page in points.
@@ -176,7 +176,7 @@ func TestPrintThemesExportHTMLInReadingOrder(t *testing.T) {
 		if r := call(t, env, cfg, "chili-book", "--workspace", ws, "--format", "html", "--out", out); r.code != 0 {
 			t.Fatalf("%s: exit %d: %s", theme, r.code, r.errOut)
 		}
-		b, err := os.ReadFile(filepath.Join(out, "chili-book", "v1", "chili-book.html"))
+		b, err := os.ReadFile(filepath.Join(out, "chili-book-v1.html"))
 		if err != nil {
 			t.Fatal(err)
 		}

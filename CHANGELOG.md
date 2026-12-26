@@ -2,6 +2,12 @@
 
 What changed for people who use smitten, newest first. Until 0.0.8 it was called docsmith.
 
+## 0.0.19 (2026-12-25)
+
+- The set-up guide (`smitten man show setup`) has a step for getting an AI agent: GitHub Copilot, Claude Code or another.
+- The README, the set-up guide and a new page for developers, DEVELOPING.md, are now one smitten doc in `guide/`, with one PDF of it all.
+- `smitten vet` no longer calls a picture of a page a QR code when the page only has one on it. A picture that is a QR code is still an error.
+
 ## 0.0.18 (2026-12-25)
 
 - A web page can be exported as a folder: set `"formats": {"html": {"folder": true}}` and the export makes `<doc>-html/` with `index.html` and its pictures as files in `assets/`. The style sheet and fonts stay inside `index.html`.

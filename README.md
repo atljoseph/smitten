@@ -110,11 +110,9 @@ The themes are bundled in the binary, so nothing else is needed. Five free fonts
 
 Run `go install` again after the Go code changes. The binary does not update itself.
 
-The skills are in `skills/`, one flat file each (`skills/export.md`, `skills/review.md`). The binary embeds them; `smitten skills list` and `smitten skills show <name>` read them from there. Nothing is symlinked into `.claude/`.
-
 smitten finds the workspace by walking up from the current folder to the first `work.smit.json`. Run it from inside a workspace, or pass `--workspace`.
 
-To set up the rest of your computer, see the short [set-up guide](internal/manual/setup.md), also in `smitten man show setup`: VS Code, its `code` command and extensions, and LibreOffice for office files.
+To set up the rest of your computer, see the short [set-up guide](internal/manual/setup.md), also in `smitten man show setup`: VS Code, its `code` command and extensions, an AI agent, and LibreOffice for office files.
 
 smitten logs each command it runs to a file on your computer, one file per day. `smitten man show logs` says where they are and how to turn that off.
 
@@ -145,8 +143,6 @@ Rounds and review runs are files, so you can stop and pick up later: tell your a
 
 ## Reference
 
-These pages are generated from the code (`smitten gendocs`), so they are current whenever `gendocs --check` passes. The README does not repeat them.
-
 - [commands.md](docs/commands.md): every command and flag, on one page.
 - [skills.md](docs/skills.md): each skill Claude follows, and the words that start it.
 - [templates.md](docs/templates.md): the Typst templates a doc can start from.
@@ -160,7 +156,7 @@ These pages are generated from the code (`smitten gendocs`), so they are current
 
 From the terminal, `smitten man` prints the whole manual and `smitten man list` names its topics.
 
-What changed in each version is in [CHANGELOG.md](CHANGELOG.md). The rules for working on smitten itself are in [CLAUDE-DEV.md](CLAUDE-DEV.md).
+What changed in each version is in [CHANGELOG.md](CHANGELOG.md). To work on smitten itself, see [Working on smitten](DEVELOPING.md).
 
 ## Getting Pandoc and Typst
 
@@ -171,21 +167,26 @@ smitten needs both programs on PATH. The lowest versions it accepts are Pandoc 3
 On a Mac where Homebrew has no prebuilt package, it builds 19 formulae from source and may complain about old Xcode. Download the prebuilt binaries instead. These steps are for Apple Silicon.
 
 1. Typst: https://github.com/typst/typst/releases/latest, file `typst-aarch64-apple-darwin.tar.xz`.
-2. Pandoc: https://github.com/jgm/pandoc/releases/latest, the file ending `-arm64-macOS.zip`.
-3. Compare each file's SHA-256 with the digest GitHub shows: `shasum -a 256 <file>`.
-4. Install:
-   ```
-   mkdir -p ~/.local/bin
-   tar -xJf typst-aarch64-apple-darwin.tar.xz
-   cp typst-aarch64-apple-darwin/typst ~/.local/bin/
-   unzip pandoc-*-arm64-macOS.zip
-   cp pandoc-*/bin/pandoc ~/.local/bin/
-   ```
-5. Add `export PATH="$HOME/.local/bin:$PATH"` to your shell profile.
-6. If macOS blocks the first run: `xattr -d com.apple.quarantine ~/.local/bin/typst ~/.local/bin/pandoc`.
-7. Check: `smitten --version`. It prints one line for smitten (its version, when it was built in UTC, and the system), then one for each program.
 
-Without the programs, the tests that need them print a skip. `SMITTEN_REQUIRE_TOOLS=1` turns a skip into a failure.
+2. Pandoc: https://github.com/jgm/pandoc/releases/latest, the file ending `-arm64-macOS.zip`.
+
+3. Compare each file's SHA-256 with the digest GitHub shows: `shasum -a 256 <file>`.
+
+4. Install:
+
+    ```
+    mkdir -p ~/.local/bin
+    tar -xJf typst-aarch64-apple-darwin.tar.xz
+    cp typst-aarch64-apple-darwin/typst ~/.local/bin/
+    unzip pandoc-*-arm64-macOS.zip
+    cp pandoc-*/bin/pandoc ~/.local/bin/
+    ```
+
+5. Add `export PATH="$HOME/.local/bin:$PATH"` to your shell profile.
+
+6. If macOS blocks the first run: `xattr -d com.apple.quarantine ~/.local/bin/typst ~/.local/bin/pandoc`.
+
+7. Check: `smitten --version`. It prints one line for smitten (its version, when it was built in UTC, and the system), then one for each program.
 
 ## License
 

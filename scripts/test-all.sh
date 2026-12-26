@@ -1,6 +1,7 @@
 #!/bin/bash
-# The full test run: every test, then go vet. Prints only failures, unexpected skips and a
-# total. Exits 1 when a test, a build or vet fails, or when a test skips that should not.
+# The full test run: every test, then go vet, then whether the
+# README and the guides are what guide/ gives. Prints only failures, unexpected skips and a
+# total. Exits 1 when a test, a build, vet or that check fails, or when a test skips that should not.
 cd "$(dirname "$0")/.." || exit 1
 export PATH="$HOME/.local/bin:$PATH" SMITTEN_REQUIRE_TOOLS=1
 log=$(mktemp) || exit 1
@@ -44,4 +45,8 @@ report=$?
 go vet ./...
 vet=$?
 echo "go vet exit $vet"
-[ "$tests" -eq 0 ] && [ "$report" -eq 0 ] && [ "$vet" -eq 0 ]
+
+python3 scripts/guide.py --check
+guide=$?
+echo "guide exit $guide"
+[ "$tests" -eq 0 ] && [ "$report" -eq 0 ] && [ "$vet" -eq 0 ] && [ "$guide" -eq 0 ]

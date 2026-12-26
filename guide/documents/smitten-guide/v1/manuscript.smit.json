@@ -12,7 +12,7 @@
     },
     {
       "alias": "pages",
-      "path": "../../../../art/pages"
+      "path": "../../../../examples/pages"
     }
   ],
   "page": {

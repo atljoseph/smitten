@@ -9,7 +9,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOC = "smitten-guide"
 FILES = {"smitten": "README.md", "Setting up your computer": "internal/manual/setup.md", "Working on smitten": "DEVELOPING.md"}
 REPO = "https://github.com/atljoseph/smitten/blob/main/"
-PICTURES = ("art", "art/pages")
+PICTURES = ("art", "examples/pages")
 PER_ROW, HEIGHT = 4, 190  # the table of pictures
 
 env = dict(os.environ, PATH=os.path.expanduser("~/.local/bin") + os.pathsep + os.environ["PATH"])

@@ -230,9 +230,7 @@ clawd say “clawd pass test?”
 
 clawd write all night. clawd very proud.
 
-![A torn page, held up by one nail.](clawd-and-smol-fry-v1-assets/note-wide.svg)
-
-in big fast cave world of today, hat very important. door very important. fire also very important. hat and door and fire go on big journey together. it not just hat. it journey.
+![A torn page, held up by one nail. in big fast cave world of today, hat very important. door very important. fire also very important. hat and door and fire go on big journey together. it not just hat. it journey.](clawd-and-smol-fry-v1-assets/note-wide-with-words.svg)
 
 **that only page one.** fry read all. tea go cold.
 
@@ -256,29 +254,7 @@ clawd say “clawd write next one!”
 
 **story done.** now rule. fry carve ten. arm hurt.
 
-![A big gray stone on grass. Fry stands at its corner with a hammer and chisel, still carving. The goat looks over the top, chewing.](clawd-and-smol-fry-v1-assets/rule-stone-wide.svg)
-
-### fry make rules
-
-1.  fry ask nail, clawd bring nail. no barn.
-
-2.  one cave leak, look in all cave. fry say how many.
-
-3.  clawd read stone first. then hammer.
-
-4.  clawd say “done!” fry go look anyway.
-
-5.  fry scratch on stone what done look like. no door, no done.
-
-6.  goat chew not mean yes. fry check own chair.
-
-7.  clawd say yes to green sky. yes not proof. look up.
-
-8.  say thing fry need. then close mouth. goat do this all day.
-
-9.  long word, burn. short word nobody understand, burn too.
-
-10. goat no eat page, page no good. write again.
+![A big gray stone on grass. Fry stands at its corner with a hammer and chisel, still carving. The goat looks over the top, chewing. fry make rules: 1. fry ask nail, clawd bring nail. no barn. 2. one cave leak, look in all cave. fry say how many. 3. clawd read stone first. then hammer. 4. clawd say “done!” fry go look anyway. 5. fry scratch on stone what done look like. no door, no done. 6. goat chew not mean yes. fry check own chair. 7. clawd say yes to green sky. yes not proof. look up. 8. say thing fry need. then close mouth. goat do this all day. 9. long word, burn. short word nobody understand, burn too. 10. goat no eat page, page no good. write again.](clawd-and-smol-fry-v1-assets/rule-stone-wide-with-words.svg)
 
 clawd say “great rule, fry!”
 

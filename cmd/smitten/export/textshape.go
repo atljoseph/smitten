@@ -4,6 +4,7 @@ import (
 	"crypto/sha256"
 	"encoding/json"
 	"fmt"
+	"math"
 	"path"
 	"path/filepath"
 	"regexp"
@@ -266,6 +267,9 @@ func (o *textShape) node(m map[string]any) []any {
 		if o.format == "md" {
 			c[0] = noAttr() // a size would turn the picture into raw html that GitHub then ignores
 		}
+		if o.format == "epub" {
+			fixedSize(c[0])
+		}
 	case "Link":
 		if url := linkTarget(m); o.format == "txt" && url != "" {
 			inl, _ := c[1].([]any)
@@ -277,6 +281,27 @@ func (o *textShape) node(m map[string]any) []any {
 		}
 	}
 	return same
+}
+
+// fixedSize turns each size of a picture in inches, centimeters, millimeters or points into pixels.
+// Pandoc writes pixels as an attribute and the rest as a style, which some readers drop.
+func fixedSize(attr any) {
+	a := asList(attr)
+	if len(a) != 3 {
+		return
+	}
+	for _, x := range asList(a[2]) {
+		kv := asList(x)
+		if len(kv) != 2 || kv[0] != "width" && kv[0] != "height" {
+			continue
+		}
+		v, _ := kv[1].(string)
+		for unit, px := range map[string]float64{"in": 96, "cm": 96 / 2.54, "mm": 96 / 25.4, "pt": 96.0 / 72} {
+			if n, err := strconv.ParseFloat(strings.TrimSuffix(v, unit), 64); err == nil && strings.HasSuffix(v, unit) {
+				kv[1] = strconv.Itoa(int(math.Round(n*px))) + "px"
+			}
+		}
+	}
 }
 
 // adocAlt quotes the text of a picture, which AsciiDoc else cuts at the first comma. The characters

@@ -41,7 +41,9 @@
     "pdf": {
       "papersize": "us-letter"
     },
-    "html": {},
+    "html": {
+      "folder": true
+    },
     "epub": {},
     "md": {},
     "adoc": {}

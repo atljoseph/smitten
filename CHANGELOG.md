@@ -2,6 +2,11 @@
 
 What changed for people who use smitten, newest first. Until 0.0.8 it was called docsmith.
 
+## 0.0.24 (2026-12-25)
+
+- Words placed on a picture now stay on it in the web page, EPUB, Markdown, AsciiDoc, Word and PowerPoint. smitten draws the two as one picture, as the PDF shows them, and puts the words in its description. Before, the picture stood empty with the words under it. When the words hold a link, they stay under the picture so the link works.
+- In an EPUB, a picture with a fixed size, such as a QR code, now keeps it in readers that ignore styles. It could fill the page.
+
 ## 0.0.23 (2026-12-25)
 
 - A heading written with `outlined: false` stays out of the contents in the web page, EPUB, Markdown and AsciiDoc too, as it always did in the PDF. In Word it is still listed, because Word makes its own list from every heading.

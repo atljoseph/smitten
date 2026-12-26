@@ -48,6 +48,7 @@ func (j *job) docFormat(p *assemble.Prepared, format, dest string) (pics map[str
 	if err != nil {
 		return nil, err
 	}
+	doc = j.drawWords(doc, p, format, stage, allowed)
 	var text *textShape
 	if textFormats[format] != "" {
 		text = &textShape{format: format, title: j.res.Layers.Manuscript.Title}

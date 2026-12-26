@@ -2,6 +2,7 @@ package export
 
 import (
 	"encoding/xml"
+	"fmt"
 	"io"
 	"os"
 	"path"
@@ -291,5 +292,145 @@ func TestHeadingKeptOutOfTheContents(t *testing.T) {
 		if strings.Contains(text, "\uE0F7") {
 			t.Errorf("%s: the mark is left in the text", f)
 		}
+	}
+}
+
+// Words placed on a picture are drawn on it, once, and are in its description. With a link among
+// them they stay text. A #place on the page, or a shape alone on a picture, changes nothing.
+func TestWordsOnAPictureAreDrawnOnIt(t *testing.T) {
+	box := func(alt, words string) string {
+		return "#rotate(-1deg, box(width: 100%)[\n  #pic(\"pot.png\", alt: \"" + alt + "\", caption: none)\n  // over it\n  #place(top + left, dx: 1in, block(width: 5in)[" + words + "])\n])\n\n"
+	}
+	body := "= Chili Recipe Book\n\n== One\n\n" + box("A stone.", "\n    === Rules\n    + first rule\n    + second rule\n  ") + box("A sign.", "#link(\"https://example.org\")[sign words]") +
+		"#pic(\"pot.png\", alt: \"Page\", caption: none)\n#place(bottom + right)[corner]\n\n#box[#pic(\"pot.png\", alt: \"Shape\", caption: none) #place(top, circle(radius: 1pt))]\n\nafter\n"
+	dir := exportText(t, "md", body)
+	md := read(t, filepath.Join(dir, "chili-book-v1.md"))
+	wantAll(t, "md", md, "![A stone. Rules: 1. first rule 2. second rule](chili-book-v1-assets/pot-with-words.svg)",
+		"![A sign.](chili-book-v1-assets/pot.png)", "[sign words](https://example.org)", "![Page](", "corner", "![Shape](", "after")
+	if strings.Count(md, "first rule") != 1 || strings.ContainsAny(md, "\uE0F7\uE0F8\uE0F9") {
+		t.Errorf("the words are there twice, or a mark is left:\n%s", md)
+	}
+	if svg := read(t, filepath.Join(dir, "chili-book-v1-assets", "pot-with-words.svg")); strings.Count(svg, "<use ") < 20 || !strings.Contains(svg, "<image") {
+		t.Errorf("the drawing lacks the picture or the words:\n%.400s", svg)
+	}
+	wantAll(t, "txt", readText(t, "txt", body), "A stone.", "first rule", "second rule")
+	docx := zipText(t, filepath.Join(exportText(t, "docx", body), "chili-book-v1.docx"))["word/document.xml"]
+	wantAll(t, "docx", docx, "A stone. Rules: 1. first rule", "sign words")
+}
+
+// The page of rules carved on a stone, from the Clawd and Smol Fry book: every format shows the
+// stone with the rules on it, never an empty stone, and says the rules once.
+func TestRulesStayOnTheStone(t *testing.T) {
+	testutil.RequireTools(t)
+	env, cfg := setup(t)
+	ws := copySample(t)
+	from := filepath.Join(testutil.Root(), "testdata", "words-on-picture")
+	writeManuscript(t, ws, read(t, filepath.Join(from, "manuscript.typ")))
+	writeFile(t, filepath.Join(ws, "documents", "chili-book", "v1", "assets", "rule-stone-wide.svg"), read(t, filepath.Join(from, "rule-stone-wide.svg")))
+	editManuscriptJSON(t, ws, func(m map[string]any) {
+		m["formats"] = map[string]any{"html": map[string]any{"folder": true}, "md": map[string]any{}, "adoc": map[string]any{}, "epub": map[string]any{}, "docx": map[string]any{}, "pptx": map[string]any{}}
+	})
+	out := t.TempDir()
+	r := call(t, env, cfg, "chili-book", "--workspace", ws, "--out", out)
+	if r.code != 0 || strings.Contains(r.errOut, "warning") {
+		t.Fatalf("exit %d: %s", r.code, r.errOut)
+	}
+	base := filepath.Join(out, "chili-book", "chili-book-v1")
+	epub := ""
+	for n, text := range zipText(t, base+".epub") {
+		if strings.HasPrefix(n, "EPUB/text/ch") {
+			epub += text
+		}
+	}
+	slides := ""
+	for n, text := range zipText(t, base+".pptx") {
+		if strings.HasPrefix(n, "ppt/slides/slide") {
+			slides += text
+		}
+	}
+	for f, text := range map[string]string{"md": read(t, base+".md"), "adoc": read(t, base+".adoc"), "html": read(t, base+".html"),
+		"epub": epub, "docx": zipText(t, base+".docx")["word/document.xml"], "pptx": slides} {
+		wantAll(t, f, text, "A big gray stone", "goat no eat page, page no good. write again.", "clawd already break two rule")
+		if n := strings.Count(text, "fry ask nail, clawd bring nail"); n != 1 {
+			t.Errorf("%s says the first rule %d times, want 1, in the description of the picture", f, n)
+		}
+	}
+	if !regexp.MustCompile(`<img src="[^"]+\.png" width="\d+" alt="A big gray stone`).MatchString(epub) {
+		t.Errorf("the epub wants the stone as a png with a width, since readers drop the letters of an svg:\n%s", epub)
+	}
+	ents, _ := os.ReadDir(base + "-assets")
+	if len(ents) != 1 || ents[0].Name() != "rule-stone-wide-with-words.svg" {
+		t.Errorf("the pictures folder holds %v, want the stone with its words and no empty stone", ents)
+	}
+}
+
+// A folded sheet places its pages in an order of its own, and holds the text in a container. The
+// drawing is still the box alone, no wider than a page of the fold.
+func TestWordsOnAPictureOnAFoldedSheet(t *testing.T) {
+	testutil.RequireTools(t)
+	env, cfg := setup(t)
+	for theme, more := range map[string]int{"smit-booklet": 5, "smit-brochure": 5, "smit-card": 1, "smit-program": 3} { // the pages the theme wants after the first
+		ws := copySample(t)
+		writeManuscript(t, ws, "= One\n\n#box(width: 100%)[\n  #pic(\"pot.png\", alt: \"A stone.\", width: 100%, caption: none)\n  #place(top + left)[carved]\n]\n"+strings.Repeat("\n#pagebreak()\n\nmore\n", more))
+		editManuscriptJSON(t, ws, func(m map[string]any) {
+			m["theme"], m["formats"] = theme, map[string]any{"md": map[string]any{}}
+		})
+		out := t.TempDir()
+		r := call(t, env, cfg, "chili-book", "--workspace", ws, "--format", "md", "--out", out)
+		if r.code != 0 || strings.Contains(r.errOut, "warning") {
+			t.Errorf("%s: exit %d: %s", theme, r.code, r.errOut)
+			continue
+		}
+		svg := read(t, filepath.Join(out, "chili-book", "chili-book-v1-assets", "pot-with-words.svg"))
+		var w, h float64
+		if _, err := fmt.Sscanf(svg[strings.Index(svg, "viewBox"):], `viewBox="0 0 %f %f"`, &w, &h); err != nil || w > 500 || strings.Count(svg, "<image") != 1 || strings.Count(svg, "<use ") != len("carved") {
+			t.Errorf("%s: the drawing is %g by %g with %d pictures and %d letters, want the box alone (%v)", theme, w, h, strings.Count(svg, "<image"), strings.Count(svg, "<use "), err)
+		}
+	}
+}
+
+// A booklet prints the pages of its back half from last to first, and a section may be brought in between two
+// pictures. Each picture still gets its own words.
+func TestEachPictureKeepsItsOwnWords(t *testing.T) {
+	testutil.RequireTools(t)
+	env, cfg := setup(t)
+	ws := copySample(t)
+	box := func(alt, words string) string {
+		return "#box(width: 100%)[\n  #pic(\"pot.png\", alt: \"" + alt + "\", width: 100%, caption: none)\n  #place(top + left)[" + words + "]\n]\n"
+	}
+	words := []string{"a", "bbbb", "ccccccccc", "dddddddddddddddd"}
+	writeFile(t, filepath.Join(ws, "documents", "chili-book", "v1", "sections", "between.typ"), box("two.", words[1])+"\n#pagebreak()\n\n"+box("three.", words[2]))
+	writeManuscript(t, ws, "= One\n\n"+strings.Repeat("more\n\n#pagebreak()\n\n", 4)+box("one.", words[0])+"\n#pagebreak()\n\n#include \"sections/between.typ\"\n\n#pagebreak()\n\n"+box("four.", words[3]))
+	editManuscriptJSON(t, ws, func(m map[string]any) {
+		m["theme"], m["formats"] = "smit-booklet", map[string]any{"md": map[string]any{}}
+	})
+	out := t.TempDir()
+	r := call(t, env, cfg, "chili-book", "--workspace", ws, "--format", "md", "--out", out)
+	if r.code != 0 || strings.Contains(r.errOut, "warning") {
+		t.Fatalf("exit %d: %s", r.code, r.errOut)
+	}
+	dir := filepath.Join(out, "chili-book")
+	found := regexp.MustCompile(`!\[(\w+)\. (\w+)\]\(([^)]+)\)`).FindAllStringSubmatch(read(t, filepath.Join(dir, "chili-book-v1.md")), -1)
+	if len(found) != len(words) {
+		t.Fatalf("found %d pictures, want %d", len(found), len(words))
+	}
+	for i, m := range found {
+		if n := strings.Count(read(t, filepath.Join(dir, filepath.FromSlash(m[3]))), "<use "); m[2] != words[i] || n != len(words[i]) {
+			t.Errorf("picture %s has %d letters on it, want the %d of %q", m[1], n, len(words[i]), words[i])
+		}
+	}
+}
+
+// Some readers drop the style of a picture, so a fixed size is an attribute of its own.
+func TestEpubPictureSizeIsAnAttribute(t *testing.T) {
+	epub := ""
+	for n, text := range zipText(t, filepath.Join(exportText(t, "epub", "= One\n\n#pic(\"pot.png\", alt: \"Small\", width: 1.25in, caption: none)\n\n#pic(\"pot.png\", alt: \"Half\", width: 50%, caption: none)\n"), "chili-book-v1.epub")) {
+		if strings.HasPrefix(n, "EPUB/text/ch") {
+			epub += text
+		}
+	}
+	wantAll(t, "epub", epub, `width="120"`, "width:50")
+	if strings.Contains(epub, "1.25in") {
+		t.Errorf("the size is still a style:\n%s", epub)
 	}
 }

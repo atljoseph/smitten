@@ -25,7 +25,8 @@ type Input struct {
 	Env    []string // handed to every program started
 	Work   string   // an existing temporary folder
 	// MarkOutline replaces the first #outline(...) call by a paragraph of OutlineMark in the read,
-	// so the html export can put its contents list exactly there.
+	// so the html export can put its contents list exactly there. It also gathers each box with words
+	// placed on a picture into a Div of class WordsOnPicture.
 	MarkOutline bool
 }
 
@@ -116,7 +117,10 @@ func takeUnlisted(doc any) {
 	clean = func(v any) any {
 		switch t := v.(type) {
 		case string:
-			return strings.ReplaceAll(t, unlistedMark, "")
+			for _, m := range []string{"\n\n" + drawnStart + "\n\n", "\n\n" + drawnEnd + "\n\n", drawnStart, drawnEnd, unlistedMark} {
+				t = strings.ReplaceAll(t, m, "")
+			}
+			return t
 		case []any:
 			for i := range t {
 				t[i] = clean(t[i])
@@ -214,7 +218,7 @@ func Prepare(in Input) (*Prepared, error) {
 	qrs := QRURLs(p.Text, r.Settings.Links)
 	text := p.Text
 	if in.MarkOutline {
-		text = markOutline(text)
+		text = markDrawn(markOutline(text))
 	}
 	lib := Lib(ImageFiles(r.Aliases), qrs, r.Settings.Links, qrSizeOf(r), imageWidthOf(r), captionsOf(r), false) + "\n"
 	p.Hash = Hash(lib + text) // of the author's own text, so the marks never make a review look old
@@ -222,6 +226,9 @@ func Prepare(in Input) (*Prepared, error) {
 	if f != nil {
 		p.Findings = append(p.Findings, *f)
 		return p, nil
+	}
+	if in.MarkOutline {
+		doc = takeDrawn(doc)
 	}
 	takeUnlisted(doc)
 	p.Doc = doc

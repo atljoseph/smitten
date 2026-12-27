@@ -1,0 +1,30 @@
+{
+  "reviewer": "layout",
+  "manuscriptHash": "f67152e92ce2a21dfa1865e474c113143b0b654d179a51a4db00e34a7f6d5c25",
+  "from": "manuscript",
+  "reads": "export:png",
+  "summary": "Round 12 read by an AI reader.",
+  "findings": [
+    {
+      "where": "Export page 10, heading 'And one rule for you'",
+      "quote": "And one rule for you",
+      "issue": "This page has no footer line, title or page number, while pages 3 to 9 and 11 all show 'Fry Say Less Better More' and their page number. The reader cannot tell this page belongs in the book or what number it is. It may be a deliberate full-bleed layout, but it is the only body page without the footer.",
+      "fix": "Check the settings for this page. If it should carry the footer, turn it on so it shows the title and the page number 10 like the others. If the layout is meant to be full-bleed, leave it and note that the footer is skipped here on purpose.",
+      "severity": "should"
+    },
+    {
+      "where": "Export pages 3 to 9 and 11, footer",
+      "quote": "Fry Say Less Better More",
+      "issue": "The footer shows only the title and the page number. It does not show the section name, version or date. If the settings ask for any of those, they are missing from every body page.",
+      "fix": "Compare the footer settings with the page. If they ask for the section name, version or date, add them. If the footer is meant to show only the title and page number, no change is needed.",
+      "severity": "could"
+    },
+    {
+      "where": "Export page 3, heading '1 Speak plainly' (and the other section headings, pages 3 to 9)",
+      "quote": "Speak plainly",
+      "issue": "None of the 14 exported pages is a table of contents. A reader who expects one, as the front of a seven-rule book usually has, finds none between the cover and the first rule. If the settings ask for a table of contents, it is missing. I could not check its entries or page numbers because no page shows one.",
+      "fix": "Check the settings for a table of contents. If it is requested, add it after the introduction, with a heading and one entry for each level 2 heading in order, and confirm its page numbers match these pages. If it is not requested, no change is needed.",
+      "severity": "should"
+    }
+  ]
+}

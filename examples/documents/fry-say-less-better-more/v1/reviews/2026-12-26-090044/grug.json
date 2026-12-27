@@ -1,0 +1,51 @@
+{
+  "reviewer": "grug",
+  "manuscriptHash": "c5977952028d8777c6952896de1a97d0dcb478f419a2bf6be37f963d0f2249b9",
+  "from": "manuscript",
+  "reads": "manuscript",
+  "summary": "Read by an AI reader in the full panel.",
+  "findings": [
+    {
+      "where": "v1/manuscript.typ, cover (Fry say Less Better More)",
+      "quote": "with help from Strunk and",
+      "issue": "grug look for grug book name. grug look on cover. look on every page. no Grug Brained Developer. no Carson Gross. no link. little book walk in grug footsteps and not say so. bad. very bad. grug forget say thank you last week too, but grug not print it.",
+      "fix": "put credit where reader see: name The Grug Brained Developer by Carson Gross, with link. person check link against real source.",
+      "severity": "must"
+    },
+    {
+      "where": "v1/manuscript.typ, 7. Only work on what you can measure",
+      "quote": "Only work on what you can measure",
+      "issue": "story say goat check door. that good. title say ONLY work on thing you measure. much bigger. grug love grandchild, grug not measure, grug still work on it. then same page say less only good when better, then number 250 and 83, then you judge. too many thing. grug read. grug read again. head hurt.",
+      "fix": "make rule match story, like check it work before say Done. paste page rule say same thing. keep one lesson on page, move word count and its moral somewhere else or drop.",
+      "severity": "should"
+    },
+    {
+      "where": "v1/manuscript.typ, 4. Keep asking why (also rule 4 in Now paste this)",
+      "quote": "And sometimes fix it at multiple levels",
+      "issue": "goat why-why story good. fry get blame, grug like. then end say deeper cause, multiple levels, three fix in row. this too complex for grug. what level?? and 'fry more' stop grug: cook more? or Fry do more?",
+      "fix": "say in small words: fix more than one thing. make clear fries get cooked again. change both places, this page and paste page.",
+      "severity": "should"
+    },
+    {
+      "where": "v1/manuscript.typ, 6. Stay on mission",
+      "quote": "Paste this in one, then start a new one with the answer",
+      "issue": "one? new one? one what? grug think paste in cave. grug read again. oh, chat. grug say 'that one' to young one last week, young one bring wrong rock.",
+      "fix": "name thing: paste in old chat, then start new chat with answer.",
+      "severity": "should"
+    },
+    {
+      "where": "v1/manuscript.typ, 1. Speak plainly",
+      "quote": "Less talk. More action.",
+      "issue": "story say use plain word. clawd say cave has no door. good. but nobody do nothing. where action come from?? grug look. no action. end of page teach other lesson.",
+      "fix": "end on lesson story earn: say thing in plain word.",
+      "severity": "should"
+    },
+    {
+      "where": "v1/manuscript.typ, first page and Now paste this",
+      "quote": "\"Bah!\" is goat for",
+      "issue": "first Bah mean less better more. rule 4 Bah with hook mean why. paste page Bah mean you broke one. goat have one word and three meaning. grug like goat, but grug slow.",
+      "fix": "first page say Bah mean try again, better. then paste page agree. keep why-Bah only on rule 4.",
+      "severity": "could"
+    }
+  ]
+}

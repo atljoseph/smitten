@@ -1,0 +1,23 @@
+{
+  "reviewer": "clawd",
+  "manuscriptHash": "f67152e92ce2a21dfa1865e474c113143b0b654d179a51a4db00e34a7f6d5c25",
+  "from": "manuscript",
+  "reads": "manuscript",
+  "summary": "Round 12 read by an AI reader.",
+  "findings": [
+    {
+      "where": "clawd.txt (Typst source) > == 4. Keep asking why",
+      "quote": "Find a deeper cause when you can. And sometimes fix it at multiple levels: fry~more, hang a door, ask better.",
+      "issue": "Hedged narration (\"when you can\", \"sometimes\") that reads more like the instructions than fry's plain, short voice. Fry would say it flatly. Clawd would likely have written the hedge.",
+      "fix": "Make the narration plainer and shorter, for example: \"Find a deeper cause. Fix it at more than one level.\" Keep the list the same.",
+      "severity": "should"
+    },
+    {
+      "where": "clawd.txt (Typst source) > == 7. Measure before work! And during.",
+      "quote": "Less is more only when it's better.",
+      "issue": "A polished aphorism in the book's narration. Clawd would write this kind of line to sound clever. Fry would not. It is the one place the closing rule turns into a slogan.",
+      "fix": "Cut the line, or write it plainly, for example: \"Stop when measure say done.\" The same rule already appears in the paste-this list.",
+      "severity": "could"
+    }
+  ]
+}

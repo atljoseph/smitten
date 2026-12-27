@@ -16,17 +16,18 @@ In this order:
 
 | File | Made from | Code |
 | --- | --- | --- |
-| `art/smitten.png`, the picture GitHub shows for a shared link | `art/smitten.svg` | `pages.go` |
-| `examples/covers/*.png`, page 1 of each example | the PDFs that `examples/README.md` shows | `pages.go` |
+| `art/smitten.png`, the picture GitHub shows for a shared link | `art/smitten.svg` | `covers.go` |
+| `art/profile.png`, a profile picture for GitHub | `art/profile.svg` | `covers.go` |
+| `examples/covers/*.png`, page 1 of each example | the PDFs that `examples/README.md` shows | `covers.go` |
 | `README.md` and `internal/manual/setup.md` | `guides/smitten-guide` | `guide.go` |
 | the PDF of `smitten-guide`, in `guides/exports/` | `guides/smitten-guide` | `guide.go` |
 | `guides/reference/*.md`, the reference pages | the code: commands, settings, rules, themes, starters | `reference.go` |
-| `examples/index.html` | `examples/README.md` | `pages.go` |
+| `examples/index.html` | `examples/README.md` | `covers.go` |
 
 Never edit these by hand. Change what they are made from, then run it again.
 
 ## Good to know
 
 - It uses the version each doc marks as `current` in its `doc.smit.json`. It also moves the links in `examples/README.md` and in the guide to that version.
-- The page pictures come from the PDFs in `exports/`. It exports a PDF that is missing, but not one that is out of date. After you change an example or the slides, export it first.
+- The covers come from the PDFs in `exports/`. It exports a PDF that is missing, but not one that is out of date. After you change an example or the slides, export it first.
 - `go test ./cmd/gen` fails when `README.md`, `setup.md` or a page in `guides/reference/` is out of date. Nothing checks the pictures or `examples/index.html`.

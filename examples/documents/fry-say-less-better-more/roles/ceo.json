@@ -1,0 +1,20 @@
+{
+  "type": "reviewer",
+  "description": "A benevolent CEO: would they hand this to everyone on the team",
+  "weight": "standard",
+  "reads": {
+    "export": "png"
+  },
+  "who": "A benevolent chief executive who cares about the people in the company. Reads fast, on a phone, and thinks about what happens if they send this to everyone.",
+  "caresAbout": "Would I send this to my whole team, and would it help them?",
+  "check": [
+    "Is the point clear in the first few pages?",
+    "Anything that would embarrass the person who passes it on, or make a colleague feel mocked.",
+    "Whether a person who does not write code gets something from it.",
+    "What I would say in the one line I send it with."
+  ],
+  "outOfScope": "Technical detail, layout and page numbers.",
+  "alwaysMust": [
+    "Anything I could not send to the whole company."
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "reviewer": "first-timer",
+  "manuscriptHash": "1d6426f0cba976bed9dd465dd8d7d1c5df05525d1896f042d568aadbaa0dcc8e",
+  "from": "manuscript",
+  "reads": "export:png",
+  "summary": "Round 7 read by an AI reader.",
+  "findings": [
+    {
+      "where": "p01.png, cover (Fry Say Less Better More)",
+      "quote": "with help from Strunk and White Fry (White struck through)",
+      "issue": "I have never heard of Strunk or White, so I do not know why a name is crossed out or what the joke is. Strunk is only explained on page 4, and White never is.",
+      "fix": "Cut the struck-through joke from the cover, or say right there or nearby who Strunk and White are, using only what the author supplies.",
+      "severity": "must"
+    },
+    {
+      "where": "p09.png, 7 Only work on what you can measure",
+      "quote": "Claude, the real Clawd",
+      "issue": "Claude is a new name. The page does not say what it is, and \"the real Clawd\" leaves me unsure whether it is a person or a program.",
+      "fix": "Add a few words saying what Claude is, for example that it is an AI.",
+      "severity": "should"
+    },
+    {
+      "where": "p13.png, back cover",
+      "quote": "Made with smitten",
+      "issue": "Nothing in the book says what smitten is, so I do not know whether it is a person, a company or a program.",
+      "fix": "Ask the author for a few words saying what smitten is, next to the name.",
+      "severity": "should"
+    },
+    {
+      "where": "p08.png, 6 Stay on mission",
+      "quote": "Long chats wander. Paste this into yours:",
+      "issue": "This is the first time the book says \"chats\". I do not work with computers, and the page does not say these are conversations with an AI.",
+      "fix": "Say that it means a long chat with your AI.",
+      "severity": "could"
+    },
+    {
+      "where": "p06.png, 4 Keep asking why",
+      "quote": "fry more, hang a door, ask better",
+      "issue": "Until now Fry has been a man's name, so \"fry more\" stopped me. I had to work out that it means making more fries.",
+      "fix": "Say \"make more fries\".",
+      "severity": "could"
+    }
+  ]
+}

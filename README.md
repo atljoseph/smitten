@@ -1,6 +1,6 @@
 # smitten
 
-![Night. Clawd, a blocky orange creature, holds up a finished page with a heart on it. Fry, small, singed and smoking, stands by the fire with his tea. The goat chews grass on the hill and looks the other way, under one bright star. Below the goat, bigfoot and grug are on a seesaw, with grug up in the air. Above them, the word smitten.](art/smitten.svg)
+![Night. Clawd, a blocky orange creature, holds up a finished page with a heart on it. Fry, small, singed and smoking, stands by the fire with his tea. The goat chews grass on the hill and looks the other way, under one bright star. Below the goat, bigfoot and grug are on a seesaw, with grug up in the air. A small goat in a red harness pulls Santa's sleigh across the moon. Above them, the word smitten.](art/smitten.svg)
 
 `smitten` turns the documents you already have into finished, publishable files, and checks, word for word, that no words got lost.
 
@@ -34,7 +34,7 @@ It works with an AI agent, and it saves tokens: the agent writes only the conten
 </tr>
 </table>
 
-[See all 17 examples](examples/README.md)
+[See all 18 examples](examples/README.md)
 
 The skills and the man pages are inside the program, and the agent loads one only when it needs it.
 
@@ -45,6 +45,7 @@ Each document is kept as Typst source. Typst makes the PDF, PNG and SVG. Pandoc 
 Books:
 
 - [Clawd and Smol Fry](examples/exports/clawd-and-smol-fry/clawd-and-smol-fry-v1.pdf): seven short stories about working with an AI. Also as an [EPUB](examples/exports/clawd-and-smol-fry/clawd-and-smol-fry-v1.epub), [Markdown](examples/exports/clawd-and-smol-fry/clawd-and-smol-fry-v1.md), [AsciiDoc](examples/exports/clawd-and-smol-fry/clawd-and-smol-fry-v1.adoc), a [booklet](examples/exports/clawd-booklet/clawd-booklet-v1.pdf) to fold and staple, and a [picture book](examples/exports/clawd-picture-book/clawd-picture-book-v1.pdf).
+- [Fry Say Less Better More](examples/exports/fry-say-less-better-more/fry-say-less-better-more-v1.pdf): seven rules for your AI.
 - [Chili Recipe Book](examples/exports/chili-book/chili-book-v1.pdf): for home cooks who want a good pot of chili without fuss. Also as [Markdown](examples/exports/chili-book/chili-book-v1.md).
 - [The Elements of Style](examples/exports/strunk-elements-of-style/strunk-elements-of-style-v1.pdf): Chapter II, seven rules of usage. It shows how an old document is brought in. Also as [Markdown](examples/exports/strunk-elements-of-style/strunk-elements-of-style-v1.md).
 

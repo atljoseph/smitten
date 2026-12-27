@@ -1,0 +1,37 @@
+{
+  "reviewer": "page-flipper",
+  "manuscriptHash": "aa8c184975ed034e98983a637ca7112cb470cd879d030a78d3e50cf0648dadc2",
+  "from": "manuscript",
+  "reads": "export:png",
+  "summary": "Round 5 read by an AI reader.",
+  "findings": [
+    {
+      "where": "p03.png, '1 Speak plainly'",
+      "quote": "1 Speak plainly",
+      "issue": "Third page, and it goes flat after the cover and the barn. It is black type on white, the only drawing is a small pale goat that nearly fades into the paper, and the bottom quarter is bare. It looks like a different book, and I would put it down here.",
+      "fix": "Make the drawing much larger and give it colour or a night/grass ground like pages 1 and 2, using the empty space at the bottom.",
+      "severity": "must"
+    },
+    {
+      "where": "p04.png to p09.png, rule pages 2, 3, 5, 6, 7",
+      "quote": "“Bah!”",
+      "issue": "The pages look alike when flipping: same number, box, 'Bah!' and small cream goat. What the goat is eating, the one thing that changes, is too small to catch in two seconds, and the white pages have none of the cover's colour.",
+      "fix": "Draw the goat and the thing in its mouth much bigger, and carry a strip or patch of the cover's night and grass onto these pages.",
+      "severity": "should"
+    },
+    {
+      "where": "p06.png, '4 Keep asking why'",
+      "quote": "“Bah?” is goat for “why?”",
+      "issue": "A full page of same-size text with no drawing at all, right after pages that each had a goat. The goat and the fries are what I would look for, and nothing here shows them.",
+      "fix": "Add a goat, ideally with the fries, and make the 'Bah?' steps larger; trim or move the closing lines if room is needed.",
+      "severity": "should"
+    },
+    {
+      "where": "p11.png, 'Now paste this'",
+      "quote": "Now paste this",
+      "issue": "A wall of text with no drawing or colour beyond a pale box. A flipper skips it, and the goat punchline at the bottom gets lost.",
+      "fix": "Put a small goat beside 'Now you're the goat.' and set that line larger.",
+      "severity": "could"
+    }
+  ]
+}

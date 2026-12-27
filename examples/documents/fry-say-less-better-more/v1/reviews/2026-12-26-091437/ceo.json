@@ -1,0 +1,37 @@
+{
+  "reviewer": "ceo",
+  "manuscriptHash": "aa8c184975ed034e98983a637ca7112cb470cd879d030a78d3e50cf0648dadc2",
+  "from": "manuscript",
+  "reads": "export:png",
+  "summary": "Round 5 read by an AI reader.",
+  "findings": [
+    {
+      "where": "p9, 7 \"Only work on what you can measure\" (also the heading of item 7 on p11, \"Now paste this\")",
+      "quote": "Only work on what you can measure",
+      "issue": "Sent by a chief executive to everyone, this reads as company direction: if you can't count it (helping a colleague, care, early ideas), don't do it. The example and the paste text mean something narrower, which is to check that the job worked.",
+      "fix": "Retitle both places to match what the rule says, for example \"Say how you'll know it worked\".",
+      "severity": "should"
+    },
+    {
+      "where": "p6, 4 \"Keep asking why\"",
+      "quote": "“Bah?” You ate them.",
+      "issue": "Reading fast on a phone, it is not clear who is speaking or who \"You\" is. A colleague can't tell that Clawd is answering the goat, and the why-chain, which is the useful part for someone who doesn't code, gets lost.",
+      "fix": "Name the goat in that first answer, or label the lines so it is plain the goat asks and Clawd answers.",
+      "severity": "should"
+    },
+    {
+      "where": "p9, 7 \"Only work on what you can measure\"",
+      "quote": "went from 250 words an answer to 89",
+      "issue": "If I forward this, someone will ask where the figures come from, and the page does not say how or on what they were counted.",
+      "fix": "Add a few words on how it was measured, using only what the author actually did.",
+      "severity": "could"
+    },
+    {
+      "where": "Back cover",
+      "quote": "Do less with Clawd.",
+      "issue": "Passed on by a chief executive with no context, \"Do less\" can be read as a hint about doing less work or needing fewer people.",
+      "fix": "Use a line that keeps the whole idea, such as the book's own \"Less better more.\"",
+      "severity": "could"
+    }
+  ]
+}

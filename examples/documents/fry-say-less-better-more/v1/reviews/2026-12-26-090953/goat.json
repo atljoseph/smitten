@@ -1,0 +1,16 @@
+{
+  "reviewer": "goat",
+  "manuscriptHash": "ff43e6d94a3888a11e4358f16245a9e8fc594849a82522380fe97b3de381ffa3",
+  "from": "manuscript",
+  "reads": "manuscript",
+  "summary": "Round 2 read by an AI reader.",
+  "findings": [
+    {
+      "where": "== 7. Only work on what you can measure",
+      "quote": "The door is up. Go on, goat. Try to get in.",
+      "issue": "The goat's question is whether this is still its cave. Here the door is already up, and the goat is sent to try to get in, but the book never says whether the goat got in or was kept out. The last page then asks for a small door on the cave and says it is done when the goat stays out, so the reader cannot tell whether the door on this page is the one that keeps the goat out.",
+      "fix": "Say on this page whether the door holds the goat out, for example by adding what the goat does when it tries to get in, or move the door-is-up line to the last page so the door appears once.",
+      "severity": "should"
+    }
+  ]
+}

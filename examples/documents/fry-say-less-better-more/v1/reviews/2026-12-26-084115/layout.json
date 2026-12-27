@@ -1,0 +1,23 @@
+{
+  "reviewer": "layout",
+  "manuscriptHash": "d33bcc3d9490ecc8af2b2d738e97b13dfd6a87226f590b490b899665ca0dc730",
+  "from": "manuscript",
+  "reads": "export:png",
+  "summary": "Quick read by an AI reader of all 13 pages.",
+  "findings": [
+    {
+      "where": "Page 3, Speak plainly (same footer on pages 4 to 9 and 11, under Cut needless words through Now paste this)",
+      "quote": "Fry Say Less Better More 3",
+      "issue": "The footer shows only the title and the page number. The layout spec asks for the section the page is in, plus the version and date, and none of these appear. I cannot see the settings, so this is only a finding if the settings ask for them.",
+      "fix": "Check the footer settings against the official source. If they ask for section, version and date, add them to the footer on every numbered page.",
+      "severity": "should"
+    },
+    {
+      "where": "Page 6, Keep asking why",
+      "quote": "Fry's bed is gone.",
+      "issue": "This page sets Clawd's lines without the bordered box used on pages 3, 4, 5, 7, 8 and 9, and the lines are indented differently. Next to those pages the spacing and look do not match.",
+      "fix": "Give the Clawd lines the same bordered box and spacing as the other chat pages, or confirm the indented layout is intended.",
+      "severity": "could"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "reviewer": "layout",
+  "manuscriptHash": "f76e058fba845edbaa3eb079179f7cc4409d3d416db2546474c57d3dd6947e73",
+  "from": "manuscript",
+  "reads": "export:png",
+  "summary": "Round 9 read by an AI reader.",
+  "findings": [
+    {
+      "where": "now/p01.png, cover",
+      "quote": "with help from Strunk and White Fry",
+      "issue": "The word \"White\" in the cover subtitle has a strikethrough line through it, so the cover looks like an edit was left in.",
+      "fix": "Remove the strikethrough formatting from \"White\" (the words themselves are out of scope for this review).",
+      "severity": "should"
+    },
+    {
+      "where": "now/p10.png, heading \"And one rule for you\"",
+      "quote": "And one rule for you",
+      "issue": "This page has no footer (no title, no page number). The page numbers go 9 then 11, so page 10 is unnumbered in the footer.",
+      "fix": "Check the footer settings. If they do not skip this page, add the footer with the page number 10.",
+      "severity": "should"
+    },
+    {
+      "where": "now/p02.png, heading \"Fry wanted a door. Clawd built a barn.\"",
+      "quote": "Fry wanted a door.",
+      "issue": "This page has no footer, while the pages after it (3 to 9 and 11) do. It is not clear from the export whether the settings skip the footer on this page.",
+      "fix": "Check the footer settings for this page. If they do not skip it, add the footer with the page number 2.",
+      "severity": "could"
+    },
+    {
+      "where": "now/p03.png to now/p11.png, footer on each page",
+      "quote": "Fry Say Less Better More",
+      "issue": "The footer shows only the title and the page number. It does not show the section the page is in, nor a version or date. The reader cannot tell which section a page is in from the footer.",
+      "fix": "Check the footer settings. If they ask for the section, version or date, add them to the footer on these pages.",
+      "severity": "should"
+    },
+    {
+      "where": "now/ (whole export, no contents page)",
+      "quote": "Seven rules for your AI",
+      "issue": "No table of contents page appears in the export. The seven rules run from page 3 to page 9 with no list of them up front, so a reader cannot find a rule by its page.",
+      "fix": "Check the settings for a table of contents. If one is wanted, add a Contents page listing each level 2 heading (1 Speak plainly to 7 Only work on what you can measure) with its page number.",
+      "severity": "should"
+    }
+  ]
+}

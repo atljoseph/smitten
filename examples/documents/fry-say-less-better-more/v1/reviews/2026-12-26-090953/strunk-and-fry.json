@@ -1,0 +1,72 @@
+{
+  "reviewer": "strunk-and-fry",
+  "manuscriptHash": "ff43e6d94a3888a11e4358f16245a9e8fc594849a82522380fe97b3de381ffa3",
+  "from": "manuscript",
+  "reads": "manuscript",
+  "summary": "Round 2 read by an AI reader.",
+  "findings": [
+    {
+      "where": "manuscript.typ, And one rule for you",
+      "quote": "And one rule for you",
+      "issue": "Extra word in a title. Seven rules just went by, so \"one rule for you\" already lands as the eighth. \"And\" does no work.",
+      "fix": "One rule for you",
+      "severity": "must"
+    },
+    {
+      "where": "manuscript.typ, Now paste this, rule 4",
+      "quote": "Find a deeper cause when you can. Sometimes fix it at multiple levels.",
+      "issue": "Extra words in a rule. \"When you can\" goes without saying, and \"at multiple levels\" is office talk in a book that says speak plainly. Without the example from the rule 4 page, a reader cannot tell what a level is.",
+      "fix": "Find a deeper cause. Sometimes fix more than one.",
+      "severity": "must"
+    },
+    {
+      "where": "manuscript.typ, Now paste this, rule 7",
+      "quote": "Then check that.",
+      "issue": "Extra word in a rule. \"That\" points back at what the line before just said.",
+      "fix": "Then check.",
+      "severity": "must"
+    },
+    {
+      "where": "manuscript.typ, 4. Keep asking why",
+      "quote": "And sometimes fix it at multiple levels: fry more, hang a door, ask better.",
+      "issue": "The three fixes are good and plain. The words in front of them sound like a meeting. \"And\" is spare too.",
+      "fix": "Sometimes fix more than one: fry more, hang a door, ask better.",
+      "severity": "should"
+    },
+    {
+      "where": "manuscript.typ, 1. Speak plainly",
+      "quote": "Less talk. More action.",
+      "issue": "The rule is about plain words, and the example swaps stiff words for plain ones. This line is about doing instead of talking, so the reader asks what it is for. Nobody on the page acts.",
+      "fix": "Use the line the paste page already has: \"Short words, short sentences.\" Or cut it.",
+      "severity": "should"
+    },
+    {
+      "where": "manuscript.typ, 6. Stay on mission",
+      "quote": "Paste this into yours. Then start a new chat with the reply:",
+      "issue": "The colon points at the box, but the sentence before it is about the reply. The box reads as the reply, or as the thing to start the new chat with.",
+      "fix": "Above the box: \"Long chats wander. Paste this into yours:\" Below the box: \"Then start a new chat with the reply.\"",
+      "severity": "should"
+    },
+    {
+      "where": "manuscript.typ, back cover, QR box",
+      "quote": "Do less with Clawd.",
+      "issue": "Cut so short it can read as an order to use Clawd less. It is also the line over a QR code, and it does not say what the code opens.",
+      "fix": "Say what the scan gets, such as \"Get the book.\", and keep \"Made with smitten\" under it.",
+      "severity": "should"
+    },
+    {
+      "where": "manuscript.typ, 5. Look it up before you ask",
+      "quote": "Less asking. More looking.",
+      "issue": "Says the title again. The red or brown question already made the point, and the page can stop there.",
+      "fix": "Cut the line.",
+      "severity": "could"
+    },
+    {
+      "where": "manuscript.typ, 7. Only work on what you can measure",
+      "quote": "Longer than \"Done!\", and better.",
+      "issue": "Explains the example, then the bold line says the same point better.",
+      "fix": "Cut it and keep \"Less is more only when it's better.\"",
+      "severity": "could"
+    }
+  ]
+}

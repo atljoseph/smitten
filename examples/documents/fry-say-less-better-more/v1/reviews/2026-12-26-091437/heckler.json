@@ -1,0 +1,37 @@
+{
+  "reviewer": "heckler",
+  "manuscriptHash": "aa8c184975ed034e98983a637ca7112cb470cd879d030a78d3e50cf0648dadc2",
+  "from": "manuscript",
+  "reads": "manuscript",
+  "summary": "Round 5 read by an AI reader.",
+  "findings": [
+    {
+      "where": "5. Look it up before you ask",
+      "quote": "How will the door potentiate the goal?",
+      "issue": "Not funny, didn't laugh. \"What's a door?\" got the laugh, and then the speech runs on for six more lines. This one is only a funny-sounding word with nothing underneath, and it's the office-talk joke rule 1 already told better.",
+      "fix": "Cut it.",
+      "severity": "should"
+    },
+    {
+      "where": "5. Look it up before you ask",
+      "quote": "How big a door do you need? What kind of door do you want? How many hinges do you want? How many nails?",
+      "issue": "Not funny, didn't laugh. The biggest laugh is the second sentence, and these are the same question four times with no new turn. By the five doors at the end I've stopped listening. The obvious thing should come last, not first.",
+      "fix": "Cut most of the middle questions, and let \"What's a door?\" be the last thing Clawd says before the goat.",
+      "severity": "should"
+    },
+    {
+      "where": "6. Stay on mission",
+      "quote": "Back to the door.",
+      "issue": "Not funny, didn't laugh. The loft got a real laugh, then the second try just does what it's told. The second tries in rules 1, 2, 3 and 7 are the punchline. This one is a stage direction.",
+      "fix": "It's missing something Clawd plainly believes or admits about the loft or the door. If it's only there to show the rule, leave it and let the loft be the joke.",
+      "severity": "could"
+    },
+    {
+      "where": "7. Only work on what you can measure",
+      "quote": "Longer than \"Done!\", and better.",
+      "issue": "Not funny, didn't laugh. \"Go on, goat. Try to get in.\" got the laugh, and then the page walks out and tells me why it was good.",
+      "fix": "Cut this sentence and go straight to \"Less is more only when it's better.\"",
+      "severity": "could"
+    }
+  ]
+}

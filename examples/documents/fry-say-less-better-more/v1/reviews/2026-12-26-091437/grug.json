@@ -1,0 +1,51 @@
+{
+  "reviewer": "grug",
+  "manuscriptHash": "aa8c184975ed034e98983a637ca7112cb470cd879d030a78d3e50cf0648dadc2",
+  "from": "manuscript",
+  "reads": "manuscript",
+  "summary": "Round 5 read by an AI reader.",
+  "findings": [
+    {
+      "where": "Fry Say Less Better More, 4. Keep asking why",
+      "quote": "\"Bah?\": You ate them.",
+      "issue": "grug think goat talk here. name on line say \"Bah?\" but words after are answer. who ask, who answer?? grug read. grug read again. head hurt.",
+      "fix": "Make each line show goat asking and Clawd answering, such as \"Bah?\" then \"Clawd: You ate them.\", or say once above list that each \"Bah?\" gets the answer beside it.",
+      "severity": "should"
+    },
+    {
+      "where": "Fry Say Less Better More, 4. Keep asking why",
+      "quote": "And sometimes fix it at multiple levels",
+      "issue": "\"multiple levels\" too big for grug. levels of what? cave has level? then three fix come in one breath. grug say this too complex for grug.",
+      "fix": "Use plain Fry words, such as \"Sometimes fix more than one thing\", then keep three examples.",
+      "severity": "should"
+    },
+    {
+      "where": "Fry Say Less Better More, 7. Only work on what you can measure",
+      "quote": "Only work on what you can measure",
+      "issue": "story say check door works: goat try get in. good. but rule say only work on thing grug can measure. much bigger. grug not know how measure nice word to friend, still must say it. young one not know what to do tomorrow.",
+      "fix": "Name rule for what story earns, such as \"Say how you'll know it worked\", and match line on paste page.",
+      "severity": "should"
+    },
+    {
+      "where": "Fry Say Less Better More, 7. Only work on what you can measure",
+      "quote": "from 250 words an answer to 89",
+      "issue": "who count? on what questions? how many answer? grug look for where number come from. grug look long time. not on page. young one may think it sure thing.",
+      "fix": "TODO: ask author how count was made, then add one short line saying so, or point to where it is written. Do not guess.",
+      "severity": "should"
+    },
+    {
+      "where": "Fry Say Less Better More, 6. Stay on mission",
+      "quote": "Long chats wander. Paste this into yours:",
+      "issue": "story is barn get loft, goat eat board, back to door. good story. then page jump to long chat and new chat. second idea. story not earn that one. grug get lost, then admit grug chat also very long last week.",
+      "fix": "Add few words tying loft to long chat before paste box, so young one see why new chat helps stay on door.",
+      "severity": "could"
+    },
+    {
+      "where": "Fry Say Less Better More, Now paste this",
+      "quote": "Then ask what's mine to decide.",
+      "issue": "grug read twice. \"mine\" who? grug read book, grug think book talk about book. also story show \"red or brown\" but never say that pick is Fry's.",
+      "fix": "On page 5, add short line that red or brown is Fry's to pick, so paste line already makes sense.",
+      "severity": "could"
+    }
+  ]
+}

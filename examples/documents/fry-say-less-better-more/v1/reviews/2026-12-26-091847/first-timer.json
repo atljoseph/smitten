@@ -1,0 +1,58 @@
+{
+  "reviewer": "first-timer",
+  "manuscriptHash": "f76e058fba845edbaa3eb079179f7cc4409d3d416db2546474c57d3dd6947e73",
+  "from": "manuscript",
+  "reads": "export:png",
+  "summary": "Round 9 read by an AI reader.",
+  "findings": [
+    {
+      "where": "p01.png, cover, credit line",
+      "quote": "with help from Strunk and White Fry",
+      "issue": "I don't know who Strunk, White or Fry are, or why White is crossed out. The joke only works if I already know a book by Strunk and White. Page 4 later explains Strunk, but White is never explained.",
+      "fix": "Move this credit to page 4 or later, after Strunk is introduced, or say on the cover who Strunk and White are.",
+      "severity": "must"
+    },
+    {
+      "where": "p06.png, 4 Keep asking why",
+      "quote": "You ate them.",
+      "issue": "Clawd has just spoken about \"Fry's fries\", so I can't tell who \"You\" is. I first read it as Fry, but then \"Fry's fries are gone\" would not be said to him. It seems to be the goat, which the page never says.",
+      "fix": "Name who ate them, for example \"You ate them, goat.\"",
+      "severity": "should"
+    },
+    {
+      "where": "p06.png, 4 Keep asking why",
+      "quote": "fry more, hang a door, ask better.",
+      "issue": "\"Fry\" is a man's name everywhere else, so \"fry more\" makes me stop. \"Ask better\" also leans on something I only meet on page 10.",
+      "fix": "Say \"make more fries\", and name who should ask better.",
+      "severity": "could"
+    },
+    {
+      "where": "p08.png, 6 Stay on mission",
+      "quote": "New chat: your rules, then the reply.",
+      "issue": "I don't have any \"rules\" of my own yet (the list to paste comes on page 11), and I don't know what \"the reply\" is. I can't tell what to do.",
+      "fix": "Say it in full, for example \"In a new chat, paste the rules from page 11, then the four lines it gave you.\"",
+      "severity": "should"
+    },
+    {
+      "where": "p09.png, 7 Only work on what you can measure",
+      "quote": "Go on, goat. Try to get in.",
+      "issue": "The page has not said that the door is meant to keep the goat out, so I don't see why Clawd dares the goat or how this measures anything. That only comes on page 10.",
+      "fix": "Say here that the door is there to keep the goat out, for example next to \"Longer than 'Done!', and better.\"",
+      "severity": "should"
+    },
+    {
+      "where": "p09.png, 7 Only work on what you can measure",
+      "quote": "Claude, the real Clawd",
+      "issue": "I have never heard of Claude. I don't know that it is an AI product, or what \"the real\" one of a cartoon helper means.",
+      "fix": "Introduce it plainly, for example \"Claude, the AI that Clawd stands for\".",
+      "severity": "should"
+    },
+    {
+      "where": "p13.png, back cover, white box",
+      "quote": "Made with smitten",
+      "issue": "I don't know what \"smitten\" is. It reads like a feeling, and the web address does not tell me that it is a tool or what the code gives me.",
+      "fix": "Add a few words saying what it is, for example what kind of tool smitten is.",
+      "severity": "could"
+    }
+  ]
+}

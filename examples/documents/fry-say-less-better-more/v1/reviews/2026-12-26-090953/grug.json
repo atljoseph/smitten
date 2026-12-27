@@ -1,0 +1,51 @@
+{
+  "reviewer": "grug",
+  "manuscriptHash": "ff43e6d94a3888a11e4358f16245a9e8fc594849a82522380fe97b3de381ffa3",
+  "from": "manuscript",
+  "reads": "manuscript",
+  "summary": "Round 2 read by an AI reader.",
+  "findings": [
+    {
+      "where": "manuscript.typ, 1. Speak plainly",
+      "quote": "Less talk. More action.",
+      "issue": "grug read story. clawd say big word, goat say bah, clawd say plain word. good. then last line say action?? nobody do action. cave still no door. story teach plain word, last line teach other thing.",
+      "fix": "Make closing line about plain words, the thing the story showed. Something in fry voice like \"Small words. Big help.\"",
+      "severity": "should"
+    },
+    {
+      "where": "manuscript.typ, 4. Keep asking why",
+      "quote": "\"Bah?\": You ate them.",
+      "issue": "grug read. grug read again. who talk?? name say goat ask why, but words after name be answer, and nobody own answer. who ate fries? grug think grug ate fries. head hurt.",
+      "fix": "Show who ask and who answer on each line, so \"You ate them\" clearly answer to why, and \"you\" clearly goat.",
+      "severity": "should"
+    },
+    {
+      "where": "manuscript.typ, 4. Keep asking why",
+      "quote": "And sometimes fix it at multiple levels",
+      "issue": "one page, now two idea: ask why, then fix in many place. \"multiple levels\" big word on book that say use small word. grug not know what level is. cave have one floor. \"fry more\" also trip grug: cook more fries, or more of man Fry?? same big word sit on paste page too.",
+      "fix": "Say plain, like \"Sometimes fix more than one thing: cook more fries, hang a door, ask better.\" Same small words in item 4 of paste page.",
+      "severity": "should"
+    },
+    {
+      "where": "manuscript.typ, 6. Stay on mission",
+      "quote": "Then start a new chat with the reply",
+      "issue": "story say goat eat board, clawd go back to door. good, grug get. then page talk about long chat and new chat. that other trick. also \"with the reply\" grug read twice: reply to who?",
+      "fix": "Say what to carry over, like \"Copy its answer into a new chat.\" Keep it tied to getting back to the door.",
+      "severity": "could"
+    },
+    {
+      "where": "manuscript.typ, 7. Only work on what you can measure",
+      "quote": "Only work on what you can measure",
+      "issue": "story say check door work: goat try get in. good, true, grug like. title say something much bigger: no measure, no work. grug hug young one. how measure hug?? young one cannot use this tomorrow. grug say same kind of big rule last week, still sorry.",
+      "fix": "Make title match story and paste page line, like \"Know how you'll check it\".",
+      "severity": "should"
+    },
+    {
+      "where": "manuscript.typ, 7. Only work on what you can measure",
+      "quote": "from 250 words an answer to 83",
+      "issue": "page about measure give two number, not say how count. how many ask? what ask? who count? grug cannot tell if true. young one ask grug, grug shrug.",
+      "fix": "Add one short line that say how words got counted, from whoever did count. If nobody know, mark TODO and ask author.",
+      "severity": "should"
+    }
+  ]
+}

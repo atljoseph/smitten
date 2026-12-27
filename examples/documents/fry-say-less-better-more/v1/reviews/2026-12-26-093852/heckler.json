@@ -1,0 +1,45 @@
+{
+  "reviewer": "heckler",
+  "manuscriptHash": "f67152e92ce2a21dfa1865e474c113143b0b654d179a51a4db00e34a7f6d5c25",
+  "from": "manuscript",
+  "reads": "manuscript",
+  "summary": "Round 12 read by an AI reader.",
+  "findings": [
+    {
+      "where": "Last page, the goat's page after the prayer",
+      "quote": "\"Bah!\"",
+      "issue": "The goat getting the last word is a real laugh, but it is in the wrong seat. It comes straight after \"Amen\" and a Christmas verse, so it plays as the goat heckling the prayer, or as \"Bah, humbug\". I don't think you meant that. It also sits a page away from Fry's \"Less better more\", which is the line it is answering.",
+      "fix": "Move the prayer page ahead of Fry's \"Less better more\" page, so the goat answers Fry and not the prayer.",
+      "severity": "must",
+      "result": "done"
+    },
+    {
+      "where": "7. Measure before work! And during.",
+      "quote": "Stop when measure say done.",
+      "issue": "Not funny, didn't laugh. The rest of the page is in ordinary English, so one caveman sentence with nobody named as saying it reads as a typo. It turns up again in the paste-in list, where it looks even more like a mistake.",
+      "fix": "Show that Fry is the one saying it, or put it in plain English. In the paste-in list, use plain English.",
+      "severity": "must"
+    },
+    {
+      "where": "5. Look it up before you ask",
+      "quote": "How big a door do you need? What kind of door do you want? How many hinges do you want? How many nails? How will the door potentiate the goal?",
+      "issue": "Not funny, didn't laugh. \"What's a door?\" got the laugh, and it was the second thing said. Then come five more questions that are the same joke with no new turn. \"Potentiate the goal\" is only a funny word, and the big-word joke was already done better in Rule 1.",
+      "fix": "Cut most of the middle questions, \"potentiate\" first. Keep \"What's a door?\" and the five doors to choose from.",
+      "severity": "should"
+    },
+    {
+      "where": "Fry's page, after \"Now paste this\"",
+      "quote": "\"Less better more.\"",
+      "issue": "Not funny, didn't laugh. It is the cover again, and page two already told me it is what \"Bah!\" means. Third time round there is no new turn. It only works as the setup for the goat, and the goat is two pages off.",
+      "fix": "Put it right before the goat's \"Bah!\" so it is a setup, or cut the words and let the picture have the page.",
+      "severity": "should"
+    },
+    {
+      "where": "6. Stay on mission",
+      "quote": "Back to the door.",
+      "issue": "The barn having a loft now is a proper laugh. This line got nothing. The other second tries admit something, like \"It's a barn\" or the barn taking all the nails. This one just does as it is told.",
+      "fix": "What is missing is Clawd plainly owning up to something about the loft or the door. If there is nothing to own up to, leave it as the straight line it is.",
+      "severity": "could"
+    }
+  ]
+}

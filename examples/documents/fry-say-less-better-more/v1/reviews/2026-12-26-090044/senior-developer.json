@@ -1,0 +1,93 @@
+{
+  "reviewer": "senior-developer",
+  "manuscriptHash": "c5977952028d8777c6952896de1a97d0dcb478f419a2bf6be37f963d0f2249b9",
+  "from": "manuscript",
+  "reads": "export:png",
+  "summary": "Read by an AI reader in the full panel.",
+  "findings": [
+    {
+      "where": "manuscript.typ, Now paste this (rule 2)",
+      "quote": "Cut needless words. If I want more, I’ll ask.",
+      "issue": "I can't ask for what I don't know exists. Taken literally, the AI drops warnings, failed or skipped tests, assumptions and side effects such as deleted files, because I never asked for more.",
+      "fix": "Add to the pasted rule: always tell me about risks, errors, failures, guesses and anything you skipped, even if it makes the answer longer.",
+      "severity": "must"
+    },
+    {
+      "where": "manuscript.typ, Now paste this (rule 3); 3 Don’t confuse me",
+      "quote": "Answer first, then the reason. Then stop.",
+      "issue": "A hard stop after the reason cuts the caveat or the 'but this will also break X' that changes what I do next.",
+      "fix": "Make it: Answer first, then the reason, then anything I must know before acting on it. Then stop.",
+      "severity": "must"
+    },
+    {
+      "where": "manuscript.typ, 6 Stay on mission",
+      "quote": "Sum up this chat in four lines: the mission, what’s done, what’s next, and what you need from me.",
+      "issue": "Four lines, then a fresh chat, loses decisions, constraints, what was tried and failed, and file names. The new chat redoes dead ends or breaks an agreed limit.",
+      "fix": "Drop the four-line cap, or ask also for decisions, limits, what failed and why, and the files involved. Say to check the summary before leaving the old chat.",
+      "severity": "must"
+    },
+    {
+      "where": "manuscript.typ, 7 Only work on what you can measure; Now paste this (rule 7)",
+      "quote": "Only work on what you can measure.",
+      "issue": "Followed to the letter, the AI skips or refuses work with no number: readability, naming, design, a security cleanup. The bold title says something much stronger than the sentence after it ('Before a big job, say how we’ll know it worked').",
+      "fix": "Retitle it on the page and in the paste block to match the body, for example 'Say how we’ll know it worked'.",
+      "severity": "must"
+    },
+    {
+      "where": "manuscript.typ, 7 Only work on what you can measure",
+      "quote": "The door is up. Go on, goat. Try to get in.",
+      "issue": "The page shows 'check before you say done' and never mentions measuring or a big job. The pasted rule also limits the check to big jobs, so a small fix can still be reported as 'Done!', which is the failure the page shows.",
+      "fix": "Make the page and pasted rule say the same thing, for example: before you say done, check that it worked and tell me how you checked.",
+      "severity": "should"
+    },
+    {
+      "where": "manuscript.typ, Now paste this (rules 4 and 6)",
+      "quote": "Sometimes fix it at multiple levels.",
+      "issue": "This pulls against 'If I ask for a door, don’t build a barn'. Asked to fix one bug, the AI now has permission to refactor and change the process too.",
+      "fix": "Add: fix what I asked for; propose the deeper fixes in a line and wait for a yes.",
+      "severity": "should"
+    },
+    {
+      "where": "manuscript.typ, Now paste this (rule 6)",
+      "quote": "Stay on mission. If I ask for a door, don’t build a barn.",
+      "issue": "A literal AI will also keep quiet about a real problem it notices outside the task, such as a leaked key or a second bug.",
+      "fix": "Add: if you see something else that matters, don’t fix it, but tell me in one line.",
+      "severity": "should"
+    },
+    {
+      "where": "manuscript.typ, Now paste this (rule 5); 5 Look it up before you ask",
+      "quote": "Look it up before you ask.",
+      "issue": "No limit and no fallback. It does not say to ask when the answer is my choice or cannot be found, so the AI may guess; a chat with no search tool may 'look it up' from memory. The page shows Clawd still asking a choice question, but the pasted rule leaves that half out.",
+      "fix": "Add: then ask me only what you couldn’t find or what is my call. If you couldn’t check, say so.",
+      "severity": "should"
+    },
+    {
+      "where": "manuscript.typ, Now paste this (rule 1); 1 Speak plainly",
+      "quote": "Short words, short sentences.",
+      "issue": "In code work this pushes the AI to swap exact terms, error messages and identifiers for vague plain words. The page under it says 'Less talk. More action.', which is a different rule (do versus say) and is not in the pasted one.",
+      "fix": "Add 'Keep exact names, errors and commands as they are', and change the page line to match the rule, for example 'Say it in plain words.'",
+      "severity": "should"
+    },
+    {
+      "where": "manuscript.typ, Now paste this (last line)",
+      "quote": "When I say “Bah!”, you broke one. Answer again, better.",
+      "issue": "The AI is not told which rule, so it guesses, and it is told it was wrong even when the answer was right. Expect it to shorten or reverse a correct answer just to comply.",
+      "fix": "Make it: name the rule you think you broke and fix that. If you think the answer was right, say so.",
+      "severity": "should"
+    },
+    {
+      "where": "manuscript.typ, 7 Only work on what you can measure",
+      "quote": "With these rules, Claude, the real Clawd, went from 250 words an answer to 83.",
+      "issue": "A result with nothing behind it: no questions, number of runs, model version, date or comparison, and no word on whether the shorter answers kept what mattered. I would not trust it, especially on the page about measuring.",
+      "fix": "Add a short note on how it was measured (to be supplied by the author), including whether anything needed was lost, or cut the figure.",
+      "severity": "should"
+    },
+    {
+      "where": "manuscript.typ, 7 Only work on what you can measure; Now paste this",
+      "quote": "Less is more only when it’s better.",
+      "issue": "This is the one guard against over-cutting, and it is not in the paste block. The AI gets 'cut' and 'stop' without it.",
+      "fix": "Add the line to the pasted rules.",
+      "severity": "should"
+    }
+  ]
+}

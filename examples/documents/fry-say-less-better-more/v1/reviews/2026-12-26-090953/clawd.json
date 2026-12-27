@@ -1,0 +1,16 @@
+{
+  "reviewer": "clawd",
+  "manuscriptHash": "ff43e6d94a3888a11e4358f16245a9e8fc594849a82522380fe97b3de381ffa3",
+  "from": "manuscript",
+  "reads": "manuscript",
+  "summary": "Round 2 read by an AI reader.",
+  "findings": [
+    {
+      "where": "Now paste this (paste block, item 5); page 5 \"Look it up before you ask\"",
+      "quote": "+ *Look it up before you ask.*",
+      "issue": "Every other item in the paste block has a sentence after its heading. Item 5 has only the heading, so the instruction an AI gets for this rule is empty. Clawd would read it as a rule with no content.",
+      "fix": "Add the book's own line to item 5 in the paste block, for example: + *Look it up before you ask.* Less asking. More looking.",
+      "severity": "should"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "reviewer": "idea-guy",
+  "manuscriptHash": "132296295ec9731a922742c9f88dbab5a49088a8826c0fb8c2eab4d7450b17cb",
+  "from": "manuscript",
+  "reads": "manuscript",
+  "summary": "Round 8 read by an AI reader.",
+  "findings": [
+    {
+      "where": "Page 11, Now paste this (and the QR code on page 13)",
+      "quote": "Now paste this",
+      "issue": "Best idea first. The whole book leads to this box, but a reader holding paper cannot paste it, and a friend shown the book has to retype about 100 words. The only code in the book, on the back cover, is labelled \"Made with smitten\" and points to the tool, not to the seven rules.",
+      "fix": "Smallest version: put the box's text in one plain text file and add a small QR code or short link to it beside the box. Leave the back cover as it is.",
+      "severity": "should"
+    },
+    {
+      "where": "Page 8, 6 Stay on mission",
+      "quote": "Then paste the reply into a new chat.",
+      "issue": "Page 11 lets people paste the rules \"at the top of a new chat\". Anyone who did that and then follows this page starts a new chat with no rules in it. The barns come back and the reader does not know why.",
+      "fix": "Add a few words: \"Then paste the reply into a new chat, under your rules.\" Or say on page 11 that rules pasted in a chat need pasting again in the next one.",
+      "severity": "should"
+    },
+    {
+      "where": "Page 8, 6 Stay on mission, the box to paste",
+      "quote": "Sum up this chat in four lines: the mission, what's done, what's next, and what you need from me.",
+      "issue": "Done exactly as written, this drops what was already decided and what was ruled out. The new chat can ask again whether the door is red or brown, or try the thing that failed.",
+      "fix": "Make it five lines and add \"what we decided\": \"the mission, what we decided, what's done, what's next, and what you need from me.\"",
+      "severity": "should"
+    },
+    {
+      "where": "Page 11, Now paste this, rule 7",
+      "quote": "Only work on what you can measure.",
+      "issue": "The AI reads this line literally. Much everyday work has no measure: a thank-you note, a name for a shop, a hard email. The bold line can make it hold back or make up a score. The two sentences after it are the useful rule, and they only cover a big job.",
+      "fix": "Keep the heading on page 9 if you love it, but in the pasted box lead with the action, such as \"Know when it's done.\" Then keep \"Before a big job, say how we'll know it worked. Then check that.\"",
+      "severity": "should"
+    },
+    {
+      "where": "Page 11, Now paste this, last line of the box",
+      "quote": "When I say \"Bah!\", you broke one. Answer again, better.",
+      "issue": "Page 6 teaches a second word, \"Bah?\" for \"why?\", but the box only teaches the AI \"Bah!\". A reader who types \"Bah?\" on Monday may get a rewritten answer instead of a reason.",
+      "fix": "Add one short line to the box: \"When I say \"Bah?\", tell me why.\"",
+      "severity": "should"
+    },
+    {
+      "where": "Page 11, Now paste this",
+      "quote": "Under \"instructions\" in your AI's settings",
+      "issue": "A customer who has never opened those settings gets stuck here, at the one step that matters. The word may not match what their AI calls it.",
+      "fix": "Add a way out that works in any AI: \"Can't find it? Ask your AI where your standing instructions go.\"",
+      "severity": "should"
+    },
+    {
+      "where": "Page 9, 7 Only work on what you can measure",
+      "quote": "Claude, the real Clawd, went from 250 words an answer to 89. That's less. Is it better? You judge.",
+      "issue": "The reader is asked to judge but is shown nothing to judge. On the page about measuring, a tester also asks how many answers, to what questions.",
+      "fix": "Smallest version: say in a few words what was counted, if you have it. Bigger offer: link to one real before and after answer.",
+      "severity": "should"
+    },
+    {
+      "where": "Page 10, And one rule for you",
+      "quote": "Say what, why, and how you'll know.",
+      "issue": "This is the rule the reader will use every day, and the only one with nothing to copy. On Monday they have to turn a story about a door into their own request.",
+      "fix": "Add one fill-in line under it: \"Do ___. Because ___. It's done when ___.\"",
+      "severity": "could"
+    },
+    {
+      "where": "Page 11, Now paste this, last line of the box",
+      "quote": "you broke one. Answer again, better.",
+      "issue": "\"Bah!\" does not say which rule was broken, so the AI has to guess. It may cut words when the trouble was a barn, and the reader cannot see what it thought was wrong.",
+      "fix": "Try \"you broke one. Name it, then answer again, better.\"",
+      "severity": "could"
+    },
+    {
+      "where": "Pages 3 to 10, the rule pages",
+      "quote": "\"Bah!\"",
+      "issue": "Not a problem: this works and should not be touched. Bad line, goat, better line is understood in seconds. One door story runs all the way through, the goat eats something that fits each rule, and page 10 turns the joke kindly on the person. \"Less is more only when it's better\" is the line people will repeat.",
+      "fix": "Keep the pattern, the single story, that line and \"Now you're the goat.\" Fit any idea above around them.",
+      "severity": "could"
+    }
+  ]
+}

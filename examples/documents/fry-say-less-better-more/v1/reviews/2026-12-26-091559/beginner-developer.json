@@ -1,0 +1,30 @@
+{
+  "reviewer": "beginner-developer",
+  "manuscriptHash": "1d6426f0cba976bed9dd465dd8d7d1c5df05525d1896f042d568aadbaa0dcc8e",
+  "from": "manuscript",
+  "reads": "export:png",
+  "summary": "Round 7 read by an AI reader.",
+  "findings": [
+    {
+      "where": "Now paste this (p. 11)",
+      "quote": "Cut needless words. If I want more, I’ll ask.",
+      "issue": "As a beginner I often don't know what to ask. With this and \"Then stop\" in rule 3, I could get answers too short to learn from, and never ask for the missing part.",
+      "fix": "Add a short line to the pasted text, such as: \"If I'm learning, explain new words and tell me what to ask next.\"",
+      "severity": "should"
+    },
+    {
+      "where": "6 Stay on mission (p. 8)",
+      "quote": "Then paste the reply into a new chat.",
+      "issue": "If I put the seven rules at the top of a chat and not in settings, the new chat will not have them, and nothing tells me to paste them again.",
+      "fix": "Add that if the rules are not in your settings, paste them into the new chat too.",
+      "severity": "should"
+    },
+    {
+      "where": "And one rule for you (p. 10)",
+      "quote": "Say what, why, and how you’ll know.",
+      "issue": "This is what I would try first, but the only example is a cave door, and I am not sure what \"how you'll know\" looks like when I ask about code.",
+      "fix": "Add one short coding request that shows what, why and how you'll know.",
+      "severity": "could"
+    }
+  ]
+}

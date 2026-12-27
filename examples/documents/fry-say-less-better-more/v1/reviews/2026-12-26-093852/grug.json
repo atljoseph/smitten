@@ -1,0 +1,44 @@
+{
+  "reviewer": "grug",
+  "manuscriptHash": "f67152e92ce2a21dfa1865e474c113143b0b654d179a51a4db00e34a7f6d5c25",
+  "from": "manuscript",
+  "reads": "manuscript",
+  "summary": "Round 12 read by an AI reader.",
+  "findings": [
+    {
+      "where": "manuscript, 7. Measure before work! And during.",
+      "quote": "Measure before work! And during.",
+      "issue": "grug look for before in story. grug look long time. no before. clawd say done, then goat bring ruler. that is after. grug not measure before either, but book tell grug to and not show how.",
+      "fix": "Let story show before: fry or Clawd say how to know door works, then Clawd build and try the goat. Or change heading to match what story show.",
+      "severity": "should"
+    },
+    {
+      "where": "manuscript, 7. Measure before work! And during.",
+      "quote": "went from 250 words an answer to 84",
+      "issue": "big number. grug ask who count? count what questions? how many? grug not know if true or one lucky day.",
+      "fix": "Add short true note saying what got asked and how many times. TODO: author give this, not guess.",
+      "severity": "should"
+    },
+    {
+      "where": "manuscript, 1. Speak plainly",
+      "quote": "Less talk. More action.",
+      "issue": "story say clawd use big words. rule say plain words. then last line say do more action. two ideas. grug head go which way?",
+      "fix": "End on plain words, such as: Say door. Not ingress solution.",
+      "severity": "should"
+    },
+    {
+      "where": "manuscript, 4. Keep asking why",
+      "quote": "fix it at multiple levels",
+      "issue": "multiple levels. grug think of cave with upstairs. grug read again. young one say this at big meeting and nobody know what do. list after help some, but big words come first.",
+      "fix": "Say it plain: fix more than one thing. Then keep the fry, door, ask examples.",
+      "severity": "could"
+    },
+    {
+      "where": "manuscript, By the fire, Jesus prayed (after Now paste this)",
+      "quote": "By the fire, Jesus prayed:",
+      "issue": "is it true? grug see verse below with book and number. prayer above have none. young one may think Jesus say these words for real, by real fire. grug not like mix up.",
+      "fix": "Keep prayer words. Make lead line say plainly it is imagined, if it is, or give where it come from. Author to check against the official source.",
+      "severity": "should"
+    }
+  ]
+}

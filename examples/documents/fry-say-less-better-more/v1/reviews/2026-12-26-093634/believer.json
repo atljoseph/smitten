@@ -1,0 +1,51 @@
+{
+  "reviewer": "believer",
+  "manuscriptHash": "a943608f993ba3135a2e10ad6a21e3c01c530bd214a41e0936b021a8199f895d",
+  "from": "manuscript",
+  "reads": "manuscript",
+  "summary": "Round 10 read by an AI reader.",
+  "findings": [
+    {
+      "where": "p13.png, \"Jesus prayed:\"",
+      "quote": "Jesus prayed:",
+      "issue": "The prayer that follows is not quoted from a Gospel, yet it is given as Jesus' own words, on the same page as a cited verse. Read aloud, the family could take it for scripture.",
+      "fix": "Make it clear that this prayer is the story's own and not a Bible quotation. The wording of that is for the author.",
+      "severity": "should"
+    },
+    {
+      "where": "p13.png to p14.png, after Luke 2:11",
+      "quote": "“Bah!”",
+      "issue": "The next page after \"Amen\" and the good news is a giant \"Bah!\". The book has taught that \"Bah!\" means something was wrong (\"When I say “Bah!”, you broke one\"), so turning straight to it can sound like the goat's verdict on the prayer, or \"Bah, humbug\". I do not think it is meant that way, but it would break the hush when reading the ending aloud.",
+      "fix": "Put a quiet page (stars only, for example) between the prayer page and the back cover, so the reading can clearly end at the verse.",
+      "severity": "should"
+    },
+    {
+      "where": "p13.png, campfire picture, Fry above Jesus",
+      "quote": "picture: Fry's feet and Jesus' halo",
+      "issue": "Fry's bare foot sits inside the top of Jesus' halo, right on his head. It looks like a foot resting on Jesus, and a child would point at it.",
+      "fix": "Move Jesus or Fry so there is clear space between Fry's feet and the whole halo.",
+      "severity": "should"
+    },
+    {
+      "where": "p13.png, verse at the foot of the page",
+      "quote": "Luke 2:11",
+      "issue": "The verse reads as King James wording but the translation is not named. To check against the official source.",
+      "fix": "Add the translation after the reference, once checked.",
+      "severity": "could"
+    },
+    {
+      "where": "p13.png, \"Jesus prayed:\"",
+      "quote": "all who are still on the way",
+      "issue": "Works: the prayer is sincere and has no joke in it. It takes in everyone, including those still coming and \"anyone out in the cold\", and I would gladly read it aloud.",
+      "fix": "Keep as is.",
+      "severity": "could"
+    },
+    {
+      "where": "p13.png, picture and verse",
+      "quote": "a Saviour, which is Christ the Lord.",
+      "issue": "Works: Jesus is drawn gently, eyes closed and hand on heart, with no gag on him, and the verse states the good news plainly on a calm page.",
+      "fix": "Keep as is.",
+      "severity": "could"
+    }
+  ]
+}

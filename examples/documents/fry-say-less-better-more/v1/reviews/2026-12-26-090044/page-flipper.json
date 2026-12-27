@@ -1,0 +1,58 @@
+{
+  "reviewer": "page-flipper",
+  "manuscriptHash": "c5977952028d8777c6952896de1a97d0dcb478f419a2bf6be37f963d0f2249b9",
+  "from": "manuscript",
+  "reads": "export:png",
+  "summary": "Read by an AI reader in the full panel.",
+  "findings": [
+    {
+      "where": "fry-say-less-better-more-v1-3.png, 1 Speak plainly",
+      "quote": "Less talk. More action.",
+      "issue": "Third page, and I would flip past it. It is white after the night-blue cover, the goat is small and pale, the things my eye lands on are a number and words, and nearly the bottom half is empty. It looks like a handout, not the picture book on the cover.",
+      "fix": "Make the goat with the tie much bigger and let it fill the empty lower half, ideally with some of the cover's night sky or grass behind it.",
+      "severity": "must"
+    },
+    {
+      "where": "fry-say-less-better-more-v1-2.png, Fry wanted a door.",
+      "quote": "Fry wanted a door. Clawd built a barn.",
+      "issue": "The barn scene stops about two thirds across, leaving a white block beside it, so it looks cut off or misplaced. The small cave picture at top right also runs off the edge and pulls the eye away.",
+      "fix": "Run the barn scene across the full page width. Make the small cave picture clearly deliberate, with a margin around it, or drop it.",
+      "severity": "should"
+    },
+    {
+      "where": "fry-say-less-better-more-v1-3.png to -9.png, rules 1 to 7",
+      "quote": "“Bah!”",
+      "issue": "Rules 1, 2, 3, 5, 6 and 7 look like the same page: big number, grey box, small goat in the same spot, then empty white below. Only the thing in the goat's mouth changes, and at two seconds I cannot see it.",
+      "fix": "Draw the goat and what it is eating much larger in the empty space, and vary its size or side from page to page.",
+      "severity": "should"
+    },
+    {
+      "where": "fry-say-less-better-more-v1-6.png, 4 Keep asking why",
+      "quote": "“Bah?” is goat for “why?”",
+      "issue": "The only rule page with no drawing. It is all same-size text with a big empty bottom half, so I would not stop.",
+      "fix": "Add a large drawing in the lower half, such as the goat with the fries, using an existing picture.",
+      "severity": "should"
+    },
+    {
+      "where": "fry-say-less-better-more-v1-10.png, And one rule for you",
+      "quote": "Get a door the first time. Or the second.",
+      "issue": "The door-is-finally-up scene is the payoff, but it is squeezed into a strip that stops two thirds across, with a large white gap above and a white block beside it.",
+      "fix": "Make the scene full width and taller so it fills the lower part of the page.",
+      "severity": "should"
+    },
+    {
+      "where": "fry-say-less-better-more-v1-11.png, Now paste this",
+      "quote": "Now you’re the goat.",
+      "issue": "A box of small same-weight text, a small goat and a bottom half left blank. The goat joke does not stand out.",
+      "fix": "Enlarge the goat and the closing line to use the empty space below the box.",
+      "severity": "could"
+    },
+    {
+      "where": "fry-say-less-better-more-v1-12.png, “Less better more.”",
+      "quote": "“Less better more.”",
+      "issue": "Clawd and the fire are sliced off by the bottom edge, and the goat stands across Fry and his book, so my eye does not know which to look at.",
+      "fix": "Move Clawd and the fire up fully into view, and shift the goat aside so Fry and the book read clearly.",
+      "severity": "could"
+    }
+  ]
+}

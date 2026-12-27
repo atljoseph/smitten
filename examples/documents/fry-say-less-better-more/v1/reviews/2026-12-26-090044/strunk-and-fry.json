@@ -1,0 +1,128 @@
+{
+  "reviewer": "strunk-and-fry",
+  "manuscriptHash": "c5977952028d8777c6952896de1a97d0dcb478f419a2bf6be37f963d0f2249b9",
+  "from": "manuscript",
+  "reads": "manuscript",
+  "summary": "Read by an AI reader in the full panel.",
+  "findings": [
+    {
+      "where": "manuscript.typ, page 2, \"Fry wanted a door. Clawd built a barn.\"",
+      "quote": "Fry lives in a cave. Clawd is his AI.",
+      "issue": "Cover talk like fry (\"Fry say\"). Next page talk like schoolbook. \"a door\", \"a barn\", \"a cave\", \"his\": fry drop all four, and this is title and first page.",
+      "fix": "Title: \"Fry want door. Clawd build barn.\" Under it: \"Fry live in cave. Clawd is AI.\" If the plain English is on purpose so everybody can follow, keep it, but then only the cover is in fry's mouth.",
+      "severity": "must"
+    },
+    {
+      "where": "manuscript.typ, page 2, \"Fry wanted a door. Clawd built a barn.\"",
+      "quote": "Fry lives in a cave. Clawd is his AI.",
+      "issue": "Fry and Clawd are introduced here and neither name is bold. Eye has nowhere to land.",
+      "fix": "Bold both names where they are introduced: \"*Fry* lives in a cave. *Clawd* is his AI.\"",
+      "severity": "should"
+    },
+    {
+      "where": "manuscript.typ, page 2, \"Fry wanted a door. Clawd built a barn.\"",
+      "quote": "Fry wanted a door.",
+      "issue": "Want has no reason yet. Reader learns goat ate fries only near the end. Maybe this is saved for Rule 4 on purpose, and then Strunk and Fry is wrong about the joke.",
+      "fix": "If it is not saved on purpose, give one small reason under the title: \"Goat eat fries.\"",
+      "severity": "could"
+    },
+    {
+      "where": "manuscript.typ, cover",
+      "quote": "with help from Strunk and #strike(stroke: 1.5pt)[White] 5",
+      "issue": "White is crossed out, good. Then \"5\". Five what? Cut so short the joke is gone for a reader who does not already know.",
+      "fix": "Put a name where the 5 is, or cut the 5 and let the crossed-out White be the joke.",
+      "severity": "should"
+    },
+    {
+      "where": "manuscript.typ, \"1. Speak plainly\"",
+      "quote": "Less talk. More action.",
+      "issue": "Rule is about plain words. This line is about doing things. Reader asks what it is for, and it sounds like an office poster. \"The cave has no door.\" already did the job.",
+      "fix": "Cut the line, or use the one from the paste page: \"Short words, short sentences.\"",
+      "severity": "must"
+    },
+    {
+      "where": "manuscript.typ, \"2. Cut needless words\"",
+      "quote": "Strunk wrote the book on writing, \\ in 1918: \"Omit needless words.\"",
+      "issue": "Extra words, on the page about extra words. The quote is three words and the run-up is eight.",
+      "fix": "\"Strunk, 1918: 'Omit needless words.'\" If \"wrote the book on\" is there as a joke, keep that and cut \"in 1918\".",
+      "severity": "must"
+    },
+    {
+      "where": "manuscript.typ, \"4. Keep asking why\"",
+      "quote": "Find a deeper cause when you can. And sometimes fix it at multiple levels: fry~more, hang a door, ask better.",
+      "issue": "\"at multiple levels\" is office talk with a cave drawn on it. \"when you can\" and \"And\" do no work. The three fixes at the end are the good part and they come last.",
+      "fix": "\"Find deeper cause. Sometimes fix more than one: fry more, hang door, ask better.\"",
+      "severity": "must"
+    },
+    {
+      "where": "manuscript.typ, \"Now paste this\", item 4",
+      "quote": "Sometimes fix it at multiple levels.",
+      "issue": "Same office words, and here the three examples are gone, so the reader cannot tell what a level is.",
+      "fix": "\"Sometimes fix more than one cause.\"",
+      "severity": "should"
+    },
+    {
+      "where": "manuscript.typ, \"5. Look it up before you ask\"",
+      "quote": "Less asking. More looking.",
+      "issue": "Says the title again. Title already said it, and \"Do you want red or brown?\" already showed it. Same shape as \"Less talk. More action.\" too.",
+      "fix": "Cut the line. Stop on \"Do you want red or brown?\"",
+      "severity": "must"
+    },
+    {
+      "where": "manuscript.typ, \"6. Stay on mission\"",
+      "quote": "Paste this in one, then start a new one with the answer:",
+      "issue": "\"one\" twice, for two different chats. Reader has to stop and work out which one gets what.",
+      "fix": "\"Paste this in the old chat. Paste the answer in a new chat.\"",
+      "severity": "should"
+    },
+    {
+      "where": "manuscript.typ, \"7. Only work on what you can measure\"",
+      "quote": "Only work on what you can measure",
+      "issue": "Longest rule title and it sounds like an office. The paste page says the same thing in plain words: \"say how we'll know it worked\".",
+      "fix": "\"7. Say how we'll know\", on this page and in item 7 of the paste page.",
+      "severity": "should"
+    },
+    {
+      "where": "manuscript.typ, \"7. Only work on what you can measure\"",
+      "quote": "The second answer is longer, and better. *Less is more only when it's better.*",
+      "issue": "Explains the goat page right after the goat page. Reader just saw \"Try to get in.\" and got it. The bold line is the point of the book, so it stays. The one before it only points.",
+      "fix": "Cut \"The second answer is longer, and better.\" Keep the bold line.",
+      "severity": "should"
+    },
+    {
+      "where": "manuscript.typ, \"And one rule for you\"",
+      "quote": "And one rule for you",
+      "issue": "\"And\" in a title. Seven rules came before, so reader knows this one is one more.",
+      "fix": "\"One rule for you\"",
+      "severity": "must"
+    },
+    {
+      "where": "manuscript.typ, \"And one rule for you\"",
+      "quote": "Get a door the first time. Or the second.",
+      "issue": "Right after \"Say what, why, and how you'll know.\", this reads like a second order: go get a door. It is meant as what happens when you ask well.",
+      "fix": "\"Then door come first time. Or second.\"",
+      "severity": "should"
+    },
+    {
+      "where": "manuscript.typ, \"And one rule for you\"",
+      "quote": "Clawd, put a small door on the cave. The goat ate my fries. It's done when the goat stays out.",
+      "issue": "Fry talks in regular English, every \"the\" in place. Clawd may talk like this. Fry does not. His first try, \"Do something about the entrance.\", has the same trouble here and in Rule 4.",
+      "fix": "\"Clawd. Put small door on cave. Goat eat fries. Done when goat stay out.\"",
+      "severity": "should"
+    },
+    {
+      "where": "manuscript.typ, \"Now paste this\"",
+      "quote": "Now paste this",
+      "issue": "\"Now\" in the title is extra, and it uses up the \"Now\" in \"Now you're the goat.\" at the bottom of the same page, where it is the joke.",
+      "fix": "\"Paste this\"",
+      "severity": "must"
+    },
+    {
+      "where": "manuscript.typ, back cover",
+      "quote": "Do less with Clawd.",
+      "issue": "Invitation sits over a QR code and does not say what is behind it. Reader who is not a developer scans it and lands on GitHub, not knowing why.",
+      "fix": "Say what the reader gets: \"Get the book.\" Keep \"Do less with Clawd.\" only if that line sits with it.",
+      "severity": "should"
+    }
+  ]
+}

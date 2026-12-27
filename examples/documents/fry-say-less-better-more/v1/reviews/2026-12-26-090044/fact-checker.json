@@ -1,0 +1,44 @@
+{
+  "reviewer": "fact-checker",
+  "manuscriptHash": "c5977952028d8777c6952896de1a97d0dcb478f419a2bf6be37f963d0f2249b9",
+  "from": "manuscript",
+  "reads": "manuscript",
+  "summary": "Read by an AI reader in the full panel.",
+  "findings": [
+    {
+      "where": "v1/sections/090-rule-7-only-work-on-what-you-can-measure.typ, Rule 7. Only work on what you can measure",
+      "quote": "With these rules, Claude, the real Clawd, went from 250 words an answer to 83.",
+      "issue": "A measured result with no source, date, model or sample size on the page, and not marked as unverified. The numbers match ABOUT.md, but the reader cannot find where they came from, and \"Claude\" is broader than the one model ABOUT.md says was tested. Not checked against the official text.",
+      "fix": "Add a short note with the conditions ABOUT.md records: Claude Sonnet, four everyday questions, three tries each, 2026-12-26, the author's own test.",
+      "severity": "should"
+    },
+    {
+      "where": "v1/sections/110-paste-this.typ, Now paste this",
+      "quote": "Under \"instructions\" in your AI's settings, or at the top of a new chat.",
+      "issue": "A statement about where a setting is in current AI products, with no product named and no source, and not marked as unverified. A reader may not find a setting by that name. Not checked against the official text.",
+      "fix": "Check the setting's name in the official help of the apps you mean and name or link it, or say the name varies from app to app.",
+      "severity": "should"
+    },
+    {
+      "where": "v1/sections/040-rule-2-cut-needless-words.typ, Rule 2. Cut needless words",
+      "quote": "Strunk wrote the book on writing, in 1918: \"Omit needless words.\"",
+      "issue": "The quote and date name no source: not Strunk's full name or the book's title, so the reader cannot trace them. The workspace supplies no copy with this line. On the web, Project Gutenberg eBook 37134 (the 1920 Harcourt printing, copyright 1918) has \"Omit needless words\" as Rule 13.",
+      "fix": "Name the source on the page: William Strunk Jr., The Elements of Style, 1918.",
+      "severity": "could"
+    },
+    {
+      "where": "v1/sections/130-back-cover.typ, back cover (\"Bah!\")",
+      "quote": "Do less with Clawd.",
+      "issue": "The words by the QR code do not say where it goes. The alt text says it opens the GitHub page \"where the book is\", but the local copy of origin/main has no fry-say-less-better-more files, so that may not be true yet.",
+      "fix": "Say on the label that the code goes to smitten on GitHub, and confirm the book is on the public page before release.",
+      "severity": "should"
+    },
+    {
+      "where": "v1/sections/010-cover.typ, front cover",
+      "quote": "with help from Strunk and #strike(stroke: 1.5pt)[White] 5",
+      "issue": "A credit a reader cannot check: \"5\" is a name or number that nothing else in the book explains.",
+      "fix": "Ask the author what \"5\" stands for, and say it in full here or elsewhere in the book.",
+      "severity": "could"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "reviewer": "heckler",
+  "manuscriptHash": "ff43e6d94a3888a11e4358f16245a9e8fc594849a82522380fe97b3de381ffa3",
+  "from": "manuscript",
+  "reads": "manuscript",
+  "summary": "Round 2 read by an AI reader.",
+  "findings": [
+    {
+      "where": "manuscript.typ, Fry wanted a door. Clawd built a barn.",
+      "quote": "\"Bah!\" is goat for \"less better more.\"",
+      "issue": "Not funny, didn't laugh. The door and the barn got a real laugh, then this line explains the goat before the goat has done anything. It is also the title again, so the translation tells me nothing new. The same joke works in Rule 4, where \"Bah?\" is goat for \"why?\", because there it has a turn.",
+      "fix": "Cut it and let the page end on the goat saying \"Bah!\" again. If a first-time reader needs the meaning, it is missing a translation plainer than the title.",
+      "severity": "must"
+    },
+    {
+      "where": "manuscript.typ, back cover, box with the QR code",
+      "quote": "Do less with Clawd.",
+      "issue": "Not funny, didn't laugh. It is an ad slogan turned backwards, and that is all it is. The goat's \"Bah!\" is the right last laugh and this talks over it. It can also be read straight, as Clawd getting less done, which is not what the book says: Rule 7 says less only counts when it's better.",
+      "fix": "Cut it. \"Made with smitten\" and the code are enough, and the goat gets the last word.",
+      "severity": "must"
+    },
+    {
+      "where": "manuscript.typ, 5. Look it up before you ask",
+      "quote": "How will the door potentiate the goal? Oh, here's 5 different doors for you to choose from.",
+      "issue": "Not funny, didn't laugh. \"What's a door?\" got the laugh, first line, and then six more lines tried to get it again. \"Potentiate\" is a funny-sounding word with nothing under it, and it is Rule 1's office-talk joke told again. The five doors arrive after I have stopped listening.",
+      "fix": "Cut the \"potentiate\" question and trim the ordinary questions around it. The pile needs to be shorter, with the dumbest question where it can land.",
+      "severity": "should"
+    },
+    {
+      "where": "manuscript.typ, 7. Only work on what you can measure",
+      "quote": "Longer than \"Done!\", and better. Less is more only when it's better.",
+      "issue": "Not funny, didn't laugh. \"Go on, goat. Try to get in.\" is one of the best lines in the book, and the next line stops to explain why it was better.",
+      "fix": "Cut \"Longer than 'Done!', and better.\" If the bold line is the serious point, let it stand alone.",
+      "severity": "should"
+    },
+    {
+      "where": "manuscript.typ, 6. Stay on mission",
+      "quote": "Back to the door.",
+      "issue": "Not funny, didn't laugh. The loft got a laugh. Then the second try, in the big type where the other rules put their punchline, is only a status update. Nothing about the door has changed and nothing is admitted.",
+      "fix": "It is missing something true about the door or the loft, said flat, the way Rule 3 has the barn taking all the nails. If there isn't one, leave it plain and accept that the loft is the joke.",
+      "severity": "could"
+    },
+    {
+      "where": "manuscript.typ, page with Fry's quote, before the back cover",
+      "quote": "\"Less better more.\" Fry",
+      "issue": "Not funny, didn't laugh. It is the cover again with quotation marks on it, and no new turn. \"Now you're the goat.\" just got a laugh and the goat's \"Bah!\" is about to get another, so this is the flat spot between them.",
+      "fix": "If it is meant to be tender, leave it alone. If it is meant as the setup for the goat's \"Bah!\", it is missing anything for the goat to object to.",
+      "severity": "could"
+    },
+    {
+      "where": "manuscript.typ, 4. Keep asking why",
+      "quote": "And sometimes fix it at multiple levels: fry more, hang a door, ask better.",
+      "issue": "Not funny, didn't laugh. The whys got a proper laugh: the goat ate them, and it ends up being Fry's fault. Then this comes in sounding like a meeting, and \"fry more\" is buried in a list where I had to read it twice.",
+      "fix": "Cut \"at multiple levels\". The three fixes are the only part with any life in them.",
+      "severity": "could"
+    }
+  ]
+}

@@ -1,0 +1,345 @@
+{
+  "reviewer": "human",
+  "manuscriptHash": "f67152e92ce2a21dfa1865e474c113143b0b654d179a51a4db00e34a7f6d5c25",
+  "from": "iterate",
+  "reads": "export:pdf",
+  "summary": "The author's requests after the last full panel. No panel has read the book since. Written on 2026-12-27 from the saved rounds and the time of each request, in plain words and not word for word. `issue` is the request with its time, and `fix` is what was done.",
+  "findings": [
+    {
+      "where": "Christmas page",
+      "quote": "the fireside prayer",
+      "issue": "09:42 UTC. Show a second version, where a guest rides up and asks to pray for everyone.",
+      "fix": "Made beside the first one, to compare.",
+      "severity": "must",
+      "result": "done"
+    },
+    {
+      "where": "Fireside pictures",
+      "quote": "the two in front of the fire",
+      "issue": "09:48 UTC. They look further away than the others, and they face the reader.",
+      "fix": "They are bigger and lower, and they face the fire.",
+      "severity": "must",
+      "result": "done"
+    },
+    {
+      "where": "Outlaw pages",
+      "quote": "A motorcycle man",
+      "issue": "09:48 UTC. Make him an old outlaw in leathers, on a grey adventure motorcycle with cases and a helmet on top.",
+      "fix": "Drawn that way.",
+      "severity": "must",
+      "result": "done"
+    },
+    {
+      "where": "Back cover",
+      "quote": "the line above the QR code",
+      "issue": "09:49 UTC. Say \"Do less with Clawd... But better.\"",
+      "fix": "It says so.",
+      "severity": "must",
+      "result": "done"
+    },
+    {
+      "where": "Outlaw pages",
+      "quote": "one page",
+      "issue": "09:54 UTC. Make it two pages: he rides up and talks, then he sits down and asks to pray. Use speech bubbles, and make the ones who face us smile.",
+      "fix": "Two pages, as asked.",
+      "severity": "must",
+      "result": "done"
+    },
+    {
+      "where": "Back cover",
+      "quote": "the card with the QR code",
+      "issue": "10:00 UTC. The goat chewed it, so a piece should be missing. The box needs some style.",
+      "fix": "The card has a bite out of it, and the goat has the piece.",
+      "severity": "must",
+      "result": "done"
+    },
+    {
+      "where": "Outlaw rides up",
+      "quote": "three quiet characters",
+      "issue": "10:03 UTC. Bigfoot, Grug and Santa say nothing.",
+      "fix": "Each has a speech bubble.",
+      "severity": "must",
+      "result": "done"
+    },
+    {
+      "where": "Back cover",
+      "quote": "the bitten card",
+      "issue": "10:05 UTC. Make the bite smaller, and the box and the code neater.",
+      "fix": "A smaller bite, with even space around the code.",
+      "severity": "must",
+      "result": "done"
+    },
+    {
+      "where": "Outlaw rides up",
+      "quote": "Nice sleigh!",
+      "issue": "10:07 UTC. Put a small motorcycle in Santa's bubble.",
+      "fix": "It is there, and smaller after a second request.",
+      "severity": "must",
+      "result": "done"
+    },
+    {
+      "where": "Fireside pictures",
+      "quote": "the goat",
+      "issue": "10:08 UTC. The goat sits too far from the fire, as if the others are afraid of it.",
+      "fix": "The goat and its log are right beside the fire.",
+      "severity": "must",
+      "result": "done"
+    },
+    {
+      "where": "Fireside pictures",
+      "quote": "the guest on the left",
+      "issue": "10:12 UTC. Now the guest sits too far away. Everyone should be equal.",
+      "fix": "He is level with the goat, close to the fire.",
+      "severity": "must",
+      "result": "done"
+    },
+    {
+      "where": "Outlaw pages",
+      "quote": "bubbles, bike and camp",
+      "issue": "10:16 UTC. Put his bubbles between him and Fry, park the bike on the right at one angle, and pitch a small tent behind his log.",
+      "fix": "All three are done.",
+      "severity": "must",
+      "result": "done"
+    },
+    {
+      "where": "Back cover",
+      "quote": "Luke 2:11",
+      "issue": "10:17 UTC. Move the verse to the last page, with the star from the front cover.",
+      "fix": "Both are there. A Star of David went in first by mistake and came out.",
+      "severity": "must",
+      "result": "done"
+    },
+    {
+      "where": "Outlaw prays",
+      "quote": "the tent",
+      "issue": "10:18 UTC. It is too big. Turn it a little, and move it right.",
+      "fix": "Smaller, turned and moved.",
+      "severity": "must",
+      "result": "done"
+    },
+    {
+      "where": "Christmas page",
+      "quote": "the first version",
+      "issue": "10:19 UTC. Take out the page the outlaw replaced.",
+      "fix": "It is out of the book.",
+      "severity": "must",
+      "result": "done"
+    },
+    {
+      "where": "Back cover",
+      "quote": "the big Bah!",
+      "issue": "10:23 UTC. No joke near the verse. Put the verse at the top, and Fry on the goat on Clawd.",
+      "fix": "Done that way.",
+      "severity": "must",
+      "result": "done"
+    },
+    {
+      "where": "Page 14",
+      "quote": "Fry says the title",
+      "issue": "10:25 UTC. This page belongs before the outlaw.",
+      "fix": "It comes before him now.",
+      "severity": "must",
+      "result": "done"
+    },
+    {
+      "where": "Back cover",
+      "quote": "Fry",
+      "issue": "10:26 UTC. Make Fry taller and calm, and put the star under the verse, a bit bigger.",
+      "fix": "Done.",
+      "severity": "must",
+      "result": "done"
+    },
+    {
+      "where": "Outlaw pages",
+      "quote": "the tent and the bike",
+      "issue": "10:27 UTC. The tent turned the wrong way, on the page and not on the ground. The bike is too far to the side.",
+      "fix": "The tent is turned on the ground, and the bike is nearer the middle.",
+      "severity": "must",
+      "result": "done"
+    },
+    {
+      "where": "Back cover",
+      "quote": "Fry and the goat",
+      "issue": "10:28 UTC. Make Fry happier. The goat can look up a little too.",
+      "fix": "Fry grins, and the goat looks up.",
+      "severity": "must",
+      "result": "done"
+    },
+    {
+      "where": "Outlaw prays",
+      "quote": "the tent",
+      "issue": "10:29 UTC. Make the ridge of the tent run along with the logs.",
+      "fix": "It does.",
+      "severity": "must",
+      "result": "done"
+    },
+    {
+      "where": "Back cover",
+      "quote": "Fry's free hand",
+      "issue": "10:29 UTC. Fry should point up at the star.",
+      "fix": "He does.",
+      "severity": "must",
+      "result": "done"
+    },
+    {
+      "where": "Back cover",
+      "quote": "Fry's finger",
+      "issue": "10:30 UTC. It is too long, then in the wrong place, then like a hitchhiker, then too fat.",
+      "fix": "Four tries: a short, thin index finger at the edge of the hand.",
+      "severity": "must",
+      "result": "done"
+    },
+    {
+      "where": "Back cover",
+      "quote": "the QR code",
+      "issue": "10:32 UTC. Make the card smaller and the code bigger. It must still scan.",
+      "fix": "The card is about a fifth smaller and the code about a quarter bigger. A program read the code; no phone has tried it.",
+      "severity": "must",
+      "result": "done"
+    },
+    {
+      "where": "Back cover",
+      "quote": "the title above the QR code",
+      "issue": "10:34 UTC. The space around it looks wrong.",
+      "fix": "There is an even gap above and below it.",
+      "severity": "must",
+      "result": "done"
+    },
+    {
+      "where": "Outlaw rides up",
+      "quote": "the outlaw by the fire",
+      "issue": "17:33 UTC. He has only just come. He should stand by his bike.",
+      "fix": "He stands beside it, and his log is empty.",
+      "severity": "must",
+      "result": "done"
+    },
+    {
+      "where": "Rule 3",
+      "quote": "The door will be late.",
+      "issue": "17:37 UTC. The book never gave a date for the door. Say it another way.",
+      "fix": "It says \"No door yet.\"",
+      "severity": "must",
+      "result": "done"
+    },
+    {
+      "where": "Rules 1 and 2",
+      "quote": "Clawd's first answers",
+      "issue": "17:37 UTC. Make Clawd ramble more.",
+      "fix": "Both first answers go round in circles.",
+      "severity": "must",
+      "result": "done"
+    },
+    {
+      "where": "Rule 5",
+      "quote": "Do you want red or brown?",
+      "issue": "17:39 UTC. Say it shorter.",
+      "fix": "It says \"Want red or brown?\"",
+      "severity": "must",
+      "result": "done"
+    },
+    {
+      "where": "Rule 6",
+      "quote": "Clawd's first answer",
+      "issue": "17:42 UTC. It should pass every rule so far and still be the wrong job, and Fry should notice.",
+      "fix": "Fry likes it, then stops: \"Wait...\"",
+      "severity": "must",
+      "result": "done"
+    },
+    {
+      "where": "Pages 2 to 11",
+      "quote": "the top of the page",
+      "issue": "17:43 UTC. There is too much empty space at the top.",
+      "fix": "The top margin is 0.45in, down from 0.75in.",
+      "severity": "must",
+      "result": "done"
+    },
+    {
+      "where": "Rule 6",
+      "quote": "You asked for a door.",
+      "issue": "17:44 UTC. That does not answer the request.",
+      "fix": "It says \"I'm building the door.\"",
+      "severity": "must",
+      "result": "done"
+    },
+    {
+      "where": "Rule 6",
+      "quote": "Long chats wander",
+      "issue": "17:45 UTC. Make it one sentence, and use \"this\" less.",
+      "fix": "One sentence, with one \"this\" in it.",
+      "severity": "must",
+      "result": "done"
+    },
+    {
+      "where": "And one rule for you",
+      "quote": "what Fry says",
+      "issue": "17:47 UTC. This is not Fry's voice.",
+      "fix": "Everything Fry says is in his voice, here and in rules 4 and 6.",
+      "severity": "must",
+      "result": "done"
+    },
+    {
+      "where": "Rules for your AI",
+      "quote": "Now paste this",
+      "issue": "17:48 UTC. Find a better heading.",
+      "fix": "It says \"Rules for your AI\".",
+      "severity": "must",
+      "result": "done"
+    },
+    {
+      "where": "Outlaw rides up",
+      "quote": "the outlaw's bubble",
+      "issue": "17:49 UTC. Move it up a little, over the log.",
+      "fix": "Moved.",
+      "severity": "must",
+      "result": "done"
+    },
+    {
+      "where": "Back cover",
+      "quote": "the empty sky",
+      "issue": "17:50 UTC. Add Santa, with a goat pulling his sleigh.",
+      "fix": "Santa crosses the moon, from the picture book's cover, behind a goat in a red harness.",
+      "severity": "must",
+      "result": "done"
+    },
+    {
+      "where": "Back cover",
+      "quote": "Fry",
+      "issue": "17:51 UTC. Make him 5 or 10 percent taller.",
+      "fix": "About 8 percent.",
+      "severity": "must",
+      "result": "done"
+    },
+    {
+      "where": "Back cover",
+      "quote": "Santa and the moon",
+      "issue": "17:53 UTC. They are too close to the ground.",
+      "fix": "They are 0.6in higher.",
+      "severity": "must",
+      "result": "done"
+    },
+    {
+      "where": "Outlaw rides up",
+      "quote": "the outlaw and his bubble",
+      "issue": "17:53 UTC. Move him left and his bubble up, a little. Then a little more.",
+      "fix": "Moved twice.",
+      "severity": "must",
+      "result": "done"
+    },
+    {
+      "where": "Outlaw pages",
+      "quote": "the speech bubbles",
+      "issue": "17:55 UTC. They look odd, most of all the tail from the mouth to the bubble. Clean them up.",
+      "fix": "Every bubble has the same text size, the same space inside and the same slim, bent tail.",
+      "severity": "must",
+      "result": "done"
+    },
+    {
+      "where": "Outlaw rides up",
+      "quote": "the moon",
+      "issue": "17:56 UTC. It is too low for all that is in the sky.",
+      "fix": "It is 0.6in higher.",
+      "severity": "must",
+      "result": "done"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "reviewer": "strunk-and-fry",
+  "manuscriptHash": "aa8c184975ed034e98983a637ca7112cb470cd879d030a78d3e50cf0648dadc2",
+  "from": "manuscript",
+  "reads": "manuscript",
+  "summary": "Round 5 read by an AI reader.",
+  "findings": [
+    {
+      "where": "Now paste this, rule 4",
+      "quote": "Find a deeper cause when you can. Sometimes fix it at multiple levels.",
+      "issue": "Extra words in a rule. Asking why three or four times already is finding the deeper cause, so the first sentence says it twice. \"At multiple levels\" is office talk. This is the longest rule on the page to paste.",
+      "fix": "\"When something breaks, ask yourself why three or four times. Fix the deeper cause, and sometimes more than one.\"",
+      "severity": "must"
+    },
+    {
+      "where": "And one rule for you (heading)",
+      "quote": "And one rule for you",
+      "issue": "Extra word in a title. Seven rules just ended, so the reader knows this one is added on.",
+      "fix": "\"One rule for you\"",
+      "severity": "must"
+    },
+    {
+      "where": "Now paste this (heading)",
+      "quote": "Now paste this",
+      "issue": "Extra word in a title. It also spends the \"Now\" that the last line of the page, \"Now you're the goat.\", needs for its punch.",
+      "fix": "\"Paste this\"",
+      "severity": "must"
+    },
+    {
+      "where": "4. Keep asking why, last paragraph",
+      "quote": "And sometimes fix it at multiple levels: fry~more, hang a door, ask better.",
+      "issue": "\"Fix it at multiple levels\" sounds like a meeting. The three small fixes after the colon are good and do the job without it.",
+      "fix": "\"Sometimes fix more than one: fry more, hang a door, ask better.\"",
+      "severity": "should"
+    },
+    {
+      "where": "1. Speak plainly, last line",
+      "quote": "Less talk. More action.",
+      "issue": "A stock slogan, and it is about a different rule. The page swaps hard words for plain ones; nobody talks less or acts more. The reader asks what the line is for.",
+      "fix": "Use the line the paste page already has: \"Short words, short sentences.\" Or cut it, since \"The cave has no door.\" makes the point.",
+      "severity": "should"
+    },
+    {
+      "where": "Fry wanted a door. Clawd built a barn. (first page)",
+      "quote": "Yours builds barns too. \\\nHis goat says \"Bah!\" Clawd tries again.",
+      "issue": "The line about the reader's AI cuts the story in half. After \"Yours\", \"His goat\" makes the reader stop and ask whose goat: Fry's or Clawd's.",
+      "fix": "Keep the story together and turn to the reader last: \"Fry lives in a cave. Clawd is his AI. Fry's goat says 'Bah!' Clawd tries again.\" Then the meaning of \"Bah!\", then \"Yours builds barns too.\"",
+      "severity": "should"
+    },
+    {
+      "where": "Back cover, box with the QR code",
+      "quote": "Do less with Clawd.",
+      "issue": "Read cold, this sounds like an order to use Clawd less. \"Made with smitten\" under it does not say what smitten is or what the code opens, so the invitation leads nowhere the reader can see.",
+      "fix": "Say what the scan gives, for example \"Get this book\" above the code, and keep \"Made with smitten\" small below it.",
+      "severity": "should"
+    },
+    {
+      "where": "5. Look it up before you ask, last line",
+      "quote": "Less asking. More looking.",
+      "issue": "Says the title again, in the same shape as \"Less talk. More action.\" four pages earlier. It also misses what the second try shows: Clawd still asks, but only the part that is Fry's to pick.",
+      "fix": "Cut it, or use the half the title leaves out: \"Then ask what's yours to decide\", to match the paste page.",
+      "severity": "could"
+    },
+    {
+      "where": "Fry wanted a door. Clawd built a barn. (first page)",
+      "quote": "Fry lives in a cave. Clawd is his AI.",
+      "issue": "This is where the reader meets both names, and neither is bold. \"Clawd\" is the odd one, and the eye should land on it.",
+      "fix": "Bold the names here, once: \"*Fry* lives in a cave. *Clawd* is his AI.\"",
+      "severity": "could"
+    }
+  ]
+}

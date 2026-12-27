@@ -453,6 +453,16 @@ func TestReviewsListScopesByDocAndVersion(t *testing.T) {
 	if len(rows) != 1 || rows[0].Version != "v2" {
 		t.Fatalf("--doc --version: %+v", rows)
 	}
+	// The skills name a version as <doc>/<version>. It came back as "no review runs".
+	if code, out, _ = f.run(t, RunList, "--doc", "other/v2", "--json"); code != 0 {
+		t.Fatalf("--doc other/v2: exit %d\n%s", code, out)
+	}
+	if rows := listRows(t, out); len(rows) != 1 || rows[0].Version != "v2" {
+		t.Fatalf("--doc other/v2: %+v", rows)
+	}
+	if code, _, se := f.run(t, RunList, "--doc", "other/v9"); code != 2 || !strings.Contains(se, "v9") {
+		t.Errorf("a missing version as other/v9: exit %d, stderr %q", code, se)
+	}
 	if code, _, se := f.run(t, RunList, "--version", "v1"); code != 2 || !strings.Contains(se, "--doc") {
 		t.Errorf("--version with no --doc: exit %d, stderr %q", code, se)
 	}

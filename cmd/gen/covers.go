@@ -9,32 +9,40 @@ import (
 )
 
 const (
-	examplesPage = "examples/README.md"
-	pageHeight   = 600                   // pixels
-	pageFrame    = "rgb(5, 23, 50, 22%)" // a thin gray line on a white page, next to nothing on a dark one
+	examplesReadme = "examples/README.md"
+	coverHeight    = 600                   // pixels
+	coverFrame     = "rgb(5, 23, 50, 22%)" // a thin gray line on a white page, next to nothing on a dark one
 )
 
 var (
 	exportLink = regexp.MustCompile(`(?:(examples|guides)/)?exports/([\w-]+)/([\w-]+)-(v\d+)\.(\w+)`)
-	shownPage  = regexp.MustCompile(`<a href="([^"]+\.pdf)"><img src="(covers/[^"]+\.png)"`)
+	shownCover = regexp.MustCompile(`<a href="([^"]+\.pdf)"><img src="(covers/[^"]+\.png)"`)
 )
 
-// sharePicture makes art/smitten.png from the drawing, at the size GitHub shows for a shared link.
-func sharePicture() error {
-	page := `#set page(width: 1280pt, height: 640pt, margin: 0pt); #image("art/smitten.svg", width: 100%)`
-	_, err := run(page, "typst", "compile", "--ppi", "72", "-", "art/smitten.png")
-	return err
+// artPictures makes the PNGs in art/ from the drawings, at the sizes GitHub wants: smitten.png for a shared
+// link, and profile.png for a profile picture, which GitHub shows as a circle.
+func artPictures() error {
+	for _, p := range []struct {
+		name          string
+		width, height int // pixels
+	}{{"smitten", 1280, 640}, {"profile", 1000, 1000}} {
+		page := fmt.Sprintf(`#set page(width: %dpt, height: %dpt, margin: 0pt); #image("art/%s.svg", width: 100%%)`, p.width, p.height, p.name)
+		if _, err := run(page, "typst", "compile", "--ppi", "72", "-", "art/"+p.name+".png"); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 // examplesSite makes examples/index.html, the web page of examples/README.md.
 func examplesSite() error {
-	_, err := run("", "pandoc", examplesPage, "-s", "--metadata", "pagetitle=smitten examples", "-H", "examples/head.html", "-o", "examples/index.html")
+	_, err := run("", "pandoc", examplesReadme, "-s", "--metadata", "pagetitle=smitten examples", "-H", "examples/head.html", "-o", "examples/index.html")
 	return err
 }
 
-// pages makes a picture of page 1 of each PDF that examples/README.md shows. It first moves the
+// covers makes a picture of page 1 of each PDF that examples/README.md shows. It first moves the
 // links in that README and in the guide to the current version of each doc.
-func pages() error {
+func covers() error {
 	version, err := current("guides", "smitten-guide")
 	if err != nil {
 		return err
@@ -43,32 +51,32 @@ func pages() error {
 	if err != nil {
 		return err
 	}
-	for _, f := range append([]string{examplesPage}, files...) {
+	for _, f := range append([]string{examplesReadme}, files...) {
 		if err := relink(f); err != nil {
 			return err
 		}
 	}
-	b, err := os.ReadFile(examplesPage)
+	b, err := os.ReadFile(examplesReadme)
 	if err != nil {
 		return err
 	}
-	shown := shownPage.FindAllStringSubmatch(string(b), -1)
+	shown := shownCover.FindAllStringSubmatch(string(b), -1)
 	if len(shown) == 0 {
-		return fmt.Errorf("%s shows no PDF", examplesPage)
+		return fmt.Errorf("%s shows no PDF", examplesReadme)
 	}
 	for _, s := range shown {
 		m := exportLink.FindStringSubmatch(s[1])
 		if m == nil {
-			return fmt.Errorf("%s: %s is no export", examplesPage, s[1])
+			return fmt.Errorf("%s: %s is no export", examplesReadme, s[1])
 		}
 		out := "examples/" + s[2]
 		page := fmt.Sprintf(`#set page(width: auto, height: auto, margin: 0pt)
-#let page1 = image("/%s", page: 1, height: %dpt)
+#let cover = image("/%s", page: 1, height: %dpt)
 #context {
-  let size = measure(page1)
-  page1
+  let size = measure(cover)
+  cover
   place(top + left, dx: 0.5pt, dy: 0.5pt, rect(width: size.width - 1pt, height: size.height - 1pt, stroke: 1pt + %s))
-}`, exportPath(m, m[4]), pageHeight, pageFrame)
+}`, exportPath(m, m[4]), coverHeight, coverFrame)
 		if _, err := run(page, "typst", "compile", "--root", ".", "--ppi", "72", "-", out); err != nil {
 			return err
 		}

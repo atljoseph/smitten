@@ -1,0 +1,14 @@
+{
+  "round": 1,
+  "intended": "Turn the draft into a short, light, useful book that is an example of what it says, and hold the reader's attention.",
+  "whatChanged": [
+    "Seven rules, one small page each, in place of seven full pages of text",
+    "One running joke in plain English: you asked for a door and got a barn",
+    "Rule 4 asks why three or four times, and fixes a deeper cause when it can be fixed",
+    "The rules to paste are at the back, because the test readers stopped when they came first",
+    "A page for the reader: a good ask says what, why, and how you will know it is done",
+    "A new drawing on the last page: the goat holds the book, Fry reads it, Clawd listens",
+    "The rules in the box were tested on an AI: 250 words an answer without them, 79 with them"
+  ],
+  "clean": true
+}

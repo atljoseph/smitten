@@ -1,0 +1,65 @@
+{
+  "reviewer": "ceo",
+  "manuscriptHash": "c5977952028d8777c6952896de1a97d0dcb478f419a2bf6be37f963d0f2249b9",
+  "from": "manuscript",
+  "reads": "export:png",
+  "summary": "Read by an AI reader in the full panel.",
+  "findings": [
+    {
+      "where": "manuscript.typ, back page (\"Bah!\", the box with the QR code)",
+      "quote": "Do less with Clawd.",
+      "issue": "If I send this to my whole team, the last line reads as the company telling people to do less work. The idea behind it (fewer words, less waste) is lost when this line is read alone.",
+      "fix": "Say what there is less of, and that the result is better, for example a line built on the book's own 'Less better more'.",
+      "severity": "should"
+    },
+    {
+      "where": "manuscript.typ, cover",
+      "quote": "with help from Strunk and White 5 (White struck through)",
+      "issue": "On a phone this looks like a typo or a private joke. A person who does not know the style book or the AI's version number will not get it, and a crossed-out 'White' with no context could be misread by a colleague.",
+      "fix": "Make the credit readable on its own, for example name Strunk and the AI model in full with no strikethrough.",
+      "severity": "should"
+    },
+    {
+      "where": "manuscript.typ, heading \"7 Only work on what you can measure\"",
+      "quote": "Only work on what you can measure",
+      "issue": "Sent company-wide, this heading reads as a work policy: anything hard to measure is not worth doing. People whose work is care, support or judgement could feel dismissed. The pasted rule below is much softer and only covers big jobs.",
+      "fix": "Make the heading match the pasted rule, along the lines of saying how you will know it worked.",
+      "severity": "should"
+    },
+    {
+      "where": "manuscript.typ, heading \"7 Only work on what you can measure\"",
+      "quote": "The second answer is longer, and better.",
+      "issue": "Reading fast, I don't know which second answer is meant. There is no label on either one, and the point of the whole book ('Less is more only when it's better') hangs on it.",
+      "fix": "Name the two answers, for example by quoting 'Done!' against the longer one.",
+      "severity": "should"
+    },
+    {
+      "where": "manuscript.typ, heading \"7 Only work on what you can measure\"",
+      "quote": "Claude, the real Clawd, went from 250 words an answer to 83",
+      "issue": "This is the one hard claim in the book, and whoever forwards it will be asked about it. Nothing says how many answers, which questions or who counted.",
+      "fix": "Add a short note of how it was measured, from the author's own records, or leave a TODO and ask.",
+      "severity": "should"
+    },
+    {
+      "where": "manuscript.typ, heading \"4 Keep asking why\"",
+      "quote": "You ate them.",
+      "issue": "This page is the hardest one for a person in a hurry. One 'Clawd' label sits over the whole exchange, so it takes a second read to see that the goat asks each 'Bah?' and Clawd is answering the goat. The line 'Bah? is goat for why?' only comes after.",
+      "fix": "Put the explanation of 'Bah?' before the exchange.",
+      "severity": "could"
+    },
+    {
+      "where": "manuscript.typ, heading \"Now paste this\" (closing line)",
+      "quote": "Now you're the goat.",
+      "issue": "Some colleagues will read 'you're the goat' as being called the animal that eats and complains, at least for a moment. It is friendly only if they followed the 'Bah!' idea all the way through.",
+      "fix": "Tie it to the action, for example that now you are the one who says 'Bah!'.",
+      "severity": "could"
+    },
+    {
+      "where": "manuscript.typ, page two (\"Fry wanted a door. Clawd built a barn.\")",
+      "quote": "\"Bah!\" is goat for \"less better more.\"",
+      "issue": "'Less better more' is the title and the point, but in the first pages it is only explained by another made-up phrase. I could not yet say in one line why I am sending this.",
+      "fix": "Add one plain sentence here saying what the reader gets: seven rules to paste into their AI so its answers are shorter and more useful.",
+      "severity": "could"
+    }
+  ]
+}

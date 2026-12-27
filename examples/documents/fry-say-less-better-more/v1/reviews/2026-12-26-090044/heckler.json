@@ -1,0 +1,79 @@
+{
+  "reviewer": "heckler",
+  "manuscriptHash": "c5977952028d8777c6952896de1a97d0dcb478f419a2bf6be37f963d0f2249b9",
+  "from": "manuscript",
+  "reads": "manuscript",
+  "summary": "Read by an AI reader in the full panel.",
+  "findings": [
+    {
+      "where": "manuscript.typ, cover",
+      "quote": "with help from Strunk and #strike(stroke: 1.5pt)[White] 5",
+      "issue": "Not funny, didn't laugh. I get Strunk and White. I see White crossed out. Then a 5, and I have no idea what the 5 is. It sits under \"Seven rules\", so it looks like a wrong number. A joke that needs somebody to explain it is no joke, and this one is on the cover.",
+      "fix": "Cut the strike and the 5. If it stays, what is missing is anything on the cover that tells me who or what 5 is.",
+      "severity": "must"
+    },
+    {
+      "where": "manuscript.typ, 'Fry wanted a door. Clawd built a barn.'",
+      "quote": "\"Bah!\" is goat for \"less~better~more.\"",
+      "issue": "Not funny, didn't laugh. The heading got a real laugh, and \"Yours builds barns too\" got a smile. Then this explains the goat before the goat has done anything. It also swaps a funny noise for the slogan off the cover.",
+      "fix": "Cut the line. \"The goat says 'Bah!' Clawd tries again.\" already does the job, and the next page shows it.",
+      "severity": "must"
+    },
+    {
+      "where": "manuscript.typ, last page (back cover), above the QR code",
+      "quote": "Do less with Clawd.",
+      "issue": "Not funny, didn't laugh. It is \"do more with less\" turned around, and turned around it says Clawd gets less done, or that I should use him less. I don't think the author meant either. It also talks over \"Bah!\" signed by the goat, which did get a laugh.",
+      "fix": "Cut it and let the goat have the last word. If the QR code needs a label, make it a plain one that says what it opens.",
+      "severity": "must"
+    },
+    {
+      "where": "manuscript.typ, '5. Look it up before you ask'",
+      "quote": "How will the door potentiate the goal?",
+      "issue": "Not funny, didn't laugh. \"Potentiate\" is a funny-sounding word with nothing under it. The big-word joke was already done, and done better, with \"ingress solution\" in Rule 1.",
+      "fix": "Cut this question.",
+      "severity": "should"
+    },
+    {
+      "where": "manuscript.typ, '5. Look it up before you ask'",
+      "quote": "How big a door do you need? What kind of door do you want? How many hinges do you want? How many nails?",
+      "issue": "\"What's a door?\" got the laugh, and it comes first. These four are the same joke again with no new turn, so I'm waiting for it to end. \"I looked up doors\" is a good line and it has to climb over all of this.",
+      "fix": "Cut most of the questions between \"What's a door?\" and the five doors. The pile is only funny if each one is worse than the last, and these are level.",
+      "severity": "should"
+    },
+    {
+      "where": "manuscript.typ, '6. Stay on mission'",
+      "quote": "Back to the door.",
+      "issue": "Not funny, didn't laugh. \"Good news! The barn has a loft now\" is a proper laugh. Then the big-type answer just announces the topic. In Rules 1, 2, 3 and 5 the second try is the punchline. Here it's a man clearing his throat.",
+      "fix": "What is missing is something obvious and true about the door, said flat, as the other rules do. Otherwise accept that the loft is the joke and this page ends early.",
+      "severity": "should"
+    },
+    {
+      "where": "manuscript.typ, '4. Keep asking why'",
+      "quote": "fry~more, hang a door, ask better",
+      "issue": "Got nothing. Fry is a fellow's name on every page, so \"fry more\" made me stop and work out whether it was the man, the cooking or the slogan. If it's a pun, it needs explaining. The ladder above it, starting with \"You ate them\", already got the laugh.",
+      "fix": "Say the first one so it can only mean making more fries, or cut the list.",
+      "severity": "should"
+    },
+    {
+      "where": "manuscript.typ, '4. Keep asking why'",
+      "quote": "Some days, eight.",
+      "issue": "Not funny, didn't laugh. It has the shape of a joke, a short line with a bigger number, but nothing in the story took eight. The ladder on this page has four.",
+      "fix": "Cut it. \"Three or four often do it\" is enough.",
+      "severity": "could"
+    },
+    {
+      "where": "manuscript.typ, '1. Speak plainly'",
+      "quote": "Less talk. More action.",
+      "issue": "\"The cave has no door\" got a laugh. Then a gym poster walks in. It's a stock slogan, it isn't about plain words, and nobody in the story took any action.",
+      "fix": "Cut it and stop on the cave.",
+      "severity": "could"
+    },
+    {
+      "where": "manuscript.typ, the page with Fry's quote, before the back cover",
+      "quote": "\"Less \\ better \\ more.\" \\ #text(size: 19pt, weight: \"regular\")[Fry]",
+      "issue": "Got nothing by itself. It's the title again, already said on the cover and again on the first page. It does set up the goat's \"Bah!\" on the next page, and that one works, so I can see why it's there.",
+      "fix": "Keep it only as the setup for the goat. Cutting the same words from the first story page would make this one land fresher.",
+      "severity": "could"
+    }
+  ]
+}

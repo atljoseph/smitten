@@ -1,0 +1,17 @@
+{
+  "reviewer": "first-timer",
+  "manuscriptHash": "a09ea236e9460b0b360de671069ffb7a6a81afe571320e9bbdb68963aa347549",
+  "from": "manuscript",
+  "reads": "export:png",
+  "summary": "Quick read by an AI reader of pages 1, 2, 6 and 10, after the goat ate the fries.",
+  "findings": [
+    {
+      "where": "Page 10, \"And one rule for you\"",
+      "quote": "“Bah!” (the goat drawn beside it)",
+      "issue": "The goat beside \"Bah!\" has a brown, striped, hairy-looking thing in its mouth. It looks to me like a piece of Fry's beard, not fries. The box above is about the entrance, and the words below say \"The goat ate my fries.\" Nothing says the goat took anything else, so I stop and wonder what it is chewing and whether it bit Fry.",
+      "fix": "If it is meant to be the fries, draw the same red carton of fries as on page 2. If it is meant to be something else, say what it is on the page.",
+      "severity": "should",
+      "result": "done"
+    }
+  ]
+}

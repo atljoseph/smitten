@@ -1,0 +1,93 @@
+{
+  "reviewer": "senior-developer",
+  "manuscriptHash": "132296295ec9731a922742c9f88dbab5a49088a8826c0fb8c2eab4d7450b17cb",
+  "from": "manuscript",
+  "reads": "export:png",
+  "summary": "Round 8 read by an AI reader.",
+  "findings": [
+    {
+      "where": "p11.png, Now paste this, rule 2",
+      "quote": "Cut needless words. If I want more, I’ll ask.",
+      "issue": "Followed to the letter, the AI trims warnings, assumptions, skipped steps and failed checks. I can't ask for what I don't know was left out. The book's own guard, \"Less is more only when it’s better\", is not in the paste.",
+      "fix": "Replace \"If I want more, I’ll ask\" with a line that cuts filler but always keeps risks, assumptions, and anything not done or not checked.",
+      "severity": "must"
+    },
+    {
+      "where": "p11.png, Now paste this, rule 3 (also p05.png, Don’t confuse me)",
+      "quote": "Answer first, then the reason and any risk. Then stop.",
+      "issue": "\"Then stop\" after reason and risk leaves no room for what was not done, what is unverified, or a step I must take. An AI that obeys drops them.",
+      "fix": "Before \"Then stop\", add what's left undone or unchecked and what I need to do.",
+      "severity": "must"
+    },
+    {
+      "where": "p11.png, Now paste this, rule 6",
+      "quote": "If I ask for a door, don’t build a barn.",
+      "issue": "With \"Then stop\", this tells the AI to stay quiet about a real problem it sees outside the request, such as a second bug or a security hole.",
+      "fix": "Add: if you spot another problem, don't fix it, but tell me in a line.",
+      "severity": "must"
+    },
+    {
+      "where": "p09.png and p11.png, rule 7",
+      "quote": "Only work on what you can measure.",
+      "issue": "Taken literally, the AI declines or skimps work with no number: naming, design, readability, advice. The text under it in the paste asks for something much milder (say how we'll know, before a big job).",
+      "fix": "Retitle to match the body, for example \"Say how we’ll know it worked\".",
+      "severity": "must"
+    },
+    {
+      "where": "p08.png, Stay on mission",
+      "quote": "Sum up this chat in four lines: the mission, what’s done, what’s next, and what you need from me.",
+      "issue": "Four lines then a new chat drops decisions, constraints, things already tried and failed, and open risks. The new chat repeats mistakes or undoes choices. Pasted-at-the-top rules are lost too.",
+      "fix": "Drop the four-line cap or add a line for decisions, limits, what failed and open risks. Say to paste the rules again if they were not saved in settings.",
+      "severity": "must"
+    },
+    {
+      "where": "p09.png, Only work on what you can measure",
+      "quote": "went from 250 words an answer to 89",
+      "issue": "No sample size, questions, model or method. It measures only length, which the same page says is not the same as better. \"You judge\" gives me no answers to compare.",
+      "fix": "State how many answers, on what tasks and how it was counted, or show one before and after pair, or call it an informal try.",
+      "severity": "should"
+    },
+    {
+      "where": "p11.png, Now paste this, last line",
+      "quote": "When I say “Bah!”, you broke one. Answer again, better.",
+      "issue": "The AI is told it was wrong even when it wasn't, and not told which rule. It will guess, concede and change a correct answer, usually by cutting more.",
+      "fix": "Have it say which rule it thinks it broke and fix that, keep the facts unchanged, and say so if it thinks the answer was right.",
+      "severity": "should"
+    },
+    {
+      "where": "p11.png, Now paste this, rules 4 and 6",
+      "quote": "Sometimes fix it at multiple levels.",
+      "issue": "Pulls against \"If I ask for a door, don’t build a barn\". Nothing says when a deeper fix is allowed, so the AI either refactors unasked or ignores the cause.",
+      "fix": "Add that it should tell me the deeper cause and ask before fixing beyond what I asked for.",
+      "severity": "should"
+    },
+    {
+      "where": "p11.png, Now paste this, rule 5",
+      "quote": "Look it up before you ask.",
+      "issue": "Many chats can't look anything up, and the rule doesn't say what to do then, or when a lookup finds nothing. Pushed not to ask, the AI guesses.",
+      "fix": "Add: if you can't find out, say so and ask. Don't guess.",
+      "severity": "should"
+    },
+    {
+      "where": "p11.png, Now paste this, rule 7",
+      "quote": "say how we’ll know it worked. Then check that.",
+      "issue": "A chat AI often can't run the check. Told to check, it may report success it never verified.",
+      "fix": "Add: if you can't check it, say so and tell me how to.",
+      "severity": "should"
+    },
+    {
+      "where": "p11.png, Now paste this, rule 1",
+      "quote": "Speak plainly. Short words, short sentences.",
+      "issue": "In code work this invites swapping exact terms, error text and names for vaguer short words.",
+      "fix": "Add: keep exact names, commands and error messages as they are.",
+      "severity": "should"
+    },
+    {
+      "where": "p03.png, Speak plainly",
+      "quote": "Less talk. More action.",
+      "issue": "Does not match the rule, which is about plain wording. \"More action\" reads as licence to act without checking, and the pasted rule 1 says nothing about action.",
+      "fix": "Use a closing line about plain words.",
+      "severity": "could"
+    }
+  ]
+}

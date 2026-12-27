@@ -1,0 +1,37 @@
+{
+  "reviewer": "page-flipper",
+  "manuscriptHash": "ff43e6d94a3888a11e4358f16245a9e8fc594849a82522380fe97b3de381ffa3",
+  "from": "manuscript",
+  "reads": "export:png",
+  "summary": "Round 2 read by an AI reader.",
+  "findings": [
+    {
+      "where": "documents/fry-say-less-better-more/v1/manuscript.typ, '1 Speak plainly' (page 3)",
+      "quote": "Speak plainly",
+      "issue": "Third page, and it goes dull after the cover and the barn. It is mostly white with black type and a grey box, and the bottom third is empty. My eye lands on the huge '1', while the goat, the one fun thing, is small and pale and I nearly miss it. It looks like a different, schoolbook kind of book.",
+      "fix": "Make the goat with the tie much bigger and stronger against the page, using the spare space at the bottom, or add a band of the cover's night sky and grass there. Let the goat beat the numeral.",
+      "severity": "must"
+    },
+    {
+      "where": "documents/fry-say-less-better-more/v1/manuscript.typ, '4 Keep asking why' (page 6)",
+      "quote": "Fry’s fries are gone.",
+      "issue": "A wall of same-size text with no drawing, among rule pages that all have a goat. The staircase of 'Bah?' is too quiet to stop me, and the page looks like it lost its picture.",
+      "fix": "Add a goat (with the fries) in the empty upper right beside the staircase, or set each 'Bah?' much bigger so the steps read as a picture.",
+      "severity": "should"
+    },
+    {
+      "where": "documents/fry-say-less-better-more/v1/manuscript.typ, rules 1 to 7 (pages 3 to 9)",
+      "quote": "“Bah!”",
+      "issue": "Page after page has the same layout, with a small pale goat in the same spot holding a tiny object. Flipping fast they look like one page repeated, and I can't see what changed: tie, page, hinge, brush, ruler.",
+      "fix": "Draw the goat and especially the thing in its mouth larger, with a darker outline or a coloured patch behind it. Vary the size or side on a page or two.",
+      "severity": "should"
+    },
+    {
+      "where": "documents/fry-say-less-better-more/v1/manuscript.typ, 'Now paste this' (page 11)",
+      "quote": "Now paste this",
+      "issue": "A full page of small text with no drawing. It looks like a form that fell into the picture book, and the closing goat line gets lost at the bottom.",
+      "fix": "Put a small goat beside 'Now you’re the goat.' so the page still belongs to this book. The box text can stay as it is.",
+      "severity": "could"
+    }
+  ]
+}

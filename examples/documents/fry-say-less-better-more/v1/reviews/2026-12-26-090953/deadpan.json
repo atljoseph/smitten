@@ -1,0 +1,30 @@
+{
+  "reviewer": "deadpan",
+  "manuscriptHash": "ff43e6d94a3888a11e4358f16245a9e8fc594849a82522380fe97b3de381ffa3",
+  "from": "manuscript",
+  "reads": "manuscript",
+  "summary": "Round 2 read by an AI reader.",
+  "findings": [
+    {
+      "where": "documents/fry-say-less-better-more/v1/manuscript.typ, == 7. Only work on what you can measure",
+      "quote": "That's less. Is it better? You~judge.",
+      "issue": "The page spells out its own joke (\"That's less. Is it better?\") and then asks the reader to laugh at it. The number already does the work: 250 words to 83. The sentence after it winks.",
+      "fix": "End the paragraph at \"went from 250 words an answer to 83.\" and cut \"That's less. Is it better? You~judge.\"",
+      "severity": "must"
+    },
+    {
+      "where": "documents/fry-say-less-better-more/v1/manuscript.typ, cover page under the title \"Fry say Less Better More\"",
+      "quote": "with help from Strunk and #strike(stroke: 1.5pt)[White] Fry",
+      "issue": "The credit keeps its form, but the strike-through announces the joke before the reader reads the name. A plain credit would let the wrong name land by itself.",
+      "fix": "Remove #strike(stroke: 1.5pt)[...] so the line reads \"with help from Strunk and Fry\" in plain type.",
+      "severity": "should"
+    },
+    {
+      "where": "documents/fry-say-less-better-more/v1/manuscript.typ, == 5. Look it up before~you~ask",
+      "quote": "Oh, here's 5 different doors for you to choose from.",
+      "issue": "The digit breaks the spelled-out numbers around it (\"three or four\", \"Some days, eight\", \"four lines\"). The scholar's voice would write \"five\" here.",
+      "fix": "Change \"5\" to \"five\" in \"Oh, here's 5 different doors for you to choose from.\"",
+      "severity": "could"
+    }
+  ]
+}

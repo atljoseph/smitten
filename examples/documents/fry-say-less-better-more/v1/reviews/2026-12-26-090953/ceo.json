@@ -1,0 +1,37 @@
+{
+  "reviewer": "ceo",
+  "manuscriptHash": "ff43e6d94a3888a11e4358f16245a9e8fc594849a82522380fe97b3de381ffa3",
+  "from": "manuscript",
+  "reads": "export:png",
+  "summary": "Round 2 read by an AI reader.",
+  "findings": [
+    {
+      "where": "manuscript export, 7 Only work on what you can measure (heading, repeated as item 7 under Now paste this)",
+      "quote": "Only work on what you can measure",
+      "issue": "Sent by a chief executive to everyone, this reads as an instruction to drop any work that has no number, such as caring for colleagues or customers. The text under it means something narrower: agree how you will know it worked.",
+      "fix": "Make the heading and item 7 say that narrower thing, for example 'Say how you'll know it worked'.",
+      "severity": "should"
+    },
+    {
+      "where": "manuscript export, 7 Only work on what you can measure",
+      "quote": "With these rules, Claude, the real Clawd, went from 250 words an answer to 83.",
+      "issue": "This is the one hard result in the book and the first thing a colleague would repeat or question, but it does not say how many answers, or on what, so I could not stand behind it. 'the real Clawd' also puzzles anyone who does not know Clawd is a nickname for Claude.",
+      "fix": "Add a short line on where the figure comes from, using only what the author actually measured, or cut it. Say plainly that Clawd stands for Claude, an AI.",
+      "severity": "should"
+    },
+    {
+      "where": "manuscript export, back page (link box)",
+      "quote": "Do less with Clawd.",
+      "issue": "Passed on by a boss, 'Do less' can read as a nudge about doing less work or needing fewer people, which is not the book's point about shorter, better answers.",
+      "fix": "Use wording that carries the whole idea, such as the book's own 'Less better more.'",
+      "severity": "could"
+    },
+    {
+      "where": "manuscript export, cover",
+      "quote": "with help from Strunk and White Fry",
+      "issue": "The joke needs the reader to know the style guide by Strunk and White, and only Strunk is explained later. On a phone, a struck-through 'White' with no context can look like a mistake or be taken the wrong way.",
+      "fix": "Name the book where Strunk is introduced, so the joke lands, or drop the struck-through word from the cover.",
+      "severity": "could"
+    }
+  ]
+}

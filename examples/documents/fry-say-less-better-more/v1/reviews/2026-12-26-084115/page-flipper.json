@@ -1,0 +1,38 @@
+{
+  "reviewer": "page-flipper",
+  "manuscriptHash": "d33bcc3d9490ecc8af2b2d738e97b13dfd6a87226f590b490b899665ca0dc730",
+  "from": "manuscript",
+  "reads": "export:png",
+  "summary": "Quick read by an AI reader of all 13 pages.",
+  "findings": [
+    {
+      "where": "Page 3, Speak plainly",
+      "quote": "Speak plainly",
+      "issue": "This is the third page and I would flip past it. After two full-colour night pictures it is suddenly white and mostly words. The big 1, the heading, the \"Bah!\" and the bold line all shout in black, so my eye has no one place to go. The goat is small and pale, and the bottom of the page is empty.",
+      "fix": "Make the goat and the thing in its mouth much bigger and stronger in colour, so they are what the eye hits first. Use the empty bottom for them, perhaps with a strip of the green ground or night sky.",
+      "severity": "must"
+    },
+    {
+      "where": "Pages 3 to 5 and 7 to 9, rule pages 1 to 3 and 5 to 7",
+      "quote": "“Bah!”",
+      "issue": "These pages look like one page repeated, and like a different book from the cover. Each is white with black type and the same small beige goat in the same pose. Only the tiny thing in its mouth changes, and in two seconds I miss it.",
+      "fix": "Bring the cover's colours and white goat into these pages. Change the goat's size or pose from page to page, and draw the thing in its mouth much bigger.",
+      "severity": "should"
+    },
+    {
+      "where": "Page 6, Keep asking why",
+      "quote": "“Bah?”",
+      "issue": "This page is all words with no drawing. The stair-step shape is nice, but the \"Bah?\"s are the same size as the text around them, so the page reads as a block of text and nothing makes me stop.",
+      "fix": "Add a goat to the empty space at the upper right, or make each \"Bah?\" much bigger than the lines under it.",
+      "severity": "should"
+    },
+    {
+      "where": "Page 11, Now paste this",
+      "quote": "Now you’re the goat.",
+      "issue": "After the colourful page before it, this is a wall of same-size text in a box, with no drawing. The goat mentioned at the bottom is nowhere to be seen.",
+      "fix": "Put a goat outside the box, next to the last line, without changing the text to be pasted.",
+      "severity": "could",
+      "result": "done"
+    }
+  ]
+}

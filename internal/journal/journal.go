@@ -525,6 +525,11 @@ func Versions(ws, doc, version string) ([]Version, error) {
 	if version != "" && doc == "" {
 		return nil, errors.New("--version needs --doc")
 	}
+	// --doc takes <doc>/<version> too, as every other list does. Left whole, the folder of the version
+	// passes for a doc that has no versions, and the list comes back empty.
+	if version == "" {
+		doc, version, _ = strings.Cut(doc, "/")
+	}
 	if doc != "" {
 		docDir := settings.DocDir(ws, doc)
 		if info, err := os.Stat(docDir); err != nil || !info.IsDir() {

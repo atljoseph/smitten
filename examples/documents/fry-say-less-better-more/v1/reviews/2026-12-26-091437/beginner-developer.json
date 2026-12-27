@@ -1,0 +1,37 @@
+{
+  "reviewer": "beginner-developer",
+  "manuscriptHash": "aa8c184975ed034e98983a637ca7112cb470cd879d030a78d3e50cf0648dadc2",
+  "from": "manuscript",
+  "reads": "export:png",
+  "summary": "Round 5 read by an AI reader.",
+  "findings": [
+    {
+      "where": "Page images (p11), Now paste this, rules 2 and 3",
+      "quote": "If I want more, I’ll ask.",
+      "issue": "With \"Then stop.\", this could leave me with answers too short to learn from. As a beginner I often don't know what more to ask for, so I won't ask.",
+      "fix": "Add a short way out for learners in the paste block, for example: when I'm learning, explain new words and tell me one thing worth asking next.",
+      "severity": "should"
+    },
+    {
+      "where": "Page images (p08), 6 Stay on mission",
+      "quote": "Then start a new chat with the reply.",
+      "issue": "I'm not sure what to do with the reply: copy it, and paste it where? As my first message?",
+      "fix": "Say it outright, such as: copy the four lines and paste them as the first message of a new chat.",
+      "severity": "should"
+    },
+    {
+      "where": "Page images (p11), Now paste this",
+      "quote": "Under “instructions” in your AI’s settings",
+      "issue": "I may not find a setting with that exact name, since apps and coding tools may call it something else or keep it in a file. The new-chat option still lets me go on.",
+      "fix": "Say the name varies and give a hint of what else to look for, or suggest asking the AI where its standing instructions go.",
+      "severity": "could"
+    },
+    {
+      "where": "Page images (p09), 7 Only work on what you can measure",
+      "quote": "Only work on what you can measure",
+      "issue": "The page never says what \"measure\" means here. I could think it means numbers only, or that the AI should not help with learning questions. The plain meaning only shows up later, on the paste page.",
+      "fix": "Add a few plain words on this page, such as: say how you'll know it worked.",
+      "severity": "could"
+    }
+  ]
+}

@@ -9,7 +9,7 @@ Loop in rounds: edit, run the word check, fix what it found, then again or stop.
 
 Come in where the person's words put you:
 
-- **A change** ("make the safety section shorter"): Start, then rounds of Edit and Check. Offer a review at the end; do not run one unasked.
+- **A change** ("make the safety section shorter"): Start, then rounds of Edit and Check, then a Quick read. Offer the whole panel at the end; do not run that unasked.
 - **Fixing a review:** Start, then the findings that are `must` or accepted, as the intended change. When the person asked for rounds of review and fixes, run the review again after each round.
 - **An intake's word check:** Start, then Check, then Edit what it found.
 - **"Continue"** in a new chat: `iterations list --doc <doc>/<version>` and `reviews list --doc <doc>/<version> --open` name what is there. Say in one line which doc, which job and which round you pick up after, then go on. If the old file was temporary and is gone, say so and offer to start again from the current draft.
@@ -33,6 +33,15 @@ Use plain words: "round", "the word check", "the old file", "make the PDF".
 4. **Fix each `must`.** An intended change is not a finding. The rest goes to the person as a numbered list, each item ending with what you need.
 5. **Print one line:** "Round 1: 4 differences, 3 fixed". After the first, say how long it took, the longest the run could take, and that the person can say "stop".
 6. **Save the round** with `iterations save <doc> <version> --file <path>` (every key is in `smitten man show iterations`): what was intended, the old file, the findings, what changed, and whether it came back clean. When it answers a review, `human` included, add `review` (the run) and `fixes`: for each change, `reviewers` (who asked), `request` (their words, quoted) and `done`. Then set `result` to `done` or `failed` on each of those findings, with `reviews save --run <run>`. A file either command refuses is fixed and saved again, never written around.
+
+## Quick read
+
+The person should never have to find what a reader would have found. Before they see a change, do this without being asked:
+
+1. **Pick one or two of the doc's readers** that fit the change, `light` or `standard` ones; the `heavy` ones wait for a review. When the doc names none, pick from `smitten roles list --type reviewer` (`vet <doc> --json --reviewer <name>` gives the prompt), and offer to add them to the manuscript's `reviewers`.
+2. **One agent each, side by side,** with its own prompt, the way `smitten skills show review` runs one, on the pages or sections that changed. It takes about a minute. Save what each one found with `reviews save`.
+3. **Fix what is plainly wrong,** run `vet`, set `result` to `done` on it, and have a reader who had a `must` look once more. Then stop.
+4. **Say the rest in a line each,** with your pick: a matter of taste is the person's call, and so is anything that goes against what they said. It has no `decision` until they give one. Name the readers who looked, and say they are AI.
 
 ## When to stop
 

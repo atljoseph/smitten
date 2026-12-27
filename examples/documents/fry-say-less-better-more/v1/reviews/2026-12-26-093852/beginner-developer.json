@@ -1,0 +1,44 @@
+{
+  "reviewer": "beginner-developer",
+  "manuscriptHash": "f67152e92ce2a21dfa1865e474c113143b0b654d179a51a4db00e34a7f6d5c25",
+  "from": "manuscript",
+  "reads": "export:png",
+  "summary": "Round 12 read by an AI reader.",
+  "findings": [
+    {
+      "where": "Page 11, Now paste this",
+      "quote": "Under “instructions” in your AI’s settings",
+      "issue": "I don't know where this is. Tools name it differently, and in a coding tool it may be a file rather than a setting. The only fallback offered is pasting at the top of every new chat.",
+      "fix": "Say what else the box may be called, such as custom instructions or an instructions file like CLAUDE.md, checked against each tool's own help.",
+      "severity": "should"
+    },
+    {
+      "where": "Page 11, Now paste this, rule 2",
+      "quote": "Cut needless words. If I want more, I’ll ask.",
+      "issue": "I often don't know what to ask. With this rule and 'Then stop' in rule 3, I could get a bare answer with no explanation and learn nothing.",
+      "fix": "Add a short line for learners, such as 'If I'm learning, explain new words and offer what to ask next.'",
+      "severity": "should"
+    },
+    {
+      "where": "Page 11, Now paste this, rule 7",
+      "quote": "Stop when measure say done.",
+      "issue": "The book never says what a 'measure' is. The goat and door story hints at it, but I can't tell what it would be for code.",
+      "fix": "Say it once in plain words: the measure is the check that shows the job worked, such as a test that passes.",
+      "severity": "should"
+    },
+    {
+      "where": "Page 11, Now paste this, rule 4",
+      "quote": "Sometimes fix it at multiple levels.",
+      "issue": "I don't know what a 'level' is. Page 6 gives only the story example, 'fry more, hang a door, ask better', and the pasted rules leave it out.",
+      "fix": "Say it in plainer words, such as 'fix the problem, and also what caused it.'",
+      "severity": "could"
+    },
+    {
+      "where": "Page 11, Now paste this, rule 5",
+      "quote": "Then ask what’s mine to decide.",
+      "issue": "As a beginner I may not know which choices are mine, or enough to make them. Red or brown on page 7 is easy; code choices are not.",
+      "fix": "Add that each choice should come with one line on what it changes and which one the AI would pick.",
+      "severity": "could"
+    }
+  ]
+}

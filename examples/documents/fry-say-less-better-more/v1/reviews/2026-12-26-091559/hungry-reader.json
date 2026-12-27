@@ -1,0 +1,65 @@
+{
+  "reviewer": "hungry-reader",
+  "manuscriptHash": "1d6426f0cba976bed9dd465dd8d7d1c5df05525d1896f042d568aadbaa0dcc8e",
+  "from": "manuscript",
+  "reads": "export:png",
+  "summary": "Round 7 read by an AI reader.",
+  "findings": [
+    {
+      "where": "Page 10, And one rule for you (against pages 6 and 9)",
+      "quote": "Clawd, put a small door on the cave. The goat ate my fries.",
+      "issue": "The order cannot be true either way I read it. If this is Fry's second ask, it comes after page 9, where \"The door is up.\" If it is what he should have said on day one, the fries are not eaten yet: page 6 says the goat ate them because there was a barn and no door.",
+      "fix": "Make it plainly the day-one ask done right. Change \"The goat ate my fries\" to \"The goat eats my fries\", and label it so it is clear this is what Fry should have said on day one.",
+      "severity": "must"
+    },
+    {
+      "where": "Page 12, \"Less better more.\" (against page 10)",
+      "quote": "“Less better more.” Fry",
+      "issue": "On page 10 Fry has his door, smiles and pats Clawd. Two pages later he is scowling and steaming again, as on page 2 before the door. Nothing explains why the anger is back, so the happy ending comes undone.",
+      "fix": "Give Fry the calm or smiling face from page 10 here and drop the steam, or show what set him off.",
+      "severity": "should"
+    },
+    {
+      "where": "Page 3, 1 Speak plainly (against page 11, rule 1)",
+      "quote": "Less talk. More action.",
+      "issue": "The line does not pay off its own rule. The page swaps fancy words for plain ones, and the rule to paste says \"Short words, short sentences.\" Nobody acts on this page, and less talk is rule 2's job.",
+      "fix": "Use a less/more line about plain words, one that means the same as \"Short words, short sentences.\"",
+      "severity": "should"
+    },
+    {
+      "where": "Page 11, Now paste this (against page 6, 4 Keep asking why)",
+      "quote": "When I say “Bah!”, you broke one.",
+      "issue": "Page 6 teaches a second goat word, \"Bah?\" for \"why?\". Then page 11 says \"Now you're the goat\", but the rules to paste only explain \"Bah!\". If I say \"Bah?\" to my AI, it has not been told what I mean.",
+      "fix": "Add a short line to the paste box, such as: When I say \"Bah?\", tell me why.",
+      "severity": "should"
+    },
+    {
+      "where": "Page 10, closing picture (against pages 2 and 12)",
+      "quote": "Two barns beside Clawd",
+      "issue": "Page 2 has one barn, page 10 has two, and page 12 has one again. No words mention a second barn, so it appears and vanishes. If it is a joke that Clawd built another, page 12 breaks it.",
+      "fix": "Keep the count the same from page 10 on: two barns on page 12, or one on page 10.",
+      "severity": "should"
+    },
+    {
+      "where": "Page 8, 6 Stay on mission (against pages 2 and 5)",
+      "quote": "Good news! The barn has a loft now.",
+      "issue": "Page 5 says \"The barn took all the nails\", so I wonder what the loft was built with. The barn on page 2 also already has a loft window, so the loft does not look new.",
+      "fix": "Let the loft own the joke, for example by having Clawd say where the nails came from, or take the upper window off the page 2 barn.",
+      "severity": "could"
+    },
+    {
+      "where": "Page 6, 4 Keep asking why",
+      "quote": "You ate them.",
+      "issue": "Every other rule page shows the goat eating something that fits the rule. This is the one page about the goat eating, and it has no goat, so the run breaks between the hinge and the brush.",
+      "fix": "Put a small goat here, with an empty fry box if there is room.",
+      "severity": "could"
+    },
+    {
+      "where": "Page 13, back cover",
+      "quote": "Do less with Clawd.",
+      "issue": "The thread ends on \"less\" alone. Page 9 made the point that \"Less is more only when it's better\", and this last line drops the better. It can also be read as advice to use Clawd less.",
+      "fix": "End on a line that keeps \"better\" in it.",
+      "severity": "could"
+    }
+  ]
+}

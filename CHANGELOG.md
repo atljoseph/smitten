@@ -2,6 +2,13 @@
 
 What changed for people who use smitten, newest first. Until 0.0.8 it was called docsmith.
 
+## 0.0.27 (2026-12-26)
+
+- An AI could start a doc out of sight, in a temporary folder. smitten now tells it to write in the workspace from the start, so you can watch it and stop it early. It can still start somewhere else when it has a reason, but it has to say so first. To put this in your own CLAUDE.md, run `smitten install agent claude <folder>` again.
+- smitten now tells an AI to have one or two of the doc's readers look at a change before you see it, on a cheap model, without being asked. It used to tell it not to. The whole panel still runs only when you ask.
+- It also tells an AI to find the cause of a problem, make the smallest change that fixes it, and say so when it sees it another way.
+- `smitten reviews list` and `smitten iterations list` take `--doc <doc>/<version>`, as the other lists do. They said there was nothing, so an AI could think nobody had read the doc.
+
 ## 0.0.26 (2026-12-26)
 
 - `smitten image remove` deletes only pictures, and only in the folder you name. A path with `..` could delete a file outside it, and a file that is not a picture could go too.

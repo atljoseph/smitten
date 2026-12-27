@@ -1,0 +1,93 @@
+{
+  "reviewer": "layout",
+  "manuscriptHash": "c5977952028d8777c6952896de1a97d0dcb478f419a2bf6be37f963d0f2249b9",
+  "from": "manuscript",
+  "reads": "export:png",
+  "summary": "Read by an AI reader in the full panel.",
+  "findings": [
+    {
+      "where": "Cover (page 1), subtitle line",
+      "quote": "with help from Strunk and White 5",
+      "issue": "The word \"White\" is struck through and \"5\" follows it, so the credit reads like a correction or a typo.",
+      "fix": "Confirm whether the strike-through and the 5 are intended. If not, set \"Strunk and White\" as plain text.",
+      "severity": "should"
+    },
+    {
+      "where": "Speak plainly (page 3), footer on pages 3 to 9",
+      "quote": "Fry Say Less Better More",
+      "issue": "The footer shows only the title and the page number. The section name, version and date are not shown, and no header appears above the text.",
+      "fix": "Add the section, version and date that the settings ask for to the header or footer, or confirm the settings skip them.",
+      "severity": "should"
+    },
+    {
+      "where": "And one rule for you (page 10)",
+      "quote": "And one rule for you",
+      "issue": "This page has no footer and no page number, so the numbers go from 9 to 11.",
+      "fix": "Check the settings for this page. If it is a content page, show the footer with the number 10.",
+      "severity": "should"
+    },
+    {
+      "where": "Table of contents (not in the export)",
+      "quote": "none",
+      "issue": "No table of contents page appears in the 13 pages, so a reader cannot find the sections by page number.",
+      "fix": "Check the manuscript and settings for a table of contents. If one is set, check that it lists each level 2 heading in order with the matching page number. To check against the manuscript.",
+      "severity": "should"
+    },
+    {
+      "where": "Keep asking why (page 6)",
+      "quote": "Fry’s fries are gone.",
+      "issue": "This section has no callout box, no orange bar and no \"Bah!\" picture, unlike sections 1 to 3 and 5 to 7, so its spacing and layout differ from the rest.",
+      "fix": "Confirm the different layout is intended. If not, apply the same callout and picture layout as the other sections.",
+      "severity": "could"
+    },
+    {
+      "where": "Fry wanted a door. Clawd built a barn. (page 2), picture at top right",
+      "quote": "Fry wanted a door.",
+      "issue": "The cave picture at the top right runs off the right edge of the page and looks cropped.",
+      "fix": "Confirm the bleed is intended. If not, move the picture inside the margin.",
+      "severity": "could"
+    },
+    {
+      "where": "Cut needless words (page 4), callout box",
+      "quote": "barn.",
+      "issue": "A single word wraps alone on the last line of the callout.",
+      "fix": "Adjust the box width or text size so the last word joins the line above. No words change.",
+      "severity": "could"
+    },
+    {
+      "where": "Don’t confuse me (page 5), heading",
+      "quote": "nails.",
+      "issue": "A single word wraps alone on the last line of the heading.",
+      "fix": "Adjust the heading width or size so the last word joins the line above. No words change.",
+      "severity": "could"
+    },
+    {
+      "where": "Look it up before you ask (page 7), heading",
+      "quote": "brown?",
+      "issue": "A single word wraps alone on the last line of the heading.",
+      "fix": "Adjust the heading width or size so the last word joins the line above. No words change.",
+      "severity": "could"
+    },
+    {
+      "where": "Stay on mission (page 8), body text",
+      "quote": "answer:",
+      "issue": "A single word wraps alone on the line before the shaded block.",
+      "fix": "Widen the text column or adjust the spacing so the sentence ends on one line. No words change.",
+      "severity": "could"
+    },
+    {
+      "where": "Only work on what you can measure (page 9), bold line",
+      "quote": "better.",
+      "issue": "The bold sentence wraps so that one word sits alone on the last line.",
+      "fix": "Adjust the column width or spacing so the sentence fits its lines better. No words change.",
+      "severity": "could"
+    },
+    {
+      "where": "And one rule for you (page 10), picture at bottom",
+      "quote": "And one rule for you",
+      "issue": "The picture starts at the page's left edge and stops short of the right margin, unlike the text column, so it looks misaligned.",
+      "fix": "Align the picture to the margins or make it full width, and do the same for the picture on page 2 if it is meant to match.",
+      "severity": "could"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+#page(footer: none)[
+  #[
+    #show heading: set text(size: 36pt)
+    == Fry wanted\ a door.\ Clawd built\ a barn.
+  ]
+  #v(0.12in)
+  Fry lives in a cave. Clawd is his AI. \
+  Yours builds barns too. \
+  His goat says "Bah!" Clawd tries again. \
+  "Bah!" is goat for "less~better~more."
+
+  // the cave, beside the words about the door; its hill runs off the page
+  #place(top + right, dx: 0.7in, dy: 0.1in, pic("cave-no-door.svg", width: 1.92in, caption: none))
+
+  // the barn runs to the edges of the page
+  #place(bottom + left, dx: -0.7in, dy: 0.8in, block(width: 5.5in, height: 3.96in, pic("barn-goat.svg", width: 100%, caption: none)))
+]

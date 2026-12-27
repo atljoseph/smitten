@@ -27,7 +27,7 @@ import (
 var ListFlags = []cli.Flag{
 	{Name: "workspace", Type: "string", Default: "", Text: "workspace name or folder"},
 	{Name: "config", Type: "string", Default: "", Text: "path of the user's user.smit.json"},
-	{Name: "doc", Type: "string", Default: "", Text: "only this doc: every version of it, or one version with --version"},
+	{Name: "doc", Type: "string", Default: "", Text: "only this doc: every version of it, or one version as <doc>/<version> or with --version"},
 	{Name: "version", Type: "string", Default: "", Text: "only this version of --doc"},
 	{Name: "json", Type: "bool", Default: "false", Text: "print a compact JSON array of {doc, version, file, round, clean}; round is the round number and clean is the round's own clean"},
 }

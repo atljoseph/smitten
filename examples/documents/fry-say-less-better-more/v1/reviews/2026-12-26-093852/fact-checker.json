@@ -1,0 +1,49 @@
+{
+  "reviewer": "fact-checker",
+  "manuscriptHash": "f67152e92ce2a21dfa1865e474c113143b0b654d179a51a4db00e34a7f6d5c25",
+  "from": "manuscript",
+  "reads": "manuscript",
+  "summary": "Round 12 read by an AI reader.",
+  "findings": [
+    {
+      "where": "documents/fry-say-less-better-more/v1/sections/090-rule-7-only-work-on-what-you-can-measure.typ, 7. Measure before work! And during.",
+      "quote": "went from 250 words an answer to 84",
+      "issue": "A measured result with no source in the book: the reader cannot tell which model, how many questions or how many tries, and it is not marked as unverified. The only record I saw is the author's note in ABOUT.md (Claude Sonnet, four everyday questions, three tries each), which readers do not see. It is not checked against any official source.",
+      "fix": "Say the test's size in a short line on the page, taken from the ABOUT.md record (the author's own test: Claude Sonnet, four questions, three tries each), or leave a TODO: and ask.",
+      "severity": "should",
+      "hat": "smit-reviewer-fact-checker"
+    },
+    {
+      "where": "documents/fry-say-less-better-more/v1/sections/040-rule-2-cut-needless-words.typ, 2. Cut needless words",
+      "quote": "Strunk wrote the book on writing, in 1918: \"Omit needless words.\"",
+      "issue": "A date and a quotation with no source: the book is not named, so the reader cannot look it up. No source text is supplied; not checked against the official text.",
+      "fix": "Name the work the line comes from, after the author checks it against a copy, or mark it TODO: unverified.",
+      "severity": "should",
+      "hat": "smit-reviewer-fact-checker"
+    },
+    {
+      "where": "documents/fry-say-less-better-more/v1/sections/125-christmas.typ, By the fire, Jesus prayed:",
+      "quote": "\"For unto you is born this day in the city of David a Saviour, which is Christ the Lord.\" Luke 2:11, King James Version",
+      "issue": "The citation is given, but the workspace supplies no King James text, so the wording and verse number are not checked against the official text.",
+      "fix": "Have a person compare the line and reference with a King James Version copy, and supply that text in the workspace.",
+      "severity": "should",
+      "hat": "smit-reviewer-fact-checker"
+    },
+    {
+      "where": "documents/fry-say-less-better-more/v1/sections/125-christmas.typ, By the fire, Jesus prayed:",
+      "quote": "By the fire, Jesus prayed:",
+      "issue": "The prayer is attributed to Jesus with no source, on the same page as a cited Bible verse, so a reader could take it for a quotation from scripture. No source is supplied; not checked against the official text.",
+      "fix": "Leave the prayer as it is unless the author wants otherwise; consider a small signal that it is imagined for this book. This is the author's call.",
+      "severity": "could",
+      "hat": "smit-reviewer-fact-checker"
+    },
+    {
+      "where": "documents/fry-say-less-better-more/v1/sections/110-paste-this.typ, Now paste this",
+      "quote": "Under \"instructions\" in your AI's settings",
+      "issue": "A statement about where a setting is in AI products, with no product or source named and not marked as unverified. Not every AI may label it this way, so a reader may not find it.",
+      "fix": "Have the author check the label in the apps meant, or word it as one common case. The fallback already on the page (top of every new chat) covers readers who cannot find it.",
+      "severity": "could",
+      "hat": "smit-reviewer-fact-checker"
+    }
+  ]
+}

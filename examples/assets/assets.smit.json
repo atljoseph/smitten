@@ -228,5 +228,90 @@
     "alt": "Clawd smiles and holds up a paper much bigger than he is. The goat stands in the middle and has bitten a piece out of the paper's corner. On the right a stone hangs over Fry, who frowns over his tea. His broken door, off its hinges, leans beside him.",
     "source": "drawn for the example, from the book's clawd, fry and goat",
     "license": "own work"
+  },
+  "read-to-clawd.svg": {
+    "alt": "Night. Fry reads the book Less Better More to clawd. The goat stands in front of fry, holds the book up on its back and eats one of the pages. Clawd sits by the fire, arms down, and listens. A red barn stands on the hill behind them.",
+    "source": "drawn for the example, from fry.svg, clawd.svg and goat-eat.svg",
+    "license": "own work"
+  },
+  "clawd-ride-goat-star.svg": {
+    "alt": "Night, with one bright star. Clawd, a blocky orange creature in Fry's hat, rides the goat and waves. The goat eats a page.",
+    "source": "drawn for the example, from clawd-ride-goat.svg",
+    "license": "own work"
+  },
+  "motorcycle-icon.svg": {
+    "alt": "A small grey motorcycle with a box on the back.",
+    "source": "drawn for the example",
+    "license": "own work"
+  },
+  "christmas-fire-rider-arrives.svg": {
+    "alt": "Christmas night by the fire, under a sky full of stars and one bright one. A biker in leathers has just parked his grey adventure motorcycle and stands facing us, pointing up at the sky. Fry, clawd, bigfoot, grug, Santa and the goat sit around the fire.",
+    "source": "drawn for the example, from around-the-fire.svg",
+    "license": "own work"
+  },
+  "christmas-fire-rider.svg": {
+    "alt": "Christmas night by the fire. A biker in leathers sits on a log, seen from behind, his head bowed and his eyes closed. A small tent is pitched behind his log, and his grey adventure motorcycle is parked on the right with his helmet on the top box. Fry, clawd, bigfoot, grug and Santa sit around the fire and smile, and the goat stands on its log. One bright star shines in the sky.",
+    "source": "drawn for the example, from around-the-fire.svg",
+    "license": "own work"
+  },
+  "clawd-ride-goat.svg": {
+    "alt": "Night. Clawd, a blocky orange creature in Fry's hat, rides the goat and waves. The goat eats a page.",
+    "source": "drawn for the example, from read-to-clawd.svg and barn.svg",
+    "license": "own work"
+  },
+  "goat-ride-clawd-card.svg": {
+    "alt": "Night. One bright star shines in the middle of the sky. Fry stands on the goat's back with his tea in one hand, grins, and points up at the star with the other. The goat, in Fry's hat, stands on top of clawd and looks up a little too. A paper card beside them has a bite out of its corner, and the goat is chewing the missing piece. Clawd walks along and smiles. On the right, Santa crosses the moon in a sleigh pulled by a goat in a red harness with a bell.",
+    "source": "drawn for the example, from goat-ride-clawd.svg",
+    "license": "own work"
+  },
+  "goat-ride-clawd.svg": {
+    "alt": "Night. The goat, in Fry's hat now, rides on top of clawd and eats a page. Clawd walks along and smiles.",
+    "source": "drawn for the example, from clawd-ride-goat.svg",
+    "license": "own work"
+  },
+  "barn-goat.svg": {
+    "alt": "A huge red barn at night. Fry, a small caveman with a cup of tea, stands on one side and looks tired. The goat stands in front of the barn. Clawd, a blocky orange creature, stands on the other side with a hammer and both arms up.",
+    "source": "drawn for the example, from barn.svg",
+    "license": "own work"
+  },
+  "goat-eat-tie.svg": {
+    "alt": "The goat, eating a red necktie.",
+    "source": "drawn for the example, from goat-eat.svg",
+    "license": "own work"
+  },
+  "goat-eat-page.svg": {
+    "alt": "The goat, eating a page.",
+    "source": "drawn for the example, from goat-eat.svg",
+    "license": "own work"
+  },
+  "goat-eat-hinge.svg": {
+    "alt": "The goat, eating a door hinge.",
+    "source": "drawn for the example, from goat-eat.svg",
+    "license": "own work"
+  },
+  "goat-eat-brush.svg": {
+    "alt": "The goat, eating a paintbrush with red paint on it.",
+    "source": "drawn for the example, from goat-eat.svg",
+    "license": "own work"
+  },
+  "goat-eat-board.svg": {
+    "alt": "The goat, eating a red board from the barn.",
+    "source": "drawn for the example, from goat-eat.svg",
+    "license": "own work"
+  },
+  "goat-eat-ruler.svg": {
+    "alt": "The goat, eating a ruler.",
+    "source": "drawn for the example, from goat-eat.svg",
+    "license": "own work"
+  },
+  "goat-eat-fries.svg": {
+    "alt": "The goat, eating Fry's fries.",
+    "source": "drawn for the example, from goat-eat.svg",
+    "license": "own work"
+  },
+  "cave-no-door.svg": {
+    "alt": "Fry's cave has a hole where the door should be, and a dashed line shows the missing door. The goat walks out with Fry's fries in its mouth.",
+    "source": "drawn for the example, from small-door.svg and read-to-clawd.svg",
+    "license": "own work"
   }
 }

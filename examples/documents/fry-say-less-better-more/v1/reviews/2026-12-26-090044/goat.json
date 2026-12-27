@@ -1,0 +1,37 @@
+{
+  "reviewer": "goat",
+  "manuscriptHash": "c5977952028d8777c6952896de1a97d0dcb478f419a2bf6be37f963d0f2249b9",
+  "from": "manuscript",
+  "reads": "manuscript",
+  "summary": "Read by an AI reader in the full panel.",
+  "findings": [
+    {
+      "where": "4. Keep asking why",
+      "quote": "\"Bah?\": You ate them.",
+      "issue": "The goat speaks a word other than \"Bah!\" or \"Bah?\". The goat only bleats and never talks, so this line breaks the goat's role.",
+      "fix": "Keep the goat's line as \"Bah?\" alone, beside the goat-eats picture, and move \"You ate them.\" into a Clawd or narration line.",
+      "severity": "must"
+    },
+    {
+      "where": "4. Keep asking why",
+      "quote": "\"Bah?\": There's no door.",
+      "issue": "The goat speaks words (\"There's no door.\") instead of only \"Bah?\". The goat never talks.",
+      "fix": "Make this line \"Bah?\" alone, and move \"There's no door.\" into a Clawd or narration line.",
+      "severity": "must"
+    },
+    {
+      "where": "4. Keep asking why",
+      "quote": "\"Bah?\": There's a barn.",
+      "issue": "The goat speaks words (\"There's a barn.\") instead of only \"Bah?\". The goat never talks.",
+      "fix": "Make this line \"Bah?\" alone, and move \"There's a barn.\" into a Clawd or narration line.",
+      "severity": "must"
+    },
+    {
+      "where": "4. Keep asking why",
+      "quote": "\"Bah?\": Fry said, \"Do something about the entrance.\"",
+      "issue": "The goat speaks Fry's words. The goat only says \"Bah?\", and this line puts a quote from Fry in its mouth.",
+      "fix": "Make this line \"Bah?\" alone. Fry's words already appear on the last page, so the goat does not need to repeat them here.",
+      "severity": "must"
+    }
+  ]
+}

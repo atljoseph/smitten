@@ -1,4 +1,4 @@
-// Command gen makes every generated file of this repo: the share picture, the pictures in
+// Command gen makes every generated file of this repo: the PNGs in art, the pictures in
 // examples/covers, README.md, the set-up page, the PDF of guides/smitten-guide, guides/reference/ and the examples
 // page. It is not part of smitten. go generate runs it.
 package main
@@ -22,7 +22,7 @@ func main() {
 	if home, err := os.UserHomeDir(); err == nil { // where Typst and Pandoc are
 		os.Setenv("PATH", filepath.Join(home, ".local", "bin")+string(os.PathListSeparator)+os.Getenv("PATH"))
 	}
-	exit(errors.Join(sharePicture(), pages(), guide(), referencePages(), examplesSite()))
+	exit(errors.Join(artPictures(), covers(), guide(), referencePages(), examplesSite()))
 }
 
 // exit ends the program, with 1 and the error when there is one.

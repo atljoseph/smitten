@@ -1,0 +1,72 @@
+{
+  "reviewer": "hungry-reader",
+  "manuscriptHash": "47bb6566b92354ea128b426f47fbf340a250c627ce674cdcb4df89ecd35680b6",
+  "from": "manuscript",
+  "reads": "export:png",
+  "summary": "Round 4 read by an AI reader.",
+  "findings": [
+    {
+      "where": "Page 10, And one rule for you (against page 6, 4 Keep asking why)",
+      "quote": "The goat ate my fries.",
+      "issue": "The fries are eaten in two orders that cannot both be true. On page 6 the fries are gone because there is no door, because there is a barn, because Fry said \"Do something about the entrance.\" So the ask came first and the fries went after. On page 10 the better version of that same day-one ask already says \"The goat ate my fries\", so the fries went before the ask. The small picture on page 2 also shows the goat at the fries before any barn.",
+      "fix": "Make it a habit, not one event: \"The goat eats my fries.\" Then the goat can eat them before the ask and again on page 6, and all three pages agree.",
+      "severity": "must"
+    },
+    {
+      "where": "Page 10, And one rule for you",
+      "quote": "Clawd, put a small door on the cave.",
+      "issue": "Page 9 ends with \"The door is up.\" One page later Fry asks for the door. Only the first box is dated (\"Fry, on day one\"). On every rule page the second box comes later in time than the first, so this reads as Fry asking for a door he already has, above a picture of that door.",
+      "fix": "Label the second box so it is clearly the ask he should have made, for example \"Fry, if he had day one again\".",
+      "severity": "should"
+    },
+    {
+      "where": "Page 10, picture at the bottom, against pages 2 and 12",
+      "quote": "(two red barns behind Clawd)",
+      "issue": "The barn count changes and nothing says why: one barn on page 2, two on page 10, one again on page 12. Page 8 adds a loft, not a second barn. I went back to look for the page where the second one was built.",
+      "fix": "Draw the same number of barns on pages 10 and 12. One barn matches the words. If two is the joke, keep both on page 12 as well.",
+      "severity": "should"
+    },
+    {
+      "where": "Page 12, Less better more",
+      "quote": "“Less better more.” Fry",
+      "issue": "Fry's mood goes backward. He is cross and steaming on page 2, calm and patting Clawd on page 10 once the door is up, then cross and steaming again on page 12. Nothing between 10 and 12 upsets him, so the happy ending is undone.",
+      "fix": "Take the steam and frown off Fry on page 12, or show what annoyed him, such as the goat eating a page torn from the book he is reading.",
+      "severity": "should"
+    },
+    {
+      "where": "Page 3, 1 Speak plainly, against rule 1 on page 11",
+      "quote": "Less talk. More action.",
+      "issue": "The line under the example teaches something other than the rule. The example swaps fancy words for plain ones, and the rule to paste says \"Short words, short sentences.\" \"Less talk. More action\" is about doing, and nobody acts on this page.",
+      "fix": "Close page 3 on the same meaning as the pasted rule, for example \"Short words. Short sentences.\"",
+      "severity": "should"
+    },
+    {
+      "where": "Page 9, 7 Only work on what you can measure, against rule 7 on page 11",
+      "quote": "Before a big job, say how we’ll know it worked. Then check that.",
+      "issue": "The pasted rule has two steps: say the test first, then check it. Page 9 shows only the check, after the door is up. The test (\"It's done when the goat stays out\") first appears on page 10, as Fry's job and not Clawd's.",
+      "fix": "Add a short line on page 9 that the test comes first, in the words of the pasted rule.",
+      "severity": "should"
+    },
+    {
+      "where": "Page 6, 4 Keep asking why, against the end of the box on page 11",
+      "quote": "“Bah?” is goat for “why?”",
+      "issue": "Page 6 teaches a second goat word, and it is never used again. The box on page 11 explains only \"Bah!\", then says \"Now you're the goat.\" A reader who types \"Bah?\" has an AI that was never told what it means.",
+      "fix": "Add it to the box on page 11: \"When I say “Bah?”, tell me why.\"",
+      "severity": "should"
+    },
+    {
+      "where": "Page 5, 3 Don't confuse me, against rule 3 on page 11",
+      "quote": "Answer first, then the reason and any risk. Then stop.",
+      "issue": "\"Any risk\" turns up for the first time in the rules to paste. Page 5 says only \"Answer first. Then the reason. Then stop.\" The other parts match, so the extra one stands out.",
+      "fix": "Make the two match: add the risk to the line on page 5, or drop it from rule 3 on page 11.",
+      "severity": "could"
+    },
+    {
+      "where": "Page 8, 6 Stay on mission, against page 5",
+      "quote": "Good news! The barn has a loft now.",
+      "issue": "Page 5 says \"The barn took all the nails\", so the door must wait. Then the barn gets a loft on page 8 and the door goes up on page 9, and no page says where new nails came from. The nails are set up and then dropped.",
+      "fix": "Pay it off in a few words, for example on page 8: \"Back to the door. I pulled the nails from the loft.\"",
+      "severity": "could"
+    }
+  ]
+}

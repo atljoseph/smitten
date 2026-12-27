@@ -1,0 +1,58 @@
+{
+  "reviewer": "beginner-developer",
+  "manuscriptHash": "c5977952028d8777c6952896de1a97d0dcb478f419a2bf6be37f963d0f2249b9",
+  "from": "manuscript",
+  "reads": "export:png",
+  "summary": "Read by an AI reader in the full panel.",
+  "findings": [
+    {
+      "where": "manuscript.typ, Now paste this",
+      "quote": "If I want more, I’ll ask. ... Then stop.",
+      "issue": "I often don't know what to ask, so I won't know to ask for more. With rules 2 and 3 pasted in, I could get answers too short to learn from.",
+      "fix": "Offer an optional line for learners after the list, such as: “I’m learning: explain new words and show one small example.”",
+      "severity": "should"
+    },
+    {
+      "where": "manuscript.typ, Now paste this",
+      "quote": "Under “instructions” in your AI’s settings",
+      "issue": "I don't know where this is, or what to do if my AI's settings have nothing called “instructions”. I also can't tell whether the two places work differently: one seems to last, the other only for one chat.",
+      "fix": "Add a few words: the setting may have another name, and if you can't find it, paste at the top of each new chat.",
+      "severity": "should"
+    },
+    {
+      "where": "manuscript.typ, 6 Stay on mission",
+      "quote": "Paste this in one, then start a new one with the answer",
+      "issue": "“One” means two different chats here, and I had to read it twice to see that I copy the AI's reply into the new chat.",
+      "fix": "Spell out the steps: paste this into the long chat, copy the reply, open a new chat, paste the reply there.",
+      "severity": "should"
+    },
+    {
+      "where": "manuscript.typ, Now paste this",
+      "quote": "Look it up before you ask.",
+      "issue": "This is the only rule in the box with no explanation. I can't tell what the AI should look in, and I might think it tells me, or the AI, not to ask questions at all.",
+      "fix": "Add one short sentence like the other rules have, saying where to look and that it is still fine to ask what only I can answer.",
+      "severity": "should"
+    },
+    {
+      "where": "manuscript.typ, 4 Keep asking why",
+      "quote": "sometimes fix it at multiple levels",
+      "issue": "I don't know what a “level” is. The only example is fries, a door and asking better, so I can't picture it for a bug in my code.",
+      "fix": "Add one plain line or a tiny code example, such as fixing the bug, then what let it happen.",
+      "severity": "could"
+    },
+    {
+      "where": "manuscript.typ, 7 Only work on what you can measure",
+      "quote": "Only work on what you can measure",
+      "issue": "When I'm learning, a lot of what I want, like understanding something, is hard to measure. The heading sounds like I shouldn't ask for it, and the page gives no everyday example of a measure.",
+      "fix": "Give one everyday check under the rule, such as “the test passes” or “the page loads”.",
+      "severity": "could"
+    },
+    {
+      "where": "manuscript.typ, 7 Only work on what you can measure",
+      "quote": "went from 250 words an answer to 83. That’s less. Is it better? You judge.",
+      "issue": "I'm asked to judge, but there is no before and after answer to compare.",
+      "fix": "Show one short real pair if the author has it, or say where to see one.",
+      "severity": "could"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "reviewer": "senior-developer",
+  "manuscriptHash": "f67152e92ce2a21dfa1865e474c113143b0b654d179a51a4db00e34a7f6d5c25",
+  "from": "manuscript",
+  "reads": "export:png",
+  "summary": "Round 12 read by an AI reader.",
+  "findings": [
+    {
+      "where": "Stay on mission (page 8)",
+      "quote": "Sum up this chat in four lines: the mission, what’s done, what’s next, and what you need from me.",
+      "issue": "The reply is meant to seed a new chat. Four lines with these four topics drops what was decided, the constraints I gave and what already failed, so the new chat repeats dead ends or breaks a requirement.",
+      "fix": "Add \"what we decided, my limits, and what didn’t work\" and drop the four-line cap.",
+      "severity": "must"
+    },
+    {
+      "where": "Now paste this (page 11), rules 2 and 3",
+      "quote": "If I want more, I’ll ask.",
+      "issue": "I can't ask about something I don't know was left out. Rule 3 keeps \"any risk\" but then says \"Then stop\", and nothing protects skipped work, failed tests or things the AI didn't check. Followed to the letter, the AI hides them.",
+      "fix": "Add one line to the paste block: \"Always tell me what you skipped, what failed and what you didn’t check.\"",
+      "severity": "must"
+    },
+    {
+      "where": "Now paste this (page 11), rules 4 and 6",
+      "quote": "Sometimes fix it at multiple levels.",
+      "issue": "This pulls against rule 6, \"If I ask for a door, don’t build a barn.\" A bug fix at multiple levels is exactly how an agent ends up refactoring things I never asked about, and nothing says which rule wins.",
+      "fix": "Add: \"Fix what I asked. Tell me the deeper fixes and ask before doing them.\"",
+      "severity": "should"
+    },
+    {
+      "where": "Measure before work! And during. (page 9)",
+      "quote": "went from 250 words an answer to 84",
+      "issue": "No tasks, sample size or before and after answers, so I can't tell whether anything needed was cut. \"You judge\" gives me nothing to judge with.",
+      "fix": "Say how it was measured and show or link one before and after pair. If there is no record, call it one informal try.",
+      "severity": "should"
+    },
+    {
+      "where": "Now paste this (page 11), rule 7",
+      "quote": "Stop when measure say done.",
+      "issue": "Page 9 follows this with \"Less is more only when it’s better.\", but the paste block leaves that guard out, so the AI gets the cutting rules without it. The rule also never says to run the check or report its result.",
+      "fix": "Add to the paste block: \"Less is more only when it’s better. Run the check and tell me the result.\"",
+      "severity": "should"
+    },
+    {
+      "where": "Now paste this (page 11), closing lines",
+      "quote": "When I say “Bah!”, you broke one. Answer again, better.",
+      "issue": "It doesn't say which rule was broken, so the AI guesses. It also asserts the AI was wrong, which invites it to change a correct answer just to comply.",
+      "fix": "\"Name the rule you think you broke, then answer again. If you broke none, say so.\"",
+      "severity": "should"
+    },
+    {
+      "where": "Now paste this (page 11), rule 1",
+      "quote": "Short words, short sentences.",
+      "issue": "Followed to the letter in coding work, the AI may paraphrase error messages, commands and technical terms into short words, which makes them wrong or unsearchable.",
+      "fix": "Add \"Keep names, commands and errors exact.\"",
+      "severity": "could"
+    }
+  ]
+}

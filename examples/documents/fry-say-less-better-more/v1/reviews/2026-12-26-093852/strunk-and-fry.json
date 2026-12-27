@@ -1,0 +1,30 @@
+{
+  "reviewer": "strunk-and-fry",
+  "manuscriptHash": "f67152e92ce2a21dfa1865e474c113143b0b654d179a51a4db00e34a7f6d5c25",
+  "from": "manuscript",
+  "reads": "manuscript",
+  "summary": "Round 12 read by an AI reader.",
+  "findings": [
+    {
+      "where": "4. Keep asking why",
+      "quote": "And sometimes fix it at multiple levels",
+      "issue": "\"At multiple levels\" is office talk. The list after it (fry more, hang a door, ask better) is plain, and the phrase makes the reader stop to work out what a level is.",
+      "fix": "\"Sometimes fix more than one: fry more, hang a door, ask better.\"",
+      "severity": "should"
+    },
+    {
+      "where": "Now paste this, rule 4",
+      "quote": "Sometimes fix it at multiple levels.",
+      "issue": "Same office phrase, and here there is no list of fries and door to explain it. It is the vaguest line in the rules people paste.",
+      "fix": "\"Sometimes fix more than one.\" It follows \"Find a deeper cause when you can\", so the reader knows one what.",
+      "severity": "should"
+    },
+    {
+      "where": "1. Speak plainly",
+      "quote": "Less talk. More action.",
+      "issue": "The rule is about plain words, and Clawd's second try is plainer, not more active. The line reads like a poster and makes the reader ask where the action is.",
+      "fix": "Cut it, or say what the page shows, such as \"Short words. Short sentences.\", which the paste page already uses for this rule.",
+      "severity": "could"
+    }
+  ]
+}

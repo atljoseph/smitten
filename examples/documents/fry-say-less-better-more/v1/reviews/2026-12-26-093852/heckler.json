@@ -10,7 +10,8 @@
       "quote": "\"Bah!\"",
       "issue": "The goat getting the last word is a real laugh, but it is in the wrong seat. It comes straight after \"Amen\" and a Christmas verse, so it plays as the goat heckling the prayer, or as \"Bah, humbug\". I don't think you meant that. It also sits a page away from Fry's \"Less better more\", which is the line it is answering.",
       "fix": "Move the prayer page ahead of Fry's \"Less better more\" page, so the goat answers Fry and not the prayer.",
-      "severity": "must"
+      "severity": "must",
+      "result": "done"
     },
     {
       "where": "7. Measure before work! And during.",

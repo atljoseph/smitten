@@ -23,6 +23,9 @@ Made with [smitten](https://github.com/atljoseph/smitten). Click a picture to op
 <td align="center" valign="bottom">
 <a href="exports/clawd-booklet/clawd-booklet-v1.pdf"><img src="covers/clawd-booklet.png" height="190" alt="The outside sheet of the booklet Clawd and Smol Fry, with the back cover on the left and the front cover on the right"><br>Clawd and Smol Fry booklet</a>
 </td>
+<td align="center" valign="bottom">
+<a href="exports/fry-say-less-better-more/fry-say-less-better-more-v1.pdf"><img src="covers/fry-say-less-better-more.png" height="190" alt="The cover of the book Fry Say Less Better More: Clawd rides the goat at night, under one bright star"><br>Fry Say Less Better More</a>
+</td>
 </tr>
 </table>
 

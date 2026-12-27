@@ -9,6 +9,8 @@ What changed for people who use smitten, newest first. Until 0.0.8 it was called
 - It also tells an AI to find the cause of a problem, make the smallest change that fixes it, and say so when it sees it another way.
 - `smitten reviews list` and `smitten iterations list` take `--doc <doc>/<version>`, as the other lists do. They said there was nothing, so an AI could think nobody had read the doc.
 - smitten tells an AI to keep all your requests in one review, with the time of each, until the whole panel reads again, and to save small requests in a row as one round. Each one used to become its own file. In a public repo it writes them in plain words and leaves out anything private.
+- New example: the book [Fry Say Less Better More](examples/exports/fry-say-less-better-more/fry-say-less-better-more-v1.pdf), seven rules for your AI.
+- The picture at the top of the README: Santa's sleigh, pulled by a goat, crosses the moon.
 
 ## 0.0.26 (2026-12-26)
 

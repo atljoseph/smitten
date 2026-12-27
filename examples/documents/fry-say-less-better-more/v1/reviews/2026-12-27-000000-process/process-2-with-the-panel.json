@@ -1,0 +1,57 @@
+{
+  "reviewer": "process-2-with-the-panel",
+  "manuscriptHash": "f67152e92ce2a21dfa1865e474c113143b0b654d179a51a4db00e34a7f6d5c25",
+  "from": "iterate",
+  "reads": "the saved reviews and rounds",
+  "summary": "SYNTHETIC. No reader ran. An AI wrote this on 2026-12-27 from the saved reviews and rounds, to show how the book was made. Part 2: the full panel, then the author. The panel fixed the sense and the order. The author's own requests made the look.",
+  "findings": [
+    {
+      "where": "Review 09:00",
+      "quote": "13 readers",
+      "issue": "The first full panel found 97 things, 22 of them must-fix. Each reader has one job, so they saw different things: the senior developer saw rules that made an AI leave out risks, the hungry reader saw a door asked for after it was up, and the first-timer did not know where to paste.",
+      "fix": "Give each reader one job. This is the step that changed the book most.",
+      "severity": "should",
+      "result": "done"
+    },
+    {
+      "where": "Reviews 09:09 to 09:18",
+      "quote": "13, 4, 14, 3, 2 and 2 readers",
+      "issue": "Must-fix findings in the full panels went from 22 to 11 to 12. They did not reach zero: many came back about things left to the author, such as the joke on the cover.",
+      "fix": "Stop when the same finding comes back twice. More rounds do not settle what only the author can decide.",
+      "severity": "should",
+      "result": "done"
+    },
+    {
+      "where": "Reviews 09:36 to 09:38",
+      "quote": "believer, then 16 readers",
+      "issue": "The Christmas ending came in. The believer read it twice, then 16 readers found 79 things, 9 of them must-fix, in a longer book.",
+      "fix": "When a new part goes in, have the reader who cares most about it go first, then everyone.",
+      "severity": "could",
+      "result": "done"
+    },
+    {
+      "where": "Author's requests, 09:42 to 17:56",
+      "quote": "42 requests",
+      "issue": "After the last panel the author looked at each page and asked for small changes: the outlaw, the bubbles, the tent, the back cover, Fry's voice. Most are about the pictures. This is where the polish came from.",
+      "fix": "Let the readers fix the sense first. Then the author looks at the pages, one small change at a time.",
+      "severity": "should",
+      "result": "done"
+    },
+    {
+      "where": "Author's requests, 09:42 to 17:56",
+      "quote": "rounds 25 to 66",
+      "issue": "Each small request was saved as its own round: 42 files that nobody could tell apart.",
+      "fix": "They are one review by `human` and one round now. A new one starts after the next full panel.",
+      "severity": "should",
+      "result": "done"
+    },
+    {
+      "where": "The book now",
+      "quote": "15 pages",
+      "issue": "No full panel has read the book since the author's 42 requests.",
+      "fix": "One last full panel before the book is approved.",
+      "severity": "should",
+      "result": "done"
+    }
+  ]
+}

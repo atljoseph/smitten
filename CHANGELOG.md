@@ -8,6 +8,7 @@ What changed for people who use smitten, newest first. Until 0.0.8 it was called
 - smitten now tells an AI to have one or two of the doc's readers look at a change before you see it, on a cheap model, without being asked. It used to tell it not to. The whole panel still runs only when you ask.
 - It also tells an AI to find the cause of a problem, make the smallest change that fixes it, and say so when it sees it another way.
 - `smitten reviews list` and `smitten iterations list` take `--doc <doc>/<version>`, as the other lists do. They said there was nothing, so an AI could think nobody had read the doc.
+- smitten tells an AI to keep all your requests in one review, with the time of each, until the whole panel reads again, and to save small requests in a row as one round. Each one used to become its own file. In a public repo it writes them in plain words and leaves out anything private.
 
 ## 0.0.26 (2026-12-26)
 

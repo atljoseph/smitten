@@ -30,5 +30,7 @@ On a screen or a phone, front to back in a few minutes. The pages are half a she
 - The rules still work. Tested on 2026-12-26 with Claude Sonnet, four everyday questions, three tries each: 250 words an answer without the rules, 82 with them (the box as it reads now). Pasted at the top of a new chat the earlier box worked too: four answers of 60 to 76 words. So does "Bah!": said to eight long answers, seven came back at 74 words or less and one at 105. When the rules in the box change, run the test again and change the number on the Rule 7 page.
 
 ## Review reports
-- None yet. The test readers were AI, not people.
+- None by people yet. The test readers were AI.
+- How the book was made is told in two short reviews in `v1/reviews/2026-12-27-000000-process/`. They are synthetic: written afterwards from the saved files.
+- `human` in a review means the author, in plain words and not word for word.
 - The last pages: Fry says the title. Then a Christmas night by the fire, on two pages. An old outlaw rides up, sits down and asks to pray for everyone. The prayer is for everyone and takes no jokes. It leads straight to the back cover, which has Luke 2:11 at the top and Fry, the goat and Clawd below it. Nobody talks there: no joke goes near the verse. The star on both covers is not explained.

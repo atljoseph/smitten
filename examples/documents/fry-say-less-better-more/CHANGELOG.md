@@ -21,3 +21,5 @@
 2026-12-26 · v1 · edit · less empty space at the top of the pages; the chat-summary box in rule 6 is full size again; not approved
 2026-12-26 · v1 · edit · what Fry says is in his own voice now (rules 4 and 6, and "one rule for you"); "Now paste this" is "Rules for your AI"; the outlaw's first speech bubble is higher; not approved
 2026-12-26 · v1 · edit · back cover: Santa crosses the moon in his sleigh, the drawing from the picture book's cover, with a goat in a red harness; Fry is a little taller; not approved
+2026-12-26 · v1 · edit · outlaw pages: every speech bubble has the same text size, space and slim tail, and the moon is higher; not approved
+2026-12-27 · v1 · note · the author's requests are three `human` reviews, and rounds 25 to 66 are one round; two synthetic reviews tell how the book was made; not approved

@@ -44,7 +44,7 @@ Before you start the run, open the mod that shows Git changes in a panel on the 
 5. **Check.** `vet`, then export the PDF to `exports/`, **every round**, so I can watch. Count the pages. Look at every page that changed, and its neighbors.
 6. **Word check.** `compare` the old file with the new one. Account for every lost word. Run the proofreader (`vet <doc> --json --proofread edit`) and fix each `must`.
 7. **Measure.** Anything the book claims to have measured, measure again if you changed what it measured. Read the answers, not only the count.
-8. **Record.** Save the round with `iterations save`. Mark `done` only what you saw fixed. A `decision` is mine to give.
+8. **Record.** Save the round with `iterations save`. What I ask for along the way goes in one `human` review, with the time of each request, until the whole panel reads again. My small requests in a row are one round. Mark `done` only what you saw fixed. A `decision` is mine to give.
 9. **Stage the round.** Only when its checks pass, `git add` the files this run changed, by name. Never `git add .`, never anything else in the repo, never commit or push.
 10. **Say one line:** round number, findings fixed, pages, and what is left.
 

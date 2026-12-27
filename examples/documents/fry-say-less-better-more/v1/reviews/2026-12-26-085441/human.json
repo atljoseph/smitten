@@ -1,0 +1,41 @@
+{
+  "reviewer": "human",
+  "manuscriptHash": "e1f1461c4a2f80a1e0b3b618aeecc3713da7ffd1b3d9ebd6759c48a983fc0237",
+  "from": "iterate",
+  "reads": "export:pdf",
+  "summary": "The author's requests before the first full panel. Written on 2026-12-27 from the saved rounds and the time of each request, in plain words and not word for word. `issue` is the request with its time, and `fix` is what was done.",
+  "findings": [
+    {
+      "where": "Cover",
+      "quote": "the three lines at the bottom",
+      "issue": "08:54 UTC. The three lines at the bottom are confusing, and the author's name is missing.",
+      "fix": "The lines are cut to one credit line, and the name is on the cover.",
+      "severity": "must",
+      "result": "done"
+    },
+    {
+      "where": "Cover",
+      "quote": "with help from Strunk and White",
+      "issue": "08:54 UTC. Cross out White and put Fry's name after it, as a joke.",
+      "fix": "White is crossed out, followed by Fry.",
+      "severity": "must",
+      "result": "done"
+    },
+    {
+      "where": "manuscript.smit.json, reviewers",
+      "quote": "first-timer, page-flipper, heckler, layout",
+      "issue": "08:59 UTC. Four readers are too few. Use every reader the Clawd and Smol Fry book has.",
+      "fix": "The list has them all.",
+      "severity": "must",
+      "result": "done"
+    },
+    {
+      "where": "manuscript.smit.json, reviewers",
+      "quote": "the reader list",
+      "issue": "09:00 UTC. Add a senior developer, a hopeful beginner developer and a kind CEO.",
+      "fix": "Three new roles, all in the first full panel.",
+      "severity": "must",
+      "result": "done"
+    }
+  ]
+}

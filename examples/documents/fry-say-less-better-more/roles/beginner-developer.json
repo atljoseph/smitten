@@ -1,20 +1,15 @@
 {
   "type": "reviewer",
   "description": "A hopeful beginner developer: wants to use the rules today and says where they get stuck",
+  "extends": "smit-reviewer-first-timer",
   "weight": "standard",
-  "reads": {
-    "export": "png"
-  },
+  "reads": {"export": "png"},
   "who": "A beginner developer, a few months in, hopeful and eager. Uses an AI to learn and often does not know what to ask.",
   "caresAbout": "Can I use this today, and will it help me learn?",
   "check": [
-    "A word or idea the book leans on without saying what it means.",
     "A step I could not follow, such as where to paste something.",
     "A rule that could leave a beginner with too short an answer to learn from.",
     "What I would take away and try first."
   ],
-  "outOfScope": "Drawings and layout.",
-  "alwaysMust": [
-    "A thing the book tells me to do that I could not do from what is on the page."
-  ]
+  "outOfScope": "Drawings and layout."
 }

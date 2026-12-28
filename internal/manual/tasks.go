@@ -38,6 +38,7 @@ func Tasks() string {
 	for _, t := range TaskList {
 		b.WriteString("  " + t.Want + strings.Repeat(" ", wide-len(t.Want)+2) + t.Command + "\n")
 	}
+	b.WriteString("\nPut every argument in double quotes, a path most of all: smitten open --file \"path/to/my file.pdf\"\n")
 	b.WriteString("\nEvery command\n")
 	return b.String()
 }

@@ -50,6 +50,9 @@ func TestStartHereWithAWorkspacePrintsTheTree(t *testing.T) {
 		if !strings.Contains(out, "j --json · w --workspace · a --all-workspaces · d --doc") {
 			t.Errorf("%s: start-here does not print the legend:\n%s", tc.name, out)
 		}
+		if !strings.Contains(out, `smitten open --file "path/to/my file.pdf"`) {
+			t.Errorf("%s: start-here does not say to quote paths:\n%s", tc.name, out)
+		}
 		if strings.Contains(out, "First run and set-up") {
 			t.Errorf("%s: start-here carries the setup guide with a workspace", tc.name)
 		}

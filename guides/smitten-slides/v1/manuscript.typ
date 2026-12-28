@@ -100,7 +100,7 @@ Need another kind? Ask your agent for a second document, such as short slides ma
 
 = Get a second opinion
 
-Reviewers are AI readers. A fact checker is built in. You can add your own, such as a first-time reader or a heckler.
+Reviewers are AI readers. Thirteen are built in, such as a fact checker, a skeptic and a first-time reader. You can add your own, such as a heckler.
 
 Tell your agent: *“review it.”* They say what they think. They change nothing in your document.
 

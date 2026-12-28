@@ -1,0 +1,50 @@
+{
+  "reviewer": "smit-reviewer-layout-checker",
+  "manuscriptHash": "e8f70ebf19396536db420f9a19482b82eae819206ca9fb8446e0d29e1e15b44b",
+  "from": "manuscript",
+  "reads": "export:png",
+  "findings": [
+    {
+      "where": "cover (assets/pot.png), Chili Recipe Book, page 1",
+      "quote": "Chili Recipe Book",
+      "issue": "The wooden spoon handle stops at the outer edge of the rim and never appears inside the chili. It looks like a stick propped behind the pot, not a spoon standing in it.",
+      "fix": "Draw the handle over the back rim and down into the chili, ending at the surface of the food.",
+      "severity": "should"
+    },
+    {
+      "where": "sections/040-recipes.typ, header of page 12 (Sweet potato chili)",
+      "quote": "What to cook next",
+      "issue": "The running header says 'What to cook next', but the page opens with the Sweet potato chili recipe, which fills most of it and belongs to Recipes. A cook leafing through for that recipe sees the wrong section name.",
+      "fix": "Make the header show the section in force at the top of the page ('Recipes'), or start 'What to cook next' on its own page.",
+      "severity": "should"
+    },
+    {
+      "where": "sections/030-pantry-and-tools.typ, Tools, pages 4 to 5",
+      "quote": "a meat thermometer",
+      "issue": "The last item of the Tools list is stranded alone at the top of page 5, cut off from its heading and the rest of the list.",
+      "fix": "Keep the Tools list together, for example by moving the Tools heading and list to page 5 with the thermometer paragraph.",
+      "severity": "should"
+    },
+    {
+      "where": "sections/050-what-to-cook-next.typ, QR code, page 12",
+      "quote": "more-about-chili",
+      "issue": "The only words with the QR code are a tiny hyphenated internal name. The reader cannot tell what scanning it opens, and the label looks like an unfinished placeholder.",
+      "fix": "Give the code a readable caption at a legible size that says where it goes.",
+      "severity": "should"
+    },
+    {
+      "where": "sections/recipes/beef-and-bean-chili.typ, Slow beef and bean chili, page 11",
+      "quote": "Stage | Time",
+      "issue": "The stage table sits directly under the Tips bullets with no lead-in line, so it looks like part of the last tip. The toppings table on page 8 has 'Toppings to serve:' above it.",
+      "fix": "Add a short lead-in line above the table, like the other labeled blocks.",
+      "severity": "could"
+    },
+    {
+      "where": "sections/030-pantry-and-tools.typ, Canned or dried beans table, page 4",
+      "quote": "White (navy or cannellini)",
+      "issue": "The cell is justified, leaving wide gaps between words and breaking 'can-nellini' across two lines.",
+      "fix": "Turn off justification in table cells or widen the Bean column.",
+      "severity": "could"
+    }
+  ]
+}

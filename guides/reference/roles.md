@@ -1,8 +1,8 @@
 # Roles
 
-smitten 0.0.28
+smitten 0.0.29
 
-Reviewers, proofreaders and iterators are all roles: templates for the agents that read and change a document. A reviewer gives one point of view on a finished version (a parent, a fact checker) and runs when you review. A proofreader checks that no words were lost or changed by accident and runs after each iterate round, comparing the new export with the old file; it is the checker for the iterator's round. An iterator is the persona the LLM assumes when editing. All three live in roles/, one <name>.json file each, and every file says its type; list them with roles list (or with --type for one type) and make one with roles new. The built-ins are named `smit-<type>-<name>`: `smit-reviewer-fact-checker`, `smit-proofreader-intake`, `smit-proofreader-update` and `smit-proofreader-edit`. The built-in iterators are `smit-iterator-strunk-and-white` and `smit-iterator-plain-spoken`.
+Reviewers, proofreaders and iterators are all roles: templates for the agents that read and change a document. A reviewer gives one point of view on a finished version (a parent, a fact checker) and runs when you review. A proofreader checks that no words were lost or changed by accident and runs after each iterate round, comparing the new export with the old file; it is the checker for the iterator's round. An iterator is the persona the LLM assumes when editing. All three live in roles/, one <name>.json file each, and every file says its type; list them with roles list (or with --type for one type) and make one with roles new. The built-ins are named `smit-<type>-<name>`. `smitten roles list` prints them all.
 
 The iterator edits, the proofreader checks the words, the reviewer reads the result.
 
@@ -16,19 +16,110 @@ An iterator is the persona the LLM assumes when editing: the voice and the care 
 
 ## Which roles run
 
-The reviewers are the ones the version's `manuscript.smit.json` names in `reviewers`. A name is looked up in three places and the closest wins: the doc's own `roles/` folder (beside `doc.smit.json`, shared by all its versions), the workspace's `roles/` folder (`rolesDir`), then the built-in roles, so a built-in needs no copy. A role that only one doc needs goes in the doc; one that several docs share goes in the workspace. A name found nowhere is `unknown-reviewer`, and a name whose role is not a reviewer (a proofreader or an iterator) is an error.
+A review runs the reviewers the version's `manuscript.smit.json` names in `reviewers`, unless the person names specific ones: then only those. With none configured, it runs the default set built into smitten (below). A name is looked up in three places and the closest wins: the doc's own `roles/` folder (beside `doc.smit.json`, shared by all its versions), the workspace's `roles/` folder (`rolesDir`), then the built-in roles, so a built-in needs no copy. A role that only one doc needs goes in the doc; one that several docs share goes in the workspace. A name found nowhere is `unknown-reviewer`, and a name whose role is not a reviewer (a proofreader or an iterator) is an error.
 
 The proofreader for a kind of round: the one the manuscript's `proofreaders` key names for it (`{"update": "guide-update"}`), else a file called after the kind in the doc's or the workspace's `roles/`, else the built-in `smit-proofreader-<kind>`. A role that is not a proofreader, a proofreader whose `kind` is not the kind asked for, or a name found nowhere, is an error. `smitten vet <doc> --proofread <kind>` prints the one chosen, with its name and where it came from (manuscript, doc, workspace or built-in).
 
 The iterator is the one the `iterator` setting names: in `work.smit.json` for the whole workspace, `doc.smit.json` for one doc or `manuscript.smit.json` for one version, the most local winning (`{"iterator": "smit-iterator-plain-spoken"}`). `""` turns off one a less local file names. With none set the edits have no persona. A name found nowhere, or a role that is not an iterator, is an error.
 
+## The built-in reviewers
+
+Each looks for one kind of failure.
+
+| Reviewer | What it catches | When it runs | Inherits from | Weight | Reads | Source |
+| --- | --- | --- | --- | --- | --- | --- |
+| `smit-reviewer-gate-skeptic` | Wrong, unclear or unfinished words | After a change to the words only | - | light | the text | New in 0.0.29 |
+| `smit-reviewer-gate-layout` | Pages that look broken | After a change to the look only | - | light | the pages (png) | New in 0.0.29 |
+| `smit-reviewer-gate-combined` | Both of the above, in one read | After a change to the words and the look | `smit-reviewer-gate-skeptic` and `smit-reviewer-gate-layout` | light | the pages (png) | New in 0.0.29 |
+| `smit-reviewer-fact-checker` | A fact with no official source | When configured or picked, and in the default set | - | standard | the text | Built in before 0.0.29 |
+| `smit-reviewer-first-timer` | Where a stranger gets lost | When configured or picked, and in the default set | - | light | the text | First-time readers made for earlier docs |
+| `smit-reviewer-layout-checker` | A bad page, and a picture that shows the wrong thing | When configured or picked, and in the default set | `smit-reviewer-gate-layout` | standard | the pages (png) | Layout readers made for earlier docs |
+| `smit-reviewer-hungry-reader` | Things out of order, and threads that go nowhere, in words and pictures | When configured or picked | - | heavy | the pages (png) | The example book Fry Say Less Better More |
+| `smit-reviewer-strunk-and-white` | Words to cut | When configured or picked | - | standard | the text | Strunk readers made for earlier docs |
+| `smit-reviewer-skeptic` | A claim the page has not earned, and what it leaves out | When configured or picked | `smit-reviewer-gate-skeptic` | standard | the text | New in 0.0.29 |
+| `smit-reviewer-what-if` | An instruction that backfires | When configured or picked | - | standard | the text | The senior developer of Fry Say Less Better More |
+| `smit-reviewer-skimmer` | A page that does not get its point across in two seconds | When configured or picked | - | light | the pages (png) | New in 0.0.29 |
+| `smit-reviewer-safe-to-send` | Anything private, hurtful or risky, before it goes to other people | When configured or picked | - | standard | the pages (png) | New in 0.0.29 |
+| `smit-reviewer-fry-goat` | A barn where the reader asked for a door | When configured or picked | - | light | the text | The goat of Fry Say Less Better More |
+
+### Which ones to name
+
+A place to start. Copy the line into `manuscript.smit.json`, then add a reader of your own.
+
+| The doc | The line |
+| --- | --- |
+| A how-to or a guide | `"reviewers": ["smit-reviewer-first-timer", "smit-reviewer-what-if", "smit-reviewer-fact-checker"]` |
+| A story or a picture book | `"reviewers": ["smit-reviewer-hungry-reader", "smit-reviewer-layout-checker"]` |
+| Slides, a menu or a poster | `"reviewers": ["smit-reviewer-skimmer", "smit-reviewer-layout-checker"]` |
+| Something you send to other people | `"reviewers": ["smit-reviewer-safe-to-send", "smit-reviewer-strunk-and-white"]` |
+
+### When a reviewer runs
+
+A review runs the first of these that fits:
+
+1. **The ones the person names,** and only those.
+2. **The configured ones:** all the readers in the manuscript's `reviewers`. This is the default.
+3. **The default set,** when none are configured: `smit-reviewer-fact-checker`, `smit-reviewer-first-timer`, `smit-reviewer-layout-checker`. Naming any AI reader in `reviewers` replaces it.
+
+In the table:
+
+- **After a change:** the iterate skill runs one gate, on any doc, before the person sees the change. No manuscript has to name it. A typo needs none. Then only the readers the change touches look.
+- **Configured:** the manuscript's `reviewers` names it.
+- **Picked:** the person asks for it, or the agent picks it because a change needs it, and says so. It does not have to be configured.
+
+The skills do this, not a command: `smitten vet <doc> --json` lists only the configured readers, and `--reviewer <name>` gives any other one.
+
+None of them says whether a document sounds like its author, is funny or is a good idea. Make a reader of your own for that.
+
+## The built-in proofreaders and iterators
+
+| Role | What it does | When it runs |
+| --- | --- | --- |
+| `smit-proofreader-intake` | Finds words lost or changed when a source is brought into Typst | After each round of bringing it in |
+| `smit-proofreader-update` | Finds words lost or changed between the previous version and the new draft | After each round on a new version |
+| `smit-proofreader-edit` | Finds words lost or changed that the request did not ask for | After each round on a request |
+| `smit-iterator-plain-spoken` | Edits in the author's own voice, and fixes what trips a reader at its cause | When the `iterator` setting names it |
+| `smit-iterator-strunk-and-white` | Edits for short, plain sentences in the active voice | When the `iterator` setting names it |
+
 ## Make one
 
 `smitten roles new --name <name> --from <donor>` writes `roles/<name>.json` in the workspace, or with `--doc <doc>` in that doc's own `roles/`, copied from the donor. A donor is looked for in the `--doc` doc, the workspace, the built-ins, then the other docs; `<doc>/<name>` names one doc's own role. Both flags are required; with no `--from` nothing is written and the valid donors are listed, each with its source type and source name (`--json` gives the same as one JSON object). `--type <type>` is optional: when given, the donor must be a role of that type, and the donor list is held to that type. `smitten roles list --workspace <name>` shows the built-ins, the workspace's own and each doc's own with their types and the docs that use each; `--type reviewer`, `--type proofreader` or `--type iterator` lists one type. With `--from-workspace <name or folder>` the name is looked for in that workspace, then the built-ins, instead of in this one; the copy still goes into this workspace, and the flag needs `--from`. `smitten roles show <name>` prints one in full by tier (the built-in, then the workspace's own file of that name, then each doc's own, marked when it replaces the built-in), then the versions that use it. `roles list --doc <doc>[/<version>]` lists only what that version uses (a doc alone means its current version), by tier (built-in, global, workspace, doc, manuscript), each item with the file it comes from and what it replaced; it needs a workspace and cannot be used with `--all-workspaces`.
 
+### A reviewer that pushes back
+
+A reviewer told to say what it thinks says it is fine. Give it something to find:
+
+- `who`: someone with a reason to doubt, and fair about it. "Has seen many of these fail" finds more than "an expert".
+- `caresAbout`: one question the document can fail.
+- `check`: name the failure, not the virtue. Not "The steps are clear" but "A step that needs something the page never gave".
+- `alwaysMust`: one to three failures you would stop the document for. With none, everything it finds is easy to wave off.
+- `outOfScope`: what it leaves alone, matters of taste first, so it does not find things only to have something to say.
+
+To try it, put a mistake it should catch in a copy of a document and let it read. Then let it read a clean page: it should find next to nothing.
+
+### Start from a built-in
+
+When a built-in is nearly what you want, do not copy it. `extends` starts from it, and the file holds only what is different:
+
+```json
+{
+  "type": "reviewer",
+  "description": "Follows each camp step on a wet night and finds where it goes wrong",
+  "extends": "smit-reviewer-what-if",
+  "who": "A camp leader who has packed up in the rain too many times.",
+  "check": ["A step that only works in daylight."]
+}
+```
+
+- **Added to the built-in's:** `check`, `alwaysMust` and `references`. To have yours stand alone, name the list in `replace`, such as `"replace": ["check"]`.
+- **Replaced when you set them:** `who`, `caresAbout`, `outOfScope`, `weight` and `reads`. Leave one out and the built-in's stays.
+- **Only a new name:** set `type`, `description` and `extends`, and nothing else.
+
+When the built-in gets better, so does your role. `smitten roles show <name>` prints the file and then the whole role filled in, as the reader gets it. To keep some of a list and drop a line of it, replace the list and write out the lines you keep. Use `members` (below) to put several readers in one.
+
 ## Composites
 
-A reviewer file with `members` is a composite: one agent wearing several hats. It reads the manuscript once and wears each member's role as a hat, spending attention in proportion to the member's share, and each of its findings names its hat. A composite sets its own `description` and may set `weight`, `reads` and `who` — the composite's own personality, which the prompt writes before the hats; it needs no `caresAbout`, `check`, `outOfScope` or `alwaysMust` (a file that has `members` and one of those is `bad-option`), and every other reviewer still needs them. A member is a reviewer or another composite, and its own `weight` and `reads` are ignored inside the composite. It runs as one reviewer wherever a reviewer name goes, such as a manuscript's `reviewers`. `smitten roles show <name>` prints the file and then its tree of shares; `roles new --from <composite>` copies it. No composite is built in.
+A reviewer file with `members` is a composite: one agent wearing several hats. It reads the manuscript once and wears each member's role as a hat, spending attention in proportion to the member's share, and each of its findings names its hat. A composite sets its own `description` and may set `weight`, `reads` and `who` — the composite's own personality, which the prompt writes before the hats; it needs no `caresAbout`, `check`, `outOfScope` or `alwaysMust` (a file that has `members` and one of those is `bad-option`), and every other reviewer still needs them. A member is a reviewer or another composite, and its own `weight` and `reads` are ignored inside the composite. It runs as one reviewer wherever a reviewer name goes, such as a manuscript's `reviewers`. `smitten roles show <name>` prints the file and then its tree of shares; `roles new --from <composite>` copies it. One is built in: `smit-reviewer-gate-combined`.
 
 ## Weights
 
@@ -62,11 +153,27 @@ One line that says what the reviewer does. vet lists it beside the reviewer's na
 
 Example: `"description": "Checks every date and number against the source"`
 
+### extends
+
+Type: name of a built-in reviewer. Optional.
+
+Starts from a built-in reviewer, so the file holds only what is different. `check`, `alwaysMust` and `references` are added after the built-in's own. `who`, `caresAbout`, `outOfScope`, `weight` and `reads` replace the built-in's when they are set, and are the built-in's when they are left out, so none of the fields below is required. Only a built-in that is not a composite can be extended, and a file has `extends` or `members`, not both; anything else is `bad-option`. `smitten roles show <name>` prints the file and then the role filled in, as the reader gets it.
+
+Example: `"extends": "smit-reviewer-what-if"`
+
+### replace
+
+Type: list of check, alwaysMust, references. Optional.
+
+Only with `extends`: the lists where the file's own takes the place of the built-in's, not after it. The file must set each list it names.
+
+Example: `"replace": ["check"]`
+
 ### members
 
 Type: list of {reviewer, weight}. Optional.
 
-Makes the file a composite: one agent that reads the manuscript once and wears each member's role as a hat. A member is a reviewer or another composite, named as anywhere else (a file in the doc's roles/, else in rolesDir, else a built-in; any other name is `unknown-reviewer`, and a composite that contains itself is `reviewer-cycle`). A member's `weight` is a positive number and is required: a member's share of the agent's attention is its weight over the sum of its siblings' weights (weights 2 and 1 are shares of 2/3 and 1/3), and the effective share of a member inside a nested composite is the product of the shares down the tree. It is not the model `weight` (light, standard or heavy): a larger share only tells the agent to spend more attention on that hat and never changes what is a must. A composite sets its own `description`, `weight`, `reads` and `references`; a member's own `weight` and `reads` are ignored inside it, never merged. A composite may set `who`, its own personality, which the prompt writes before the hats; it takes no `caresAbout`, `check`, `outOfScope` or `alwaysMust` (each member's role is its hat) and is `bad-option` when it sets one. Every finding of a composite names its hat. `smitten roles show <name>` prints the file as written and then the tree with each member's share and effective share.
+Makes the file a composite: one agent that reads the manuscript once and wears each member's role as a hat. A member is a reviewer or another composite, named as anywhere else (a file in the doc's roles/, else in rolesDir, else a built-in; any other name is `unknown-reviewer`, and a composite that contains itself is `reviewer-cycle`). A member's `weight` is a positive number and is required: a member's share of the agent's attention is its weight over the sum of its siblings' weights (weights 2 and 1 are shares of 2/3 and 1/3), and the effective share of a member inside a nested composite is the product of the shares down the tree. It is not the model `weight` (light, standard or heavy): a larger share only tells the agent to spend more attention on that hat and never changes what is a must. A composite sets its own `description`, `weight`, `reads` and `references`; a member's own `weight` and `reads` are ignored inside it, never merged. A composite may set `who`, its own personality, which the prompt writes before the hats; it takes no `caresAbout`, `check`, `outOfScope` or `alwaysMust` (each member's role is its hat) and is `bad-option` when it sets one. Every finding of a composite names its hat. `smitten roles show <name>` prints the file as written, the role filled in with every hat, and then the tree with each member's share and effective share.
 
 Example: `"members": [{"reviewer": "smit-reviewer-fact-checker", "weight": 2}, {"reviewer": "your-reviewer", "weight": 1}]`
 

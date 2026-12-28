@@ -1,0 +1,36 @@
+{
+  "reviewer": "smit-reviewer-layout-checker",
+  "manuscriptHash": "b66a6f749ae032f4c3cc3cf2e9c5e1e74b37d7c6ee8443a81a91201c7158fcdd",
+  "from": "manuscript",
+  "reads": "export:png",
+  "findings": [
+    {
+      "where": "sections (page 7), All made with smitten, menu picture",
+      "quote": "a menu",
+      "issue": "The menu picture is trimmed at the sides to fit its frame: the page's left and right white margins are gone and its black double border is jammed against the grey outline, while white bands remain above and below. The source assets/menu.png has an even margin all round, so here it looks cut off and boxed twice.",
+      "fix": "Show the whole menu page at its own proportions (fit it inside the box rather than filling it), with the grey outline following the page edge.",
+      "severity": "should"
+    },
+    {
+      "where": "All made with smitten (page 7), menu picture, Manicures",
+      "quote": "Gel $40",
+      "issue": "In the PNG of this slide the tops of this line are shaved off, so it reads like 'Gcl'. The source picture is fine, so it comes from shrinking the picture in the render.",
+      "fix": "Place a copy of the menu picture resized nearer to its shown size, or export the PNG at a higher resolution, and look at this line again.",
+      "severity": "could"
+    },
+    {
+      "where": "All made with smitten (page 7), picture book cover",
+      "quote": "done!",
+      "issue": "The hammer held up by the orange character is hard to name: a grey hook with a pale oval beside it, which looks like a separate blob or a spoon at slide size.",
+      "fix": "Draw the hammer head as one solid shape joined to the handle.",
+      "severity": "could"
+    },
+    {
+      "where": "Set it up once (page 12)",
+      "quote": "agent. / them.",
+      "issue": "In the narrow column beside the QR code, both step 3 and the closing paragraph end with a single short word alone on a line.",
+      "fix": "Widen the text column a little or adjust the line breaks so no word is left alone.",
+      "severity": "could"
+    }
+  ]
+}

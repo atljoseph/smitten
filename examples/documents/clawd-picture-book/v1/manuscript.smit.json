@@ -1,6 +1,7 @@
 {
-  "date": "2026-12-25",
+  "date": "2026-12-27",
   "title": "Clawd and Smol Fry Picture Book",
+  "reviewers": ["smit-reviewer-layout-checker"],
   "page": {
     "header": false,
     "footer": false

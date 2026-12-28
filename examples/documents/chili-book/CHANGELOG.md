@@ -8,3 +8,6 @@
 2026-12-25 · v1 · edit · the pot of chili on the cover is in the doc's own assets folder; every page looks the same; not approved
 2026-12-25 · v1 · edit · the page header has the section and the navigation links, and the footer has the title; same words in the text; not approved
 2026-12-25 · v1 · edit · also exports as Markdown; same words; not approved
+2026-12-27 · v1.1 · new · from v1, same words; its readers now include the ones built in to smitten; v1 stays the current version; not approved
+2026-12-27 · v1.1 · review · a gate and the doc's readers read it once; Pantry and tools starts on its own page; not approved
+2026-12-28 · v1 · edit · v1.1 is folded into v1, with its reviews, and its folder is gone; not approved

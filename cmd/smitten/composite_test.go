@@ -127,7 +127,7 @@ func TestReviewersListMarksTheComposite(t *testing.T) {
 			}
 			continue
 		}
-		if it.Composite == nil || *it.Composite {
+		if it.Composite == nil || *it.Composite != (it.Name == "smit-reviewer-gate-combined") { // the gate is the one built-in composite
 			t.Errorf("built-in %s: composite %v", it.Name, it.Composite)
 		}
 	}

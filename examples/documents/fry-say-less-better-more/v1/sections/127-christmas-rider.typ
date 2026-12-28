@@ -20,8 +20,8 @@
   #set par(leading: 0.5em)
   // a picture and its words in one block: an e-book gets them as one picture
   #block(width: 5.5in, height: 8.5in, fill: swatch("night"))[
-    #pic("christmas-fire-rider-arrives.svg", width: 100%, caption: none)
-    #place(top + left, dx: 0.45in, dy: 0.6in, text(fill: white, size: 24pt, weight: "bold")[An old outlaw \ rode up to the fire.])
+    #pic("christmas-fire-rider-arrives-small-star.svg", width: 100%, caption: none)
+    #place(top + left, dx: 0.45in, dy: 0.6in, text(fill: white, size: 29pt, weight: "bold")[#set par(leading: 0.45em); An old outlaw \ pulled up to the fire.])
     #say(0.64, 3.5, (0.76, 3.76), (0.86, 4.13))[Good fire.]
     #say(1.83, 3.46, (1.76, 3.86), (1.75, 4.29), bend: -0.04)[I can build \ a bigger one!]
     #say(2.68, 2.48, (2.68, 2.88), (2.72, 3.3))[No pictures, \ please.]

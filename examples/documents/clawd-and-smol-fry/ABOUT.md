@@ -12,4 +12,6 @@ On a screen, one chapter at a time.
 - The narrator is fry, the developer clawd fried.
 - The goat never talks.
 - The book has its own roles: `fry` edits it, and `clawd` and `goat` review it.
-- The one saved review and its round are samples, made up to show how they look.
+
+## Reviews
+The reviews and rounds of this book are left out of the repo on purpose. To see what they look like, open the ones in `examples/documents/chili-book/v1/`.

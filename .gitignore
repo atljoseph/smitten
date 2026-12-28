@@ -42,6 +42,13 @@ eh.md
 !examples/exports/strunk-elements-of-style/strunk-elements-of-style-*.md
 !examples/exports/strunk-elements-of-style/strunk-elements-of-style-*-assets/
 
+# Working files of the two Fry books, left out on purpose. chili-book keeps its reviews, as the example.
+# No slash at the end: these can be links to a folder, and a slash would let a link through.
+/examples/documents/clawd-and-smol-fry/*/reviews
+/examples/documents/clawd-and-smol-fry/*/iterations
+/examples/documents/fry-say-less-better-more/*/reviews
+/examples/documents/fry-say-less-better-more/*/iterations
+
 # A PDF never sits in a run folder. The findings files beside them ship;
 # these leftovers do not.
 **/reviews/**/*.pdf

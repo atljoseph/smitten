@@ -1,21 +1,14 @@
 {
   "type": "reviewer",
   "description": "Hungry reader: chews through every page in order and pulls on every thread between them",
-  "weight": "heavy",
-  "reads": {
-    "export": "png"
-  },
+  "extends": "smit-reviewer-hungry-reader",
   "who": "A hungry reader. Reads every page twice, remembers everything, and wants each thing that is set up to pay off. Draws the threads between pages before saying anything.",
   "caresAbout": "Does every thread start somewhere, go somewhere and end in the right order?",
   "check": [
     "The order of the pages: what would be stronger earlier or later, and why.",
     "Each thread (the door, the goat and what it eats, the barn, Fry, Bah, less and better): where it starts, each page it shows up on, where it ends, and any gap or break.",
-    "A setup with no payoff, a payoff with no setup, or a thing that happens twice.",
     "A change between pages that nothing explains, such as a thing that is gone and then back.",
     "The rule pages against the rules to paste: same order, same names, same meaning."
   ],
-  "outOfScope": "Page size, fonts and color.",
-  "alwaysMust": [
-    "Two things that happen in an order that cannot be true."
-  ]
+  "outOfScope": "Page size, fonts and color."
 }

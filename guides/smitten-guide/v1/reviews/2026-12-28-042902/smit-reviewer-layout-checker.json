@@ -1,0 +1,57 @@
+{
+  "reviewer": "smit-reviewer-layout-checker",
+  "manuscriptHash": "ab22d91bb2c999cc433b1867539582e60c192181ce327761e47840453723cbc1",
+  "from": "manuscript",
+  "reads": "export:png",
+  "findings": [
+    {
+      "where": "Page 5, First steps (paragraph on bringing in an old file)",
+      "quote": "smitten docs new <doc> --\nas v1 --source",
+      "issue": "The line breaks inside the flag, leaving '--' at the end of one line and 'as' at the start of the next. It reads as two separate things and is easy to mistype.",
+      "fix": "Keep each flag unbroken, or set the command on its own line as a code block.",
+      "severity": "should"
+    },
+    {
+      "where": "Pages 7 and 8, Setting up your computer, steps 5 and 7",
+      "quote": "code --\ninstall-extension; smitten config --\nset-open-cmd",
+      "issue": "Both commands break between '--' and the flag name, so a reader may type a space there.",
+      "fix": "Keep the flags unbroken, or put each command on its own line.",
+      "severity": "should"
+    },
+    {
+      "where": "Page 8, Setting up your computer",
+      "quote": "Check with soffice --version.",
+      "issue": "The last page holds only the tail of step 6 and step 7, about seven lines, and is otherwise empty. Step 6 is cut from its check command on page 7.",
+      "fix": "Tighten page 7 (table or list spacing) so the section fits on one page, or at least keep step 6 together.",
+      "severity": "should"
+    },
+    {
+      "where": "Page 2, smitten (banner picture)",
+      "quote": "plank and round object under the two small figures at left",
+      "issue": "The object cannot be named at a glance: it could be a seesaw, a log roller, or a stick with a wheel. The plank runs behind the legs of both figures, so neither clearly sits, stands on or holds it. The dark figure also reads as either an ape or a person in furs.",
+      "fix": "Make the plank and its pivot larger and clearer, with the figures visibly on or holding it.",
+      "severity": "could"
+    },
+    {
+      "where": "Page 2, smitten (banner picture)",
+      "quote": "two wavy lines above the bearded figure's head",
+      "issue": "Steam rises from the figure's head while the mug beside it has none, so it can read as misplaced coffee steam or a head on fire or fuming.",
+      "fix": "If it is coffee steam, move it over the mug. If it is meant as temper, make that clearer.",
+      "severity": "could"
+    },
+    {
+      "where": "Page 2, smitten (example thumbnails)",
+      "quote": "The Elements of Style; Second Barn; Painted Nail Salon; Meet smitten",
+      "issue": "The text inside these thumbnails is too small to read, and The Elements of Style looks like a nearly blank sheet with a very faint border. The captions still name them.",
+      "fix": "Show them larger or crop to the title area, and darken the thumbnail borders.",
+      "severity": "could"
+    },
+    {
+      "where": "Pages 5 and 6, Reference",
+      "quote": "folders.md: the folders and files smitten knows",
+      "issue": "The reference list is split, with six items on page 5 and four on page 6 without the heading.",
+      "fix": "Keep the list together, for example by starting Reference on page 6.",
+      "severity": "could"
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+#pagebreak(weak: true)
 == Pantry and tools
 A short shelf of staples covers nearly every recipe here.
 
@@ -40,6 +41,7 @@ One pound of dried beans, about 2 1/4 cups, makes about 6 cups cooked. That is t
 
 Do not add acid such as tomatoes to dried beans until they are nearly tender. Acid keeps the skins firm.
 
+#block(breakable: false)[
 === Tools
 - a large heavy pot or Dutch oven (a heavy pot with a lid), about 5 to 6 quarts
 - a wooden spoon
@@ -48,6 +50,7 @@ Do not add acid such as tomatoes to dried beans until they are nearly tender. Ac
 - a ladle for serving
 - a can opener
 - a meat thermometer
+]
 
 To use the thermometer, put the tip in the center of the thickest piece of meat, away from the bottom of the pot. For ground meat, push the crumbles into a mound and put the tip in the middle. Check a few spots near the end of the cooking time.
 

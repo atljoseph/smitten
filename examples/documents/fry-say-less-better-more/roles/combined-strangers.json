@@ -1,0 +1,31 @@
+{
+  "type": "reviewer",
+  "description": "Everyone who opens the book cold, in one read: the first-timer, the hungry reader, the beginner, the believer and the CEO",
+  "who": "One fair reader who has never seen the book. Already settled by the author, so not findings: the prayer and the Bible verse stay, \"White\" is crossed out on the cover on purpose, and Grug, Bigfoot and Santa come to the fire with no introduction.",
+  "weight": "standard",
+  "reads": {
+    "export": "png"
+  },
+  "members": [
+    {
+      "reviewer": "first-timer",
+      "weight": 3
+    },
+    {
+      "reviewer": "hungry-reader",
+      "weight": 3
+    },
+    {
+      "reviewer": "beginner-developer",
+      "weight": 2
+    },
+    {
+      "reviewer": "believer",
+      "weight": 1
+    },
+    {
+      "reviewer": "ceo",
+      "weight": 1
+    }
+  ]
+}

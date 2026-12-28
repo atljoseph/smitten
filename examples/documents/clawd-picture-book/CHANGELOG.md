@@ -7,3 +7,6 @@
 2026-12-25 · v1 · edit · every page after the cover has a page number in the bottom corner on the outside of the open book; not approved
 2026-12-25 · v1 · edit · Santa and the moon are bigger on the cover; same words; not approved
 2026-12-25 · v1 · edit · one bright star shines in every picture that has Santa in it; same words; not approved
+2026-12-27 · v1.1 · new · from v1, same words; its readers now include the ones built in to smitten; v1 stays the current version; not approved
+2026-12-27 · v1.1 · review · a gate and the doc's readers read it once; no changes to the text; not approved
+2026-12-28 · v1 · edit · v1.1 is folded into v1, with its reviews, and its folder is gone; not approved

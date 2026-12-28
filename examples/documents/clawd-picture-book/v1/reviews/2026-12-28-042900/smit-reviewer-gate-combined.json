@@ -1,0 +1,32 @@
+{
+  "reviewer": "smit-reviewer-gate-combined",
+  "manuscriptHash": "550658768cf37494f6ebaf1216ba87ad756d100c0f25ec075922dc05e4f2e67e",
+  "from": "iterate",
+  "reads": "export:png",
+  "findings": [
+    {
+      "where": "page 7, heading \"fry still need door\"",
+      "quote": "fry go look. one small door.",
+      "issue": "In the picture, clawd's raised arm stub (right of clawd's body, at the top of its back) runs right up to the left roof corner of the first red barn, so the two touch with no gap.",
+      "fix": "Shift the first barn a little right, or shorten the arm stub, so there is a clear gap between clawd and the barn.",
+      "severity": "should",
+      "hat": "smit-reviewer-gate-layout"
+    },
+    {
+      "where": "page 7, heading \"fry still need door\"",
+      "quote": "fry go look. one small door.",
+      "issue": "The second red barn's right roof corner sits on the edge of the picture frame, so it looks clipped by the frame.",
+      "fix": "Move both barns left, or make the frame a little wider, so the roof has room inside the frame.",
+      "severity": "could",
+      "hat": "smit-reviewer-gate-layout"
+    },
+    {
+      "where": "page 8, heading \"goat look away\"",
+      "quote": "fry sit in chair. chair fall over. fry fall too.",
+      "issue": "The text says fry sits in the chair and falls, but fry is not in the picture. The chair is tipped on the hill and clawd is shown, with no fry on or near it, so the picture does not show the fall the text describes.",
+      "fix": "Add fry in the chair (or falling from it) to the picture, or check that the picture is meant to show only the chair falling.",
+      "severity": "should",
+      "hat": "smit-reviewer-gate-skeptic"
+    }
+  ]
+}

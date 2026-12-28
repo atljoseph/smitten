@@ -117,7 +117,7 @@ func TestInstallAgentWritesTheBlockOnceAndKeepsEverythingElse(t *testing.T) {
 // The block says only what the repo's own rules say.
 func TestAgentBlockHoldsTheRules(t *testing.T) {
 	b := manual.AgentBlock()
-	for _, want := range []string{"Run `smitten start-here` first", "`smitten <thing> man` for detail", "smitten vet <doc>", "never adds a fact", "With no `--out`, export writes to the workspace's `exports/` folder", "never the workspace folder or one of its source folders", "never colored", "color literal", "#pic", "image(", "plugin(", "#import", `\;`, manual.AgentBegin, manual.AgentEnd, "every command takes --help · --config", "├── Library", "j --json · w --workspace · a --all-workspaces · d --doc <doc>[/<version>]"} {
+	for _, want := range []string{"Run `smitten start-here` first", "`smitten <thing> man` for detail", "in double quotes", `smitten extract "path/to/old file.docx"`, "smitten vet <doc>", "never adds a fact", "With no `--out`, export writes to the workspace's `exports/` folder", "never the workspace folder or one of its source folders", "never colored", "color literal", "#pic", "image(", "plugin(", "#import", `\;`, manual.AgentBegin, manual.AgentEnd, "every command takes --help · --config", "├── Library", "j --json · w --workspace · a --all-workspaces · d --doc <doc>[/<version>]"} {
 		if !strings.Contains(b, want) {
 			t.Errorf("the agent block lacks %q", want)
 		}

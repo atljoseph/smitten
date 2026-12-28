@@ -1,0 +1,106 @@
+{
+  "reviewer": "smit-reviewer-layout-checker",
+  "manuscriptHash": "550658768cf37494f6ebaf1216ba87ad756d100c0f25ec075922dc05e4f2e67e",
+  "from": "manuscript",
+  "reads": "export:png",
+  "findings": [
+    {
+      "where": "page 1, cover, goat speech bubble",
+      "quote": "github.com/atljoseph/smitten",
+      "issue": "The address under 'share friend.' is tiny, about 4 to 5 pt if the page prints about 11 in wide. It is very hard to read in print.",
+      "fix": "Enlarge the bubble and set the address larger, or drop it there and keep the QR code, since page 11 prints the address.",
+      "severity": "should"
+    },
+    {
+      "where": "page 2, 'come sit by fire'",
+      "quote": "goat no move. fry get you log.",
+      "issue": "The goat is drawn with legs bent as if leaping over the log in front of it. It looks to be moving, not staying put.",
+      "fix": "Draw the goat lying or standing firmly on the log, with legs folded or feet on it.",
+      "severity": "should"
+    },
+    {
+      "where": "page 4, 'hang hat on nail'",
+      "quote": "hang hat on wall",
+      "issue": "The hat floats tilted on the barn wall with no visible nail or peg holding it. The grey disc on its crown could be a badge or a nail head.",
+      "fix": "Draw a clear nail coming out of the wall with the hat's brim or crown hooked on it, and remove or redraw the disc.",
+      "severity": "should"
+    },
+    {
+      "where": "page 6, 'clawd make door'",
+      "quote": "fry ask for one small door.",
+      "issue": "The small door on the left is a pale rounded slab standing alone with a door outline on it. It reads as a gravestone or a sign.",
+      "fix": "Set the door in a cave wall or a frame, using the wooden door drawn on pages 7 and 9.",
+      "severity": "should"
+    },
+    {
+      "where": "page 7, 'fry still need door'",
+      "quote": "fry pat clawd on back.",
+      "issue": "Clawd has only one arm here. The arm on the side next to Fry is gone, though Clawd has two on the other pages.",
+      "fix": "Draw Clawd's missing arm, lowered or behind Fry's arm with part of it showing.",
+      "severity": "should"
+    },
+    {
+      "where": "page 7, 'fry still need door'",
+      "quote": "fry scratch on same stone",
+      "issue": "The goat holds a tan stick in its mouth that could be a cigar, a rolling pin or a log, and no words explain it. No stone or scratched words are shown.",
+      "fix": "Give the goat its usual grass, or make the object clearly a scratching tool next to a marked stone.",
+      "severity": "should"
+    },
+    {
+      "where": "page 8, 'goat look away'",
+      "quote": "chair have two leg.",
+      "issue": "The tipped chair reads as a ladder, a piece of fence or a pile of boards. It is hard to see the seat, the back or that it has two legs.",
+      "fix": "Draw it closer to upright with a clear seat, back and two legs, leaning enough to show it will fall.",
+      "severity": "should"
+    },
+    {
+      "where": "page 1, cover, far right hill",
+      "quote": "picture: Bigfoot and caveman with a plank on a round disc",
+      "issue": "The plank and disc can be taken for a seesaw or a wheel with a pole. Bigfoot stands in front of the low end, not on it, so it is unclear what the two are doing.",
+      "fix": "Put both figures clearly on the plank ends, or make the object plainly one thing.",
+      "severity": "could"
+    },
+    {
+      "where": "page 1, cover, sleigh",
+      "quote": "picture: goat pulling Santa's sleigh",
+      "issue": "The sleigh goat has one horn and no beard, unlike the goat elsewhere, and the rein joins at its hindquarters with no harness.",
+      "fix": "Give it the two horns and a harness at the chest or neck.",
+      "severity": "could"
+    },
+    {
+      "where": "page 2, 'come sit by fire'",
+      "quote": "picture: club beside the caveman",
+      "issue": "The club head lies against Bigfoot's body, so at a glance it is unclear whose club it is.",
+      "fix": "Move the club slightly clear of Bigfoot.",
+      "severity": "could"
+    },
+    {
+      "where": "page 3, 'this fry book'",
+      "quote": "goat.",
+      "issue": "The goat and Fry's cup are cream-beige here but white on the other pages.",
+      "fix": "Use the same white as elsewhere, with an outline or darker backing if needed on the white page.",
+      "severity": "could"
+    },
+    {
+      "where": "page 5, 'fry learn count'",
+      "quote": "clawd fix first cave.",
+      "issue": "The patch under the goat looks like a loose board or sign behind its feet, not clearly a repair over a hole in the cave roof. The middle hole also has a small stray notch at its top left edge.",
+      "fix": "Set the patch down to the cave roof so it plainly covers a hole, and remove the notch.",
+      "severity": "could"
+    },
+    {
+      "where": "page 6, 'clawd make door'",
+      "quote": "roof of second barn.",
+      "issue": "Only one barn is in the picture, so the reader does not see that it is the second.",
+      "fix": "Show the first barn small in the background, as on page 7.",
+      "severity": "could"
+    },
+    {
+      "where": "page 2, 'come sit by fire', against pages 4 to 10",
+      "quote": "come sit by fire",
+      "issue": "Page 2 puts the heading above the picture, while the story pages 4 to 10 put it below.",
+      "fix": "Match the story pages, unless page 2 is meant as an opener like page 3.",
+      "severity": "could"
+    }
+  ]
+}

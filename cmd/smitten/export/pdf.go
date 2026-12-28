@@ -54,6 +54,11 @@ func (j *job) pageValue(t *settings.Text) any {
 // themeSettings is _smitten/settings.json, the one argument of the theme's conf function.
 func (j *job) themeSettings(format string) map[string]any {
 	st := j.res.Settings
+	// A doc that exports pdf can be asked for png pages it does not list. They are the pdf's pages,
+	// so they take the pdf's paper size, header and footer.
+	if _, listed := st.Formats[format]; !listed && typstFormat(format) {
+		format = "pdf"
+	}
 	page := st.PageFor(format)
 	m := map[string]any{
 		"title":   j.res.Layers.Manuscript.Title,

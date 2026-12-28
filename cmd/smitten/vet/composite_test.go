@@ -136,3 +136,29 @@ func TestCompositeProblemsAreReported(t *testing.T) {
 		t.Errorf("want exactly three findings, got %v", r.Errors)
 	}
 }
+
+// The iterate skill runs a gate after an edit, on any doc: vet gives the prompt of each built-in one
+// though the manuscript names none of them, and the gate wears the other two as its hats.
+func TestTheBuiltInGateRunsOnADocThatDoesNotNameIt(t *testing.T) {
+	testutil.RequireTools(t)
+	ws := compositeWorkspace(t)
+	for name, want := range map[string][]string{
+		"smit-reviewer-gate-skeptic":  {"{{context}}"},
+		"smit-reviewer-gate-layout":   {"{{export:png}}"},
+		"smit-reviewer-gate-combined": {"{{export:png}}", "Hat: smit-reviewer-gate-skeptic, 50%", "Hat: smit-reviewer-gate-layout, 50%"},
+	} {
+		code, r := vetReport(t, ws, "--reviewer", name)
+		if code != 0 || len(r.Reviewers) != 1 {
+			t.Fatalf("%s: exit %d, %d readers, errors %v", name, code, len(r.Reviewers), r.Errors)
+		}
+		x := r.Reviewers[0]
+		if x.Name != name || x.Weight != "light" || x.Skipped != "" {
+			t.Errorf("%s: name %q, weight %q, skipped %q", name, x.Name, x.Weight, x.Skipped)
+		}
+		for _, w := range want {
+			if strings.Count(x.Prompt, w) != 1 {
+				t.Errorf("%s: want %q once in the prompt:\n%s", name, w, x.Prompt)
+			}
+		}
+	}
+}

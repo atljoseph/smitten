@@ -16,10 +16,11 @@
   place(top + center, dx: x * 1in - 2.75in, dy: y * 1in, block(fill: white, radius: 11pt, inset: (x: 8pt, y: 7pt), align(center, text(fill: black, size: 11.5pt, words))))
 }
 #page(margin: 0pt, footer: none, fill: swatch("grass"))[
-  #place(top, pic("christmas-fire-rider.svg", width: 100%, caption: none))
+  #place(top, pic("christmas-fire-rider-prays.svg", width: 100%, caption: none))
   #set text(size: 13pt)
   #set par(leading: 0.5em)
   #say(0.79, 2.7, (1.25, 2.86), (1.61, 2.6), bend: 0.04)[Mind if I pray \ for you all?]
+  #say(0.7, 0.72, (0.8, 0.96), (0.86, 1.27))[Fry like that.]
   #set text(fill: white)
   #set par(spacing: 0.75em, leading: 0.6em)
   #place(top + left, dx: 0.35in, dy: 5.13in, block(width: 4.95in)[

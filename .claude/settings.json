@@ -1,5 +1,7 @@
 {
   "sandbox": {
-    "enabled": true
+    "enabled": true,
+    "excludedCommands": ["go install *", "smitten open *"],
+    "network": { "allowLocalBinding": true }
   }
 }

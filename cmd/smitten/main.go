@@ -106,7 +106,7 @@ var commands = map[string]command{
 	},
 	"vet": {
 		Summary:   "Runs rule checks, confirms Pandoc can read the manuscript, finds dead files and lists matching feedback entries",
-		Detail:    "It also lists the reviewers for the review skill with their composed prompts. --no-feedback leaves feedback out.",
+		Detail:    "It also lists the configured reviewers (the manuscript's reviewers) with their composed prompts, for the review skill. A review runs those by default, or only the ones the person names; with none configured it runs a default set (roles man). --no-feedback leaves feedback out.",
 		Usage:     "vet [<doc> [<version>]] [--json] [--no-feedback] [--reviewer <name>] [--workspace <name or folder>] [--config <path>]",
 		JSONShape: "{doc, version, contextHash, context, ok, errors, warnings, feedback, reviewers: array of {name, from, reads, description, weight, composite, members, prompt, skipped}}",
 		Flags:     vet.Flags,
@@ -192,7 +192,7 @@ var commands = map[string]command{
 	},
 	"roles new": {
 		Summary:   "Writes <name>.json in the workspace's rolesDir folder, or in a doc's own roles/ with --doc, copied from the role --from names",
-		Detail:    "A role is a template for an agent: a reviewer, a proofreader or an iterator, every file saying its type (roles man says what each is). --name and --from are both required. --from is looked up in the --doc doc, the workspace, then the built-ins (smit-reviewer-fact-checker, smit-proofreader-intake, smit-proofreader-update, smit-proofreader-edit, smit-iterator-strunk-and-white or smit-iterator-plain-spoken), then the other docs; <doc>/<name> names one doc's own role; with --type <type> the donor must be that type and the donor list is held to it. " + newStopDetail,
+		Detail:    "A role is a template for an agent: a reviewer, a proofreader or an iterator, every file saying its type (roles man says what each is). This makes a full copy; to inherit from a built-in instead and write only what is different, make the file with extends (roles man, \"Start from a built-in\"). --name and --from are both required. --from is looked up in the --doc doc, the workspace, then the built-ins (roles list names them, such as smit-reviewer-what-if), then the other docs; <doc>/<name> names one doc's own role; with --type <type> the donor must be that type and the donor list is held to it. " + newStopDetail,
 		Usage:     catalog.NewUsage("roles new"),
 		JSONShape: newJSONShape,
 		Flags:     rolesnew.Flags,
@@ -269,9 +269,9 @@ var commands = map[string]command{
 	},
 	"roles list": {
 		Summary:   "Lists the roles — the agent templates: reviewers, proofreaders and iterators: the built-ins with their types and descriptions; --json is the form to parse",
-		Detail:    "Each line says the role's type; a proofreader says the iterate run its kind is for. A composite reviewer (one agent wearing several members' hats) is marked (composite). --type reviewer, proofreader or iterator lists only that type. " + scopeDetail("roles", markedFile),
+		Detail:    "Each line says the role's type; a proofreader says the iterate run its kind is for. A composite reviewer (one agent wearing several members' hats) is marked (composite), and one that inherits from a built-in is marked (extends <built-in>). --type reviewer, proofreader or iterator lists only that type. " + scopeDetail("roles", markedFile),
 		Usage:     "roles list [--type <type>] [--workspace <name or folder> | --all-workspaces] [--doc <doc>[/<version>]] [--json] [--config <path>]",
-		JSONShape: "{builtIn: array of {name, type, source, description, kind, composite, replacesBuiltIn, usedBy}, workspaces}",
+		JSONShape: "{builtIn: array of {name, type, source, description, kind, composite, extends, replacesBuiltIn, usedBy}, workspaces}",
 		Flags:     roleslist.Flags,
 		Run:       roleslist.Run,
 	},
@@ -655,7 +655,7 @@ func init() {
 	}
 	commands["roles show"] = command{
 		Summary:   "Prints each role named (spaces or commas between names) in full, by tier; --json prints one object per name",
-		Detail:    showDetail("every field as the file holds it") + " For a composite reviewer (a file with members) the file is followed by a generated tree: each member with its weight, its share of its parent and its effective share of the whole, as percentages in text and as numbers from 0 to 1 with --json.",
+		Detail:    showDetail("every field as the file holds it") + " A reviewer with extends (it inherits from a built-in) or members is then printed filled in: the whole role as its reader gets it. For a composite reviewer (a file with members) a generated tree follows: each member with its weight, its share of its parent and its effective share of the whole, as percentages in text and as numbers from 0 to 1 with --json.",
 		Usage:     "roles show <name>... [--workspace <name or folder>] [--json] [--config <path>]",
 		JSONShape: "{name, tiers, tree: array of {reviewer, weight, share, effective, members}, usedBy}",
 		Flags:     rolleshow.Flags,

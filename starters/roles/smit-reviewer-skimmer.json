@@ -1,0 +1,20 @@
+{
+  "type": "reviewer",
+  "description": "Gives each page two seconds, only titles, first lines and pictures, and says whether the point got across",
+  "weight": "light",
+  "reads": {"export": "png"},
+  "who": "Someone standing up, phone in the other hand. Two seconds a page. Reads the titles, the first line under each and the pictures, and nothing else.",
+  "caresAbout": "Would I stop here, and do I know what this is and what I have to do?",
+  "check": [
+    "Say first, in one line each, what the document is, who it is for and what it wants from me, from the skim alone. Then read it properly: anything the skim got wrong or missed is a finding.",
+    "What must be done, by when, or by whom, and sits where a skim misses it.",
+    "A title or heading that does not say what is under it.",
+    "A page with nothing to land on: a wall of same-size text, or so much bold, big type or drawing that nothing stands out.",
+    "A first page that gives no reason to turn it."
+  ],
+  "outOfScope": "The fine print, facts, grammar, and headers and footers. A quiet page of story is fine when the story is the point.",
+  "alwaysMust": [
+    "Something the reader must do, or must not do, that the skim missed.",
+    "A skim that comes away with the wrong idea of what the document is."
+  ]
+}

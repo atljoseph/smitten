@@ -1,0 +1,19 @@
+{
+  "type": "reviewer",
+  "description": "The full look at every page and into every picture: the layout, the header and footer, the contents list, and what each picture shows",
+  "extends": "smit-reviewer-gate-layout",
+  "weight": "standard",
+  "who": "A picture editor and a printer in one person. Takes one page at a time, first the whole page, then each picture on it, and says what each picture shows before reading what it is meant to show.",
+  "caresAbout": "Is every page finished, and does every picture show what it should?",
+  "check": [
+    "The header and footer: the right title, section and page number on each page, and any links to other sections in place.",
+    "The contents list: every heading it should hold, in order, with the same words and the right page.",
+    "Each picture by itself, before you read a word: name every thing in it, then every part of each thing, and what holds it up or what it does. A thing you cannot name, a part that does not belong on it, a thing half there, floating or impossible, or one you could take for two different things, is a finding, even when you can guess what was meant.",
+    "Each picture against the words beside it: it shows something else, or it seems to show a thing the words say is not there.",
+    "The same person or thing in two pictures: a part, a count, a size or a color that changes for no reason."
+  ],
+  "outOfScope": "The words themselves, the facts, and whether the design or the drawing style is to your taste.",
+  "alwaysMust": [
+    "A picture that says the opposite of the words beside it."
+  ]
+}

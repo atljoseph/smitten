@@ -1,0 +1,92 @@
+{
+  "reviewer": "smit-reviewer-first-timer",
+  "manuscriptHash": "e8f70ebf19396536db420f9a19482b82eae819206ca9fb8446e0d29e1e15b44b",
+  "from": "manuscript",
+  "reads": "manuscript",
+  "findings": [
+    {
+      "where": "Start here > Heat and spice",
+      "quote": "Add a diced jalapeno or minced serrano with the onion.",
+      "issue": "Serrano is leaned on as something to add and is never explained. A stranger to chili cannot tell what it is.",
+      "fix": "Say in a few words what a serrano chile is, or write TODO if the workspace does not supply it.",
+      "severity": "must"
+    },
+    {
+      "where": "Recipes > Slow beef and bean chili",
+      "quote": "2 pounds beef chuck, cut in 1-inch cubes",
+      "issue": "Beef chuck is the main ingredient and is never explained. A stranger at a butcher counter cannot tell which cut to ask for.",
+      "fix": "Add a short note on what beef chuck is, such as which cut of the animal it comes from, or write TODO if the workspace does not supply it.",
+      "severity": "must"
+    },
+    {
+      "where": "Recipes > Weeknight chili",
+      "quote": "Heat the oil in a large pot over medium heat.",
+      "issue": "Medium heat is used in almost every recipe, but How to use defines only medium-high and medium-low. Slow beef also says to turn the heat to low, which is never defined. The reader cannot tell what medium or low means on the stove.",
+      "fix": "Define medium and low in How to use next to medium-high and medium-low.",
+      "severity": "should"
+    },
+    {
+      "where": "Recipes > Black bean chili",
+      "quote": "Bring to a rolling boil over high heat",
+      "issue": "How to use says to use medium-high for a boil. This step says high, so the reader is given two different heats for a boil.",
+      "fix": "Make this step say medium-high, or add high to How to use with its own setting.",
+      "severity": "should"
+    },
+    {
+      "where": "Pantry and tools > Canned or dried beans",
+      "quote": "Boil kidney beans for 30 minutes.",
+      "issue": "The sentence before says a full boil of at least 10 minutes, so the reader cannot tell whether kidney beans boil for 10 or 30 minutes.",
+      "fix": "State one boil time for kidney beans and say whether it replaces the 10-minute minimum, or write TODO if the workspace does not say.",
+      "severity": "should"
+    },
+    {
+      "where": "Recipes > Sweet potato chili",
+      "quote": "Scrubbed skins can stay on.",
+      "issue": "The ingredient line says the sweet potatoes are peeled, so the reader cannot tell whether to peel them.",
+      "fix": "Make the ingredient line and this tip agree, for example by saying peeled or unpeeled in the ingredient line.",
+      "severity": "should"
+    },
+    {
+      "where": "Recipes > Vegetarian chili",
+      "quote": "Add a square (1 ounce) of dark chocolate with the tomatoes for depth.",
+      "issue": "Dark chocolate is not in You need, and the step it refers to, adding the tomatoes, comes before this tip. A reader following the steps in order has already passed that point.",
+      "fix": "Add the chocolate to You need and to step 3 in the steps list.",
+      "severity": "should"
+    },
+    {
+      "where": "Recipes > Black bean chili",
+      "quote": "With canned beans, use 4 cans, drained and rinsed. Do steps 1 and 2. Add the beans, tomatoes, salt, bay leaf and 2 cups of water, and bring to a boil. Skip the hard boil, simmer on medium-low for 30 minutes, then finish with step 6.",
+      "issue": "The canned route depends on skipping steps 3 to 5 and merging their parts, which the reader has to work out. The bring-to-a-boil heat is not given, and the route is not listed as steps.",
+      "fix": "Write the canned route as its own numbered steps, with the heat for each.",
+      "severity": "should"
+    },
+    {
+      "where": "Recipes > Slow beef and bean chili",
+      "quote": "1 1/2 teaspoons salt and black pepper",
+      "issue": "One amount is given for two seasonings, so the reader cannot tell how much black pepper to use.",
+      "fix": "Give a separate amount for black pepper, or write TODO if the workspace does not supply it.",
+      "severity": "should"
+    },
+    {
+      "where": "Start here > Heat and spice",
+      "quote": "Add cayenne with the other spices: start with 1/4 teaspoon",
+      "issue": "Cayenne and the diced jalapeno are told to be added, but no recipe lists cayenne or jalapeno in its You need list, so the reader does not know which recipes take them.",
+      "fix": "Say which recipes take cayenne and jalapeno, and list them in those recipes' You need lists.",
+      "severity": "should"
+    },
+    {
+      "where": "What to cook next",
+      "quote": "#pic(\"qr:more-about-chili\", width: 2cm)",
+      "issue": "A QR code appears with no words saying what it opens or what the reader should do with it.",
+      "fix": "Add a short caption saying what the code opens, or write TODO if the workspace does not name it.",
+      "severity": "should"
+    },
+    {
+      "where": "Recipes > Black bean chili",
+      "quote": "White (navy or cannellini)",
+      "issue": "Cannellini is named in the soaking table and never explained. The reader can still follow the table, so this is only a polish.",
+      "fix": "Optionally add a few words after cannellini saying it is a kind of white bean.",
+      "severity": "could"
+    }
+  ]
+}

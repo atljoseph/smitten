@@ -91,6 +91,7 @@ type Meta struct {
 	Description string
 	Kind        string // a proofreader's kind of iterate run, when set
 	Composite   bool   // a reviewer file with members
+	Extends     string // the built-in a reviewer file starts from, when set
 }
 
 // ParseMeta reads a role file's type and description, and whether it is a composite, without
@@ -126,6 +127,7 @@ func ParseMeta(b []byte, name string) (Meta, []rules.Finding) {
 	if !get("description", &m.Description) {
 		fs = append(fs, rules.Finding{Rule: rules.BadOption, File: name, Message: "the required key \"description\" is missing"})
 	}
+	get("extends", &m.Extends)
 	get("kind", &m.Kind) // optional here; the proofreader schema checks its value
 	if b, ok := raw["members"]; ok && string(b) != "null" {
 		m.Composite = true
@@ -196,6 +198,7 @@ type Reviewer struct {
 	References []string
 	Weight     string   // WeightLight, WeightStandard or WeightHeavy
 	Members    []Member // set for a composite: its members are its hats
+	Extends    string   // the built-in this file starts from, already filled in
 }
 
 // Composite reports whether the reviewer is a composite: one agent wearing its members' hats.
@@ -212,6 +215,8 @@ const (
 type reviewerFile struct {
 	Type        *string         `json:"type"`
 	Description *string         `json:"description"`
+	Extends     *string         `json:"extends"`
+	Replace     []string        `json:"replace"`
 	Reads       json.RawMessage `json:"reads"`
 	Who         *string         `json:"who"`
 	CaresAbout  *string         `json:"caresAbout"`
@@ -290,7 +295,7 @@ func ParseReviewer(b []byte, label, name string) (*Reviewer, []rules.Finding) {
 				bad("a composite (members) takes no %q: each member's role is its hat", k.key)
 			}
 		}
-	} else {
+	} else if f.Extends == nil {
 		str("who", f.Who, &r.Who)
 		str("caresAbout", f.CaresAbout, &r.CaresAbout)
 		str("outOfScope", f.OutOfScope, &r.OutOfScope)
@@ -301,6 +306,14 @@ func ParseReviewer(b []byte, label, name string) (*Reviewer, []rules.Finding) {
 			bad("the required key %q is missing", "alwaysMust")
 		}
 		r.Check, r.AlwaysMust = f.Check, f.AlwaysMust
+	}
+	if f.Extends == nil && f.Replace != nil {
+		bad("replace needs extends: it names the lists of the built-in that the file's own take the place of")
+	}
+	if f.Extends != nil {
+		if msg := r.extend(f); msg != "" {
+			bad("%s", msg)
+		}
 	}
 	if err := readsOf(f.Reads, r); err != nil {
 		bad("reads %v", err)

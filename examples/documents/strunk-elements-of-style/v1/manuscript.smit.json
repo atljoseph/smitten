@@ -7,12 +7,12 @@
   ],
   "title": "The Elements of Style",
   "reviewers": [
-    "layout"
+    "smit-reviewer-layout-checker"
   ],
   "authors": [
     "William Strunk, Jr."
   ],
-  "date": "2026-12-24",
+  "date": "2026-12-27",
   "theme": "smit-default",
   "page": {
     "header": "smit-header-nav-alt",

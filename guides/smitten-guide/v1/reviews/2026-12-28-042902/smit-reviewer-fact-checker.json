@@ -1,0 +1,50 @@
+{
+  "reviewer": "smit-reviewer-fact-checker",
+  "manuscriptHash": "ab22d91bb2c999cc433b1867539582e60c192181ce327761e47840453723cbc1",
+  "from": "manuscript",
+  "reads": "manuscript",
+  "findings": [
+    {
+      "where": "guides/smitten-guide, 'smitten' > License",
+      "quote": "The example `clawd-and-smol-fry` and the seven made from it, ... are not under the MIT license",
+      "issue": "The list of what is not MIT leaves out fry-say-less-better-more. The workspace's examples/documents/fry-say-less-better-more/LICENSE says 'All rights reserved' and 'This book is not under the MIT license that covers the rest of this repository', including its words, drawings and finished copies. The License section opens with 'MIT', so a reader would think that book may be copied and reused.",
+      "fix": "Add `fry-say-less-better-more` to the list of examples that are not under the MIT license, and link its LICENSE.",
+      "severity": "must"
+    },
+    {
+      "where": "guides/smitten-guide, 'Setting up your computer' > Get an AI agent",
+      "quote": "Copilot needs version 22 or newer.",
+      "issue": "A current requirement with no official source for it and no unverified mark. The only link nearby is the Node.js home page, not Copilot's requirement. Not checked against the official text: the workspace supplies none.",
+      "fix": "Link the official Copilot CLI install page next to the requirement, after checking it against that source, or mark it as unverified.",
+      "severity": "must"
+    },
+    {
+      "where": "guides/smitten-guide, 'smitten' > License",
+      "quote": "which is in the public domain in the United States",
+      "issue": "A current legal status with no source in the guide and no unverified mark. The example's ABOUT.md states the printing (Harcourt, Brace, copyright 1918, 1919 and 1920) and repeats the claim, but links no official source. Not checked against the official text.",
+      "fix": "Name the printing and its year here and link the source that supports the status, or mark it as unverified.",
+      "severity": "should"
+    },
+    {
+      "where": "guides/smitten-guide, 'smitten' > Getting Pandoc and Typst",
+      "quote": "it builds 19 formulae from source and may complain about old Xcode",
+      "issue": "An exact count with no source, date or macOS version. I found no record in the workspace that supports it, and it can change as Homebrew changes. Unverified.",
+      "fix": "Say when and on which macOS version this was seen, or drop the number.",
+      "severity": "should"
+    },
+    {
+      "where": "guides/smitten-guide, 'smitten' > What a review looks like",
+      "quote": "came in from an old web page of 2,034 words. `smitten compare` read that page and the new PDF, and found none missing.",
+      "issue": "The six review findings above link their record, but this count and result link none. The example's v1/intake.smit.json records a clean word check but no word count, so the reader cannot trace 2,034. Not verified.",
+      "fix": "Link the compare record that shows the count and result, or the source web page and intake.smit.json.",
+      "severity": "could"
+    },
+    {
+      "where": "guides/smitten-guide, 'smitten' > Examples > Smaller things",
+      "quote": "[another] where Fry gets nails done",
+      "issue": "The link text 'another' does not say where the link goes.",
+      "fix": "Make the link text name the document, for example 'Painted Nail Salon, for Fry', as examples/README.md does.",
+      "severity": "could"
+    }
+  ]
+}

@@ -2,13 +2,14 @@
   "title": "The smitten guide",
   "theme": "smit-default",
   "reviewers": [
-    "first-timer",
+    "smit-reviewer-first-timer",
     "developer",
     "smit-reviewer-fact-checker",
-    "layout",
-    "code-checker"
+    "smit-reviewer-layout-checker",
+    "code-checker",
+    "smit-reviewer-what-if"
   ],
-  "date": "2026-12-25",
+  "date": "2026-12-27",
   "authors": [
     "Joseph Gill"
   ],

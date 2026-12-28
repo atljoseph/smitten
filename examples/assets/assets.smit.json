@@ -59,6 +59,11 @@
     "source": "drawn for the example",
     "license": "own work"
   },
+  "small-door-star.svg": {
+    "alt": "Night. The cave, in a rocky hill with grass on top, has one small wooden door at last. The goat stands on the grass with a piece of wood in its mouth. Fry smiles, one arm around clawd back. Two red barns stand behind them. One bright star shines in the sky.",
+    "source": "drawn for the example, from small-door.svg and christmas-fire-rider-arrives.svg",
+    "license": "own work"
+  },
   "small-door.svg": {
     "alt": "Night. The cave, in a rocky hill with grass on top, has one small wooden door at last. The goat stands on the grass with a piece of wood in its mouth. Fry smiles, one arm around clawd back. Two red barns stand behind them.",
     "source": "drawn for the example",
@@ -229,9 +234,29 @@
     "source": "drawn for the example, from the book's clawd, fry and goat",
     "license": "own work"
   },
+  "fry-writes-rules.svg": {
+    "alt": "Night. Fry is mad, with steam over his head. He stands beside a big stone and carves seven rules on it with a hammer and chisel. The goat stands on top of the stone and eats a postage stamp with Clawd on it. Bits of stone lie in the grass.",
+    "source": "drawn for the example, from read-to-clawd.svg",
+    "license": "own work"
+  },
+  "fry-reads-by-fire.svg": {
+    "alt": "Night, with one bright star. Fry beams and reads the book Less Better More, with a heart on its back cover, to everyone at the campfire: Clawd, Bigfoot, Grug and Santa. The goat leans up on its back legs on the log next to Fry, with a torn piece of a page in its mouth, and Fry smiles at it and pulls on the other end. One log is empty, with a hot cup of coffee waiting on it. In the sky are a page, a heart and a big box of fries, over the words Less, Better and More. Under them some of the stars make a goat.",
+    "source": "drawn for the example, from read-to-clawd-star.svg and christmas-fire-rider-arrives.svg",
+    "license": "own work"
+  },
+  "read-to-clawd-star.svg": {
+    "alt": "Night, with one bright star. Fry reads the book Less Better More to clawd. The goat stands in front of fry, holds the book up on its back and eats one of the pages. Clawd sits by the fire, arms down, and listens. A red barn stands on the hill behind them.",
+    "source": "drawn for the example, from read-to-clawd.svg and christmas-fire-rider-arrives.svg",
+    "license": "own work"
+  },
   "read-to-clawd.svg": {
     "alt": "Night. Fry reads the book Less Better More to clawd. The goat stands in front of fry, holds the book up on its back and eats one of the pages. Clawd sits by the fire, arms down, and listens. A red barn stands on the hill behind them.",
     "source": "drawn for the example, from fry.svg, clawd.svg and goat-eat.svg",
+    "license": "own work"
+  },
+  "clawd-ride-goat-star-says.svg": {
+    "alt": "Night, with one bright star. Clawd, a blocky orange creature in Fry's hat, rides the goat, waves, and shouts the title. The goat eats a page.",
+    "source": "drawn for the example, from clawd-ride-goat-star.svg",
     "license": "own work"
   },
   "clawd-ride-goat-star.svg": {
@@ -244,9 +269,19 @@
     "source": "drawn for the example",
     "license": "own work"
   },
+  "christmas-fire-rider-arrives-small-star.svg": {
+    "alt": "Christmas night by the fire, under a sky full of stars and one bright one. A biker in leathers has just parked his grey adventure motorcycle and stands facing us, pointing up at the sky. Fry, clawd, bigfoot, grug, Santa and the goat sit around the fire.",
+    "source": "drawn for the example, from christmas-fire-rider-arrives.svg with a smaller star and the fire a little to the right",
+    "license": "own work"
+  },
   "christmas-fire-rider-arrives.svg": {
     "alt": "Christmas night by the fire, under a sky full of stars and one bright one. A biker in leathers has just parked his grey adventure motorcycle and stands facing us, pointing up at the sky. Fry, clawd, bigfoot, grug, Santa and the goat sit around the fire.",
     "source": "drawn for the example, from around-the-fire.svg",
+    "license": "own work"
+  },
+  "christmas-fire-rider-prays.svg": {
+    "alt": "Christmas night by the fire. A biker in leathers sits on a log, seen from behind, his head bowed and his eyes closed. A small tent is pitched behind his log, and his grey adventure motorcycle is parked on the right with his helmet on the top box. Fry, clawd, bigfoot, grug and Santa sit around the fire and smile, and the goat stands on its log. One bright star shines in the sky, and sparks from the fire fly up to it.",
+    "source": "drawn for the example, from christmas-fire-rider.svg with the fire a little to the right",
     "license": "own work"
   },
   "christmas-fire-rider.svg": {
@@ -264,9 +299,19 @@
     "source": "drawn for the example, from goat-ride-clawd.svg",
     "license": "own work"
   },
+  "goat-ride-clawd-card-barn.svg": {
+    "alt": "Night. One bright star shines in the middle of the sky. Fry stands on the goat's back with his tea in one hand, grins, and points up at the star with the other. The goat, in Fry's hat, stands on top of clawd and looks up a little too. A paper card beside them has a bite out of its corner, and the goat is chewing the missing piece. Clawd walks along and smiles. On the right, Santa crosses the moon in a sleigh pulled by a goat in a red harness with a bell. A small red barn on the hill behind them shows between the goat's legs, over clawd's head.",
+    "source": "drawn for the example, from goat-ride-clawd-card.svg and read-to-clawd-star.svg",
+    "license": "own work"
+  },
   "goat-ride-clawd.svg": {
     "alt": "Night. The goat, in Fry's hat now, rides on top of clawd and eats a page. Clawd walks along and smiles.",
     "source": "drawn for the example, from clawd-ride-goat.svg",
+    "license": "own work"
+  },
+  "barn-goat-star.svg": {
+    "alt": "A huge red barn at night. Fry, a small caveman with a cup of tea, stands on one side and looks tired. The goat stands in front of the barn. Clawd, a blocky orange creature, stands on the other side with a hammer and both arms up. One bright star shines in the sky.",
+    "source": "drawn for the example, from barn-goat.svg and christmas-fire-rider-arrives.svg",
     "license": "own work"
   },
   "barn-goat.svg": {
@@ -304,9 +349,39 @@
     "source": "drawn for the example, from goat-eat.svg",
     "license": "own work"
   },
+  "fry-eat-fries.svg": {
+    "alt": "Fry eats his own fries, calm and happy, with no steam.",
+    "source": "drawn for the example, from small-door.svg",
+    "license": "own work"
+  },
+  "full-fries.svg": {
+    "alt": "A big red box, leaning a little and stuffed with fries every which way. Three more fries have fallen out beside it.",
+    "source": "drawn for the example",
+    "license": "own work"
+  },
+  "goat-eat-box.svg": {
+    "alt": "The goat, eating the empty fries box.",
+    "source": "drawn for the example, from goat-eat-fries.svg",
+    "license": "own work"
+  },
   "goat-eat-fries.svg": {
     "alt": "The goat, eating Fry's fries.",
     "source": "drawn for the example, from goat-eat.svg",
+    "license": "own work"
+  },
+  "cave-open.svg": {
+    "alt": "Fry's cave is wide open, with no door and a small fire inside. The goat walks off with Fry's fries in its mouth.",
+    "source": "drawn for the example, from cave-no-door.svg",
+    "license": "own work"
+  },
+  "clawd-starts-fresh.svg": {
+    "alt": "Tired Clawd frowns under a tall, leaning stack of pages. Pages fly off the top, and the goat eats one. Fry smiles, holds his coffee, and holds out a single page with five lines on it. On the right a new Clawd jumps for joy under a burst of sparkles.",
+    "source": "drawn for the example, from clawd-wanders.svg and goat-eat-page.svg",
+    "license": "own work"
+  },
+  "clawd-wanders.svg": {
+    "alt": "Night. Clawd wanders off over a hill, and its footprints loop around twice. Fry stands by his cave and waves after it. The goat watches from the roof.",
+    "source": "drawn for the example, from small-door.svg",
     "license": "own work"
   },
   "cave-no-door.svg": {

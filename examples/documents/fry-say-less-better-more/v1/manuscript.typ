@@ -10,12 +10,21 @@
 }
 // First try is small and boxed. The goat says "Bah!" with a piece of the problem in its mouth;
 // the list says which piece, as in "Goat eats tie", and then shows it. The second try is large.
-// A list with no goat in it is Rule 4, and each why sits deeper than the last.
+// A list with "Bah?" in it is Rule 4: each why sits deeper than the last, a fix (in bold) has the
+// same bar as a second try, and the goat has the last word.
 #show terms: it => {
   let goat = it.children.position(line => line.term.at("text", default: "").starts-with("Goat eats "))
-  stack(spacing: 15pt, ..it.children.enumerate().map(((i, line)) => {
+  let whys = it.children.any(line => repr(line.term).contains("Bah?"))
+  stack(spacing: if whys { 11pt } else { 15pt }, ..it.children.enumerate().map(((i, line)) => {
     if goat == none {
-      pad(left: i * 0.3in)[*#line.term* \ #line.description]
+      [*#line.term* \ #line.description]
+    } else if whys and i < goat {
+      show linebreak: none
+      show strong: fix => block(above: 7pt, inset: (left: 3pt), block(inset: (x: 8pt, y: 3pt), stroke: (left: 4pt + swatch("clay")), fix))
+      block(width: 100%, inset: (left: i * 0.28in))[#text(weight: "bold", line.term) #line.description]
+    } else if whys {
+      let (bah, _, goat-pic, ..rest) = line.description.children
+      grid(columns: (1fr, auto), align: horizon, [#text(size: 34pt, weight: "bold")["#bah"] \ #rest.join()], goat-pic)
     } else if i < goat {
       block(width: 100%, inset: 11pt, stroke: 0.75pt + swatch("edge"), text(size: 14pt)[*#line.term* \ #line.description])
     } else if i == goat {
@@ -29,6 +38,8 @@
 #include "sections/010-cover.typ"
 
 #include "sections/020-clawd-built-a-barn.typ"
+
+#include "sections/025-fry-writes-rules.typ"
 
 #pagebreak(weak: true)
 #include "sections/030-rule-1-speak-plainly.typ"
@@ -56,7 +67,10 @@
 #pagebreak(weak: true)
 #include "sections/110-paste-this.typ"
 
-#include "sections/120-read-to-clawd.typ"
+#pagebreak(weak: true)
+#include "sections/115-long-chats-wander.typ"
+
+#include "sections/122-fry-reads-by-fire.typ"
 
 #include "sections/127-christmas-rider.typ"
 

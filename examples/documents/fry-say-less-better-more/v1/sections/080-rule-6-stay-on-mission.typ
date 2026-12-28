@@ -1,7 +1,7 @@
 == 6. Stay on mission
 / Clawd: Good news! The barn has a loft now.
 / Fry: Fry like. Plain, short, clear. Wait...
-/ Goat eats board: Bah!
+/ Goat eats board: Bah! #pic("goat-eat-board.svg", width: 1.35in, caption: none)
 / Clawd: I'm building the door.
 
 Long chats wander, so paste this in:

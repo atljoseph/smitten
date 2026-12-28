@@ -4,6 +4,7 @@
   #place(top + left, dx: 0.75in, dy: 0.62in, block(width: 4in, align(center, {
     set par(leading: 0.55em)
     text(size: 16pt)["For unto you is born this day in the city of David a Saviour, which is Christ the Lord."]
+    parbreak()
     v(-0.02in)
     text(size: 11pt)[Luke 2:11, King James Version]
   })))

@@ -1,7 +1,8 @@
 #page(footer: none)[
-  #[
+  // the width breaks the lines, so the title is one line in an e-book
+  #block(width: 3in, below: 30.6pt)[
     #show heading: set text(size: 36pt)
-    == Fry wanted\ a door.\ Clawd built\ a barn.
+    == Fry wanted a~door. Clawd built a~barn.
   ]
   #v(0.12in)
   Fry lives in a cave. Clawd is his AI. \

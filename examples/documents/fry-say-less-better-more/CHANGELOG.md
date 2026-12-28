@@ -24,3 +24,4 @@
 2026-12-26 · v1 · edit · outlaw pages: every speech bubble has the same text size, space and slim tail, and the moon is higher; not approved
 2026-12-27 · v1 · note · the author's requests are three `human` reviews, and rounds 25 to 66 are one round; two synthetic reviews tell how the book was made; not approved
 2026-12-27 · v1 · approve · approved by Joseph Gill; no full panel read it after the last 42 changes, and 8 must-fix findings of the last panel are left as they are
+2026-12-27 · v1 · note · the book is also a web page, an EPUB, Markdown and AsciiDoc; the layout code changed so they keep the headings, the goat pictures and the speech bubbles; no word changed, and every printed page is the same, pixel for pixel

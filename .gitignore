@@ -15,8 +15,8 @@ NEXT.md
 eh.md
 /TODO.md
 
-# Finished files. The PDFs ship, and the epub, Markdown and AsciiDoc copies of clawd-and-smol-fry, the
-# Markdown of chili-book and strunk-elements-of-style, and the PowerPoint of the slides (let back in
+# Finished files. The PDFs ship, and the epub, Markdown and AsciiDoc copies of clawd-and-smol-fry
+# and fry-say-less-better-more, the Markdown of chili-book and strunk-elements-of-style, and the PowerPoint of the slides (let back in
 # below): a clone makes the rest with `smitten export`.
 # Scoped to exports folders so the themes' reference.docx and reference.pptx and the
 # testdata fixtures are never caught.
@@ -33,6 +33,10 @@ eh.md
 !examples/exports/clawd-and-smol-fry/clawd-and-smol-fry-*.md
 !examples/exports/clawd-and-smol-fry/clawd-and-smol-fry-*-assets/
 !examples/exports/clawd-and-smol-fry/clawd-and-smol-fry-*.adoc
+!examples/exports/fry-say-less-better-more/fry-say-less-better-more-*.epub
+!examples/exports/fry-say-less-better-more/fry-say-less-better-more-*.md
+!examples/exports/fry-say-less-better-more/fry-say-less-better-more-*-assets/
+!examples/exports/fry-say-less-better-more/fry-say-less-better-more-*.adoc
 !examples/exports/chili-book/chili-book-*.md
 !examples/exports/chili-book/chili-book-*-assets/
 !examples/exports/strunk-elements-of-style/strunk-elements-of-style-*.md

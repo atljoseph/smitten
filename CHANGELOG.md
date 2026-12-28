@@ -2,6 +2,11 @@
 
 What changed for people who use smitten, newest first. Until 0.0.8 it was called docsmith.
 
+## 0.0.28 (2026-12-27)
+
+- The book Fry Say Less Better More also comes as an [EPUB](examples/exports/fry-say-less-better-more/fry-say-less-better-more-v1.epub), [Markdown](examples/exports/fry-say-less-better-more/fry-say-less-better-more-v1.md) and [AsciiDoc](examples/exports/fry-say-less-better-more/fry-say-less-better-more-v1.adoc). The printed book is the same.
+- The picture at the top of the README has the moon alone again, without Santa's sleigh.
+
 ## 0.0.27 (2026-12-26)
 
 - An AI could start a doc out of sight, in a temporary folder. smitten now tells it to write in the workspace from the start, so you can watch it and stop it early. It can still start somewhere else when it has a reason, but it has to say so first. To put this in your own CLAUDE.md, run `smitten install agent claude <folder>` again.

@@ -21,6 +21,9 @@
   },
   "formats": {
     "pdf": { "papersize": "us-digest" },
-    "html": false
+    "html": { "folder": true },
+    "epub": {},
+    "md": {},
+    "adoc": {}
   }
 }

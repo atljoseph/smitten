@@ -1,0 +1,10 @@
+{
+  "type": "reviewer",
+  "description": "The gate for the words and the gate for the look in one read, for a change to both",
+  "weight": "light",
+  "reads": {"export": "png"},
+  "members": [
+    {"reviewer": "smit-reviewer-gate-skeptic", "weight": 1},
+    {"reviewer": "smit-reviewer-gate-layout", "weight": 1}
+  ]
+}

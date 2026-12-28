@@ -42,22 +42,6 @@ func hasHat(hats []*pool.Node, name string) bool {
 	return false
 }
 
-// writeHats writes a composite's role: one agent, one hat per leaf reviewer, headed by its name and
-// its effective share. who is the composite's own personality, written before the hats when the file
-// sets one.
-func (v *vetter) writeHats(b *strings.Builder, hats []*pool.Node, who string) {
-	b.WriteString("## Your role\n")
-	if who != "" {
-		fmt.Fprintf(b, "Who you are: %s\n", who)
-	}
-	b.WriteString("You are one reader wearing several hats. Read the manuscript once, then look at it through each hat below.\n")
-	b.WriteString("A hat's share is how much of your attention it gets: a larger share means spend more attention there. A share does not change what is a must: a problem a hat's rules call a must is a must at any share.\n")
-	b.WriteString("Each finding names its hat: add \"hat\": \"<the hat's name>\" to the finding, beside the five fields above.\n")
-	for _, h := range hats {
-		fmt.Fprintf(b, "\n### Hat: %s, %.0f%% of your attention\n%s", h.Reviewer, h.Effective*100, h.R.Fields())
-	}
-}
-
 func contains(list []string, s string) bool {
 	for _, x := range list {
 		if x == s {
@@ -127,7 +111,7 @@ func (v *vetter) prompt(rub pool.Rubric, name string, r *pool.Reviewer, tree *po
 	b.WriteString("\n\n")
 	if tree != nil {
 		hats = tree.Leaves()
-		v.writeHats(&b, hats, rub.Who)
+		b.WriteString(pool.HatsRole(hats, rub.Who))
 	} else {
 		b.WriteString(rub.Role())
 	}

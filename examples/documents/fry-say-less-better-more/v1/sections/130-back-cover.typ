@@ -1,5 +1,5 @@
 #page(margin: 0pt, footer: none, fill: swatch("night"))[
-  #place(top, pic("goat-ride-clawd-card.svg", width: 100%, caption: none))
+  #place(top, pic("goat-ride-clawd-card-barn.svg", width: 100%, caption: none))
   #set text(fill: white)
   #place(top + left, dx: 0.75in, dy: 0.62in, block(width: 4in, align(center, {
     set par(leading: 0.55em)

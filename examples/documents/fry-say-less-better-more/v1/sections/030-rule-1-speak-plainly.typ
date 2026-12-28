@@ -3,4 +3,4 @@
 / Goat eats tie: Bah! #pic("goat-eat-tie.svg", width: 1.35in, caption: none)
 / Clawd: The cave has no door.
 
-Less talk. More action.
+Small word. Goat happy.

@@ -1,0 +1,24 @@
+{
+  "reviewer": "smit-reviewer-gate-combined",
+  "manuscriptHash": "d2ee95c7c79f404edc71fe38ba0933a5634cdd5c95f53bb7b647e192b233e79a",
+  "from": "iterate",
+  "reads": "export:png",
+  "findings": [
+    {
+      "where": "II. ELEMENTARY RULES OF USAGE > 4. Place a comma before a conjunction introducing a co-ordinate clause. (page 4 of 6)",
+      "quote": "(see Rule 14)",
+      "issue": "The text points the reader to Rule 14, but the document gives no Rule 14. The Table of Contents on page 2 lists only Rules 1 to 7, so the reader cannot find the rule the text promises.",
+      "fix": "Either include Rule 14 from the source, or change the cross-reference so it points to a rule in this document, and state on page 1 or page 2 that this is an excerpt of Rules 1 to 7.",
+      "severity": "must",
+      "hat": "smit-reviewer-gate-skeptic"
+    },
+    {
+      "where": "II. ELEMENTARY RULES OF USAGE > 4. Place a comma before a conjunction introducing a co-ordinate clause. (page 4 of 6)",
+      "quote": "sentences quoted under Rules 4, 5, 6, 7, 16, and 18.",
+      "issue": "The text points the reader to Rules 16 and 18 as sources of further illustrations, but neither rule appears in the document. The Table of Contents on page 2 lists only Rules 1 to 7.",
+      "fix": "Either include Rules 16 and 18 from the source, or remove them from this list of references, and state on page 1 or page 2 that this is an excerpt of Rules 1 to 7.",
+      "severity": "must",
+      "hat": "smit-reviewer-gate-skeptic"
+    }
+  ]
+}

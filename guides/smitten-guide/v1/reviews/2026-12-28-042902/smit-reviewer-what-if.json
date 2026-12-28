@@ -1,0 +1,92 @@
+{
+  "reviewer": "smit-reviewer-what-if",
+  "manuscriptHash": "ab22d91bb2c999cc433b1867539582e60c192181ce327761e47840453723cbc1",
+  "from": "manuscript",
+  "reads": "manuscript",
+  "findings": [
+    {
+      "where": "manuscript (smitten guide) > Getting Pandoc and Typst",
+      "quote": "Compare each file's SHA-256 with the digest GitHub shows",
+      "issue": "The page does not say what to do if they differ. The reader carries on, installs the file, and a later step can strip the macOS quarantine flag from it.",
+      "fix": "Add: if they do not match, stop, delete the file, do not install it, and download it again from the linked release page.",
+      "severity": "must"
+    },
+    {
+      "where": "manuscript (smitten guide) > Getting Pandoc and Typst",
+      "quote": "cp pandoc-*/bin/pandoc ~/.local/bin/",
+      "issue": "Both cp lines replace any typst or pandoc already in ~/.local/bin, with no warning.",
+      "fix": "Say that these commands overwrite existing copies there, and have the reader check first (ls ~/.local/bin).",
+      "severity": "should"
+    },
+    {
+      "where": "manuscript (smitten guide) > Getting Pandoc and Typst",
+      "quote": "unzip pandoc-*-arm64-macOS.zip",
+      "issue": "With an older Pandoc zip or folder in Downloads, the wildcards match more than one: unzip and cp then fail or take the wrong one. A browser may also have unpacked or renamed the download already, so the named file is not there.",
+      "fix": "Use the exact file and folder names for the version linked, and say what to do if the download was already unpacked.",
+      "severity": "should"
+    },
+    {
+      "where": "manuscript (smitten guide) > Getting Pandoc and Typst",
+      "quote": "The lowest versions it accepts are Pandoc 3.14 and Typst 0.15.1",
+      "issue": "These are also 'the only versions tried', but Homebrew, offered here, may install a newer one. The page does not say what to do if a newer version misbehaves.",
+      "fix": "Say that newer versions are untried, and that the tagged releases linked below are the ones to fall back to.",
+      "severity": "could"
+    },
+    {
+      "where": "manuscript (smitten guide) > Installing smitten",
+      "quote": "Run `smitten install agent claude <dir>` to add smitten's rules",
+      "issue": "This comes before the workspace is made in First steps, and the page does not say that <dir> and the workspace folder should be the same. A reader can put the rules in one folder and open the agent in another, where they are not read.",
+      "fix": "Say which folder to use and when: for example, run it on the workspace folder after `workspaces new`, if that is what is intended.",
+      "severity": "should"
+    },
+    {
+      "where": "manuscript (smitten guide) > Installing smitten",
+      "quote": "A reinstall asks `Overwrite? [y/N]` before it replaces the block; `--yes` skips the question.",
+      "issue": "The page does not warn what is lost. A reader who added their own lines inside the block and answers y, or uses --yes, may lose them.",
+      "fix": "Say whether edits inside the begin and end lines are replaced, and tell the reader to keep their own notes outside them.",
+      "severity": "should"
+    },
+    {
+      "where": "manuscript (smitten guide) > Installing smitten",
+      "quote": "add `export PATH=\"$HOME/go/bin:$PATH\"` to your shell profile",
+      "issue": "Only the Mac form is given, though the page also covers Windows and Linux. A Windows reader whose terminal cannot find smitten is stuck.",
+      "fix": "Give the Windows step, or say where a Windows reader can find it.",
+      "severity": "should"
+    },
+    {
+      "where": "manuscript (smitten guide) > Installing smitten",
+      "quote": "Run `go install .` again after you update the repo.",
+      "issue": "It does not say how to update or where to run it. Run from a workspace folder, as the reader is by then, it will not rebuild smitten.",
+      "fix": "Say: in the cloned smitten folder, update the clone (for example `git pull`), then run `go install .`.",
+      "severity": "could"
+    },
+    {
+      "where": "manuscript (smitten guide) > First steps",
+      "quote": "`smitten docs new <doc> --as v1 --source <file or web address>`",
+      "issue": "A reader who has just done step 2 with the same name runs docs new for that doc and v1 a second time. The page does not say whether it fails, keeps or overwrites what is there.",
+      "fix": "Say that this replaces step 2 when bringing a file in, and have the author confirm what happens if v1 already exists.",
+      "severity": "should"
+    },
+    {
+      "where": "manuscript (smitten guide) > First steps",
+      "quote": "`smitten vet` checks the documents.",
+      "issue": "The page does not say what to do when vet reports problems, so the reader may go on to export anyway.",
+      "fix": "Add: fix what it reports, or ask your agent to, and run it again before exporting.",
+      "severity": "should"
+    },
+    {
+      "where": "manuscript (smitten guide) > First steps",
+      "quote": "`smitten export <doc>` makes the finished files, in `exports/`.",
+      "issue": "The page does not say whether a second export replaces the earlier files. Someone who hand-edited an exported Word or PowerPoint file could lose those edits.",
+      "fix": "Have the author confirm the behavior and state it; if files are replaced, say to copy edited ones elsewhere first.",
+      "severity": "should"
+    },
+    {
+      "where": "manuscript (smitten guide) > What a review looks like",
+      "quote": "`smitten compare` read that page and the new PDF, and found none missing.",
+      "issue": "One clean web page does not show how import goes for other sources, such as a scanned PDF. The page does not say what to do if words are missing.",
+      "fix": "Say what to do when compare reports missing words, and who to ask or where to read about scanned files.",
+      "severity": "could"
+    }
+  ]
+}

@@ -24,8 +24,15 @@ const drawnDir = "smitten-drawn"
 const drawnPPI = 200
 
 // drawing is the picture of a box: its file, and the side of the page the box is on, "left", "center"
-// or "right".
+// or "right". A page that runs on to a second one has no file.
 type drawing struct{ file, side string }
+
+// drawnAt is where Typst put the drawing of box N. A Whole one is a page of the doc itself.
+type drawnAt struct {
+	N, Page int
+	Side    string
+	Whole   bool
+}
 
 // drawWords gives a format that cannot put words on a picture one picture of both, as the PDF shows
 // them. Its description is the picture's own and then the words. The words stay as text when they
@@ -58,6 +65,10 @@ func (j *job) drawWords(doc any, p *assemble.Prepared, format, stage string, all
 		box["t"], box["c"] = "Div", []any{noAttr(), blocks}
 		image := firstImage(blocks)
 		if n < 1 || n > len(drawn) || image == nil || holdsLink(blocks) {
+			continue
+		}
+		if drawn[n-1].file == "" {
+			j.s.c.Errf("warning: %s: a page with words on a picture runs on to a second page, so its words are under the picture", format)
 			continue
 		}
 		parts := asList(image["c"])
@@ -201,11 +212,7 @@ func (j *job) drawings(p *assemble.Prepared, ext string, want int) ([]drawing, e
 	args = append(args, "_main.typ", "out-{0p}."+ext)
 	query := append([]string{"query", "--root", "."}, tools.FontArgs(j.fontDirs)...)
 	query = append(query, "_main.typ", assemble.DrawnPage, "--field", "value")
-	var pages []string
-	var at []struct {
-		Page int
-		Side string
-	}
+	var found []drawing
 	var failed error
 	for _, outside := range []bool{false, true} {
 		dir := filepath.Join(j.work, fmt.Sprintf("drawn-%s-%t", ext, outside))
@@ -222,18 +229,17 @@ func (j *job) drawings(p *assemble.Prepared, ext string, want int) ([]drawing, e
 			failed = fmt.Errorf("typst failed: %v: %s", err, strings.TrimSpace(string(stderr)))
 			continue
 		}
-		pages, _ = filepath.Glob(filepath.Join(dir, "out-*."+ext))
+		pages, _ := filepath.Glob(filepath.Join(dir, "out-*."+ext))
 		sort.Strings(pages)
-		// a theme may put the pages in an order of its own, as a booklet does: then the last ones are not the drawings
 		out, _, err := tools.Run(typst, query, dir, j.s.c.Env, nil)
-		at = nil
+		var at []drawnAt
 		if err == nil {
 			err = json.Unmarshal(out, &at)
 		}
-		if err == nil && len(at) == want && at[want-1].Page == len(pages) && at[0].Page == len(pages)-want+1 {
+		if found = pick(at, pages, want); err == nil && found != nil {
 			break
 		}
-		failed = fmt.Errorf("the drawings are not on the last pages")
+		failed = fmt.Errorf("the drawings are not on the pages they should be on")
 	}
 	if failed != nil {
 		return nil, failed
@@ -241,8 +247,35 @@ func (j *job) drawings(p *assemble.Prepared, ext string, want int) ([]drawing, e
 	if j.drawn == nil {
 		j.drawn = map[string][]drawing{}
 	}
-	for i, file := range pages[len(pages)-want:] {
-		j.drawn[ext] = append(j.drawn[ext], drawing{file, at[i].Side})
+	j.drawn[ext] = found
+	return found, nil
+}
+
+// pick gives each box its drawing. The boxes are the last pages, in order. A theme may put the pages in
+// an order of its own, as a booklet does: then the last ones are not the drawings, and it returns nil.
+func pick(at []drawnAt, pages []string, want int) []drawing {
+	out := make([]drawing, want)
+	next := len(pages) + 1
+	for _, a := range at {
+		if !a.Whole {
+			next--
+		}
 	}
-	return j.drawn[ext], nil
+	for _, a := range at {
+		if a.N < 1 || a.N > want || a.Page < 1 || a.Page > len(pages) || !a.Whole && a.Page != next {
+			return nil
+		}
+		if !a.Whole {
+			next++
+		}
+		file := pages[a.Page-1]
+		if out[a.N-1].side != "" { // the page runs on
+			file = ""
+		}
+		out[a.N-1] = drawing{file, a.Side}
+	}
+	if slices.ContainsFunc(out, func(d drawing) bool { return d.side == "" }) {
+		return nil
+	}
+	return out
 }

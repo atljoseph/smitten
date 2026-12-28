@@ -21,7 +21,7 @@ import (
 var ShowFlags = []cli.Flag{
 	{Name: "workspace", Type: "string", Default: "", Text: "workspace name or folder: its own file of that name is shown after the built-in, then for a role the file of each doc that holds its own, with the docs that use it; with no --workspace the workspace of the current folder is used when there is one"},
 	{Name: "config", Type: "string", Default: "", Text: "path of the user's user.smit.json"},
-	{Name: "json", Type: "bool", Default: "false", Text: "print one JSON object per name, {name, tiers: [{tier, from, replacesBuiltIn, content | files, formats, fonts, colors}], usedBy, tree}, one per line; tree is left out unless the name is a composite reviewer, then it is its members, each {reviewer, weight, share, effective, members}, share and effective as numbers from 0 to 1"},
+	{Name: "json", Type: "bool", Default: "false", Text: "print one JSON object per name, {name, tiers: [{tier, from, replacesBuiltIn, content | files, formats, fonts, colors, filled}], usedBy, tree}, one per line; filled is set for a reviewer with extends or members: {weight, reads, role}, the role as its reader gets it; tree is left out unless the name is a composite reviewer, then it is its members, each {reviewer, weight, share, effective, members}, share and effective as numbers from 0 to 1"},
 }
 
 // Shown is one item of show, by tier.
@@ -44,6 +44,8 @@ type ShownTier struct {
 	Formats         []string        `json:"formats,omitempty"`
 	Fonts           []string        `json:"fonts,omitempty"`
 	Colors          []string        `json:"colors,omitempty"`
+	// Filled is a reviewer with extends or members as its reader gets it; generated, not in the file.
+	Filled *pool.Filled `json:"filled,omitempty"`
 }
 
 // RunShow is roles show and themes show (kind is the starters kind): each name in full, by tier
@@ -137,6 +139,13 @@ func RunShow(cmd, kind string, args []string, c cli.IO) int {
 			for _, l := range tierBody(t) {
 				c.Outf("  %s", l)
 			}
+			if f := t.Filled; f != nil {
+				c.Outf("")
+				c.Outf("filled in, as the reader gets it (weight %s, reads %s):", f.Weight, f.Reads)
+				for _, l := range strings.Split(strings.TrimRight(f.Role, "\n"), "\n") {
+					c.Outf("%s", strings.TrimRight("  "+l, " "))
+				}
+			}
 		}
 		if len(sh.Tree) > 0 {
 			c.Outf("")
@@ -194,24 +203,32 @@ func shown(s *session.Session, kind, name string) (Shown, bool) {
 		builtName = names.Current(kind, name)
 	}
 	if b, ok := starters.Get(kind, builtName); ok {
-		sh.Tiers = append(sh.Tiers, ShownTier{Tier: "built-in", From: "built-in", Content: raw(b)})
+		sh.Tiers = append(sh.Tiers, ShownTier{Tier: "built-in", From: "built-in", Content: raw(b), Filled: filled(kind, "", "", builtName)})
 	}
 	if s.Workspace != "" {
 		rel := settings.LoadDirs(s.Workspace).Of(kind) + "/" + name + ".json"
 		if b, err := os.ReadFile(filepath.Join(s.Workspace, filepath.FromSlash(rel))); err == nil {
-			sh.Tiers = append(sh.Tiers, ShownTier{Tier: "workspace", From: rel, ReplacesBuiltIn: len(sh.Tiers) > 0, Content: raw(b)})
+			sh.Tiers = append(sh.Tiers, ShownTier{Tier: "workspace", From: rel, ReplacesBuiltIn: len(sh.Tiers) > 0, Content: raw(b), Filled: filled(kind, s.Workspace, "", name)})
 		}
 		if kind == starters.Roles {
 			_, built := starters.Get(kind, builtName)
 			for _, d := range pool.DocsWith(s.Workspace, name) {
 				rel := docRoleRel(s.Workspace, d, name)
 				if b, err := os.ReadFile(filepath.Join(s.Workspace, filepath.FromSlash(rel))); err == nil {
-					sh.Tiers = append(sh.Tiers, ShownTier{Tier: "doc", From: rel, ReplacesBuiltIn: built, Content: raw(b)})
+					sh.Tiers = append(sh.Tiers, ShownTier{Tier: "doc", From: rel, ReplacesBuiltIn: built, Content: raw(b), Filled: filled(kind, s.Workspace, d, name)})
 				}
 			}
 		}
 	}
 	return sh, len(sh.Tiers) > 0
+}
+
+// filled is a role as its reader gets it, for a reviewer with extends or members.
+func filled(kind, ws, doc, name string) *pool.Filled {
+	if kind != starters.Roles {
+		return nil
+	}
+	return pool.Fill(name, pool.ReviewerLookup(ws, doc))
 }
 
 // raw is a file's bytes as JSON when they are; a file that is not JSON is shown as a string.

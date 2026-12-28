@@ -1,4 +1,5 @@
 {
+  "date": "2026-12-27",
   "title": "Chili Recipe Book",
   "theme": "smit-default",
   "links": {
@@ -32,8 +33,8 @@
     "md": {}
   },
   "reviewers": [
-    "first-timer",
-    "fact-checker",
-    "layout"
+    "smit-reviewer-first-timer",
+    "smit-reviewer-fact-checker",
+    "smit-reviewer-layout-checker"
   ]
 }

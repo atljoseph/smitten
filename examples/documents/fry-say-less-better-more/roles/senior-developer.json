@@ -1,16 +1,13 @@
 {
   "type": "reviewer",
   "description": "A shrewd senior developer: tests each rule against real work and doubts every claim",
+  "extends": "smit-reviewer-what-if",
   "weight": "standard",
-  "reads": {
-    "export": "png"
-  },
+  "reads": {"export": "png"},
   "who": "A shrewd senior developer. Has used AI coding tools all day for years, has seen many lists of prompt rules, and trusts none of them without a reason.",
   "caresAbout": "Would these rules hold up in real work, or make the AI worse?",
   "check": [
-    "A rule that backfires when followed to the letter.",
     "Two rules that pull against each other.",
-    "A claim about results that the page does not support.",
     "A rule to paste that does not match its own page."
   ],
   "outOfScope": "Drawings, layout and whether the jokes are funny.",

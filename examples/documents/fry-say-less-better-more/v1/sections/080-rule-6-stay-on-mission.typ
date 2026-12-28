@@ -1,13 +1,14 @@
-== 6. Stay on mission
+== 6. Stay on Fry mission
 / Clawd: Good news! The barn has a loft now.
-/ Fry: Fry like. Plain, short, clear. Wait...
+/ Fry: Fry like. Add shelf. Add cup hook.
 / Goat eats board: Bah! #pic("goat-eat-board.svg", width: 1.35in, caption: none)
-/ Clawd: I'm building the door.
+/ Fry: One job, Clawd. \ Door save Fry~fries.
 
-Long chats wander, so paste this in:
+*Many side job. No door. Fry fault.*
 
-#block(width: 100%, above: 13pt, below: 13pt, breakable: false, fill: swatch("paper"), inset: (x: 13pt, y: 10pt))[
-  Sum up our chat in four lines: the mission, what's done, what's next, and what you need from me.
+// Fry sits at the bottom right, under the line about his fries
+#place(bottom + right, pic("fry-eat-fries.svg", width: 1.25in, caption: none))
+#block(width: 2.7in)[
+  Clawd wander? \
+  _Fry say why again: goat eat fries. Fry~hungry._
 ]
-
-Then paste the reply into a new chat.

@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-24",
+  "date": "2026-12-27",
   "title": "Clawd and Smol Fry",
   "reviewers": [
     "first-timer",
@@ -9,9 +9,9 @@
     "heckler",
     "strunk-and-fry",
     "deadpan",
-    "fact-checker",
+    "smit-reviewer-fact-checker",
     "page-flipper",
-    "layout"
+    "smit-reviewer-layout-checker"
   ],
   "authors": [
     "Joseph Gill"

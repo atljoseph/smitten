@@ -5,7 +5,7 @@
       "path": "assets"
     }
   ],
-  "date": "2026-12-25",
+  "date": "2026-12-27",
   "formats": {
     "html": false,
     "pdf": {},
@@ -14,11 +14,12 @@
   "theme": "smit-slides",
   "title": "Meet smitten",
   "reviewers": [
-    "first-timer",
+    "smit-reviewer-first-timer",
     "developer",
     "smit-reviewer-fact-checker",
-    "layout",
-    "code-checker"
+    "smit-reviewer-layout-checker",
+    "code-checker",
+    "smit-reviewer-skimmer"
   ],
   "colors": {
     "accent": "#b0305c"

@@ -1,0 +1,92 @@
+{
+  "reviewer": "developer",
+  "manuscriptHash": "ab22d91bb2c999cc433b1867539582e60c192181ce327761e47840453723cbc1",
+  "from": "manuscript",
+  "reads": "export:pdf",
+  "findings": [
+    {
+      "where": "The smitten guide > Installing smitten; Getting Pandoc and Typst; Setting up your computer",
+      "quote": "Then run `smitten install deps`. It installs nothing: it says whether you have Pandoc and Typst and how to get them. Get both before you go on.",
+      "issue": "The same instruction to run `smitten install deps` appears three times: here, in Getting Pandoc and Typst (\"Run `smitten install deps` for the official pages...\"), and in Setting up your computer step 1 (\"`smitten install deps` says whether you have them...\"). A reader repeats the same step without learning anything new.",
+      "fix": "Keep the instruction in Installing smitten only. In the other two places, link to that section and drop the repeated command.",
+      "severity": "should"
+    },
+    {
+      "where": "The smitten guide > Installing smitten; Setting up your computer > 4. Get an AI agent",
+      "quote": "Run `smitten install agent claude <dir>` to add smitten's rules to `<dir>/CLAUDE.md`",
+      "issue": "The agent install command and the AGENTS.md copy rule are given twice, with different wording for the folder (`<dir>` here, `<your documents folder>` there). The reader does the same step twice and may wonder whether they differ.",
+      "fix": "Give the command and the AGENTS.md copy rule once, in Installing smitten, and link to it from Setting up your computer step 4.",
+      "severity": "should"
+    },
+    {
+      "where": "The smitten guide > What a review looks like",
+      "quote": "Six findings from that run are kept with the book as an example, and all six were fixed",
+      "issue": "This tells the developer about the product's record, not something to do. The one action in the section is \"tell your agent 'review it'\", and the long chili story sits between the reader and that action.",
+      "fix": "Keep the first two sentences and the 'review it' instruction. Move the chili example and the six-findings sentence to the Examples section or cut them.",
+      "severity": "could"
+    },
+    {
+      "where": "The smitten guide > What a review looks like",
+      "quote": "`smitten compare` read that page and the new PDF, and found none missing.",
+      "issue": "The reader learns that `smitten compare` exists and was used on the Elements of Style, but gets no command line or way to run it on their own document. They cannot act on it as written.",
+      "fix": "Add the command for checking a version against its source, with its main flags, or link to commands.md where it is listed. Check the exact syntax against the command's help before adding it.",
+      "severity": "should"
+    },
+    {
+      "where": "The smitten guide > First steps",
+      "quote": "`smitten export <doc>` makes the finished files, in `exports/`.",
+      "issue": "The seven steps never include getting a review, although the section just before this one describes reviews as the way to check a draft. A reader who follows First steps in order never learns to ask for one.",
+      "fix": "Add a step after `smitten vet` such as: say \"review it\" to your agent to get reviews (see What a review looks like).",
+      "severity": "should"
+    },
+    {
+      "where": "The smitten guide > Setting up your computer > 5. Add extensions",
+      "quote": "For colors in `.typ` files, search for Typst.",
+      "issue": "The reader is told to search but not which extension to install, or what the search is for, so there is no action they can take as written. The table above names the other extensions.",
+      "fix": "Name the Typst extension to install, in the same form as the table entries, and say what it is for. Confirm the name in the VS Code Extensions view before adding it.",
+      "severity": "should"
+    },
+    {
+      "where": "The smitten guide > Getting Pandoc and Typst",
+      "quote": "These steps are for Apple Silicon (Apple menu, About This Mac: the chip is an Apple M1 or newer).",
+      "issue": "The manual steps only work for Apple Silicon Macs. A reader on an Intel Mac, Windows or Linux gets no manual route here, and the section title suggests general instructions.",
+      "fix": "Say in the section's first line that the steps are for Apple Silicon Macs only, and point other systems to `smitten install deps` and its official pages.",
+      "severity": "should"
+    },
+    {
+      "where": "The smitten guide > Examples > Smaller things",
+      "quote": "Menus: Second Barn, where Fry likes to eat, the Painted Nail Salon, and another where Fry gets nails done.",
+      "issue": "The clauses after each name run long for what they say, and a developer looking for an example to open gets nothing from them.",
+      "fix": "Cut the clauses to the names: \"Menus: Second Barn, Painted Nail Salon, and another.\"",
+      "severity": "could"
+    },
+    {
+      "where": "The smitten guide > Examples > Books",
+      "quote": "Also as an EPUB, Markdown, AsciiDoc, a booklet to fold and staple, and a picture book.",
+      "issue": "One bullet carries four format links and two other products. The developer wants to know which example to run, and the list buries that under the format variants.",
+      "fix": "Keep the book name and one short line; move the format and product links to the examples README or a separate line.",
+      "severity": "could"
+    },
+    {
+      "where": "The smitten guide > Getting Pandoc and Typst",
+      "quote": "Compare each file's SHA-256 with the digest GitHub shows",
+      "issue": "The reader is not told where on the release page the digest is shown, so the check cannot be done as written by someone new to GitHub releases.",
+      "fix": "Say where the digest appears on each release page, checking against the official source, or link the release page section that shows it.",
+      "severity": "could"
+    },
+    {
+      "where": "The smitten guide > Words used here",
+      "quote": "*Iterator:* the voice your agent edits in.",
+      "issue": "The definition gives a metaphor and no job. The reader cannot tell what an iterator does or how to choose one.",
+      "fix": "Define the iterator by its job and point to roles.md, for example: \"the role that edits a version; see roles.md.\"",
+      "severity": "could"
+    },
+    {
+      "where": "The smitten guide > License",
+      "quote": "MIT. See LICENSE.",
+      "issue": "Nothing here changes how the developer works with the AI tomorrow. The paragraph lists per-example license details at a length that does not match the reader's need.",
+      "fix": "Keep the one-line MIT statement. Move the per-example license detail to the examples' own LICENSE files, which the paragraph already links.",
+      "severity": "could"
+    }
+  ]
+}

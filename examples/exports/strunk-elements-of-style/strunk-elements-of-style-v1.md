@@ -27,6 +27,8 @@ HARCOURT, BRACE AND COMPANY
   - [6. Do not break sentences in two.](#6-do-not-break-sentences-in-two)
   - [7. A participial phrase at the beginning of a sentence must refer to the grammatical subject.](#7-a-participial-phrase-at-the-beginning-of-a-sentence-must-refer-to-the-grammatical-subject)
 
+This copy holds Rules 1 to 7. Where the text points to a later rule, that rule is not in it.
+
 ### II. ELEMENTARY RULES OF USAGE
 
 #### 1. Form the possessive singular of nouns by adding ’s.

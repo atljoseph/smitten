@@ -1,5 +1,5 @@
 == clawd make door
-*fry want door on cave.* this time fry careful.
+*fry want door on cave.* goat eat fry fries. this time fry careful.
 
 fry ask for one small door. no barn.
 

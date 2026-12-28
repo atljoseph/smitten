@@ -2,6 +2,26 @@
 
 What changed for people who use smitten, newest first. Until 0.0.8 it was called docsmith.
 
+## 0.0.29 (2026-12-27)
+
+- Thirteen AI readers are built in now; there was one. Each looks for one kind of failure, and says what is always a must-fix. `smitten roles man` and `guides/reference/roles.md` have them in a table: what each catches, when it runs, how heavy it is and where it came from.
+- Three of them are gates: one quick, cheap read after each change, before you see it. `smit-reviewer-gate-skeptic` reads the words, `smit-reviewer-gate-layout` looks at the pages, and `smit-reviewer-gate-combined` does both. They work on any doc, and a manuscript does not have to name them.
+- The others run when you or your manuscript name them, or when the change needs one: `smit-reviewer-first-timer`, `smit-reviewer-hungry-reader`, `smit-reviewer-layout-checker`, `smit-reviewer-strunk-and-white`, `smit-reviewer-skeptic`, `smit-reviewer-what-if`, `smit-reviewer-skimmer`, `smit-reviewer-safe-to-send`, `smit-reviewer-fry-goat`, and the `smit-reviewer-fact-checker` that was there before.
+- After the gate, only the readers a change touches look at it. All of them read once before approval, or when you ask.
+- An AI that edits is told to make the change the cause needs, even a big one, and to ask before it takes out something you wrote. It can turn a reader down, and says why. A must-fix it turns down is yours to decide.
+- One request makes one round file, however many rounds it took. After a full read, only the readers who had a must-fix look again.
+- Approving asks for one full read, and for someone to have read the text as it stands. It used to call a review out of date after any fix.
+- A review of a doc that names no readers runs a default set: `smit-reviewer-fact-checker`, `smit-reviewer-first-timer` and `smit-reviewer-layout-checker`. Name any reader in `reviewers` and only yours run.
+- A role can start from a built-in: `"extends": "smit-reviewer-what-if"`. Your checks are added to its checks, and your own `who`, `caresAbout`, `outOfScope`, `weight` and `reads` replace its own. `"replace": ["check"]` makes your list stand alone. The readers of the examples and guides that match a built-in work this way now.
+- `smitten roles list` says which built-in a role inherits from. `smitten roles show` prints a role with `extends` or `members` filled in, as its reader gets it.
+- `smitten roles man` shows how to write a reader that pushes back.
+- A full page made of a picture with words on it keeps its words in Markdown, AsciiDoc, the web page, EPUB, Word and PowerPoint. It came out as the bare picture, with the words below it or gone.
+- `smitten export --format png` gives the pages of the PDF in the PDF's own paper size, header and footer, also when the doc does not list PNG.
+- An AI that runs smitten is told to put every argument in double quotes, so a path with a space in it works. `smitten start-here` says it too.
+- A reader gets every page picture before it starts, and is told never to render or build anything to see the doc. One tried to write its own PDF viewer. A page that will not open is reported, not guessed at.
+- The book [Fry Say Less Better More](examples/exports/fry-say-less-better-more/fry-say-less-better-more-v1.pdf) has new pages and pictures: Fry writes the rules, what to do when a long chat wanders, and Fry reads by the fire.
+- To put the new rules in your own CLAUDE.md, run `smitten install agent claude <folder>` again.
+
 ## 0.0.28 (2026-12-27)
 
 - The book Fry Say Less Better More also comes as an [EPUB](examples/exports/fry-say-less-better-more/fry-say-less-better-more-v1.epub), [Markdown](examples/exports/fry-say-less-better-more/fry-say-less-better-more-v1.md) and [AsciiDoc](examples/exports/fry-say-less-better-more/fry-say-less-better-more-v1.adoc). The printed book is the same.

@@ -1,7 +1,7 @@
 {
   "date": "2026-12-27",
   "title": "Fry Say Less Better More",
-  "reviewers": ["first-timer", "clawd", "goat", "grug", "heckler", "strunk-and-fry", "deadpan", "fact-checker", "page-flipper", "layout", "senior-developer", "beginner-developer", "ceo", "hungry-reader", "idea-guy", "believer"],
+  "reviewers": ["combined-voice", "combined-strangers", "combined-rules", "combined-look"],
   "authors": ["Joseph Gill"],
   "theme": "smit-default",
   "text": { "font": "smit-book", "size": "15.5pt", "h1": "84pt", "h2": "28pt", "h3": "19pt" },

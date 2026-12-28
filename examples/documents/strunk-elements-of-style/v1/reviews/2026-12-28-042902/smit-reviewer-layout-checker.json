@@ -1,0 +1,43 @@
+{
+  "reviewer": "smit-reviewer-layout-checker",
+  "manuscriptHash": "f76b1168d7673b8eee6eff6a8522b1c56cb49cb0ba8c634ed926e7495cb48659",
+  "from": "manuscript",
+  "reads": "export:png",
+  "findings": [
+    {
+      "where": "Page 4 to page 5, under rule 4 (4. Place a comma before a conjunction introducing a co-ordinate clause.)",
+      "quote": "begin the first clause with as or since:",
+      "issue": "The colon that introduces the two-column example ends page 4, and the table starts page 5. At the top of page 5 the two columns have nothing to say what they are.",
+      "fix": "Keep the introducing paragraph, or at least its last lines, on the same page as the table by adjusting the layout, without changing any words.",
+      "severity": "should"
+    },
+    {
+      "where": "Page 2, Table of Contents",
+      "quote": "1. Form the possessive singular of nouns by adding ’s.",
+      "issue": "The contents list starts straight at rule 1 and leaves out the section heading that the body and running header show, II. ELEMENTARY RULES OF USAGE.",
+      "fix": "Add II. ELEMENTARY RULES OF USAGE to the contents list above rules 1 to 7.",
+      "severity": "could"
+    },
+    {
+      "where": "Page 2, foot, 3. Enclose parenthetic expressions between commas.",
+      "quote": "3. Enclose parenthetic expressions between commas.",
+      "issue": "Rule 3 starts at the very foot of the page with only its heading and one example line. All of its explanation is overleaf.",
+      "fix": "Start rule 3 on page 3, or make room for more of it on page 2.",
+      "severity": "could"
+    },
+    {
+      "where": "Page 3 to page 4, under rule 3",
+      "quote": "The day will come when you will admit your mistake.",
+      "issue": "The two example sentences end page 3 and the paragraph that explains them starts page 4.",
+      "fix": "Keep the two examples and the start of their explanation on one page.",
+      "severity": "could"
+    },
+    {
+      "where": "Page 5 to page 6, under rule 5 (5. Do not join independent clauses by a comma.)",
+      "quote": "Also in the colloquial form of expression,",
+      "issue": "The sentence breaks at the foot of page 5, with its example and its conclusion on page 6.",
+      "fix": "Move the whole sentence and its example to page 6.",
+      "severity": "could"
+    }
+  ]
+}

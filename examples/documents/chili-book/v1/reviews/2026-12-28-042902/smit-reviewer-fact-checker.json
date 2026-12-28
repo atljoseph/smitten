@@ -1,0 +1,50 @@
+{
+  "reviewer": "smit-reviewer-fact-checker",
+  "manuscriptHash": "e8f70ebf19396536db420f9a19482b82eae819206ca9fb8446e0d29e1e15b44b",
+  "from": "manuscript",
+  "reads": "manuscript",
+  "findings": [
+    {
+      "where": "Pantry and tools section; heading \"Canned or dried beans\"",
+      "quote": "Do not cook dried beans from raw at a low temperature, such as in a slow cooker.",
+      "issue": "A current safety rule with no source and no unverified mark. The source line after the next paragraph is worded to cover only \"The boil for kidney beans\". Not checked against the official text.",
+      "fix": "Name or link the source that supports this rule, or mark it as unverified with a TODO and ask the author.",
+      "severity": "must"
+    },
+    {
+      "where": "Pantry and tools section; heading \"Canned or dried beans\" (also \"How to use this book\" and \"Black bean chili\" step 3)",
+      "quote": "bring them to a full, rolling boil for at least 10 minutes before you lower the heat",
+      "issue": "A safety time limit stated for all dried beans, black beans included, but the only source given is for \"The boil for kidney beans\". The reader cannot tell where the 10-minute rule for other beans comes from. Not checked against the official text.",
+      "fix": "Extend the source line to cover all dried beans only if the source supports that. Otherwise mark the general rule as unverified.",
+      "severity": "must"
+    },
+    {
+      "where": "Pantry and tools section; heading \"Canned or dried beans\"",
+      "quote": "Boil kidney beans for 30 minutes.",
+      "issue": "This sits next to \"at least 10 minutes\", and \"How to use this book\" gives only 10 minutes. The reader cannot tell whether 30 minutes is the required safety minimum for kidney beans, or whether it counts toward the table's \"60 to 90 minutes\" simmer. It is attributed to University of Illinois Extension but not checked against the official text.",
+      "fix": "Check the figure against the Extension source, then say whether 30 minutes replaces the 10-minute minimum for kidney beans and whether it is part of the simmer time.",
+      "severity": "should"
+    },
+    {
+      "where": "Pantry and tools section; heading \"Safe handling\"",
+      "quote": "These times and temperatures follow USDA guidance",
+      "issue": "USDA is named and linked, but the workspace supplied no reference text. The 160 and 165 degrees, two hours, four days, three months and reheating figures are not checked against the official text.",
+      "fix": "Have someone check each figure against the two linked USDA pages, or supply their text to the workspace.",
+      "severity": "should"
+    },
+    {
+      "where": "Recipes; heading \"Slow beef and bean chili\", stage table and step 2",
+      "quote": "Browning | 20 minutes",
+      "issue": "Step 2 says to brown in two batches, turning so each side browns, \"about 4 minutes a side\". Two sides per batch already takes 16 minutes, and browning four sides takes 32, so the 20 minutes may not agree.",
+      "fix": "Say how many sides to brown, or make the table time and the per-side time agree, as the author confirms.",
+      "severity": "should"
+    },
+    {
+      "where": "What to cook next, QR code at the end",
+      "quote": "#pic(\"qr:more-about-chili\", width: 2cm)",
+      "issue": "The QR link has no text saying where it goes or whose page it is, so the reader cannot judge it before scanning.",
+      "fix": "Add a short label naming the destination. If the destination is not known, leave a TODO and ask the author.",
+      "severity": "should"
+    }
+  ]
+}

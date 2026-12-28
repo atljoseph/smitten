@@ -9,6 +9,8 @@ clawd take break. say "done!" go sit by fire.
 
 fry point at water. clawd say "cave leak."
 
+#pic("three-caves.svg", width: 100%, caption: none)
+
 *fry lock eye with clawd.* fry think about mule kick clawd.
 
 but fry realize. fry only say "fix hole." no say how many.
@@ -18,5 +20,3 @@ but fry realize. fry only say "fix hole." no say how many.
 clawd start fire. make tea for fry. help fry dry cave.
 
 *clawd read fry story.* tuck fry into bed.
-
-#pic("three-caves.svg", width: 100%, caption: none)

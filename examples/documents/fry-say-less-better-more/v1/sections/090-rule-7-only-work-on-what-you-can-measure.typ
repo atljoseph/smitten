@@ -7,4 +7,6 @@ Stop when measure say done.
 
 *Less is more only when it's better.*
 
-With these rules, Claude, the real Clawd, went from 250 words an answer to 82. That's less. Is it better? You~judge.
+Claude, a real AI: 250 words an answer. \
+With early rules: 82. \
+Better? Try both. You judge.

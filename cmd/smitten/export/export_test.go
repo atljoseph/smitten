@@ -3,6 +3,7 @@ package export
 import (
 	"bytes"
 	"encoding/json"
+	"image/png"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -78,6 +79,30 @@ func TestPngIsAllowedWhenTheDocExportsPdf(t *testing.T) {
 	}
 	if pngs, _ := filepath.Glob(filepath.Join(out, "chili-book", "chili-book-v1-png", "*.png")); len(pngs) == 0 {
 		t.Errorf("no png written under %s", out)
+	}
+}
+
+// The png pages of a doc that lists only pdf are the pdf's pages, so they take its paper size.
+func TestPngTakesThePaperSizeOfThePdf(t *testing.T) {
+	testutil.RequireTools(t)
+	env, cfg := setup(t)
+	ws, out := copySample(t), t.TempDir()
+	writeFile(t, filepath.Join(ws, "documents", "small", "doc.smit.json"), `{"current":"v1"}`)
+	writeFile(t, filepath.Join(ws, "documents", "small", "v1", "manuscript.smit.json"), `{"title":"Small","formats":{"pdf":{"papersize":"us-digest"}}}`)
+	writeFile(t, filepath.Join(ws, "documents", "small", "v1", "manuscript.typ"), "= Small\n\nHello.\n")
+	if r := call(t, env, cfg, "small", "--workspace", ws, "--out", out, "--format", "png"); r.code != 0 {
+		t.Fatalf("exit %d, stderr %q", r.code, r.errOut)
+	}
+	b, err := os.ReadFile(filepath.Join(out, "small", "small-v1-png", "small-v1-1.png"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	c, err := png.DecodeConfig(bytes.NewReader(b))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if c.Width != 792 || c.Height != 1224 { // 5.5in by 8.5in at 144 to the inch
+		t.Errorf("the page is %d by %d, not us-digest", c.Width, c.Height)
 	}
 }
 

@@ -1,0 +1,43 @@
+{
+  "reviewer": "code-checker",
+  "manuscriptHash": "b66a6f749ae032f4c3cc3cf2e9c5e1e74b37d7c6ee8443a81a91201c7158fcdd",
+  "from": "manuscript",
+  "reads": "manuscript",
+  "findings": [
+    {
+      "where": "guides/smitten-slides/v1.1/manuscript.typ, Then try it",
+      "quote": "Look in the `exports` folder for the finished file.",
+      "issue": "This does not follow from the step before it, \"bring in this document\". The intake skill (`smitten skills show intake`) ends by offering a preview, which goes to a temporary folder, and its word check exports to a temporary folder too. Only `export` writes to `exports/`, so a person who has just brought a document in can find nothing there. When a file is there, it is in a subfolder, `exports/<doc>/`.",
+      "fix": "Add the request that makes the file, for example: say \"make the PDF\", then look in the `exports` folder.",
+      "severity": "should"
+    },
+    {
+      "where": "guides/smitten-slides/v1.1/manuscript.typ, Pick the right kind",
+      "quote": "slides], [PowerPoint or PDF. The other kinds work too, except Word.",
+      "issue": "A doc started from one of the layouts on the second slide (`docs new --template`, slides included) is set to export PDF only. `smitten man show docs` says \"the doc exports pdf only, because Pandoc cannot read a template\". The export skill also says that for a format the doc has not turned on, say why it is off, do not change the setting, and offer the PDF. So \"make me slides\" then \"give me the PowerPoint\" may not give a PowerPoint. The report layouts (charged-ieee, appreciated-letter) are PDF only too, while the table offers Word for a report. Whether `--format pptx` or `--format docx` succeeds on such a doc was not checked, since that writes files.",
+      "fix": "Say that a document started from a ready layout makes a PDF at first and that other kinds must be asked for, after checking which of them really export. Or change what smitten does.",
+      "severity": "should"
+    },
+    {
+      "where": "guides/smitten-slides/v1.1/manuscript.typ, What you need",
+      "quote": "*Go*, to build smitten.",
+      "issue": "The list leaves out Git and the version numbers. The README says \"Building needs Git and Go 1.24.1 or newer\", and smitten accepts only Pandoc 3.14 and Typst 0.15.1 or newer (`smitten install deps`). A person with an older Pandoc or Typst already installed would think they were ready.",
+      "fix": "Add Git, and say that recent versions of Go, Typst and Pandoc are needed, with the GitHub page giving the numbers.",
+      "severity": "should"
+    },
+    {
+      "where": "guides/smitten-slides/v1.1/manuscript.typ, Set it up once",
+      "quote": "add smitten’s rules for your agent",
+      "issue": "`smitten install agent` knows only `claude` (another name gives \"unknown system\"). With any other agent the block has to be copied into its rules file by hand, though the slides say \"such as Claude Code\".",
+      "fix": "Say that smitten writes the rules for Claude Code, and that for another agent you copy them over.",
+      "severity": "could"
+    },
+    {
+      "where": "guides/smitten-slides/v1.1/manuscript.typ, If you write code",
+      "quote": "a workspace: `smitten workspaces new`",
+      "issue": "The command as shown is not complete. Its usage is `smitten workspaces new <folder>`.",
+      "fix": "Write `smitten workspaces new <folder>`.",
+      "severity": "could"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "reviewer": "code-checker",
+  "manuscriptHash": "ab22d91bb2c999cc433b1867539582e60c192181ce327761e47840453723cbc1",
+  "from": "manuscript",
+  "reads": "manuscript",
+  "findings": [
+    {
+      "where": "guides/smitten-guide/v1.1/sections/010-smitten.typ, License",
+      "quote": "The example `clawd-and-smol-fry` and the seven made from it, ... the picture in `art/` and the book cover shown in the slides (`guides/smitten-slides`), are not under the MIT license",
+      "issue": "The list leaves out `fry-say-less-better-more`. Its own LICENSE says all rights reserved and not under the MIT license. A person who believed this paragraph would take that book to be MIT.",
+      "fix": "Add `fry-say-less-better-more` to the list of examples that are not under the MIT license, and check the count in the sentence against the LICENSE files (nine example folders hold one).",
+      "severity": "must"
+    },
+    {
+      "where": "guides/smitten-guide/v1.1/sections/010-smitten.typ, smitten",
+      "quote": "Pandoc makes the HTML, DOCX, PPTX, EPUB, Markdown, AsciiDoc and plain text: those keep the words and pictures, but not the page layout.",
+      "issue": "Plain text does not keep pictures. `smitten export` help says `txt is plain text, with the alt text in place of each picture`.",
+      "fix": "Say that plain text puts each picture's alt text where the picture was.",
+      "severity": "must"
+    },
+    {
+      "where": "guides/smitten-guide/v1.1/sections/010-smitten.typ, First steps",
+      "quote": "To bring in an old Word, PowerPoint, HTML or PDF file, or a website, ... following the `intake` skill (`smitten skills show intake`).",
+      "issue": "A PDF has its own skill. The `intake` skill says `For a PDF, read smitten skills show intake-pdf too`, and `smitten skills list` says `A PDF goes to smitten-intake-pdf`.",
+      "fix": "Add that a PDF also follows `intake-pdf` (`smitten skills show intake-pdf`).",
+      "severity": "should"
+    },
+    {
+      "where": "guides/smitten-guide/v1.1/sections/010-smitten.typ, smitten",
+      "quote": "checks, word for word, that no words got lost.",
+      "issue": "`smitten export` does not check words. The check is `smitten compare`, run when a source is brought in or a round is checked. It counts words with order aside (`smitten man show compare`) and drops repeated page furniture before counting. A person may believe each finished file is checked, and that moved words would be caught.",
+      "fix": "Say when the check runs (when an old document is brought in and after each round of changes), and that it looks for missing words, not their order.",
+      "severity": "should"
+    },
+    {
+      "where": "guides/smitten-guide/v1.1/sections/010-smitten.typ, Installing smitten",
+      "quote": "Five free fonts are there if you want them: `smitten install fonts` downloads them, and `smitten themes fonts gallery` makes a PDF that shows them.",
+      "issue": "Five is only the basic set. `smitten install fonts --extra` adds ten more, and any other Google font can be named (`smitten themes fonts man`, `smitten man show install`).",
+      "fix": "Say that `install fonts` downloads a basic set of five, and that `--extra` or a font name gets more.",
+      "severity": "should"
+    },
+    {
+      "where": "guides/smitten-guide/v1.1/sections/010-smitten.typ, smitten",
+      "quote": "Pandoc makes the HTML, DOCX, PPTX, EPUB, Markdown, AsciiDoc and plain text: those keep the words and pictures, but not the page layout.",
+      "issue": "Only HTML keeps the page header and footer (`smitten export` help: `html keeps the page header and footer as bars`). Comparing the committed clawd-and-smol-fry PDF with its Markdown reports 121 words lost, many of which look like page footer text.",
+      "fix": "Say that of these only the web page keeps the page header and footer.",
+      "severity": "could"
+    },
+    {
+      "where": "guides/smitten-guide/v1.1/sections/010-smitten.typ, smitten",
+      "quote": "Each document is kept as Typst source. Typst makes the PDF, PNG and SVG. Pandoc makes the HTML, DOCX, PPTX, EPUB, Markdown, AsciiDoc and plain text",
+      "issue": "This is not so for a doc started from a template. `smitten man show docs` says such a doc exports PDF only, because Pandoc cannot read a template.",
+      "fix": "Add that a doc started from a Typst template makes PDF only.",
+      "severity": "could"
+    },
+    {
+      "where": "guides/smitten-guide/v1.1/sections/010-smitten.typ, Getting Pandoc and Typst",
+      "quote": "smitten needs both programs on PATH.",
+      "issue": "PATH is not the only place. The program lookup in internal/tools/tools.go tries `SMITTEN_HOME`, then the folder beside the binary, then PATH.",
+      "fix": "Say that smitten looks on PATH, after `SMITTEN_HOME` and its own folder.",
+      "severity": "could"
+    }
+  ]
+}

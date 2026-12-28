@@ -1,11 +1,12 @@
 {
-  "date": "2026-12-25",
+  "date": "2026-12-27",
   "formats": {
     "pdf": {},
     "html": false
   },
   "theme": "smit-booklet",
   "title": "Clawd and Smol Fry",
+  "reviewers": ["smit-reviewer-layout-checker"],
   "authors": [
     "Joseph Gill"
   ],

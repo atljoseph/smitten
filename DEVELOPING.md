@@ -20,6 +20,7 @@ Everything about working on smitten itself is here, for people and for Claude. C
 
 - Look here first. A command: `guides/reference/commands.md` and its folder in `cmd/smitten/`. A rule: `guides/reference/rules.md` and `internal/rules/`. A setting: `guides/reference/settings.md` and `internal/settings/keys.go`. A skill: `skills/<name>.md`.
 - Search the big files (`guides/reference/commands.md`, `cmd/smitten/main.go`), then read only the part you need. Never read them whole.
+- Put a backup directly beside the repo folder, never inside it and nowhere else: `../smitten-backup-<date>`, with a word for what is in it when it is only a part (`../smitten-backup-<date>-workspaces`). Make one of `workspaces/` before you change many of its files, since git does not have them.
 - One task per session. End with a short handoff note: what changed, what was tested, what `smitten version` says now, what is left.
 - There is no decision log. What the tool does goes in the man text, which `go generate` turns into `guides/reference/`. Why code is odd goes in a comment beside it. A rule that must hold gets a test. An idea not built goes in `TODO.md`, which Git ignores.
 
@@ -42,13 +43,14 @@ Fry is the person at the keyboard.
 
 ## Running Go
 
-The sandbox cannot read any file named `go.sum`, so Go commands run outside the sandbox, in the repo root:
+In the repo root:
 
 ```
 export PATH="$HOME/.local/bin:$PATH" SMITTEN_REQUIRE_TOOLS=1
 go run -tags dev . <command> ...
 ```
 
+- An AI in Claude's sandbox: start Claude in the repo root, so it reads `.claude/settings.json`. That file lets the tests open a local port, and runs `go install` and `smitten open` outside the sandbox: give each as its own command, with nothing before it. Go also needs a build cache it can write: `export GOCACHE="$TMPDIR/gocache"`.
 - Typst and Pandoc live in `~/.local/bin`. Without them, the tests that need them print a skip; `SMITTEN_REQUIRE_TOOLS=1` turns a skip into a failure. poppler is not installed. To see a PDF page, render it with Typst (`#image("x.pdf", page: N)`, compiled to PNG).
 - A change is proven by a test that fails without it and passes with it. While working, test only the package you changed (`go test ./cmd/smitten/export`), without `-count=1`. Once, at the end of the task, run `./test.sh`: the full suite (`go test -count=1 ./...`) and `go vet ./...`. The only allowed skips are `TestMakeJPEG` and `TestMakeFixtures`.
 

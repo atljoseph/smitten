@@ -141,8 +141,8 @@ func TestLibQRLabelUnderTheCode(t *testing.T) {
 		`c-align == left`,
 		`sym.zws`,
 		`show figure.caption: it =>`,
-		`#let pic(src, alt: auto, caption: auto, caption-size: none, caption-wrap: none, caption-width: none, caption-align: none, label-size: none, label-wrap: none, label-width: none, label-align: none, ..args) = {`,
-		`let img = image(a.path, alt: alt-text, ..sizing, ..args)`,
+		`#let pic(src, alt: auto, caption: auto, caption-size: none, caption-wrap: none, caption-width: none, caption-align: none, label-size: none, label-wrap: none, label-width: none, label-align: none, margin: auto, ..args) = {`,
+		`let img = image(file, alt: alt-text, ..sizing, ..args)`,
 		`figure(body, caption: cap)`,
 		`<smitten-pic>`,
 	} {

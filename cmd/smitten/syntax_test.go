@@ -5,9 +5,12 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"regexp"
+	"slices"
 	"strings"
 	"testing"
 
+	"smitten/internal/assemble"
 	"smitten/internal/pdf"
 	"smitten/internal/snippets"
 	"smitten/internal/testutil"
@@ -16,9 +19,9 @@ import (
 func TestSyntaxListGoesDownByBranchAndType(t *testing.T) {
 	e := newEnv(t)
 	for args, want := range map[string][]string{
-		"":              {"smitten  8  ", "typst  28  "},
+		"":              {"smitten  11  ", "typst  29  "},
 		"smitten":       {"pic  ", "assets.smit.json  "},
-		"typst":         {"tables  5  table, ", "layout  10  ", "styling  6  "},
+		"typst":         {"tables  5  table, ", "layout  11  ", "styling  6  "},
 		"typst tables":  {"table  A two", "table-header  A table"},
 		"all":           {"== smitten: works only in smitten\n", "\n== typst: ", "\ngrid  layout  "},
 		"--all":         {"== smitten: works only in smitten\n", "\n== typst: "},
@@ -54,7 +57,7 @@ func TestSyntaxListGoesDownByBranchAndType(t *testing.T) {
 
 func TestSyntaxFind(t *testing.T) {
 	e := newEnv(t)
-	for words, want := range map[string]string{"merge": "table-spans", "CHECKBOX": "tick-list", "table sideways": "landscape", "color": "swatch"} {
+	for words, want := range map[string]string{"merge": "table-spans", "CHECKBOX": "tick-list", "table sideways": "landscape", "color": "swatch", "descent": "big-text", "expression plus": "helper"} {
 		if code, out, se := e.run(append([]string{"syntax", "find"}, strings.Fields(words)...)...); code != 0 || !strings.Contains(out, want) {
 			t.Errorf("find %s: %d %q %q", words, code, out, se)
 		}
@@ -136,6 +139,38 @@ func TestSyntaxGallery(t *testing.T) {
 }
 
 // The typst branch is plain Typst: each snippet compiles with nothing of smitten, and calls none of it.
+// What smitten adds is shown as it is added: every function has an example in the gallery, and every
+// option its signature names has a line there.
+func TestGalleryShowsEveryFunctionAndOption(t *testing.T) {
+	option := regexp.MustCompile(`([a-z-]+):`)
+	for _, f := range assemble.LibFuncs {
+		i := slices.IndexFunc(snippets.Examples, func(x snippets.Example) bool { return x.Name == f.Name })
+		if i < 0 {
+			t.Errorf("%s has no example: add it to snippets.Examples", f.Name)
+			continue
+		}
+		var names []string
+		for _, o := range snippets.Examples[i].Options {
+			names = append(names, strings.Split(o.Name, ", ")...)
+		}
+		for _, m := range option.FindAllStringSubmatch(f.Signature, -1) {
+			if !slices.Contains(names, m[0]) {
+				t.Errorf("%s: the gallery has no line for the option %s", f.Name, m[0])
+			}
+		}
+	}
+}
+
+// The size of a QR code holds its white border, and each place that names the size says so.
+func TestQRSizeSaysItHoldsTheBorder(t *testing.T) {
+	e := newEnv(t)
+	for _, a := range [][]string{{"qr", "man"}, {"syntax", "show", "qr"}, {"config", "show", "qr"}} {
+		if code, out, se := e.run(a...); code != 0 || !strings.Contains(out, "white border") {
+			t.Errorf("%v: %d %q %q", a, code, out, se)
+		}
+	}
+}
+
 func TestTypstSnippetsNeedNoSmitten(t *testing.T) {
 	testutil.RequireTools(t)
 	typst, err := exec.LookPath("typst")
@@ -190,5 +225,40 @@ func TestTypstSnippetsVetAndKeepTheirWords(t *testing.T) {
 		if !strings.Contains(string(b), w) {
 			t.Errorf("the html lost %q", w)
 		}
+	}
+}
+
+// The cover marks are shown as the printed sheet: the back cover left of the front one, and the two
+// insides on the other side.
+func TestCoverMarksAreShownAsAFoldedSheet(t *testing.T) {
+	testutil.RequireTools(t)
+	e := newEnv(t)
+	for _, name := range []string{"cover", "inner-cover", "inner-cover-opposite"} {
+		code, out, se := e.run("syntax", "try", name)
+		if files := strings.Fields(out); code != 0 || len(files) != 2 {
+			t.Errorf("try %s: %d, %q, %q: want the 2 sides of one sheet", name, code, out, se)
+		}
+	}
+	dest := filepath.Join(t.TempDir(), "g.pdf")
+	if code, _, se := e.run("syntax", "gallery", "smitten", "--out", dest); code != 0 {
+		t.Fatalf("%d %s", code, se)
+	}
+	d, err := pdf.Open(dest)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer d.Close()
+	shown := 0
+	for n := 1; n <= d.Pages(); n++ {
+		pg, err := d.ReadPage(n, pdf.Options{})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if text := strings.Join(pg.Lines, "\n"); strings.Contains(text, "Outside of the sheet") && strings.Contains(text, "Inside of the sheet") {
+			shown++
+		}
+	}
+	if shown != 3 {
+		t.Errorf("%d pages of the gallery show both sides of a sheet, want one for each mark", shown)
 	}
 }

@@ -19,6 +19,56 @@
     "source": "drawn for the example, from the cover",
     "license": "own work"
   },
+  "clawd-face-angel.svg": {
+    "alt": "Clawd with a halo.",
+    "source": "drawn for the example, from clawd.svg",
+    "license": "own work"
+  },
+  "clawd-face-bliss.svg": {
+    "alt": "Clawd laughing, eyes shut, cheeks pink.",
+    "source": "drawn for the example, from clawd.svg",
+    "license": "own work"
+  },
+  "clawd-face-cool.svg": {
+    "alt": "Clawd in sunglasses.",
+    "source": "drawn for the example, from clawd.svg",
+    "license": "own work"
+  },
+  "clawd-face-love.svg": {
+    "alt": "Clawd with hearts for eyes.",
+    "source": "drawn for the example, from clawd.svg",
+    "license": "own work"
+  },
+  "clawd-face-moose.svg": {
+    "alt": "Clawd with antlers.",
+    "source": "drawn for the example, from clawd.svg",
+    "license": "own work"
+  },
+  "clawd-face-proud.svg": {
+    "alt": "Clawd with stars for eyes and a big grin.",
+    "source": "drawn for the example, from clawd.svg",
+    "license": "own work"
+  },
+  "clawd-face-strong.svg": {
+    "alt": "Clawd in a red headband, ready to lift.",
+    "source": "drawn for the example, from clawd.svg",
+    "license": "own work"
+  },
+  "clawd-face-uhoh.svg": {
+    "alt": "Clawd looking away and sweating.",
+    "source": "drawn for the example, from clawd.svg",
+    "license": "own work"
+  },
+  "clawd-face-wink.svg": {
+    "alt": "Clawd, winking.",
+    "source": "drawn for the example, from clawd.svg",
+    "license": "own work"
+  },
+  "clawd-think.svg": {
+    "alt": "Clawd sitting on a line and thinking hard: feet swinging, a hand under the chin, gears turning overhead, and a barn in a thought bubble.",
+    "source": "drawn for the example, from clawd.svg",
+    "license": "own work"
+  },
   "clawd.svg": {
     "alt": "Clawd: a blocky orange creature with both arms up, smiling.",
     "source": "drawn for the example, from the cover",
@@ -235,12 +285,12 @@
     "license": "own work"
   },
   "fry-writes-rules.svg": {
-    "alt": "Night. Fry is mad, with steam over his head. He stands beside a big stone and carves seven rules on it with a hammer and chisel. The goat stands on top of the stone and eats a postage stamp with Clawd on it. Bits of stone lie in the grass.",
+    "alt": "Night. Fry is mad, with steam over his head. He stands beside a big rock and carves seven rules on it with a hammer and chisel. A ladder leans on the rock, and two of its rungs are eaten. The goat stands on top and eats a postage stamp with Clawd on it. Bits of stone lie in the grass.",
     "source": "drawn for the example, from read-to-clawd.svg",
     "license": "own work"
   },
   "fry-reads-by-fire.svg": {
-    "alt": "Night, with one bright star. Fry beams and reads the book Less Better More, with a heart on its back cover, to everyone at the campfire: Clawd, Bigfoot, Grug and Santa. The goat leans up on its back legs on the log next to Fry, with a torn piece of a page in its mouth, and Fry smiles at it and pulls on the other end. One log is empty, with a hot cup of coffee waiting on it. In the sky are a page, a heart and a big box of fries, over the words Less, Better and More. Under them some of the stars make a goat.",
+    "alt": "Night, with one bright star. Fry beams and reads the book Less Better More, with a heart on its back cover, to everyone at the campfire: Clawd, Bigfoot, Grug and Santa. The goat leans up on its back legs on the log next to Fry, with a torn piece of a page in its mouth, and Fry smiles at it and pulls on the other end. One log is empty, with a hot cup of coffee waiting on it. On the grass is a checkered picnic blanket with six things the goat has chewed, laid out in two rows: a necktie, a hinge, a ruler, a paintbrush, a red board and an eraser. In the sky are a page, a heart and a big box of fries, over the words Less, Better and More.",
     "source": "drawn for the example, from read-to-clawd-star.svg and christmas-fire-rider-arrives.svg",
     "license": "own work"
   },
@@ -324,8 +374,33 @@
     "source": "drawn for the example, from goat-eat.svg",
     "license": "own work"
   },
+  "goat-judge.svg": {
+    "alt": "The last page of an old mystery book: a list of titles in a frame. Under it the goat is the judge. It stands behind a small red table in a blue robe and a curly wig, and eats the gavel.",
+    "source": "drawn for the example",
+    "license": "own work"
+  },
+  "pencil-eraser-bite.svg": {
+    "alt": "A yellow pencil. The pink eraser on its end has a big bite out of it, and crumbs fly.",
+    "source": "drawn for the example",
+    "license": "own work"
+  },
+  "goat-eat-story.svg": {
+    "alt": "The last page of an old mystery book, with a list of titles and big bites out of it, and night behind the holes. The goat stands on the grass in the lowest one, in a judge's curly wig, and chews a strip of the page.",
+    "source": "drawn for the example, from goat-eat-foreword.svg and goat-judge.svg",
+    "license": "own work"
+  },
+  "goat-eat-foreword.svg": {
+    "alt": "A page of this book with big bites out of it, and night behind the holes. The goat stands on the grass in the lowest one and chews a strip of the page.",
+    "source": "drawn for the example, with the goat from fry-writes-rules.svg",
+    "license": "own work"
+  },
   "goat-eat-page.svg": {
     "alt": "The goat, eating a page.",
+    "source": "drawn for the example, from goat-eat.svg",
+    "license": "own work"
+  },
+  "goat-eat-clue.svg": {
+    "alt": "The goat, eating the note where Fry wrote why: keep goat out.",
     "source": "drawn for the example, from goat-eat.svg",
     "license": "own work"
   },
@@ -387,6 +462,126 @@
   "cave-no-door.svg": {
     "alt": "Fry's cave has a hole where the door should be, and a dashed line shows the missing door. The goat walks out with Fry's fries in its mouth.",
     "source": "drawn for the example, from small-door.svg and read-to-clawd.svg",
+    "license": "own work"
+  },
+  "card-fry-face.svg": {
+    "alt": "Fry, with a small smile, in front of a pale moon.",
+    "source": "drawn for the cards",
+    "license": "own work"
+  },
+  "card-fry-lifts-clawd.svg": {
+    "alt": "In front of a big moon, Fry, with a small smile, holds clawd up overhead with both hands. Clawd smiles too, arms up. One bright star shines.",
+    "source": "drawn for the cards",
+    "license": "own work"
+  },
+  "card-high-five.svg": {
+    "alt": "In front of a big moon, Fry and clawd high five. The goat stands on clawd and eats a business card. One bright star shines.",
+    "source": "drawn for the cards",
+    "license": "own work"
+  },
+  "card-fry-box-tall.svg": {
+    "alt": "A big cream box of fries with orange stripes and a smile on it. Fry stands in front with his tea and waves. Clawd stands next to Fry with both arms up.",
+    "source": "drawn for the cards",
+    "license": "own work"
+  },
+  "card-fry-box-wide.svg": {
+    "alt": "A big cream box of fries with red stripes and a smile on it, in the sun. Fry stands on the left with his tea and waves. Clawd stands on the right, and the goat behind it eats three fries.",
+    "source": "drawn for the cards",
+    "license": "own work"
+  },
+  "card-carton-tall.svg": {
+    "alt": "The front of a tall box of fries, cream with orange stripes, with an empty label.",
+    "source": "drawn for the cards",
+    "license": "own work"
+  },
+  "card-carton-wide.svg": {
+    "alt": "The front of a wide box of fries, cream with red stripes, with an empty label.",
+    "source": "drawn for the cards",
+    "license": "own work"
+  },
+  "card-clawd-bench.svg": {
+    "alt": "Clawd sits on a bench, swings its feet and thinks of a barn. Fry stands beside the bench with his tea and holds out one page.",
+    "source": "drawn for the cards",
+    "license": "own work"
+  },
+  "card-bench-goat.svg": {
+    "alt": "Fry and clawd are up on a bench. The goat has bitten off the end of it.",
+    "source": "drawn for the cards",
+    "license": "own work"
+  },
+  "card-paper-tower.svg": {
+    "alt": "Clawd holds up a tall stack of paper with the goat on top, eating a page. Fry stands by with his tea and one page.",
+    "source": "drawn for the cards",
+    "license": "own work"
+  },
+  "card-goat-chase.svg": {
+    "alt": "The goat runs after clawd and eats the pages. Fry stands by with his tea and one page.",
+    "source": "drawn for the cards",
+    "license": "own work"
+  },
+  "card-icon-less.svg": {
+    "alt": "A page with two short lines of writing.",
+    "source": "cut from fry-reads-by-fire.svg",
+    "license": "own work"
+  },
+  "card-icon-better.svg": {
+    "alt": "An orange heart.",
+    "source": "cut from fry-reads-by-fire.svg",
+    "license": "own work"
+  },
+  "card-icon-more.svg": {
+    "alt": "A red box of fries that sparkles.",
+    "source": "cut from fry-reads-by-fire.svg",
+    "license": "own work"
+  },
+  "card-goat-hill.svg": {
+    "alt": "Night. The goat walks away down the hill. At the top clawd stands by a chair with only two legs, tipping over, and says \"goat approve.\"",
+    "source": "drawn for the cards, from goat-down-hill.svg",
+    "license": "own work"
+  },
+  "card-mountain-goat.svg": {
+    "alt": "Night, with one bright star and a moon. The goat stands on top of a tall rock and eats a stamp. A long ladder leans on the rock, and two of its rungs are broken. Clawd is on the ladder, under the broken rungs. Fry stands at the bottom with his tea, smiles and waves.",
+    "source": "drawn for the cards, from fry-writes-rules.svg",
+    "license": "own work"
+  },
+  "card-smol-fry-title-light.svg": {
+    "alt": "SMOL FRY, in rough cave letters.",
+    "source": "cut from clawd-and-smol-fry-title.svg",
+    "license": "own work"
+  },
+  "card-fry-goat.svg": {
+    "alt": "Fry stands with his tea in one hand and holds out a page in the other. The goat stands facing Fry and eats a page.",
+    "source": "drawn for the cards, from card-goat-chase.svg",
+    "license": "own work"
+  },
+  "card-cut-fry-front.svg": {
+    "alt": "Fry, cut out of paper, with a white edge and a gray line to cut on. He has spiky black hair, big sleepy eyes and a smile. His beard is most of him.",
+    "source": "drawn for the cards",
+    "license": "own work"
+  },
+  "card-cut-fry-back.svg": {
+    "alt": "The back of Fry, cut out of paper: his black hair and his brown robe with a patch. On the robe a small paper goat eats a page.",
+    "source": "drawn for the cards",
+    "license": "own work"
+  },
+  "card-cut-clawd-front.svg": {
+    "alt": "Clawd, cut out of orange paper, with a white edge and a gray line to cut on. Two black eyes and a big smile.",
+    "source": "drawn for the cards",
+    "license": "own work"
+  },
+  "card-cut-clawd-back.svg": {
+    "alt": "The back of clawd, cut out of orange paper.",
+    "source": "drawn for the cards",
+    "license": "own work"
+  },
+  "card-clawd-hop.svg": {
+    "alt": "Clawd in the air, both arms up, with a big smile.",
+    "source": "drawn for the cards",
+    "license": "own work"
+  },
+  "card-clawd-face.svg": {
+    "alt": "Clawd's face, with two black eyes and a smile.",
+    "source": "drawn for the cards",
     "license": "own work"
   }
 }

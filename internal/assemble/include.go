@@ -326,6 +326,11 @@ func QRFile(url string) string {
 	return "/_smitten/qr/" + Hash(url) + ".png"
 }
 
+// QRBareFile is the stage path of the same code with no border, for margin: 0.
+func QRBareFile(url string) string {
+	return strings.TrimSuffix(QRFile(url), ".png") + "-bare.png"
+}
+
 // LinkUse is one use of a link name: the name and the 1-based line of the call.
 type LinkUse struct {
 	Name string

@@ -52,10 +52,13 @@ func RunFormats(args []string, c cli.IO) int {
 			made[f] = append(made[f], e.Name())
 		}
 	}
+	for _, f := range []string{settings.Booklet, settings.BookletSeq} {
+		made[f] = []string{"smit-default"} // the others set their own page, wider than tall
+	}
 	rows := []formatRow{}
 	for _, f := range settings.FormatOrder {
 		prog := "Pandoc"
-		if typstFormat(f) {
+		if settings.TypstFormat(f) {
 			prog = "Typst"
 		}
 		th := made[f]

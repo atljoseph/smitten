@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-29",
+  "formats": {
+    "pdf": {},
+    "html": false
+  },
+  "title": "Clawd Hopper's cards",
+  "text": {
+    "font": "smit-headline"
+  },
+  "links": {
+    "contact": "https://github.com/atljoseph/smitten"
+  },
+  "colors": {
+    "named": {
+      "paper": "#ffffff",
+      "cream": "#f4ead6",
+      "black": "#101114",
+      "ink": "#17202b",
+      "gold": "#d8a441",
+      "green": "#1e4d40",
+      "clawd": "#d97757",
+      "mouth": "#7a2f1b",
+      "dots": "#c9ccd0"
+    }
+  },
+  "page": {
+    "header": false,
+    "footer": false
+  }
+}

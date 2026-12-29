@@ -32,6 +32,7 @@ func could(format string, a ...any) *exitErr {
 
 type options struct {
 	workspace, config, format, out string
+	sheet                          string // the paper the pdf comes out on, over the doc's own setting
 	preview                        bool
 	allVersions                    bool // every version of the doc, not the current one
 	watch                          bool // keep running and rerun the export when the doc's files change
@@ -134,14 +135,7 @@ func (s *session) job(doc, version string, wantFormat string) (*job, *exitErr) {
 	all := res.Settings.FormatNames()
 	switch {
 	case wantFormat != "":
-		found := false
-		for _, f := range all {
-			// png is made from the same source as pdf, so a doc that exports pdf can be asked for png pages
-			if f == wantFormat || (wantFormat == "png" && f == "pdf") {
-				found = true
-			}
-		}
-		if !found {
+		if !res.Settings.CanExport(wantFormat) {
 			extra = append(extra, rules.Finding{Rule: rules.BadOption, File: "manuscript.smit.json",
 				Message: fmt.Sprintf("this doc does not export %s; it exports: %s", wantFormat, strings.Join(all, ", "))})
 		} else {
@@ -173,7 +167,7 @@ func (s *session) job(doc, version string, wantFormat string) (*job, *exitErr) {
 	extra = append(extra, afs...)
 	// programs
 	for _, f := range j.formats {
-		if typstFormat(f) {
+		if settings.TypstFormat(f) {
 			if j.typst == "" {
 				ti := tools.Inspect(s.home, "typst")
 				if msg := ti.Problem(); msg != "" {
@@ -208,13 +202,10 @@ func (s *session) job(doc, version string, wantFormat string) (*job, *exitErr) {
 	return j, nil
 }
 
-// typstFormat reports whether Typst makes the format; Pandoc makes the others.
-func typstFormat(f string) bool { return f == "pdf" || f == "png" || f == "svg" }
-
 // needsPandoc reports whether any format of the job is written by Pandoc.
 func (j *job) needsPandoc() bool {
 	for _, f := range j.formats {
-		if !typstFormat(f) {
+		if !settings.TypstFormat(f) {
 			return true
 		}
 	}

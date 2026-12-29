@@ -13,6 +13,7 @@ import (
 	"smitten/internal/cli"
 	"smitten/internal/reference"
 	"smitten/internal/session"
+	"smitten/internal/settings"
 	"smitten/internal/snippets"
 )
 
@@ -64,7 +65,7 @@ func (r *renderer) example(name, dir, format string) ([]string, error) {
 	}
 	x := snippets.Examples[i]
 	paper := "a6"
-	if x.Landscape {
+	if x.Landscape || x.Booklet {
 		paper = "a5"
 	}
 	ms := map[string]any{"title": "Example", "assets": []any{map[string]string{"alias": "local", "path": "assets"}},
@@ -75,14 +76,40 @@ func (r *renderer) example(name, dir, format string) ([]string, error) {
 		}
 	}
 	picture, data := snippets.Picture()
+	as := format
+	if x.Booklet { // two pages share the picture, so the words are larger
+		as = settings.Booklet
+		ms["text"] = map[string]string{"size": "30pt", "h1": "40pt"}
+	}
 	files, err := r.Export(dir, gallery.Doc{Text: snippets.ExampleText(name), Settings: ms, Files: map[string][]byte{
 		"documents/example/v1/assets/" + picture:       data,
 		"documents/example/v1/assets/assets.smit.json": []byte(snippets.PictureEntry()),
-	}}, format)
+	}}, as)
+	if err == nil && x.Booklet && format == "png" {
+		files, err = r.sides(dir, files[0])
+	}
 	if err != nil {
 		return nil, fmt.Errorf("%s: %w", name, err)
 	}
 	return files, nil
+}
+
+// sides makes a png of each side of the booklet's sheet, since a booklet is only ever a PDF.
+func (r *renderer) sides(dir, booklet string) ([]string, error) {
+	b, err := os.ReadFile(booklet)
+	if err != nil {
+		return nil, err
+	}
+	const page = "#set page(width: auto, height: auto, margin: 0pt)\n#image(\"booklet.pdf\", page: 1)\n#pagebreak()\n#image(\"booklet.pdf\", page: 2)\n"
+	dir = filepath.Join(dir, "sides")
+	in := filepath.Join(dir, "in.typ")
+	if err := gallery.Write(dir, map[string][]byte{"booklet.pdf": b, "in.typ": []byte(page)}); err != nil {
+		return nil, err
+	}
+	if err := r.Compile(in, filepath.Join(dir, "side-{0p}.png")); err != nil {
+		return nil, err
+	}
+	return gallery.Made(dir, "png")
 }
 
 // outDir is where the files go that no --out names.
@@ -187,6 +214,7 @@ type tile struct {
 	Branch, Type, Name, Summary, Code, Settings, SettingsFile, Note string
 	gallery.Picture
 	Full    bool
+	Booklet bool
 	Options []snippets.Option
 }
 
@@ -211,6 +239,7 @@ func (r *renderer) tile(e entry) (tile, error) {
 	for _, x := range snippets.Examples {
 		if e.Branch == snippets.Smitten && x.Name == e.Name {
 			t.Code, t.Settings, t.SettingsFile, t.Options = snippets.ExampleText(x.Name), x.Settings, x.SettingsFile, x.Options
+			t.Booklet, t.Note = x.Booklet, x.Note
 		}
 	}
 	files, err := r.render(e, "pdf")
@@ -239,7 +268,15 @@ const galleryPage = `#set page(paper: "us-letter", flipped: true, margin: 0.55in
     [Code on the left, result on the right.]
   }
   // a smitten example has a page's margins around it: only the part with the example is shown
-  let shot(p) = if t.Branch == "smitten" {
+  // a booklet is shown as its whole printed sheet, one side under the other, with the fold drawn in
+  let shot(p) = if t.Booklet {
+    [#if p == 1 [Outside of the sheet] else [Inside of the sheet], with the fold in the middle]
+    v(-0.6em)
+    box(stroke: 0.6pt + gray, width: 72%, clip: true, {
+      image(t.File, page: p, width: 100%)
+      place(top + center, line(angle: 90deg, length: 100%, stroke: (paint: gray, thickness: 0.6pt, dash: "dashed")))
+    })
+  } else if t.Branch == "smitten" {
     box(stroke: 0.6pt + gray, width: 100%, height: 2.3in, clip: true, place(top + left, dy: if t.Name == "landscape" { -0.2in } else { -0.75in }, image(t.File, page: p, width: 4.8in, height: 4.8in * if t.Name == "landscape" { 148 / 210 } else { 148 / 105 })))
   } else { box(stroke: 0.6pt + gray, image(t.File, page: p, width: 100%, ..if t.Full { (height: 4in, fit: "contain") })) }
   block(breakable: false, width: 100%, above: 1.8em, {
@@ -257,7 +294,7 @@ const galleryPage = `#set page(paper: "us-letter", flipped: true, margin: 0.55in
           for o in t.Options { block(above: 0.6em, par(hanging-indent: 1em)[#raw(o.Name) #o.Text]) }
         }
       },
-      grid(columns: (1fr,) * calc.min(t.Pages, 3), gutter: 6pt, ..range(1, t.Pages + 1).map(shot)))
+      grid(columns: (1fr,) * if t.Booklet { 1 } else { calc.min(t.Pages, 3) }, gutter: 6pt, ..range(1, t.Pages + 1).map(shot)))
   })
 }
 `

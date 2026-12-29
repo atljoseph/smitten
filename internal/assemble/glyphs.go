@@ -30,7 +30,7 @@ func MissingGlyphs(typst string, env, fontDirs []string, dir string, res *settin
 	if err != nil {
 		return nil, err
 	}
-	if err := writeFile(filepath.Join(dir, "_smitten", "lib.typ"), Lib(ImageFiles(res.Aliases), qrs, res.Settings.Links, qrSizeOf(res), imageWidthOf(res), captionsOf(res), false)); err != nil {
+	if err := writeFile(filepath.Join(dir, "_smitten", "lib.typ"), Lib(ImageFiles(res.Aliases), qrs, res.Settings.Links, qrSizeOf(res), imageWidthOf(res), captionsOf(res), false)+coverCalls); err != nil {
 		return nil, err
 	}
 	args := []string{"compile", "--root", ".", "--pdf-standard", "a-2b"}

@@ -2,6 +2,24 @@
 
 What changed for people who use smitten, newest first. Until 0.0.8 it was called docsmith.
 
+## 0.0.30 (2026-12-28)
+
+- An AI that runs smitten is told to run `smitten open` alone, once, and only when you ask. Joined to another command, such as `| tail`, its sandbox blocks it and nothing opens. When an open fails, the message now says so and what to run.
+- An AI that runs smitten is told how to look at a page: export it as PNG and look at the pictures. One spent a whole session measuring a PDF it could have looked at. To put both rules in your own CLAUDE.md, run `smitten install agent claude <folder>` again.
+- `smitten qr man`, `smitten syntax show qr` and the `qr.size` setting say what the size measures: the whole picture, with the white border a scanner needs. The code itself is about three quarters of it for a short link. The border is four squares on each side. `#qr(url, size: 1in, margin: 0)` leaves it out, so the code is exactly 1in; keep white space around it yourself. Without `margin`, a code looks as it did.
+- `smitten docs new <doc> --as v1 --template business-cards` is new: two-sided business cards on letter paper, in two looks, plain and dark. Each comes in three real sizes, standing up and lying down: a golden card (1.618 to 1), a bank card and the US card. It has a made-up name, phone and address at the top: put yours in there once, and every card follows. The first page shows both looks, and every page has links to the look before, the next one and the Table of Contents. Small dots and marks show where to cut, and the color runs past the cut. The colors are named in `manuscript.smit.json`. There are two examples: [Smol Fry's](examples/exports/smol-fry-cards/smol-fry-cards-v1.pdf) and [Clawd Hopper's](examples/exports/clawd-hopper-cards/clawd-hopper-cards-v1.pdf).
+- `smitten syntax show big-text` is new: big text with the gap you choose under it. A plain `#v()` only makes that gap bigger. `smitten syntax show helper` says to put an expression of more than one line inside `( )`.
+- The layout gate, `smit-reviewer-gate-layout`, also looks for text that crowds one edge of its box, and for a block that sits off-center.
+- A PDF can come out on another paper than the page it is laid out on. `"sheet": "us-letter"` in `formats.pdf` makes a half-letter page fill a letter sheet: the page grows to the shape of the sheet, and is then made larger. `smitten export <doc> --sheet us-digest` makes one more PDF on the paper you name. The file's name says the paper: `<doc>-<version>-us-letter.pdf`.
+- The PDF of [Fry Say Less Better More](examples/exports/fry-say-less-better-more/fry-say-less-better-more-v1-us-letter.pdf) is letter size now, so it prints on plain paper, with its pictures out to the edges. It was half of that.
+- That book has three new pages: Fry's prompt for a new door, filled in by Clawd, inside the front cover; a page to write your own ask on; and more story by Fry, judged by the goat, inside the back cover.
+- `smitten export <doc> --format booklet` prints a doc as a small book on letter or A4 paper: half-size pages, two on each side of a sheet, in folding order. Print it two-sided, flip on the short edge, fold and staple. It is a file of its own, `<doc>-<version>-booklet.pdf`, so the PDF and the other formats stay in reading order.
+- A doc that exports a PDF can be asked for it with no setting. It is made only when you ask; to make it at every export, add `"booklet": {}` to `formats`.
+- `smitten export <doc> --format booklet-seq` shows that small book lying open: the back and front cover first, then pages 2 and 3, 4 and 5, to the end. Look at it to see which pages face each other and where the white ones are, before you print. It is `<doc>-<version>-booklet-seq.pdf`, and it is not for folding.
+- A page can say it is a cover. `#cover("front")` and `#cover("back")` mark the outside of the booklet, and `#inner-cover("front")` and `#inner-cover("back")` the insides. `#inner-cover-opposite("back")` marks the page that faces the inside of the back cover, so white pages never come between the two. A marked page stays in its place when you add or cut pages. The other formats do not change. When the booklet needs white pages, the export says which ones they are. See both in `smitten syntax gallery`.
+- `smitten extract` reads the text of a PDF whose pages were placed whole inside other pages, such as a booklet. It came out as garbage.
+- In the `smit-default` theme, a `us-digest` or `a5` page has smaller margins: 0.7 inches at the sides, not 1. A doc that sets its own margins looks the same.
+
 ## 0.0.29 (2026-12-27)
 
 - Thirteen AI readers are built in now; there was one. Each looks for one kind of failure, and says what is always a must-fix. `smitten roles man` and `guides/reference/roles.md` have them in a table: what each catches, when it runs, how heavy it is and where it came from.
@@ -19,7 +37,7 @@ What changed for people who use smitten, newest first. Until 0.0.8 it was called
 - `smitten export --format png` gives the pages of the PDF in the PDF's own paper size, header and footer, also when the doc does not list PNG.
 - An AI that runs smitten is told to put every argument in double quotes, so a path with a space in it works. `smitten start-here` says it too.
 - A reader gets every page picture before it starts, and is told never to render or build anything to see the doc. One tried to write its own PDF viewer. A page that will not open is reported, not guessed at.
-- The book [Fry Say Less Better More](examples/exports/fry-say-less-better-more/fry-say-less-better-more-v1.pdf) has new pages and pictures: Fry writes the rules, what to do when a long chat wanders, and Fry reads by the fire.
+- The book [Fry Say Less Better More](examples/exports/fry-say-less-better-more/fry-say-less-better-more-v1-us-letter.pdf) has new pages and pictures: Fry writes the rules, what to do when a long chat wanders, and Fry reads by the fire.
 - To put the new rules in your own CLAUDE.md, run `smitten install agent claude <folder>` again.
 
 ## 0.0.28 (2026-12-27)
@@ -34,7 +52,7 @@ What changed for people who use smitten, newest first. Until 0.0.8 it was called
 - It also tells an AI to find the cause of a problem, make the smallest change that fixes it, and say so when it sees it another way.
 - `smitten reviews list` and `smitten iterations list` take `--doc <doc>/<version>`, as the other lists do. They said there was nothing, so an AI could think nobody had read the doc.
 - smitten tells an AI to keep all your requests in one review, with the time of each, until the whole panel reads again, and to save small requests in a row as one round. Each one used to become its own file. In a public repo it writes them in plain words and leaves out anything private.
-- New example: the book [Fry Say Less Better More](examples/exports/fry-say-less-better-more/fry-say-less-better-more-v1.pdf), seven rules for your AI.
+- New example: the book [Fry Say Less Better More](examples/exports/fry-say-less-better-more/fry-say-less-better-more-v1-us-letter.pdf), seven rules for your AI.
 - The picture at the top of the README: Santa's sleigh, pulled by a goat, crosses the moon.
 
 ## 0.0.26 (2026-12-26)

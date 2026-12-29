@@ -187,6 +187,9 @@ func (m *Maker) Export(ws string, d Doc, format string) ([]string, error) {
 	if format == "png" || format == "svg" { // the pages have a folder of their own
 		out = settings.ExportFolder(out, settings.ExportName("example", "v1"), format)
 	}
+	if settings.BookletPages(format) { // a PDF, with a name of its own
+		format = "pdf"
+	}
 	return Made(out, format)
 }
 

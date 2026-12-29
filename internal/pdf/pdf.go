@@ -68,6 +68,21 @@ func (d *Doc) Pages() (n int) {
 	return d.r.NumPage()
 }
 
+// Sizes is the width and height of every page, in points, as its MediaBox gives them. A page with no
+// box of its own takes the one of the group it is in.
+func (d *Doc) Sizes() (out [][2]float64) {
+	defer func() { _ = recover() }()
+	for n := 1; n <= d.r.NumPage(); n++ {
+		v := d.r.Page(n).V
+		for v.Key("MediaBox").Len() != 4 && !v.Key("Parent").IsNull() {
+			v = v.Key("Parent")
+		}
+		b := v.Key("MediaBox")
+		out = append(out, [2]float64{b.Index(2).Float64() - b.Index(0).Float64(), b.Index(3).Float64() - b.Index(1).Float64()})
+	}
+	return out
+}
+
 // Meta returns the file's own title, subject, keywords and author strings, in that order,
 // leaving out empty ones. These are the strings extract lists as hidden text of kind metadata.
 func (d *Doc) Meta() (out [][2]string) {
@@ -141,7 +156,7 @@ func (d *Doc) ReadPage(n int, o Options) (pg Page, err error) {
 	if p.V.IsNull() {
 		return pg, fmt.Errorf("page %d not found", n)
 	}
-	w := &walker{d: d, page: p, opt: o, g: gstate{ctm: ident}}
+	w := &walker{d: d, res: p.Resources(), opt: o, g: gstate{ctm: ident}}
 	w.run(p.V.Key("Contents"), 0)
 	w.flush()
 	pg.Colors = w.colors
@@ -236,9 +251,9 @@ type gstate struct {
 }
 
 type walker struct {
-	d    *Doc
-	page lp.Page
-	opt  Options
+	d   *Doc
+	res lp.Value // the fonts, pictures and colour spaces the content being walked names: the page's, or a form's own
+	opt Options
 
 	g      gstate
 	stack  []gstate
@@ -301,7 +316,7 @@ func (w *walker) fontFor(name string) *lp.Font {
 	if f, ok := w.fonts[name]; ok {
 		return f
 	}
-	f := w.page.Font(name)
+	f := lp.Font{V: w.res.Key("Font").Key(name)}
 	w.fonts[name] = &f
 	return &f
 }
@@ -632,17 +647,23 @@ func (w *walker) nextLine() {
 }
 
 func (w *walker) xobject(name string, depth int) {
-	x := w.page.Resources().Key("XObject").Key(name)
+	x := w.res.Key("XObject").Key(name)
 	switch x.Key("Subtype").Name() {
 	case "Image":
 		if !w.opt.NoImages {
 			w.images = append(w.images, w.d.image(x, w.opt))
 		}
 	case "Form":
-		saved := w.g
+		g, res, fonts, widths, enc, gw, tfs := w.g, w.res, w.fonts, w.widths, w.enc, w.gw, w.tfs
 		st := append([]gstate(nil), w.stack...)
+		if m := x.Key("Matrix"); m.Len() == 6 {
+			w.g.ctm = mat{m.Index(0).Float64(), m.Index(1).Float64(), m.Index(2).Float64(), m.Index(3).Float64(), m.Index(4).Float64(), m.Index(5).Float64()}.mul(w.g.ctm)
+		}
+		if r := x.Key("Resources"); !r.IsNull() { // a form without its own uses the page's
+			w.res, w.fonts, w.widths = r, nil, nil
+		}
 		w.run(x, depth+1)
-		w.g, w.stack = saved, st
+		w.g, w.stack, w.res, w.fonts, w.widths, w.enc, w.gw, w.tfs = g, st, res, fonts, widths, enc, gw, tfs
 	}
 }
 
@@ -663,7 +684,7 @@ func (w *walker) spaceKind(name string) (kind string) {
 	case "DeviceCMYK", "CMYK":
 		return "cmyk"
 	}
-	v := w.page.Resources().Key("ColorSpace").Key(name)
+	v := w.res.Key("ColorSpace").Key(name)
 	if v.Kind() == lp.Name {
 		return w.spaceKind(v.Name())
 	}

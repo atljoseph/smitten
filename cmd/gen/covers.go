@@ -15,7 +15,7 @@ const (
 )
 
 var (
-	exportLink = regexp.MustCompile(`(?:(examples|guides)/)?exports/([\w-]+)/([\w-]+)-(v\d+)\.(\w+)`)
+	exportLink = regexp.MustCompile(`(?:(examples|guides)/)?exports/([\w-]+)/([\w-]+?)-(v\d+)((?:-[a-z0-9]+)*)\.(\w+)`)
 	shownCover = regexp.MustCompile(`<a href="([^"]+\.pdf)"><img src="(covers/[^"]+\.png)"`)
 )
 
@@ -87,7 +87,7 @@ func covers() error {
 
 // exportPath is the file a link to an export names, for one version, from the repo root.
 func exportPath(m []string, version string) string {
-	return fmt.Sprintf("%s/exports/%s/%s-%s.%s", linkWorkspace(m), m[2], m[3], version, m[5])
+	return fmt.Sprintf("%s/exports/%s/%s-%s%s.%s", linkWorkspace(m), m[2], m[3], version, m[5], m[6])
 }
 
 // linkWorkspace is the workspace of a link. A link in examples/README.md to its own exports names none.
@@ -118,12 +118,13 @@ func relink(path string) error {
 		}
 		file := exportPath(m, version)
 		if _, err := os.Stat(file); err != nil {
-			if _, failed = export(linkWorkspace(m), m[2], m[5]); failed != nil {
+			if _, failed = export(linkWorkspace(m), m[2], m[6]); failed != nil {
 				return link
 			}
 			fmt.Println(file)
 		}
-		return strings.TrimSuffix(link, m[4]+"."+m[5]) + version + "." + m[5]
+		end := m[5] + "." + m[6] // -us-letter.pdf for a PDF on a sheet, else .pdf
+		return strings.TrimSuffix(link, m[4]+end) + version + end
 	})
 	if failed != nil || text == string(b) {
 		return failed

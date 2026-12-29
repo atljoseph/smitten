@@ -607,7 +607,7 @@ func (j *job) newPictures(qrs []string) *pictures {
 		p.links[j.res.Settings.Links[n]] = n
 	}
 	for _, u := range qrs {
-		p.qrs[assemble.QRFile(u)] = u
+		p.qrs[assemble.QRFile(u)], p.qrs[assemble.QRBareFile(u)] = u, u
 	}
 	return p
 }

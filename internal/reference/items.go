@@ -75,6 +75,9 @@ func ExportMan() string {
 | Make every format of a doc's current version | ` + "`smitten export <doc>`" + ` |
 | Make one version | ` + "`smitten export <doc> <version>`" + ` |
 | Make one format only | ` + "`smitten export <doc> --format pdf`" + ` |
+| Get the PDF on another paper, such as a small book on letter | ` + "`smitten export <doc> --sheet us-letter`" + ` |
+| Print it as a small book: letter or A4 paper, folded and stapled | ` + "`smitten export <doc> --format booklet`" + ` |
+| See that small book lying open, two pages side by side | ` + "`smitten export <doc> --format booklet-seq`" + ` |
 | Look at it without touching the exports folder | ` + "`smitten export <doc> --preview`" + ` |
 | Put the files somewhere else, such as a temporary folder for a check | ` + "`smitten export <doc> --out <folder>`" + ` |
 | Remake the files on every save, until Ctrl+C | ` + "`smitten export <doc> --watch`" + ` |
@@ -85,6 +88,10 @@ Each doc has a folder in the exports folder, with every version in it: ` + "`<do
 **Which formats.** The ` + "`formats`" + ` setting of the workspace, the doc or the version names them; ` + "`smitten config <doc>`" + ` prints the ones in use and where each was set. ` + "`--format`" + ` makes one format for this run only and changes no setting.
 
 **What each keeps.** PDF, PNG and SVG come from Typst and show the page as designed; PNG and SVG are one file per page, in a folder of their own. HTML, DOCX and PPTX come from Pandoc: they keep the text, headings, lists, tables, links and pictures, but page layout is lost or flattened.
+
+**The paper.** ` + "`papersize`" + ` in ` + "`formats.pdf`" + ` is the page the doc is laid out on. To print a small page on the paper you have, add ` + "`\"sheet\": \"us-letter\"`" + `: the page grows to the shape of a letter sheet, and is then made as large as the sheet. Text flows to the new width. A picture that runs to the edges has to be drawn wide enough, so look before you print. The file's name says the paper: ` + "`<doc>-<version>-us-letter.pdf`" + `. ` + "`--sheet`" + ` does the same for one run. The papers are ` + settings.SheetChoice() + `.
+
+**The booklet.** The doc is laid out again on half-size pages, and two go on each side of a sheet, in folding order: ` + "`<doc>-<version>-booklet.pdf`" + `. Print it two-sided, flip on the short edge, keep the sheets in the order they come out, fold the stack and staple the fold. Text flows to fit the small page. A picture or a cover drawn for a full page may be cut off, so look before you print. The pages must be taller than wide, so of the built-in themes only ` + "`smit-default`" + ` makes one; ` + "`smit-booklet`" + ` is for a doc written as a booklet from the start. Mark the covers with ` + "`#cover(\"front\")` and `#cover(\"back\")`" + `, and the pages inside them with ` + "`#inner-cover(\"front\")` and `#inner-cover(\"back\")`" + `. ` + "`#inner-cover-opposite(\"back\")`" + ` marks the page that faces the inside of the back cover. A marked page stays in its place, and the white pages go before the marked ones at the back. The sheets are hard to read in folding order, so ` + "`--format booklet-seq`" + ` makes ` + "`<doc>-<version>-booklet-seq.pdf`" + `: the same pages, white ones too, as the open book shows them, with the back and front cover first. Each of the two is made only when you ask, unless ` + "`formats`" + ` lists it.
 
 **When it stops.** An error in the doc stops the export, and nothing is written; a warning does not stop it. ` + "`smitten vet <doc>`" + ` lists both.
 `

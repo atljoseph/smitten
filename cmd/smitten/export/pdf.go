@@ -54,25 +54,25 @@ func (j *job) pageValue(t *settings.Text) any {
 // themeSettings is _smitten/settings.json, the one argument of the theme's conf function.
 func (j *job) themeSettings(format string) map[string]any {
 	st := j.res.Settings
-	// A doc that exports pdf can be asked for png pages it does not list. They are the pdf's pages,
-	// so they take the pdf's paper size, header and footer.
-	if _, listed := st.Formats[format]; !listed && typstFormat(format) {
-		format = "pdf"
-	}
-	page := st.PageFor(format)
+	options, page := st.OptionsFor(format), st.PageFor(format)
 	m := map[string]any{
 		"title":   j.res.Layers.Manuscript.Title,
 		"version": j.res.Version,
 		"date":    j.date(),
 		"lang":    "en",
-		"paper":   "us-letter",
+		"paper":   settings.DefaultPaper,
 		"skip":    []any{},
 	}
-	if v, ok := st.Formats[format]["lang"].(string); ok && v != "" {
+	if v, ok := options["lang"].(string); ok && v != "" {
 		m["lang"] = v
 	}
-	if v, ok := st.Formats[format]["papersize"].(string); ok && v != "" {
+	if v, ok := options["papersize"].(string); ok && v != "" {
 		m["paper"] = v
+	}
+	if !settings.BookletPages(format) {
+		if size, ok := settings.PageShape(m["paper"].(string), j.sheet()); ok {
+			m["width"], m["height"] = size[0], size[1]
+		}
 	}
 	if page.Header != nil && !page.Header.Off {
 		m["header"] = j.pageValue(page.Header)
@@ -124,8 +124,8 @@ func (j *job) themeSettings(format string) map[string]any {
 	return m
 }
 
-// makeTypst compiles the stage folder for pdf, png or svg. For pdf, dest is the file; for the
-// others it is a folder that gets one file per page, named <doc>-<version>-<page>.<ext>.
+// makeTypst compiles the stage folder for a format Typst makes. For pdf, booklet and booklet-seq, dest is the file;
+// for png and svg it is a folder that gets one file per page, named <doc>-<version>-<page>.<ext>.
 func (j *job) makeTypst(p *assemble.Prepared, format, dest string) ([]string, error) {
 	stage, err := j.stage(p, format)
 	if err != nil {
@@ -134,7 +134,10 @@ func (j *job) makeTypst(p *assemble.Prepared, format, dest string) ([]string, er
 	args := []string{"compile", "--root", "."}
 	args = append(args, tools.FontArgs(j.fontDirs)...)
 	switch format {
-	case "pdf":
+	case "pdf", settings.Booklet, settings.BookletSeq:
+		if settings.BookletPages(format) {
+			args = append(args, bookletArgs...)
+		}
 		args = append(args, "_main.typ", "out.pdf")
 	case "png":
 		args = append(args, "--format", "png", "--ppi", "144", "_main.typ", "out-{0p}.png")
@@ -144,8 +147,13 @@ func (j *job) makeTypst(p *assemble.Prepared, format, dest string) ([]string, er
 	if _, stderr, err := tools.Run(j.typst, args, stage, j.s.c.Env, nil); err != nil {
 		return nil, fmt.Errorf("typst failed: %v\n%s", err, j.typstError(stage, p, string(stderr)))
 	}
-	if format == "pdf" {
-		return nil, moveFile(filepath.Join(stage, "out.pdf"), dest)
+	switch format {
+	case "pdf":
+		return nil, j.finishPDF(stage, "out.pdf", dest)
+	case settings.Booklet:
+		return nil, j.fold(stage, "out.pdf", dest, format, bookletSides)
+	case settings.BookletSeq:
+		return nil, j.fold(stage, "out.pdf", dest, format, bookletPairs)
 	}
 	pages, _ := filepath.Glob(filepath.Join(stage, "out-*."+format))
 	sort.Strings(pages) // {0p} pads the page numbers to one width, so byte order is page order

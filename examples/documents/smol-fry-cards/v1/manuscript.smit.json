@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-29",
+  "formats": {
+    "pdf": {},
+    "html": false
+  },
+  "reviewers": ["handed-a-card", "hiring-fry", "print-shop"],
+  "title": "Smol Fry's cards",
+  "colors": {
+    "named": {
+      "paper": "#ffffff",
+      "stone": "#d9d0c4",
+      "grass": "#5b7a45",
+      "night": "#1f2a44",
+      "star": "#fff6d6",
+      "clawd": "#da7756",
+      "rays": "#3d507e",
+      "moon": "#f6e7b4",
+      "teal": "#2f6b6d",
+      "film": "#e4eef2"
+    }
+  },
+  "page": {
+    "header": false,
+    "footer": false
+  }
+}

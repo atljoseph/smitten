@@ -59,7 +59,7 @@ var KeyDocs = []KeyDoc{
 			{Name: "alias", Type: "string", Text: "The name a #pic source starts with. Required."},
 			{Name: "path", Type: "string", Text: "The folder. Required."},
 		}},
-	{Name: "authors", Type: "list of strings", Text: "The authors, written into the document properties of the pdf, png and svg."},
+	{Name: "authors", Type: "list of strings", Text: "The authors, written into the document properties of the pdf, booklet, booklet-seq, png and svg."},
 	{Name: "colors", Type: "object",
 		Text: "The colors a document carries over from its source, as \"#rrggbb\", set in a manuscript or shared by the whole workspace in work.smit.json. The theme draws them; a section never writes a color literal (vet reports color-literal).",
 		Notes: []string{
@@ -84,13 +84,15 @@ var KeyDocs = []KeyDoc{
 		Notes: []string{
 			"The levels add up: a doc makes the formats every level names. false in place of the options turns off one a less local level names, so {\"html\": false, \"epub\": {}} makes an epub and no html.",
 			"A format's options are replaced whole by the most local level that names the format; options from less local levels are dropped.",
-			"lang and papersize are read when the format goes through Typst, which is pdf, png and svg. epub reads lang too, for the language the book is marked with. The code reads neither for the other formats, and it does not check their values. page is read for every format that has a header and footer.",
+			"booklet prints the doc as a small book: half-size pages, two on each side of a sheet, in the order the folded stack needs. booklet-seq shows that book lying open: the same pages in reading order, with the options of booklet. Booklet takes the options of pdf where it has none of its own, and a doc that lists pdf can be exported with --format booklet, booklet-seq or png without listing it. #cover and #inner-cover in the text say which pages are its covers.",
+			"lang and papersize are read when the format goes through Typst, which is pdf, booklet, booklet-seq, png and svg. epub reads lang too, for the language the book is marked with. The code reads neither for the other formats, and it does not check their values. page is read for every format that has a header and footer.",
 		},
 		Sub: []KeyDoc{
-			{Name: "page", Type: "object", Text: "A page object for this format alone, with the keys of the top-level page. It replaces the top-level page whole for this format. pdf, png, svg and html take it; the other formats have no header or footer, so a page there is bad-option."},
+			{Name: "page", Type: "object", Text: "A page object for this format alone, with the keys of the top-level page. It replaces the top-level page whole for this format. pdf, booklet, booklet-seq, png, svg and html take it; the other formats have no header or footer, so a page there is bad-option."},
 			{Name: "lang", Type: "string", Text: "The text language Typst hyphenates and quotes by, and the language an epub is marked with. en when unset."},
 			{Name: "folder", Type: "true or false", Text: "For html alone. false (the default) makes one <doc>-<version>.html with its pictures inside, easy to send. true keeps its pictures as files in the folder <doc>-<version>-assets/ beside it, for a website; md and adoc use the same folder. The style sheet and its fonts stay inside the page. smitten preview shows one file either way. In any other format it is bad-option."},
-			{Name: "papersize", Type: "string", Text: "The paper size name Typst takes for the page. us-letter when unset. The other built-in themes (smit-booklet, smit-brochure, smit-card, smit-program and smit-slides) set their own page."},
+			{Name: "papersize", Type: "string", Text: "The paper size name Typst takes for the page. us-letter when unset. For booklet it is the size of one page of the folded book, and two of them make the sheet: half of the pdf's paper when that is us-letter (us-digest) or a4 (a5), else the pdf's own. The other built-in themes (smit-booklet, smit-brochure, smit-card, smit-program and smit-slides) set their own page."},
+			{Name: "sheet", Type: "string", Text: "For pdf alone. The paper the finished pdf comes out on: " + SheetChoice() + ". The file's name says it: <doc>-<version>-us-letter.pdf. The doc is laid out on papersize, grown in width or height to the shape of the sheet, and each page is then made as large as the sheet, so it fills it. For a small book to print on the paper you have: papersize us-digest, sheet us-letter. A picture that runs to the edges must be drawn as wide as the grown page (6.57 inches for that one) and placed in the middle; the small page then shows its middle. A theme that sets its own page does not grow it, and the page keeps an even margin on two sides. Links and bookmarks still work. When unset the pages stay their own size. smitten export --sheet makes one more pdf on another paper. In any other format it is bad-option."},
 		}},
 	{Name: "image", Type: "object",
 		Text:  "The default width of a picture that #pic draws with no width or height, and how the caption of an image figure is set. A width, caption-size, caption-wrap, caption-width or caption-align on one call still wins; a QR code takes qr.size instead of width.",
@@ -127,7 +129,7 @@ var KeyDocs = []KeyDoc{
 		Text: "The header and footer printed on each page, and the pages left bare. A placeholder in the text is filled as the Placeholders section below says.",
 		Notes: []string{
 			"header, footer and skip are each replaced on their own by the most local level that sets them. A page object under formats replaces this one whole for its format.",
-			"The pdf, png and svg draw the header and footer from the theme. The html draws them as bars at the top and bottom of each level 2 section. The other formats have none. Of the built-in themes, only smit-default draws them.",
+			"The pdf, booklet, booklet-seq, png and svg draw the header and footer from the theme. The html draws them as bars at the top and bottom of each level 2 section. The other formats have none. Of the built-in themes, only smit-default draws them.",
 		},
 		Sub: []KeyDoc{
 			{Name: "header", Type: "string, list of 2 or 3 strings, or false", Text: "A string is left-aligned. A list of 2 is left and right; a list of 3 is left, center and right. false turns it off. A string of lowercase letters, digits and hyphens is the name of a header template (headers in work.smit.json, else a built-in such as smit-header-nav) and prints that template's text; a name that is nowhere is unknown-template. Any other string is the text itself."},
@@ -141,7 +143,7 @@ var KeyDocs = []KeyDoc{
 		Text:  "The default size of a QR code that #qr or #pic(\"qr:...\") draws, and how the caption under it is set. A size, caption-size, caption-wrap, caption-width or caption-align written on one call still wins.",
 		Notes: []string{"Each key is replaced by the most local level that sets it; size is 2.5cm, captionSize is a ninth of the code's width, captionWrap is true, captionWidth is the code's width and captionAlign is center when none does. A QR code takes its caption keys from here, then from image.captionSize and so on. labelSize, labelWrap, labelWidth and labelAlign are the old names of the four caption keys and work as before; the caption key wins when both are set."},
 		Sub: []KeyDoc{
-			{Name: "size", Type: "length", Text: "A number and pt, mm, cm, in or em, such as 3cm or 1.25in. Anything else is bad-option."},
+			{Name: "size", Type: "length", Text: "The width of the whole picture, white border included; the code is about three quarters of that for a short link. A number and pt, mm, cm, in or em, such as 3cm or 1.25in. Anything else is bad-option."},
 			{Name: "captionSize", Type: "length", Text: "The font size of the caption under a QR code, in the same units as size, such as 9pt. Unset, it is the code's rendered width divided by 9 (about 8pt for a 2.5cm code). Anything else is bad-option."},
 			{Name: "captionWrap", Type: "true or false", Text: "true (the default) wraps the caption inside the width of the code, so a long link breaks over lines under it. false keeps the caption on one line, centered under the code, and lets it run past the code's width."},
 			{Name: "captionWidth", Type: "length", Text: "The width the caption wraps at, in the same units as size, such as 6cm. It may be wider than the code, and it wins over the code's width when captionWrap is true. A caption wider than the room on the page wraps at the room. Unset, the caption wraps at the code's width. Anything else is bad-option."},
@@ -163,7 +165,7 @@ var KeyDocs = []KeyDoc{
 		Notes: []string{
 			"Each key is replaced on its own by the most local level that sets it, so a workspace can set the font for every doc and one doc its own sizes. smitten config shows each value and where it comes from.",
 			"It is a starting point, not a lock: a #text(size: 18pt)[...] or a #set in a section still wins where it is written, and vet does not complain.",
-			"It is used for pdf, png, svg, html and epub. docx and pptx take their fonts and sizes from the theme's reference files; md, adoc and txt have none.",
+			"It is used for pdf, booklet, booklet-seq, png, svg, html and epub. docx and pptx take their fonts and sizes from the theme's reference files; md, adoc and txt have none.",
 			"A theme that writes a heading's size on the text itself, not with a set rule, keeps that size.",
 		},
 		Sub: []KeyDoc{

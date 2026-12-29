@@ -357,7 +357,7 @@ var groups = map[string]group{
 var groupDetail = map[string]string{
 	"install": "install deps shows how to get Pandoc and Typst and closes with the first-run guide.",
 	"assets":  "smitten image list, show, add, update and remove work on the pictures in them.",
-	"qr":      "A doc draws one with #qr(\"https://...\", size: 3cm) or #pic(\"qr:https://...\"): every export encodes it from the text.",
+	"qr":      "A doc draws one with #qr(\"https://...\", size: 3cm) or #pic(\"qr:https://...\"): every export encodes it from the text. The size is the width of the whole picture, with the white border a scanner needs, so the code itself is smaller: about three quarters of it for a short link. The border is four squares of the code on each side, and margin: 0 leaves it out, so the size is exactly the code; then keep white space around it yourself, or it may not scan.",
 }
 
 // markedFile and markedFolder end the workspace block of a list: the tier's own entry that has a
@@ -614,7 +614,7 @@ func init() {
 	commands["syntax templates list"] = command{
 		Summary:   "Lists the Typst templates smitten carries, curated and Typst Universe, one line each: name, kind, lines and source; --json is the form to parse",
 		Usage:     "syntax templates list [--json]",
-		JSONShape: "array of {name, kind, version, license, source, lines, theme, bare}",
+		JSONShape: "array of {name, kind, version, license, source, lines, theme, bare, colors}",
 		Flags:     syntaxtemplates.ListFlags,
 		Run:       syntaxtemplates.RunList,
 	}

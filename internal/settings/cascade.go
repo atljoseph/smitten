@@ -1,6 +1,7 @@
 package settings
 
 import (
+	"maps"
 	"os"
 	"path/filepath"
 	"slices"
@@ -163,8 +164,12 @@ func Merge(layers ...*Layer) Settings {
 // replaced whole at each level, so a more local "formats.html" without a page drops the page a
 // less local one had. Only the formats PageFormat names carry one (vet refuses it for the rest).
 func (s Settings) PageFor(format string) Page {
-	if _, has := s.Formats[format]["page"]; has {
-		if p, err := FormatPage(s.Formats[format]); err == nil {
+	options := s.Formats[format]
+	if TypstFormat(format) {
+		options = s.OptionsFor(format)
+	}
+	if _, has := options["page"]; has {
+		if p, err := FormatPage(options); err == nil {
 			return p
 		}
 	}
@@ -178,21 +183,99 @@ func (s Settings) HTMLFolder() bool {
 	return on
 }
 
-// FormatOrder is every format export makes, in export order. A format's name is the extension of its file.
-var FormatOrder = []string{"pdf", "png", "svg", "html", "docx", "pptx", "epub", "md", "adoc", "txt"}
+// Booklet is the format that prints a doc as a small book: half-size pages, two on each side of a
+// full sheet, in the order the folded stack needs. Its file is a PDF.
+const Booklet = "booklet"
+
+// BookletSeq is the format that shows the booklet as the open book: the same pages, two side by side, in the
+// order a reader turns them. It is to look at, not to fold. Its file is a PDF.
+const BookletSeq = "booklet-seq"
+
+// BookletPages says whether the format is laid out on the pages of the folded booklet.
+func BookletPages(format string) bool { return format == Booklet || format == BookletSeq }
+
+// FormatOrder is every format export makes, in export order. A format's name is the extension of its
+// file, but for Booklet and BookletSeq: see ExportFile.
+var FormatOrder = []string{"pdf", Booklet, BookletSeq, "png", "svg", "html", "docx", "pptx", "epub", "md", "adoc", "txt"}
 
 // ValidFormat reports whether name is one of FormatOrder.
 func ValidFormat(name string) bool { return slices.Contains(FormatOrder, name) }
 
-// PageFormat reports whether the format draws the page header and footer: pdf, png, svg and html do.
+// PageFormat reports whether the format draws the page header and footer: the ones Typst makes and html do.
 func PageFormat(name string) bool { return typstFormats[name] || name == "html" }
 
-var typstFormats = map[string]bool{"pdf": true, "png": true, "svg": true}
+// TypstFormat reports whether Typst makes the format; Pandoc makes the others.
+func TypstFormat(name string) bool { return typstFormats[name] }
+
+var typstFormats = map[string]bool{"pdf": true, Booklet: true, BookletSeq: true, "png": true, "svg": true}
+
+// halfPaper is the paper that is half of another: two of them side by side fill the sheet with
+// nothing to cut.
+var halfPaper = map[string]string{"us-letter": "us-digest", "a4": "a5"}
+
+// OptionsFor is the options a Typst format is made with. A format the doc does not list takes the
+// pdf's (see CanExport). A booklet takes them listed too, under its own, and lays the pages out on half
+// of the pdf's paper. BookletSeq takes the booklet's under its own, so it shows its pages.
+func (s Settings) OptionsFor(format string) map[string]any {
+	own, listed := s.Formats[format]
+	if !BookletPages(format) {
+		if !listed {
+			return s.Formats["pdf"]
+		}
+		return own
+	}
+	out := map[string]any{"papersize": DefaultPaper}
+	maps.Copy(out, s.Formats["pdf"])
+	if paper, _ := out["papersize"].(string); halfPaper[paper] != "" {
+		out["papersize"] = halfPaper[paper]
+	}
+	maps.Copy(out, s.Formats[Booklet])
+	maps.Copy(out, own)
+	return out
+}
+
+// Sheets is the papers a finished pdf can be put on, with the width and height of each in points.
+var Sheets = map[string][2]float64{
+	"us-letter": {612, 792}, "us-legal": {612, 1008}, "us-tabloid": {792, 1224}, "us-digest": {396, 612},
+	"a3": {841.89, 1190.55}, "a4": {595.28, 841.89}, "a5": {419.53, 595.28},
+}
+
+// SheetChoice is every name in Sheets as prose.
+func SheetChoice() string {
+	names := slices.Sorted(maps.Keys(Sheets))
+	last := len(names) - 1
+	return strings.Join(names[:last], ", ") + " or " + names[last]
+}
+
+// PageShape is the size of a page of paper once it has grown, in width or in height, to the shape of the
+// sheet it goes on, so that made larger or smaller it fills the sheet. It is false when there is nothing
+// to grow, or when the size of either is not known.
+func PageShape(paper, sheet string) ([2]float64, bool) {
+	p, ok := Sheets[paper]
+	s, known := Sheets[sheet]
+	if !ok || !known {
+		return p, false
+	}
+	k := s[0] / s[1]
+	grown := [2]float64{max(p[0], p[1]*k), max(p[1], p[0]/k)}
+	return grown, grown[0]-p[0] > 2 || grown[1]-p[1] > 2 // a5 and a4 are one shape, but for rounding
+}
+
+// DefaultPaper is the paper of a Typst format when no level sets papersize.
+const DefaultPaper = "us-letter"
 
 // FormatChoice is every format as prose: "pdf, png, ... or txt".
 func FormatChoice() string {
 	last := len(FormatOrder) - 1
 	return strings.Join(FormatOrder[:last], ", ") + " or " + FormatOrder[last]
+}
+
+// CanExport reports whether the doc can be asked for the format: it lists it, or lists pdf and the
+// format is the pdf's pages in another form, png, booklet or booklet-seq.
+func (s Settings) CanExport(format string) bool {
+	_, listed := s.Formats[format]
+	_, pdf := s.Formats["pdf"]
+	return listed || pdf && (format == "png" || BookletPages(format))
 }
 
 // FormatNames returns the formats the cascade names, in export order.
@@ -247,11 +330,11 @@ func listMarked(dir, marker string) []string {
 	return out
 }
 
-// ThemeFile is the file a theme must hold for a format: the Typst template for pdf, png and
+// ThemeFile is the file a theme must hold for a format: the Typst template for pdf, booklet, booklet-seq, png and
 // svg, the reference document for docx and pptx, the style sheet for html and epub. md, adoc and
 // txt carry no look, so they need no file and it is "".
 func ThemeFile(format string) string {
-	return map[string]string{"pdf": "template.typ", "png": "template.typ", "svg": "template.typ",
+	return map[string]string{"pdf": "template.typ", Booklet: "template.typ", BookletSeq: "template.typ", "png": "template.typ", "svg": "template.typ",
 		"docx": "reference.docx", "pptx": "reference.pptx", "html": "style.css", "epub": "style.css"}[format]
 }
 
@@ -262,6 +345,9 @@ func ThemeFile(format string) string {
 func ThemeFormats(dir string) []string {
 	out := []string{}
 	for _, f := range FormatOrder {
+		if BookletPages(f) {
+			continue // it also needs pages that take the paper size, which no file shows
+		}
 		if ThemeFile(f) == "" {
 			out = append(out, f)
 		} else if st, err := os.Stat(filepath.Join(dir, ThemeFile(f))); err == nil && !st.IsDir() {

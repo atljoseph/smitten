@@ -62,7 +62,6 @@ func (v *vetter) panel() []ReviewerItem {
 	} else {
 		names = v.panelNames()
 	}
-	formats := v.res.Settings.FormatNames()
 	var out []ReviewerItem
 	for _, n := range names {
 		r := v.reviewers[v.rev(n)]
@@ -86,7 +85,7 @@ func (v *vetter) panel() []ReviewerItem {
 				item.Members = tree.Members
 			}
 		}
-		if r.Export && !contains(formats, r.Format) && !(r.Format == "png" && contains(formats, "pdf")) {
+		if r.Export && !v.res.Settings.CanExport(r.Format) {
 			item.Skipped = fmt.Sprintf("this doc does not export %s", r.Format)
 		} else {
 			item.Prompt = v.prompt(r.Rubric, n, r, tree)

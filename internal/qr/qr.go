@@ -108,11 +108,16 @@ const modulePx = 10
 
 // Encode draws text as a QR code (error correction M, a four-module quiet zone) and returns it
 // as a PNG, black on white. It returns an error when text is empty or too long for a QR code.
-func Encode(text string) ([]byte, error) {
+func Encode(text string) ([]byte, error) { return encode(text, 4) }
+
+// EncodeBare is Encode with no quiet zone: the code runs to the edges of the picture.
+func EncodeBare(text string) ([]byte, error) { return encode(text, 0) }
+
+func encode(text string, margin int) ([]byte, error) {
 	if text == "" {
 		return nil, fmt.Errorf("qr: nothing to encode")
 	}
-	hints := map[gozxing.EncodeHintType]interface{}{gozxing.EncodeHintType_MARGIN: 4}
+	hints := map[gozxing.EncodeHintType]interface{}{gozxing.EncodeHintType_MARGIN: margin}
 	m, err := zqr.NewQRCodeWriter().Encode(text, gozxing.BarcodeFormat_QR_CODE, 0, 0, hints)
 	if err != nil {
 		return nil, fmt.Errorf("qr: cannot encode %q: %w", text, err)

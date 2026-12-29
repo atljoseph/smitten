@@ -23,6 +23,8 @@ func TestExportFormatsList(t *testing.T) {
 	want := []string{
 		"FORMAT MADE BY THEME FILE THEMES",
 		"pdf Typst template.typ all",
+		"booklet Typst template.typ smit-default",
+		"booklet-seq Typst template.typ smit-default",
 		"png Typst template.typ all",
 		"svg Typst template.typ all",
 		"html Pandoc style.css all",
@@ -41,7 +43,7 @@ func TestExportFormatsList(t *testing.T) {
 		Format, Program, ThemeFile string
 		Themes                     []string
 	}
-	if err := json.Unmarshal([]byte(out), &rows); err != nil || code != 0 || len(rows) != 10 || rows[4].Format != "docx" || rows[4].Program != "Pandoc" || strings.Join(rows[4].Themes, ",") != "smit-default" {
+	if err := json.Unmarshal([]byte(out), &rows); err != nil || code != 0 || len(rows) != 12 || rows[6].Format != "docx" || rows[6].Program != "Pandoc" || strings.Join(rows[6].Themes, ",") != "smit-default" {
 		t.Errorf("--json: %d %v %s", code, err, out)
 	}
 	if code, _, _ := e.run("export", "formats", "list", "extra"); code != 2 {

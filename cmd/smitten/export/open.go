@@ -111,7 +111,12 @@ func openDoc(pos []string, o options, only bool, c cli.IO) int {
 		formats = []string{o.format}
 	}
 	for _, f := range formats {
-		if path := exported(dir, settings.ExportName(res.Doc, res.Version), f); path != "" {
+		name := settings.ExportName(res.Doc, res.Version)
+		if f == "pdf" {
+			sheet, _ := res.Settings.OptionsFor(f)["sheet"].(string)
+			name = settings.PDFName(name, sheet)
+		}
+		if path := exported(dir, name, f); path != "" {
 			return openPath(f, path, s.user, only, c)
 		}
 	}
@@ -129,7 +134,7 @@ func openDoc(pos []string, o options, only bool, c cli.IO) int {
 // exported is the file export wrote for the format, the first page of a png or svg, or "" when
 // there is none.
 func exported(dir, name, format string) string {
-	path := filepath.Join(dir, name+"."+format)
+	path := settings.ExportFile(dir, name, format)
 	if format == "png" || format == "svg" {
 		path = filepath.Join(settings.ExportFolder(dir, name, format), name+"-1."+format)
 	}
@@ -143,6 +148,9 @@ func exported(dir, name, format string) string {
 // from someone else cannot pick a program to run.
 func openCommand(format, path string, user *settings.Layer, c cli.IO) string {
 	app := strings.TrimSpace(user.Preview[format])
+	if app == "" && settings.BookletPages(format) { // it is a PDF
+		app = strings.TrimSpace(user.Preview["pdf"])
+	}
 	if app == "" {
 		app = strings.TrimSpace(user.Open)
 	}
@@ -165,7 +173,7 @@ func openPath(format, path string, user *settings.Layer, only bool, c cli.IO) in
 		return 0
 	}
 	if err := startApp(command, c.Env); err != nil {
-		c.Errf("open: this did not work (%v): %s", err, command)
+		c.Errf("open: this did not work (%v): %s\nAn AI's sandbox may have blocked it. Run smitten open again as the whole command, with nothing before or after it: no pipe, no cd, no &&. If it fails again, stop and give the person the command above.", err, command)
 		return 1
 	}
 	c.Outf("ran: %s", command)

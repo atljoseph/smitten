@@ -20,7 +20,7 @@
     }
   },
   "formats": {
-    "pdf": { "papersize": "us-digest" },
+    "pdf": { "papersize": "us-digest", "sheet": "us-letter" },
     "html": { "folder": true },
     "epub": {},
     "md": {},

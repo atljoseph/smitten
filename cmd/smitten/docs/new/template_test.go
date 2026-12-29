@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"regexp"
 	"strings"
 	"testing"
 
@@ -99,6 +100,7 @@ func TestTemplateDocExportsPdfOnly(t *testing.T) {
 		delete(got, "formats")
 		delete(got, "theme")
 		delete(got, "page")
+		delete(got, "colors")
 		if a, b := fmt.Sprint(got), fmt.Sprint(base); a != b {
 			t.Errorf("%s: the rest of manuscript.smit.json changed:\n%s\n%s", n, a, b)
 		}
@@ -108,7 +110,7 @@ func TestTemplateDocExportsPdfOnly(t *testing.T) {
 // A template that names a theme, or is bare, writes that into the new doc's manuscript.smit.json. The
 // one-page templates and the letter are bare, so a workspace's footer is not printed on them.
 func TestTemplateWritesItsThemeAndPage(t *testing.T) {
-	bare := map[string]bool{"flyer": true, "certificate": true, "card-sheet": true, "appreciated-letter": true}
+	bare := map[string]bool{"flyer": true, "certificate": true, "card-sheet": true, "business-cards": true, "appreciated-letter": true}
 	for _, i := range typsttemplates.List() {
 		ws := workspace(t)
 		code, lines, se := newDocRun(t, ws, "d", "--as", "v1", "--template", i.Name)
@@ -129,5 +131,47 @@ func TestTemplateWritesItsThemeAndPage(t *testing.T) {
 		if got := fmt.Sprint(m["page"]); (got == "map[footer:false header:false]") != bare[i.Name] {
 			t.Errorf("%s: page = %s, bare %v", i.Name, got, bare[i.Name])
 		}
+	}
+}
+
+// A template holds no color itself: each swatch it calls is a name its row of sources.json gives a color,
+// and the new doc's manuscript.smit.json starts with those names.
+func TestTemplateWritesTheColorsItNames(t *testing.T) {
+	call := regexp.MustCompile(`swatch\("([^"]+)"\)`)
+	seen := 0
+	for _, i := range typsttemplates.List() {
+		text, _ := typsttemplates.Get(i.Name)
+		used := map[string]string{}
+		for _, m := range call.FindAllStringSubmatch(text, -1) {
+			used[m[1]] = i.Colors[m[1]]
+		}
+		if a, b := fmt.Sprint(used), fmt.Sprint(i.Colors); a != b {
+			t.Errorf("%s: calls %v, sources.json names %v", i.Name, a, b)
+		}
+		if len(i.Colors) == 0 {
+			continue
+		}
+		seen++
+		ws := workspace(t)
+		code, lines, se := newDocRun(t, ws, "d", "--as", "v1", "--template", i.Name)
+		if code != 0 || len(lines) != 1 {
+			t.Fatalf("%s: %d %v %s", i.Name, code, lines, se)
+		}
+		b, err := os.ReadFile(filepath.Join(lines[0], "manuscript.smit.json"))
+		if err != nil {
+			t.Fatal(err)
+		}
+		var m struct {
+			Colors struct{ Named map[string]string }
+		}
+		if err := json.Unmarshal(b, &m); err != nil {
+			t.Fatal(err)
+		}
+		if a, b := fmt.Sprint(m.Colors.Named), fmt.Sprint(i.Colors); a != b {
+			t.Errorf("%s: the doc names %v, want %v", i.Name, a, b)
+		}
+	}
+	if seen == 0 {
+		t.Error("no template names a color")
 	}
 }

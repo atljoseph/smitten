@@ -68,7 +68,7 @@ func RoleFields() string {
 // ThemeFiles are the files a theme folder holds and the formats each one makes, in listing order.
 func ThemeFiles() []struct{ File, Text string } {
 	return []struct{ File, Text string }{
-		{settings.ThemeFile("pdf"), "The Typst template: the layout of pdf, png and svg. It must define `conf(s, body)` (below)."},
+		{settings.ThemeFile("pdf"), "The Typst template: the layout of pdf, booklet, booklet-seq, png and svg. It must define `conf(s, body)` (below)."},
 		{settings.ThemeFile("html"), "The style sheet of the html and epub exports."},
 		{settings.ThemeFile("docx"), "The Word document whose styles the docx export takes (Pandoc's reference document)."},
 		{settings.ThemeFile("pptx"), "The PowerPoint document whose layouts the pptx export takes (Pandoc's reference document)."},

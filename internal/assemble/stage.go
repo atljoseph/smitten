@@ -62,7 +62,7 @@ func Stage(dir string, res *settings.Resolved, files []string, themeDir string, 
 		if err != nil {
 			return err
 		}
-		if err := writeFile(filepath.Join(dir, rel), "#import \""+LibPath+"\": pic, qr, go, todo, swatch, landscape\n"+text); err != nil {
+		if err := writeFile(filepath.Join(dir, rel), "#import \""+LibPath+"\": pic, qr, go, todo, swatch, landscape, cover, inner-cover, inner-cover-opposite\n"+text); err != nil {
 			return err
 		}
 	}
@@ -72,12 +72,14 @@ func Stage(dir string, res *settings.Resolved, files []string, themeDir string, 
 		return err
 	}
 	for _, u := range qrs {
-		png, err := qr.Encode(u)
-		if err != nil {
-			return err
-		}
-		if err := writeFile(filepath.Join(dir, filepath.FromSlash(QRFile(u))), string(png)); err != nil {
-			return err
+		for file, encode := range map[string]func(string) ([]byte, error){QRFile(u): qr.Encode, QRBareFile(u): qr.EncodeBare} {
+			png, err := encode(u)
+			if err != nil {
+				return err
+			}
+			if err := writeFile(filepath.Join(dir, filepath.FromSlash(file)), string(png)); err != nil {
+				return err
+			}
 		}
 	}
 	for _, im := range imgs {

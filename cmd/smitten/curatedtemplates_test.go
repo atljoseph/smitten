@@ -15,7 +15,7 @@ import (
 // pages its layout needs, with the theme it names.
 func TestCuratedTemplatesMakeDocsThatVetAndExport(t *testing.T) {
 	testutil.RequireTools(t)
-	pages := map[string]int{"program": 2, "study-card": 2, "brochure": 2, "booklet": 2, "slides": 4, "certificate": 1, "card-sheet": 1,
+	pages := map[string]int{"program": 2, "study-card": 2, "brochure": 2, "booklet": 2, "slides": 4, "certificate": 1, "card-sheet": 1, "business-cards": 26,
 		"flyer": 0, "checklist": 0, "plain-sheet": 0} // 0: at least 1
 	for _, i := range typsttemplates.List() {
 		if !i.Curated() {

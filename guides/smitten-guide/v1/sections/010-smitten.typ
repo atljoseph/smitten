@@ -24,14 +24,14 @@ It works with an AI agent, and it saves tokens: the agent writes only the conten
 
 The skills and the man pages are inside the program, and the agent loads one only when it needs it.
 
-Each document is kept as Typst source. Typst makes the PDF, PNG and SVG. Pandoc makes the HTML, DOCX, PPTX, EPUB, Markdown, AsciiDoc and plain text: those keep the words and pictures (plain text has each picture’s description), but not the page layout. Word and PowerPoint also need a #repo("guides/reference/themes.md")[theme] that makes them. What you already have can come in as a Word, PowerPoint, HTML or PDF file, or from a web address.
+Each document is kept as Typst source. Typst makes the PDF, PNG and SVG, and a booklet to print, fold and staple. Pandoc makes the HTML, DOCX, PPTX, EPUB, Markdown, AsciiDoc and plain text: those keep the words and pictures (plain text has each picture’s description), but not the page layout. Word and PowerPoint also need a #repo("guides/reference/themes.md")[theme] that makes them. What you already have can come in as a Word, PowerPoint, HTML or PDF file, or from a web address.
 
 === Examples
 
 Books:
 
 - #repo("examples/exports/clawd-and-smol-fry/clawd-and-smol-fry-v1.pdf")[Clawd and Smol Fry]: seven short stories about working with an AI. Also as an #repo("examples/exports/clawd-and-smol-fry/clawd-and-smol-fry-v1.epub")[EPUB], #repo("examples/exports/clawd-and-smol-fry/clawd-and-smol-fry-v1.md")[Markdown], #repo("examples/exports/clawd-and-smol-fry/clawd-and-smol-fry-v1.adoc")[AsciiDoc], a #repo("examples/exports/clawd-booklet/clawd-booklet-v1.pdf")[booklet] to fold and staple, and a #repo("examples/exports/clawd-picture-book/clawd-picture-book-v1.pdf")[picture book].
-- #repo("examples/exports/fry-say-less-better-more/fry-say-less-better-more-v1.pdf")[Fry Say Less Better More]: seven rules for your AI. Also as an #repo("examples/exports/fry-say-less-better-more/fry-say-less-better-more-v1.epub")[EPUB], #repo("examples/exports/fry-say-less-better-more/fry-say-less-better-more-v1.md")[Markdown] and #repo("examples/exports/fry-say-less-better-more/fry-say-less-better-more-v1.adoc")[AsciiDoc].
+- #repo("examples/exports/fry-say-less-better-more/fry-say-less-better-more-v1-us-letter.pdf")[Fry Say Less Better More]: seven rules for your AI. Also as an #repo("examples/exports/fry-say-less-better-more/fry-say-less-better-more-v1.epub")[EPUB], #repo("examples/exports/fry-say-less-better-more/fry-say-less-better-more-v1.md")[Markdown] and #repo("examples/exports/fry-say-less-better-more/fry-say-less-better-more-v1.adoc")[AsciiDoc].
 - #repo("examples/exports/chili-book/chili-book-v1.pdf")[Chili Recipe Book]: for home cooks who want a good pot of chili without fuss. Also as #repo("examples/exports/chili-book/chili-book-v1.md")[Markdown].
 - #repo("examples/exports/strunk-elements-of-style/strunk-elements-of-style-v1.pdf")[The Elements of Style]: Chapter II, seven rules of usage. It shows how an old document is brought in. Also as #repo("examples/exports/strunk-elements-of-style/strunk-elements-of-style-v1.md")[Markdown].
 

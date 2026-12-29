@@ -131,10 +131,17 @@
     false
   }
 
+  // A small book's page, half a sheet of paper, has less room to give to its margins.
+  let paper = s.at("paper", default: "us-letter")
+  let margin = if paper in ("us-digest", "a5") { (x: 0.7in, top: 0.75in, bottom: 0.8in) } else { (x: 1in, y: 1in) }
+
+  // With a sheet of another shape, the page grows to that shape, so it fills the sheet: see Shape in Go.
+  let size = if "width" in s { (width: s.width * 1pt, height: s.height * 1pt) } else { (paper: paper) }
+
   set document(title: page-title, author: s.at("authors", default: ()))
   set page(
-    paper: s.at("paper", default: "us-letter"),
-    margin: (x: 1in, y: 1in),
+    ..size,
+    margin: margin,
     header: context {
       if page-header == none or bare-page() { none } else {
         set text(size: 9pt, fill: luma(90))

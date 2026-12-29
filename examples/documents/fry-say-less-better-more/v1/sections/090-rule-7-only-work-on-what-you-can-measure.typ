@@ -1,4 +1,4 @@
-== 7. Measure before work, and during
+== 7. Measure before work,~and~during
 Stop when measure say done.
 
 / Clawd: Done!

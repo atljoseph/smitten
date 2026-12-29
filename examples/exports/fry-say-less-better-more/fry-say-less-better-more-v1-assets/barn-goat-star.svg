@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 0 1200 720">
 <g>
-<rect width="1000" height="720" fill="#1f2a44"/>
+<rect x="-100" width="1200" height="720" fill="#1f2a44"/><g fill="#fff" opacity=".85"><circle cx="-60" cy="70" r="3"/><circle cx="-38" cy="210" r="4"/><circle cx="-70" cy="420" r="3"/><circle cx="1050" cy="150" r="4"/><circle cx="1036" cy="330" r="3"/><circle cx="1068" cy="500" r="4"/></g>
 <g transform="translate(895 88) scale(0.56)"><circle r="30" fill="#fff3c4" opacity=".1"/><circle r="17" fill="#fff3c4" opacity=".16"/><path d="M0 -34 L4 -4 L26 0 L4 4 L0 64 L-4 4 L-26 0 L-4 -4Z" fill="#fff6d6"/><path d="M-10 -10 L0 -3 L10 -10 L3 0 L10 10 L0 3 L-10 10 L-3 0Z" fill="#fff6d6"/></g><circle cx="120" cy="110" r="46" fill="#f6e7b4"/><circle cx="106" cy="100" r="8" fill="#e6d49a"/>
 <circle cx="230" cy="70" r="3" fill="#fff" opacity=".85"/><circle cx="60" cy="240" r="4" fill="#fff" opacity=".85"/><circle cx="200" cy="200" r="3" fill="#fff" opacity=".85"/><circle cx="300" cy="130" r="4" fill="#fff" opacity=".85"/><circle cx="950" cy="80" r="3" fill="#fff" opacity=".85"/><circle cx="930" cy="210" r="4" fill="#fff" opacity=".85"/><circle cx="150" cy="330" r="3" fill="#fff" opacity=".85"/><circle cx="330" cy="50" r="4" fill="#fff" opacity=".85"/>
-<rect y="630" width="1000" height="90" fill="#5b7a45"/>
+<rect x="-100" y="630" width="1200" height="90" fill="#5b7a45"/>
 <path d="M260 640 V300 L370 140 L580 50 L790 140 L900 300 V640Z" fill="#a83a2e"/><path d="M300 300 V640" stroke="#8c2f25" stroke-width="4"/><path d="M350 300 V640" stroke="#8c2f25" stroke-width="4"/><path d="M400 300 V640" stroke="#8c2f25" stroke-width="4"/><path d="M450 300 V640" stroke="#8c2f25" stroke-width="4"/><path d="M500 300 V640" stroke="#8c2f25" stroke-width="4"/><path d="M550 300 V640" stroke="#8c2f25" stroke-width="4"/><path d="M600 300 V640" stroke="#8c2f25" stroke-width="4"/><path d="M650 300 V640" stroke="#8c2f25" stroke-width="4"/><path d="M700 300 V640" stroke="#8c2f25" stroke-width="4"/><path d="M750 300 V640" stroke="#8c2f25" stroke-width="4"/><path d="M800 300 V640" stroke="#8c2f25" stroke-width="4"/><path d="M850 300 V640" stroke="#8c2f25" stroke-width="4"/>
 <path d="M235 312 L358 128 L580 32 L802 128 L925 312" fill="none" stroke="#f3efe6" stroke-width="24" stroke-linejoin="round" stroke-linecap="round"/>
 <rect x="525" y="150" width="110" height="100" fill="#2b221e" stroke="#f3efe6" stroke-width="12"/>

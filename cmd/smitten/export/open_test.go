@@ -124,7 +124,7 @@ func TestOpenRuns(t *testing.T) {
 	if _, err := os.Stat(file + ".copy"); err != nil {
 		t.Errorf("the command did not run: %v", err)
 	}
-	if code, so, se := open("no-such-program-here {file}"); code != 1 || so != "" || !strings.Contains(se, "no-such-program-here") {
+	if code, so, se := open("no-such-program-here {file}"); code != 1 || so != "" || !strings.Contains(se, "no-such-program-here") || !strings.Contains(se, "Run smitten open again as the whole command") {
 		t.Errorf("a missing program: exit %d, stdout %q, stderr %q", code, so, se)
 	}
 }

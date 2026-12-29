@@ -71,6 +71,20 @@
     "theme": "smit-slides"
   },
   {
+    "name": "business-cards",
+    "kind": "cards",
+    "source": "smitten",
+    "lines": 156,
+    "bare": true,
+    "colors": {
+      "card": "#17202b",
+      "dots": "#c9ccd0",
+      "ink": "#000000",
+      "line": "#d8a441",
+      "paper": "#ffffff"
+    }
+  },
+  {
     "name": "card-sheet",
     "kind": "cards",
     "source": "smitten",

@@ -1,0 +1,12 @@
+2026-12-29 · v1 · new · Smol Fry's business cards, four sizes, two sides; not approved
+2026-12-29 · v1 · edit · color: a bold orange front with a big name, a night scene on the back of each size; same words; not approved
+2026-12-29 · v1 · edit · a happy Fry on the backs, in copies of three drawings; the books keep theirs; not approved
+2026-12-29 · v1 · edit · three new drawings made for the cards: Fry with a small smile, Fry lifting Clawd, a high five; night blue backs; the color runs past the cut and the cut marks sit in the margin; the sheets are numbered Set 1 to 4; three readers of its own, each built on a built-in; not approved
+2026-12-29 · v1 · edit · lighter rays; the colors are all named in one list and the shared sizes in another; bigger, bold sheet labels; "Print at 100%, not fit to page." on every sheet; not approved
+2026-12-29 · v1 · edit · very small dots with no ink mark every cut line; the rays a tad lighter; not approved
+2026-12-29 · v1 · edit · a cover sheet and a Table of Contents; the cards so far are Variation 1, and Variation 2 is new: cream fronts, green backs, Fry and clawd wave; the goat eats a card in the corner that was empty; not approved
+2026-12-29 · v1 · edit · three variations, each with its own front and a cover sheet that has a description and a prompt: 1 is new, Fry holds up a big page, with clawd's faces and ten small stories on the backs; 2 is the high five that was Variation 1; 3 is new, a box of fries; the cream and green one is gone; one bright star in every night picture; not approved
+2026-12-29 · v1 · edit · variations are now themes; six packs in each, Portrait 1 to 3 and Landscape 1 to 3, in three real card sizes, instead of four sets; the goat on a mountain with a tall ladder and broken rungs on some tall backs of Theme 1; in Theme 3 Fry and clawd stand beside the box of fries; not approved
+2026-12-29 · v1 · edit · a new front for Theme 1: the name in the night sky, Fry and the goat whole on the grass; "Less + Better = More" smaller, and placed for each picture; the prompts are out; the ratio is on every sheet; not approved
+2026-12-29 · v1 · edit · Themes 4 and 5 are new: Fry and clawd as cut-paper shapes to laminate, with a page on how to make them; not approved
+2026-12-29 · v1 · edit · new colors for the box of fries, night on the tall cards and sun on the wide ones; the words on the cut-outs line up; links on every page to the theme before, the top of this one, the next one and the Table of Contents; not approved

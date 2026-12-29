@@ -17,15 +17,17 @@ var files embed.FS
 // Info is one template's row of sources.json. Theme is the theme a doc made from the template
 // is set to (empty when the template leaves the theme alone). Bare is true when such a doc leaves
 // out the header and footer its workspace prints on a page: a flyer stands alone, and a letter draws its own.
+// Colors are the named colors its swatch calls read: a template holds no color itself, so they go in the new doc's settings.
 type Info struct {
-	Name    string `json:"name"`
-	Kind    string `json:"kind"`
-	Version string `json:"version"`
-	License string `json:"license"`
-	Source  string `json:"source"`
-	Lines   int    `json:"lines"`
-	Theme   string `json:"theme"`
-	Bare    bool   `json:"bare"`
+	Name    string            `json:"name"`
+	Kind    string            `json:"kind"`
+	Version string            `json:"version"`
+	License string            `json:"license"`
+	Source  string            `json:"source"`
+	Lines   int               `json:"lines"`
+	Theme   string            `json:"theme"`
+	Bare    bool              `json:"bare"`
+	Colors  map[string]string `json:"colors"`
 }
 
 // curatedSource is the source of a template smitten wrote itself: a bare skeleton of #todo
@@ -43,6 +45,9 @@ func (i Info) Settings() map[string]any {
 	}
 	if i.Bare {
 		out["page"] = map[string]any{"header": false, "footer": false}
+	}
+	if len(i.Colors) > 0 {
+		out["colors"] = map[string]any{"named": i.Colors}
 	}
 	return out
 }

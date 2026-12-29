@@ -38,14 +38,14 @@ It works with an AI agent, and it saves tokens: the agent writes only the conten
 
 The skills and the man pages are inside the program, and the agent loads one only when it needs it.
 
-Each document is kept as Typst source. Typst makes the PDF, PNG and SVG. Pandoc makes the HTML, DOCX, PPTX, EPUB, Markdown, AsciiDoc and plain text: those keep the words and pictures (plain text has each picture's description), but not the page layout. Word and PowerPoint also need a [theme](guides/reference/themes.md) that makes them. What you already have can come in as a Word, PowerPoint, HTML or PDF file, or from a web address.
+Each document is kept as Typst source. Typst makes the PDF, PNG and SVG, and a booklet to print, fold and staple. Pandoc makes the HTML, DOCX, PPTX, EPUB, Markdown, AsciiDoc and plain text: those keep the words and pictures (plain text has each picture's description), but not the page layout. Word and PowerPoint also need a [theme](guides/reference/themes.md) that makes them. What you already have can come in as a Word, PowerPoint, HTML or PDF file, or from a web address.
 
 ## Examples
 
 Books:
 
 - [Clawd and Smol Fry](examples/exports/clawd-and-smol-fry/clawd-and-smol-fry-v1.pdf): seven short stories about working with an AI. Also as an [EPUB](examples/exports/clawd-and-smol-fry/clawd-and-smol-fry-v1.epub), [Markdown](examples/exports/clawd-and-smol-fry/clawd-and-smol-fry-v1.md), [AsciiDoc](examples/exports/clawd-and-smol-fry/clawd-and-smol-fry-v1.adoc), a [booklet](examples/exports/clawd-booklet/clawd-booklet-v1.pdf) to fold and staple, and a [picture book](examples/exports/clawd-picture-book/clawd-picture-book-v1.pdf).
-- [Fry Say Less Better More](examples/exports/fry-say-less-better-more/fry-say-less-better-more-v1.pdf): seven rules for your AI. Also as an [EPUB](examples/exports/fry-say-less-better-more/fry-say-less-better-more-v1.epub), [Markdown](examples/exports/fry-say-less-better-more/fry-say-less-better-more-v1.md) and [AsciiDoc](examples/exports/fry-say-less-better-more/fry-say-less-better-more-v1.adoc).
+- [Fry Say Less Better More](examples/exports/fry-say-less-better-more/fry-say-less-better-more-v1-us-letter.pdf): seven rules for your AI. Also as an [EPUB](examples/exports/fry-say-less-better-more/fry-say-less-better-more-v1.epub), [Markdown](examples/exports/fry-say-less-better-more/fry-say-less-better-more-v1.md) and [AsciiDoc](examples/exports/fry-say-less-better-more/fry-say-less-better-more-v1.adoc).
 - [Chili Recipe Book](examples/exports/chili-book/chili-book-v1.pdf): for home cooks who want a good pot of chili without fuss. Also as [Markdown](examples/exports/chili-book/chili-book-v1.md).
 - [The Elements of Style](examples/exports/strunk-elements-of-style/strunk-elements-of-style-v1.pdf): Chapter II, seven rules of usage. It shows how an old document is brought in. Also as [Markdown](examples/exports/strunk-elements-of-style/strunk-elements-of-style-v1.md).
 

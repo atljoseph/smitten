@@ -537,6 +537,25 @@ func TestSectionFileOrderIsAVetWarning(t *testing.T) {
 	}
 }
 
+// A doc with cover marks vets clean, and the glyph check still compiles it and finds its one bad character.
+func TestCoverMarksVetClean(t *testing.T) {
+	testutil.RequireTools(t)
+	ws := filepath.Join(t.TempDir(), "ws")
+	testutil.CopyDir(t, testutil.Workspace(), ws)
+	file := filepath.Join(ws, "documents", "chili-book", "v1", "sections", "010-contents.typ")
+	write(t, file, "#cover(\"front\")\n= Front\n\n#pagebreak()\n#inner-cover(\"front\")\nInside\n\n#pagebreak()\n#inner-cover-opposite(\"front\")\nOne nobody draws: \U0010FFFD\n")
+	code, out, errOut := call(t, testutil.Home(t), "vet", "chili-book", "--json", "--workspace", ws, "--config", testutil.Config(t))
+	r, glyphs := report(t, out), 0
+	for _, f := range r.Warnings {
+		if f.Rule == "missing-glyph" {
+			glyphs++
+		}
+	}
+	if code != 0 || len(r.Errors) != 0 || glyphs != 1 {
+		t.Errorf("exit %d, errors %v, warnings %v, stderr %q", code, r.Errors, r.Warnings, errOut)
+	}
+}
+
 // A character no font can draw is a missing-glyph warning naming the file, line and character;
 // the check boxes and ticks the theme's fallback font draws are not.
 func TestMissingGlyphIsAVetWarning(t *testing.T) {

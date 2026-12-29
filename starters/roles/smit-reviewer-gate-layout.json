@@ -8,6 +8,7 @@
   "check": [
     "Text or a picture that is cut off, overlaps something, or runs past the margin or the edge of the page.",
     "Text too small, too faint or too squeezed to read, and a picture that is missing, blurred or stretched.",
+    "Text that crowds one edge of its box or border while the other side has room, or a block that sits off-center where it should be centered.",
     "A heading alone at the bottom of a page, a line or two alone on a page, or a table, list or picture split where it hurts.",
     "An empty or nearly empty page, or a hole in a page that looks forgotten.",
     "Like parts that do not match: headings, tables, lists or spacing that change from one page to the next for no reason.",

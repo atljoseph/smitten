@@ -375,6 +375,14 @@ func validate(l *Layer, level Level, label string) []rules.Finding {
 				bad("formats.html.folder must be true or false")
 			}
 		}
+		if sheet, has := v["sheet"]; has {
+			name, _ := sheet.(string)
+			if _, ok := Sheets[name]; k != "pdf" {
+				bad("formats.%s.sheet is not allowed: only pdf takes it", k)
+			} else if !ok {
+				bad("formats.pdf.sheet must be %s", SheetChoice())
+			}
+		}
 		if _, has := v["page"]; !has {
 			continue
 		}

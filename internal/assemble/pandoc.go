@@ -208,6 +208,12 @@ func Scan(r *settings.Resolved) *Prepared {
 	return p
 }
 
+// coverCalls is what Pandoc and vet's glyph check take and show nothing for: the cover marks, and a QR
+// code's margin. They are not in Lib, whose text is in Prepared.Hash: there they would make every review saved before them look old.
+const coverCalls = "#let cover(side) = []\n#let inner-cover(side) = []\n#let inner-cover-opposite(side) = []\n" +
+	"#let smitten-qr-call = qr\n#let qr(url, margin: auto, ..args) = smitten-qr-call(url, ..args)\n" +
+	"#let smitten-pic-call = pic\n#let pic(src, margin: auto, ..args) = smitten-pic-call(src, ..args)\n"
+
 // Prepare runs, in order: Scan; the flat file (the lib text, then the manuscript with its
 // includes joined); one Pandoc read of it to JSON under --sandbox (a failure is pandoc-read);
 // then the link check on the JSON. Findings from Scan stop the run before Pandoc starts.
@@ -224,7 +230,7 @@ func Prepare(in Input) (*Prepared, error) {
 	}
 	lib := Lib(ImageFiles(r.Aliases), qrs, r.Settings.Links, qrSizeOf(r), imageWidthOf(r), captionsOf(r), false) + "\n"
 	p.Hash = Hash(lib + text) // of the author's own text, so the marks never make a review look old
-	doc, f := PandocRead(in.Pandoc, in.Env, in.Work, lib+markUnlisted(text))
+	doc, f := PandocRead(in.Pandoc, in.Env, in.Work, lib+coverCalls+markUnlisted(text))
 	if f != nil {
 		p.Findings = append(p.Findings, *f)
 		return p, nil

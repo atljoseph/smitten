@@ -1,5 +1,7 @@
+#cover("back")
 #page(margin: 0pt, footer: none, fill: swatch("night"))[
-  #place(top, pic("goat-ride-clawd-card-barn.svg", width: 100%, caption: none))
+  #place(top + center, pic("goat-ride-clawd-card-barn.svg", width: 6.6in, caption: none))
+  #place(top + center, block(width: 5.5in, height: 8.5in)[
   #set text(fill: white)
   #place(top + left, dx: 0.75in, dy: 0.62in, block(width: 4in, align(center, {
     set par(leading: 0.55em)
@@ -20,4 +22,5 @@
     set par(leading: 0.5em)
     text(size: 7.2pt)[https:\/\/github.com/atljoseph/smitten \ #text(size: 8.5pt)[Made with smitten]]
   })))
+  ])
 ]

@@ -24,7 +24,7 @@ Made with [smitten](https://github.com/atljoseph/smitten). Click a picture to op
 <a href="exports/clawd-booklet/clawd-booklet-v1.pdf"><img src="covers/clawd-booklet.png" height="190" alt="The outside sheet of the booklet Clawd and Smol Fry, with the back cover on the left and the front cover on the right"><br>Clawd and Smol Fry booklet</a>
 </td>
 <td align="center" valign="bottom">
-<a href="exports/fry-say-less-better-more/fry-say-less-better-more-v1.pdf"><img src="covers/fry-say-less-better-more.png" height="190" alt="The cover of the book Fry Say Less Better More: Clawd rides the goat at night, under one bright star"><br>Fry Say Less Better More</a>
+<a href="exports/fry-say-less-better-more/fry-say-less-better-more-v1-us-letter.pdf"><img src="covers/fry-say-less-better-more.png" height="190" alt="The cover of the book Fry Say Less Better More: Clawd rides the goat at night, under one bright star"><br>Fry Say Less Better More</a>
 </td>
 </tr>
 </table>
@@ -80,6 +80,14 @@ Made with [smitten](https://github.com/atljoseph/smitten). Click a picture to op
 </td>
 <td align="center" valign="bottom">
 <a href="exports/strunk-rule-cards/strunk-rule-cards-v1.pdf"><img src="covers/strunk-rule-cards.png" height="190" alt="A page of cards to cut out, with one of Strunk's rules on each"><br>Strunk's seven rules, on cards</a>
+</td>
+<td align="center" valign="bottom">
+<a href="exports/smol-fry-cards/smol-fry-cards-v1.pdf"><img src="covers/smol-fry-cards.png" height="190" alt="The cover sheet of the cards: Fry and clawd high five, and the goat eats a business card"><br>Smol Fry's business cards</a>
+</td>
+</tr>
+<tr>
+<td align="center" valign="bottom">
+<a href="exports/clawd-hopper-cards/clawd-hopper-cards-v1.pdf"><img src="covers/clawd-hopper-cards.png" height="190" alt="Ten designs of a business card for Clawd Hopper: golden spirals, black cards, a sunflower, and clawd's face"><br>Clawd Hopper's business cards</a>
 </td>
 </tr>
 </table>

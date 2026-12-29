@@ -1,8 +1,8 @@
 // the picture runs to the top edges of the page
-#place(top + left, dx: -0.7in, dy: -0.45in, block(width: 5.5in, height: 2.31in, pic("clawd-wanders.svg", width: 100%, caption: none)))
+#place(top + center, dy: -0.45in, block(width: 6.6in, height: 2.31in, pic("clawd-wanders.svg", width: 100%, caption: none)))
 #v(2.15in)
 == Long chats wander
-Talk all day, Clawd forget mission. Paste this in old chat:
+Talk all day, Clawd forget mission. Paste this in~old~chat:
 
 #block(width: 100%, above: 13pt, below: 13pt, breakable: false, fill: swatch("paper"), inset: (x: 13pt, y: 10pt))[
   Sum up our chat in five lines: the mission, why it matters, what's done and decided, what's next, and what you need from me.

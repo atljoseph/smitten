@@ -37,6 +37,8 @@
 
 #include "sections/010-cover.typ"
 
+#include "sections/015-foreword.typ"
+
 #include "sections/020-clawd-built-a-barn.typ"
 
 #include "sections/025-fry-writes-rules.typ"
@@ -64,6 +66,8 @@
 
 #include "sections/100-one-for-you.typ"
 
+#include "sections/105-your-turn.typ"
+
 #pagebreak(weak: true)
 #include "sections/110-paste-this.typ"
 
@@ -75,6 +79,8 @@
 #include "sections/127-christmas-rider.typ"
 
 #include "sections/128-christmas-rider-prays.typ"
+
+#include "sections/129-more-story.typ"
 
 #include "sections/130-back-cover.typ"
 

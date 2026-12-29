@@ -112,7 +112,7 @@ func authoringHead() string {
 }
 
 func funcSection(f assemble.LibFunc) string {
-	return fmt.Sprintf("## %s\n\n```\n%s\n```\n\n%s\n\n- In the pdf, png and svg: %s\n- In the other formats, and in vet: %s\n", f.Name, f.Signature, f.Text, f.Pdf, f.Other)
+	return fmt.Sprintf("## %s\n\n```\n%s\n```\n\n%s\n\n- In the pdf, booklet, booklet-seq, png and svg: %s\n- In the other formats, and in vet: %s\n", f.Name, f.Signature, f.Text, f.Pdf, f.Other)
 }
 
 func assetsFileSection() string {
@@ -151,6 +151,9 @@ func exampleOf(name string) string {
 		out := "\nExample:\n\n````typst\n" + snippets.ExampleText(name) + "````\n"
 		if x.Settings != "" {
 			out += "\nWith this in " + x.SettingsFile + ":\n\n```json\n" + x.Settings + "\n```\n"
+		}
+		if x.Note != "" {
+			out += "\n" + x.Note + "\n"
 		}
 		return out
 	}

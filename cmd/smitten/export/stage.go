@@ -42,7 +42,7 @@ func (j *job) docFormat(p *assemble.Prepared, format, dest string) (pics map[str
 	}
 	qrs := assemble.QRURLs(p.Text, j.res.Settings.Links)
 	for _, u := range qrs {
-		allowed[assemble.QRFile(u)] = true
+		allowed[assemble.QRFile(u)], allowed[assemble.QRBareFile(u)] = true, true
 	}
 	doc, err := assemble.Reload(p.Doc)
 	if err != nil {

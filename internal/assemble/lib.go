@@ -16,6 +16,13 @@ import (
 // author file imports it from.
 const LibPath = "/_smitten/lib.typ"
 
+// BookletInput is the input Typst gets for a booklet, and CoverMark the label of what #cover,
+// #inner-cover and #inner-cover-opposite leave then: {mark, page}, where mark is such as "inner-cover front".
+const (
+	BookletInput = "smitten-booklet"
+	CoverMark    = "<smitten-cover>"
+)
+
 var imageExt = map[string]bool{".png": true, ".jpg": true, ".jpeg": true, ".gif": true, ".svg": true, ".webp": true}
 
 // ImageFile is one image in a declared alias folder, with the text assets.smit.json gives it.
@@ -255,7 +262,13 @@ func Lib(files []ImageFile, qrs []string, links map[string]string, qrSize, image
 	// The setting defaults of the caption options. In pic every option is none until a call gives it, so a call
 	// (caption-x, else the old label-x) beats the setting, and the setting beats the built-in.
 	b.WriteString("#let smitten-caption = (qr: " + caps.QR.typst() + ", image: " + caps.Image.typst() + ")\n")
-	b.WriteString("#let pic(src, alt: auto, caption: auto, caption-size: none, caption-wrap: none, caption-width: none, caption-align: none, label-size: none, label-wrap: none, label-width: none, label-align: none, ..args) = {\n")
+	// margin is Typst only. Pandoc passes over it, and the lenient text is in Prepared.Hash: a change there
+	// would make every saved review look old.
+	margin := ""
+	if strict {
+		margin = "margin: auto, "
+	}
+	b.WriteString("#let pic(src, alt: auto, caption: auto, caption-size: none, caption-wrap: none, caption-width: none, caption-align: none, label-size: none, label-wrap: none, label-width: none, label-align: none, " + margin + "..args) = {\n")
 	b.WriteString("  let is-qr = src.starts-with(\"qr:\")\n")
 	b.WriteString("  let a = if is-qr {\n")
 	b.WriteString("    let url = smitten-links.at(src.slice(3), default: src.slice(3))\n")
@@ -280,7 +293,14 @@ func Lib(files []ImageFile, qrs []string, links map[string]string, qrSize, image
 	if imageWidth != "" {
 		b.WriteString("  let sizing = if not is-qr and args.named().at(\"width\", default: none) == none and args.named().at(\"height\", default: none) == none { (width: " + imageWidth + ") } else { sizing }\n")
 	}
-	b.WriteString("  let img = image(a.path, alt: alt-text, ..sizing, ..args)\n")
+	// margin: 0 draws the code with no border, so its width is the size written. The border is otherwise in the picture.
+	file := "a.path"
+	if strict {
+		file = "file"
+		b.WriteString("  if margin != auto and (margin != 0 or is-qr == false) { panic(\"smitten: margin takes 0, on a QR code; for a border, put the code in a box with an inset\") }\n")
+		b.WriteString("  let file = if margin == 0 { a.path.replace(\".png\", \"-bare.png\") } else { a.path }\n")
+	}
+	b.WriteString("  let img = image(" + file + ", alt: alt-text, ..sizing, ..args)\n")
 	// The text under a QR code is what the author wrote after qr: (a link name, or the URL), not the resolved
 	// URL. The caption options are parameters of pic, so they never reach image() through ..args.
 	b.WriteString("  let qr-label = if is-qr and not no-caption { src.slice(3) } else { none }\n")
@@ -344,6 +364,16 @@ func Lib(files []ImageFile, qrs []string, links map[string]string, qrSize, image
 		// The theme draws the note: it shows a block labeled <smitten-todo> with the bar.
 		b.WriteString("#let todo(body) = [#block[*To do:* #body] <smitten-todo>]\n")
 		b.WriteString("#let landscape(body) = page(flipped: true, body)\n")
+		// Only the booklet gets the marks. The break puts a mark on the page it is written for: after running
+		// text it would else be on the page before. The other formats have none, since a theme that folds its
+		// own pages counts the breaks.
+		b.WriteString("#let smitten-mark(call, side) = {\n")
+		b.WriteString("  if side not in (\"front\", \"back\") { panic(\"smitten: #\" + call + \" takes \\\"front\\\" or \\\"back\\\", not \" + repr(side)) }\n")
+		b.WriteString("  if \"" + BookletInput + "\" in sys.inputs { pagebreak(weak: true); context [#metadata((mark: call + \" \" + side, page: here().page())) " + CoverMark + "] }\n")
+		b.WriteString("}\n")
+		b.WriteString("#let cover(side) = smitten-mark(\"cover\", side)\n")
+		b.WriteString("#let inner-cover(side) = smitten-mark(\"inner-cover\", side)\n")
+		b.WriteString("#let inner-cover-opposite(side) = smitten-mark(\"inner-cover-opposite\", side)\n")
 		b.WriteString("#let smitten-named = json(\"/_smitten/settings.json\").at(\"colors\", default: (:)).at(\"named\", default: (:))\n")
 		b.WriteString("#let swatch(name) = {\n")
 		b.WriteString("  let v = smitten-named.at(name, default: none)\n")

@@ -18,7 +18,7 @@ name! required
 │   ├── search{jwad}
 │   ├── workspaces     list{j} · show{j} · new
 │   ├── assets         list{jwad} · new{dw}
-│   ├── image          list{jwad} · show{jwd} · add{alt! dw} · update{dw} · remove{dw}
+│   ├── image          list{jwad} · show{jwd} · add{alt! dw} · update{dw} · remove{dw} · convert{out!}
 │   ├── qr             list{jwad} · encode{out!} · decode{j}
 │   ├── themes         list{jwad} · show{jw} · gallery{w} · new{name! from! w j}
 │   │   ├── fonts      list{jwad} · gallery{w}

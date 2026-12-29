@@ -1,6 +1,6 @@
 ---
 name: smitten-preview
-description: Open a document so the person can look at it. Use when the person says "show me", "open it", "let me look at it" or "how does it look".
+description: Show the person a document. Use when the person says "show me", "open it", "let me look at it" or "how does it look".
 ---
 
 # smitten-preview

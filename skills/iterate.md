@@ -1,6 +1,6 @@
 ---
 name: smitten-iterate
-description: Change a document, from the person's request or from review findings, then check the result, in rounds. Use when the person says "fix this", "make it shorter", "change this", "fix what the readers found", "check that nothing was lost", "run another round", "up to 100 rounds", "continue" or "stop", and for the word check of an intake. To only look, use smitten-review.
+description: Change a document, from a request or review findings, then check the result, in rounds. Use when the person says "fix this", "make it shorter", "change this", "fix what the readers found", "check that nothing was lost", "run another round", "up to 100 rounds", "continue" or "stop", and for the word check of an intake. To only look, use smitten-review.
 ---
 
 # smitten-iterate

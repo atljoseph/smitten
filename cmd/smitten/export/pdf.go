@@ -1,11 +1,13 @@
 package export
 
 import (
+	"cmp"
 	"fmt"
 	"os"
 	"path/filepath"
 	"runtime"
 	"sort"
+	"strconv"
 	"strings"
 
 	"smitten/internal/assemble"
@@ -124,6 +126,9 @@ func (j *job) themeSettings(format string) map[string]any {
 	return m
 }
 
+// pagePPI is how many pixels an inch of a page has in a png export, unless --ppi says another number.
+const pagePPI = 144
+
 // makeTypst compiles the stage folder for a format Typst makes. For pdf, booklet and booklet-seq, dest is the file;
 // for png and svg it is a folder that gets one file per page, named <doc>-<version>-<page>.<ext>.
 func (j *job) makeTypst(p *assemble.Prepared, format, dest string) ([]string, error) {
@@ -140,7 +145,7 @@ func (j *job) makeTypst(p *assemble.Prepared, format, dest string) ([]string, er
 		}
 		args = append(args, "_main.typ", "out.pdf")
 	case "png":
-		args = append(args, "--format", "png", "--ppi", "144", "_main.typ", "out-{0p}.png")
+		args = append(args, "--format", "png", "--ppi", strconv.Itoa(cmp.Or(j.s.o.ppi, pagePPI)), "_main.typ", "out-{0p}.png")
 	default:
 		args = append(args, "--format", "svg", "_main.typ", "out-{0p}.svg")
 	}

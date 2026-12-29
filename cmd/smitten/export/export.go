@@ -29,6 +29,7 @@ var Flags = []cli.Flag{
 	{Name: "config", Type: "string", Default: "", Text: "path of the user's user.smit.json"},
 	{Name: "format", Type: "string", Default: "", Text: "one format: " + settings.FormatChoice() + ". png and svg write one file per page, in a folder of their own, <doc>-<version>-png/ or <doc>-<version>-svg/. booklet is the doc as a small book to print and fold, <doc>-<version>-booklet.pdf: half-size pages, two on each side of a sheet. booklet-seq is that book lying open, <doc>-<version>-booklet-seq.pdf: the same pages, two side by side in reading order, to look at and not to fold. The formats after svg keep text, headings, lists, tables, links, images, alt text and captions; page layout (#grid, #align, #place, page size) is lost or flattened; html keeps the page header and footer as bars. epub is an e-book, md is GitHub Markdown, adoc is AsciiDoc and txt is plain text, with the alt text in place of each picture. md and adoc link to their pictures, which go in one folder beside them, <doc>-<version>-assets/. html is one file with its pictures inside; with \"folder\": true in formats.html it links to that same folder"},
 	{Name: "sheet", Type: "string", Default: "", Text: "for the pdf: the paper it comes out on, " + settings.SheetChoice() + ". The page takes the shape of the sheet, by growing in width or height, and is then made as large as the sheet. It makes the pdf alone, as <doc>-<version>-<sheet>.pdf, and leaves the other files as they are; formats.pdf.sheet does the same at every export"},
+	{Name: "ppi", Type: "string", Default: "", Text: "for png: how many pixels to an inch of the page, 36 to 600; " + strconv.Itoa(pagePPI) + " if omitted. It makes the png alone, in the same folder as any png export"},
 	{Name: "out", Type: "string", Default: "", Text: "output folder; the workspace outDir setting (exports/ if unset) if omitted"},
 	{Name: "preview", Type: "bool", Default: "false", Text: "export to the temp folder and open the result"},
 	{Name: "all-versions", Type: "bool", Default: "false", Text: "export every version of the doc (or of every doc with no <doc>), each to its own files, <doc>/<doc>-<version>.<format>; a version that fails does not stop the rest; cannot be used with a <version>, --watch or --preview"},
@@ -51,7 +52,7 @@ func run(ctx context.Context, args []string, c cli.IO) int {
 		return 2
 	}
 	str := func(n string) string { return fs.Lookup(n).Value.String() }
-	o := options{workspace: str("workspace"), config: str("config"), format: str("format"), sheet: str("sheet"), out: str("out"), preview: str("preview") == "true", watch: str("watch") == "true", allVersions: str("all-versions") == "true"}
+	o := options{workspace: str("workspace"), config: str("config"), format: str("format"), sheet: str("sheet"), ppi: pagePPI, out: str("out"), preview: str("preview") == "true", watch: str("watch") == "true", allVersions: str("all-versions") == "true"}
 	if len(pos) > 2 {
 		c.Errf("export: too many arguments; use export [<doc> [<version>]]")
 		return 2
@@ -83,6 +84,21 @@ func run(ctx context.Context, args []string, c cli.IO) int {
 			c.Errf("export: --sheet is for the pdf, not %s", o.format)
 			return 2
 		}
+	}
+	if v := str("ppi"); v != "" {
+		n, err := strconv.Atoi(v)
+		if err != nil || n < 36 || n > 600 {
+			c.Errf("export: --ppi must be a whole number from 36 to 600, not %q", v)
+			return 2
+		}
+		if o.format == "" {
+			o.format = "png"
+		}
+		if o.format != "png" {
+			c.Errf("export: --ppi is for png, not %s", o.format)
+			return 2
+		}
+		o.ppi = n
 	}
 	if o.allVersions {
 		switch {

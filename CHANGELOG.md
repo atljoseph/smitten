@@ -2,6 +2,13 @@
 
 What changed for people who use smitten, newest first. Until 0.0.8 it was called docsmith.
 
+## 0.0.31 (2026-12-29)
+
+- `smitten image convert "picture.svg" --out "picture.png" --width 1200` is new: it makes a PNG or a JPEG from an SVG, PNG, JPEG, GIF or WebP file. You name the file and the place. It needs no workspace, writes nothing else and never changes the original.
+- A PNG or JPEG can stay in its own format and get smaller: `--width` sets the pixels, `--quality 1-100` how much a JPEG gives up to be a smaller file, and `--crop "0,0,100,50"` keeps only a part, in percent (this one is the top half).
+- `smitten export <doc> --ppi 72` makes the PNG pages smaller, and `--ppi 300` larger. Without it they are 144 pixels to an inch, as before.
+- The rules for an AI now name `image convert`. To put that in your own CLAUDE.md, run `smitten install agent claude <folder>` again.
+
 ## 0.0.30 (2026-12-28)
 
 - An AI that runs smitten is told to run `smitten open` alone, once, and only when you ask. Joined to another command, such as `| tail`, its sandbox blocks it and nothing opens. When an open fails, the message now says so and what to run.

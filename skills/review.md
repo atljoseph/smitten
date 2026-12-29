@@ -1,6 +1,6 @@
 ---
 name: smitten-review
-description: Check a document without changing it: AI readers look at it, and their findings are saved and reported. Use when the person says "check this", "review it", "what do you think of it", "have the readers look at it", "what would a parent think", "run the panel" or "continue" on a review. To fix something, use smitten-iterate.
+description: Check a document without changing it: AI readers look at it and their findings are saved. Use when the person says "check this", "review it", "what do you think of it", "have the readers look at it", "what would a parent think", "run the panel" or "continue" on a review. To fix, use smitten-iterate.
 ---
 
 # smitten-review

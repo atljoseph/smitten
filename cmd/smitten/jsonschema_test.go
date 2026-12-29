@@ -24,7 +24,7 @@ import (
 //   - compare: prints JSON already, with no flag (it is its only output).
 //   - preview: prints a file URL and a path for a person to open, not data to parse.
 //   - open: prints the command for each file.
-//   - docs new, assets new, image add, image update, image remove, themes headers new, themes
+//   - docs new, assets new, image add, image update, image remove, image convert, themes headers new, themes
 //     footers new, themes colors new, workspaces new, qr encode: each prints one path (or nothing)
 //     after it writes a file.
 //   - roles new, themes new: a copy prints its path as text;

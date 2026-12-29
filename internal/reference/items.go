@@ -78,6 +78,7 @@ func ExportMan() string {
 | Get the PDF on another paper, such as a small book on letter | ` + "`smitten export <doc> --sheet us-letter`" + ` |
 | Print it as a small book: letter or A4 paper, folded and stapled | ` + "`smitten export <doc> --format booklet`" + ` |
 | See that small book lying open, two pages side by side | ` + "`smitten export <doc> --format booklet-seq`" + ` |
+| Get PNG pages, smaller or larger (144 pixels to an inch when unset) | ` + "`smitten export <doc> --format png --ppi 72`" + ` |
 | Look at it without touching the exports folder | ` + "`smitten export <doc> --preview`" + ` |
 | Put the files somewhere else, such as a temporary folder for a check | ` + "`smitten export <doc> --out <folder>`" + ` |
 | Remake the files on every save, until Ctrl+C | ` + "`smitten export <doc> --watch`" + ` |

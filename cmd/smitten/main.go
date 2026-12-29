@@ -21,6 +21,7 @@ import (
 	"smitten/cmd/smitten/export"
 	"smitten/cmd/smitten/extract"
 	addimage "smitten/cmd/smitten/image/add"
+	convertimage "smitten/cmd/smitten/image/convert"
 	listimages "smitten/cmd/smitten/image/list"
 	removeimage "smitten/cmd/smitten/image/remove"
 	showimage "smitten/cmd/smitten/image/show"
@@ -78,7 +79,7 @@ var commands = map[string]command{
 	"export": {
 		Summary: "Exports every doc, one doc, or one version, in all formats or one, to the folder given with --out",
 		Detail:  "With no --out the folder is the workspace's outDir folder (exports/ when unset). The files are <doc>/<doc>-<version>.<format>.",
-		Usage:   "export [<doc> [<version>]] [--format pdf] [--out <folder>] [--preview] [--watch] [--all-versions] [--workspace <name or folder>] [--config <path>]",
+		Usage:   "export [<doc> [<version>]] [--format pdf] [--ppi <n>] [--out <folder>] [--preview] [--watch] [--all-versions] [--workspace <name or folder>] [--config <path>]",
 		Flags:   export.Flags,
 		Run:     export.Run,
 	},
@@ -341,7 +342,7 @@ var groups = map[string]group{
 	"install":    {"Put a few agent rules into a folder for an agent tool, download fonts, or report the tool deps: install agent, install fonts, install deps.", []string{"agent", "fonts", "deps", "man"}, nil},
 	"docs":       {"Find docs and versions, start a doc or a new draft.", []string{"list", "new", "man"}, static(manual.Docs)},
 	"assets":     {"The folders of pictures a doc draws from: list them, declare one, with the alias a doc writes in #pic.", []string{"list", "new", "man"}, static(reference.AssetsMan)},
-	"image":      {"The pictures in the assets folders: list them, show one with its entry and file info, add one, update its entry, remove one.", []string{"list", "show", "add", "update", "remove", "man"}, nil},
+	"image":      {"The pictures in the assets folders: list, show, add, update, remove. And convert, resize or crop any picture file.", []string{"list", "show", "add", "update", "remove", "convert", "man"}, nil},
 	"roles":      {"The agent roles — reviewers, proofreaders and iterators: list them, show one, make your own, list the weights.", []string{"list", "show", "new", "weights", "man"}, static(manual.Roles)},
 	"reviews":    {"The review runs of a version: what each reviewer found, and whether the run is closed.", []string{"list", "show", "save", "close", "reopen", "man"}, nil},
 	"iterations": {"The rounds iterate ran on a version: what each was for, what changed and whether it was clean.", []string{"list", "show", "save", "man"}, nil},
@@ -764,6 +765,13 @@ func init() {
 		Usage:   "image remove <alias>/<file> [--doc <doc>[/<version>]] [--workspace <name or folder>] [--config <path>]",
 		Flags:   removeimage.Flags,
 		Run:     removeimage.Run,
+	}
+	commands["image convert"] = command{
+		Summary: "Makes a PNG or a JPEG from one picture file (SVG, PNG, JPEG, GIF or WebP): another format, another width, or a part cut out",
+		Detail:  "It needs no workspace: <file> is the path of any picture, not <alias>/<file>. It writes only the file given with --out, prints its path, and never changes the original; with no --out it exits 2. A file already at --out is replaced. The end of --out says the format, and it can be the one the picture has: a jpg to a smaller jpg. With no --width a photo keeps its pixels. For print, the width is inches times dots per inch: 3.5 inches at 300 is --width 1050. An SVG is sharp at any width; a photo made wider than it is gets no sharper. A see-through background stays so in a png and is white in a jpg. Of a moving GIF it takes the first picture.",
+		Usage:   "image convert <file> --out <file.png or .jpg> [--width <pixels>] [--crop <left,top,width,height>] [--quality <1-100>] [--config <path>]",
+		Flags:   convertimage.Flags,
+		Run:     convertimage.Run,
 	}
 	commands["qr list"] = command{
 		Summary:   "Lists every QR code in the manuscripts, one line each: doc/version, file:line of the call, the link name and the URL",

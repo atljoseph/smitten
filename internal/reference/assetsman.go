@@ -24,6 +24,6 @@ func AssetsMan() string {
 		}
 	}
 	b.WriteString("\n" + strings.Replace(assetsFileSection(), "## assets.smit.json", "## The assets.smit.json file", 1))
-	b.WriteString("\n## Pictures and QR codes\n\nThe pictures in these folders are listed, shown, added, updated and removed with `smitten image` (`smitten image man`); the QR codes in the manuscripts are listed with `smitten qr list` (`smitten qr man`).\n")
+	b.WriteString("\n## Pictures and QR codes\n\nThe pictures in these folders are listed, shown, added, updated and removed with `smitten image` (`smitten image man`), and `smitten image convert` converts, resizes or crops any picture file; the QR codes in the manuscripts are listed with `smitten qr list` (`smitten qr man`).\n")
 	return b.String()
 }

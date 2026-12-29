@@ -1,6 +1,6 @@
 ---
 name: smitten-intake-pdf
-description: Bring an old PDF in. Use when the person says "bring in this PDF", "turn this PDF into something I can edit", "start from this old PDF" or hands over a .pdf. Runs the same steps as smitten-intake, with the PDF read inside smitten.
+description: Bring an old PDF in. Use when the person says "bring in this PDF", "turn this PDF into something I can edit", "start from this old PDF" or hands over a .pdf.
 ---
 
 # smitten-intake-pdf

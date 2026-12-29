@@ -603,12 +603,12 @@ func TestAssetsManpageNamesImageAndQR(t *testing.T) {
 	}
 }
 
-func TestImageIsAGroupWithFiveVerbs(t *testing.T) {
+func TestImageIsAGroupOfVerbs(t *testing.T) {
 	e := newEnv(t)
-	if tree := commandsTree(t); !strings.Contains(tree, "├── image          list{jwad} · show{jwd} · add{alt! dw} · update{dw} · remove{dw}\n│   ├── qr             list{jwad} · encode{out!} · decode{j}\n") {
+	if tree := commandsTree(t); !strings.Contains(tree, "├── image          list{jwad} · show{jwd} · add{alt! dw} · update{dw} · remove{dw} · convert{out!}\n│   ├── qr             list{jwad} · encode{out!} · decode{j}\n") {
 		t.Errorf("the tree lacks the image line above qr:\n%s", tree)
 	}
-	if code, _, se := e.run("image"); code != 2 || !strings.Contains(se, "usage: smitten image <list|show|add|update|remove|man>") {
+	if code, _, se := e.run("image"); code != 2 || !strings.Contains(se, "usage: smitten image <list|show|add|update|remove|convert|man>") {
 		t.Errorf("bare image: %d %q", code, se)
 	}
 }
@@ -618,7 +618,7 @@ func TestInstallImageQRManpages(t *testing.T) {
 	e := newEnv(t)
 	for noun, wants := range map[string][]string{
 		"install": {"# Install", "smitten install agent <system> <folder>", "## Systems", "claude"},
-		"image":   {"# Image", "smitten image list", "smitten image show <alias>/<file>", "smitten image add <file> <alias> --alt", "smitten image update", "smitten image remove", "names each file:line"},
+		"image":   {"# Image", "smitten image list", "smitten image show <alias>/<file>", "smitten image add <file> <alias> --alt", "smitten image update", "smitten image remove", "smitten image convert <file> --out <file.png or .jpg>", "names each file:line"},
 		"qr":      {"# Qr", "smitten qr list", "smitten qr encode <text> --out <file.png>", "smitten qr decode <image>", "#qr("},
 	} {
 		code, out, errOut := e.run(noun, "man", "--config", e.config)

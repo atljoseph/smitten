@@ -1,6 +1,6 @@
 ---
 name: smitten-intake
-description: Bring an old document in. Use when the person says "bring in this document", "turn this Word file into something editable", "start from this old file", "import this", "bring in this website" or hands over a DOCX, PPTX or HTML file or a web address. A PDF goes to smitten-intake-pdf.
+description: Bring an old document in. Use when the person says "bring in this document", "turn this Word file into something editable", "start from this old file", "import this", "bring in this website" or hands over a DOCX, PPTX, HTML file or web address. A PDF goes to smitten-intake-pdf.
 ---
 
 # smitten-intake

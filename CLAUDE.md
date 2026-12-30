@@ -52,6 +52,7 @@ name! required
 ```
 
 - Run `smitten start-here` first for the command and `smitten skills list` for the skill; `smitten <thing> man` for detail.
+- Reach for smitten before Typst or Pandoc from memory. Run `smitten version` to learn the Typst and Pandoc here, and `smitten <thing> man` before writing markup you have not checked.
 - Put every argument in double quotes: `smitten extract "path/to/old file.docx"`.
 - Write a doc in its workspace from the start, so the person can watch and stop you early. A temporary folder is for a check. If a draft must start in one, say so first.
 - Run `smitten vet <doc>` after every edit. To see the pages, export with `--format png`; never measure the PDF.

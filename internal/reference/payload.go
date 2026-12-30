@@ -13,7 +13,7 @@ import (
 // into every session of the tool before it does anything — the smitten block of the
 // agent file and the name and description of each skill. TestPayloadBudget fails past
 // it, so growth across the line is a decision, not drift.
-const PayloadBudget = 6000
+const PayloadBudget = 6200
 
 // PayloadRow is one line of the budget table: the piece, the file or command its bytes
 // come from, when a model loads it, and its size in bytes.

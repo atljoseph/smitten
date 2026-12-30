@@ -2,6 +2,10 @@
 
 What changed for people who use smitten, newest first. Until 0.0.8 it was called docsmith.
 
+## 0.0.37 (2026-12-29)
+
+- The agent block tells a model to reach for smitten before Typst or Pandoc from memory, and to run `smitten version` to learn the Typst and Pandoc on the machine, so it writes for those versions and not for the ones it remembers.
+
 ## 0.0.36 (2026-12-29)
 
 - Reviewer disposition: how gently or bluntly a reviewer reads. It is `easy`, `fair`, `hard` or `roast`. `easy` reports only what would stop, mislead or hurt the reader. `fair` is how they have always read, and what you get when nothing is set. `hard` expects something to be wrong and digs. `roast` is a friend back from the future who says the few big true things no one else would. Set it with `disposition` in a reviewer's own file, or for every reviewer with `reviewerDispositionDefault` in `manuscript.smit.json`, `doc.smit.json`, `work.smit.json` or your own `user.smit.json`. `smitten vet <doc> --disposition hard` sets it for one run. The gates take it only from their own file or the command. `smitten roles man` has the tables.

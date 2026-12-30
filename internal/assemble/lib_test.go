@@ -12,6 +12,7 @@ import (
 	"strings"
 	"testing"
 
+	"smitten/internal/rules"
 	"smitten/internal/settings"
 	"smitten/internal/testutil"
 )
@@ -394,5 +395,28 @@ func TestLibLandscape(t *testing.T) {
 	}
 	if !strings.Contains(lenient, "#let landscape(body) = body\n") || strings.Contains(lenient, "flipped") {
 		t.Errorf("the lenient lib must show the body as written:\n%s", lenient)
+	}
+}
+
+// What vet accepts and what an export holds are the same pictures: one that vet passed and the lib does
+// not know stops the PDF and is left out of a web page with no word.
+func TestVetAndExportKnowTheSamePictures(t *testing.T) {
+	dir := t.TempDir()
+	al := []settings.AliasDecl{{Name: "local", Dir: dir}}
+	files := []string{"a.png", "a.JPG", "a.jpeg", "a.gif", "a.svg", "a.webp", "sub/in.png", "a.tiff", "a.tif", "a.bmp", "a.pdf", "a.txt", "none", ".dot.png", "sub/.dot.png"}
+	for _, f := range files {
+		put(t, dir, f, "x")
+	}
+	export := map[string]bool{}
+	for _, im := range ImageFiles(al) {
+		export[im.Rel] = true
+	}
+	if len(export) != 7 {
+		t.Errorf("an export holds %v, want the first 7 of %v", export, files)
+	}
+	for _, f := range files {
+		if _, st := settings.FindImage("local/"+f, al); (st == rules.ImageOK) != export[f] {
+			t.Errorf("%s: vet status %v, in an export %v", f, st, export[f])
+		}
 	}
 }

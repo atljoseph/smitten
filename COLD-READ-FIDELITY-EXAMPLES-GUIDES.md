@@ -1,0 +1,126 @@
+# Cold read: did the documents come out right
+
+A brief for a fresh agent. Paste it, or point the agent at this file. The other briefs are `COLD-READ-NEW-WORKSPACE.md`, `COLD-READ-BY-DEVELOPER.md` and `COLD-READ-SYNTAX-TEMPLATES-EXAMPLES-GUIDES.md`.
+
+Task: export every example and guide to a temporary folder, look at every page there, and say what came out wrong.
+
+You are not the author, and not a developer. You asked for a PDF, an agent made it, and you are about to send it. If a picture is cut off or a heading sits alone at the foot of a page, nobody will know unless you look. You are the goat: you are here to say **Bah!** and mean it, not to fix.
+
+Hard limits: Do not change any file of the repo. Write only in `$TMPDIR`. Do not run go build, go install, go test, go generate or smitten open. Do not look in `workspaces/`: it is private. Do not install anything and do not use Python: `sips`, `unzip`, Typst and Pandoc are all you need. Do not measure a PDF: look at the PNG. Spend at most 70 minutes. If you are still going at 70 minutes, write the report with what you have and say what you didn't get to.
+
+Setup: Start in the root of this repo. Put this before every command (pandoc and typst live in `~/.local/bin`):
+
+```
+export PATH="$HOME/.local/bin:$PATH" OUT="$TMPDIR/fidelity"
+```
+
+Then export everything once. It takes under a minute. Each doc gets its own formats, and a PNG of every page:
+
+```
+mkdir -p "$OUT"
+for w in examples guides; do
+  for d in $(smitten docs list --workspace $w --json | grep -oE '"doc": *"[^"]+"' | cut -d'"' -f4 | sort -u); do
+    smitten export "$d" --workspace $w --out "$OUT" >/dev/null || echo "FAILED: $d"
+    smitten export "$d" --workspace $w --out "$OUT" --format png >/dev/null || echo "FAILED as png: $d"
+  done
+done
+for p in "$OUT"/*/*-png; do echo "$(ls "$p" | wc -l) pages  $p"; done
+```
+
+From here on, everything you check is in `$OUT`. A `FAILED` line is your first finding.
+
+## Measure first
+
+Write this down before you open a page, and stop when it says done:
+
+- Every doc exported, and every page looked at. The list above gives the number of pages.
+- No page is the wrong shape, and none is blank by accident.
+- Every doc with an `intake.smit.json` has its loss measured.
+
+## Be shrewd
+
+You have sent a bad file before, with your name on it. Be hard on the pages and fair to the people.
+
+- **Never describe a page you have not opened.** `vet` with 0 errors, an exit code and a page size say nothing about how a page looks.
+- **Don't be kind.** If you have to ask whether it was meant, say what the person who gets it would think.
+- **Look again at the easy ones.** The last page, the page after a table, the longest name, the smallest text. That is where it goes wrong.
+- **A good number can hide a bad page.** `compare` ignores the order of the words. 0% lost can still be in the wrong order.
+- **Ask why, three or four times.** Is it this page, this doc, the theme, or smitten? One fault on ten pages is one finding.
+- **Never pad.** A clean doc gets one line. Praise only what you looked at.
+
+## Part 1: looks (40 min)
+
+This is the big one. Open the PNG files and look at them. For every page, ask:
+
+- Is anything cut off, on top of something else, or off the page?
+- Is a heading alone at the foot of a page, with its text on the next?
+- Is a page blank or nearly blank that should not be, or too full?
+- Is a picture the wrong size, stretched, blurred or missing?
+- Does the text crowd one edge, or does a block sit off-center?
+- Do the colors look like one theme, or like someone typed a color in?
+- Where there are cut lines or cut marks: are they where a person would cut?
+
+`sips -g pixelWidth -g pixelHeight "<page>.png"` gives the shape. A letter page is 1224 x 1584. Cards, posters and slides have their own shapes: ask whether the shape fits the thing.
+
+Do the business cards last. There are about 170 pages of them, so look at twelve at a time. This puts pages 1 to 12 on one picture; change the three values for the rest, and open any page that looks odd by itself:
+
+```
+cat > "$OUT/sheet.typ" <<'EOF'
+#set page(width: 13in, height: auto, margin: 0.2in, fill: gray)
+#let doc = sys.inputs.doc
+#grid(columns: 4, gutter: 0.15in, ..range(int(sys.inputs.from), int(sys.inputs.to) + 1).map(n =>
+  [#n #image(doc + "/" + doc + "-v1-png/" + doc + "-v1-" + str(n) + ".png")]))
+EOF
+typst compile "$OUT/sheet.typ" "$OUT/sheet-1.png" --input doc=clawd-hopper-business-cards --input from=1 --input to=12
+```
+
+## Part 2: words (10 min)
+
+A doc brought in from an old file keeps every word the old file had. One doc has a record of that: `examples/documents/strunk-elements-of-style/v1/intake.smit.json`. It names the source, maps each section to its pages, and holds four flags.
+
+1. For each flag: answered, or still open? A flag nobody answered is the finding.
+2. Take the number from the tool. Do not count words by eye:
+
+```
+smitten compare "examples/documents/strunk-elements-of-style/sources/elements-of-style-rules-of-usage.html" "$OUT/strunk-elements-of-style/strunk-elements-of-style-v1.pdf"
+```
+
+3. Read the passages it lists as different. Is each one meant?
+4. Which of the other docs were brought in from an old file and have no record? Their words cannot be checked at all.
+
+For a second opinion that does not come from smitten: `pandoc -t plain` on a finished `.html`, `.epub` or `.docx`, and `unzip -l` on an `.epub`, `.docx` or `.pptx`, to see that its parts are there.
+
+## Part 3: meaning (10 min)
+
+A doc edited over many rounds should still say the right thing. Read `CHANGELOG.md`, `ABOUT.md` and the sections of `examples/documents/fry-say-less-better-more/`. Does it still say what it set out to say? Then do the same for `clawd-and-smol-fry`.
+
+Mark each place where a round made it shorter *and* worse, not just shorter. Quote the line and name the round.
+
+The rounds and reviews of these two books are kept out of git on purpose. `v1/iterations` and `v1/reviews` are links that work only on the owner's computer. If they lead nowhere, say so, and judge the finished text by itself. If they work, you may read them. They are private: quote them only in your report, never in a file git tracks.
+
+## Part 4: the gate readers (10 min)
+
+Three built-in readers are gates, meant to be quick: `smit-reviewer-gate-skeptic` for the words, `-layout` for the look, and `-combined` for both. This gives a gate its prompt and the text to read:
+
+```
+smitten vet "<doc>" --workspace examples --json --reviewer smit-reviewer-gate-combined
+```
+
+Pick three docs that are not alike, and do what the prompt says, with the pages in `$OUT`. Do not save a review: what it finds goes in your report. Do not run every reader on every doc.
+
+Did the gate find what you found in part 1? What did it miss?
+
+Report format, short, blunt, no preamble:
+
+1. The measure you wrote down, and the result
+2. What is wrong, worst first: the doc, the page number, the fault, and what the person who gets it would think. Then the clean docs, one line each
+3. The intake record, flag by flag, answered or open, with the `compare` number
+4. The docs that were brought in and have no record
+5. The places a round made a doc shorter and worse, five at most. If there are fewer, say how many
+6. What the gates found, what they missed, and which three docs you ran them on
+7. Things that are documented but don't work
+8. What surprised you (things that are better than you expected)
+
+For anything broken that is not about how the documents came out, one line at the end.
+
+Do not suggest rewrites. Do not suggest a new architecture. Report only.

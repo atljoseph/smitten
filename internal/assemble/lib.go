@@ -23,8 +23,6 @@ const (
 	CoverMark    = "<smitten-cover>"
 )
 
-var imageExt = map[string]bool{".png": true, ".jpg": true, ".jpeg": true, ".gif": true, ".svg": true, ".webp": true}
-
 // ImageFile is one image in a declared alias folder, with the text assets.smit.json gives it.
 type ImageFile struct {
 	Alias, Rel string // the file is <alias>/<rel>, rel with forward slashes
@@ -47,7 +45,7 @@ func ImageFiles(aliases []settings.AliasDecl) []ImageFile {
 	cache := map[string]map[string]assetEntry{}
 	for _, a := range aliases {
 		_ = filepath.WalkDir(a.Dir, func(p string, d fs.DirEntry, err error) error {
-			if err != nil || d.IsDir() || strings.HasPrefix(d.Name(), ".") || !imageExt[strings.ToLower(filepath.Ext(d.Name()))] {
+			if err != nil || d.IsDir() || !settings.IsPicture(d.Name()) {
 				return nil
 			}
 			rel, err := filepath.Rel(a.Dir, p)

@@ -64,6 +64,23 @@ func Aliases(home, assetsDir string, layers ...*Layer) ([]AliasDecl, []rules.Fin
 	return out, fs
 }
 
+// pictureExt are the kinds of file an export can place.
+var pictureExt = map[string]bool{".png": true, ".jpg": true, ".jpeg": true, ".gif": true, ".svg": true, ".webp": true}
+
+// IsPicture reports whether an export takes a file of this name as a picture. FindImage, which vet asks,
+// and assemble.ImageFiles, which fills an export, both ask here, so what vet passes is there to place.
+func IsPicture(name string) bool {
+	return !strings.HasPrefix(name, ".") && pictureExt[strings.ToLower(filepath.Ext(name))]
+}
+
+// found is the answer for a file that is there.
+func found(p string) (string, rules.ImageStatus) {
+	if !IsPicture(filepath.Base(p)) {
+		return "", rules.ImageNotPicture
+	}
+	return p, rules.ImageOK
+}
+
 // FindImage resolves an image source through the aliases. A path starting with an alias name
 // goes straight to that alias; a bare file name is searched alias by alias in order. The file
 // name must match in letter case on every system.
@@ -83,7 +100,7 @@ func FindImage(src string, aliases []AliasDecl) (string, rules.ImageStatus) {
 			for _, a := range aliases {
 				if a.Name == head {
 					if p, ok := ExactPath(a.Dir, rest); ok {
-						return p, rules.ImageOK
+						return found(p)
 					}
 					return "", rules.ImageNotFound
 				}
@@ -93,7 +110,7 @@ func FindImage(src string, aliases []AliasDecl) (string, rules.ImageStatus) {
 	}
 	for _, a := range aliases {
 		if p, ok := ExactPath(a.Dir, src); ok {
-			return p, rules.ImageOK
+			return found(p)
 		}
 	}
 	return "", rules.ImageNotFound

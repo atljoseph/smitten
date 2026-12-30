@@ -10,12 +10,13 @@ import (
 type ImageStatus int
 
 const (
-	ImageOK       ImageStatus = iota // found in a declared alias folder
-	ImageWeb                         // http:// or https://
-	ImageAbsolute                    // an absolute path
-	ImageDotPath                     // starts with a dot, or has an empty, . or .. part
-	ImageNotAlias                    // starts with a folder that is not a declared alias
-	ImageNotFound                    // a valid source that no alias folder holds
+	ImageOK         ImageStatus = iota // found in a declared alias folder
+	ImageWeb                           // http:// or https://
+	ImageAbsolute                      // an absolute path
+	ImageDotPath                       // starts with a dot, or has an empty, . or .. part
+	ImageNotAlias                      // starts with a folder that is not a declared alias
+	ImageNotFound                      // a valid source that no alias folder holds
+	ImageNotPicture                    // a file that is there, of a kind or a name no export takes
 )
 
 // ImageRef is one Image node found in the Pandoc JSON, as the Image edit resolved it.
@@ -41,6 +42,8 @@ func CheckImages(images []ImageRef) []Finding {
 			out = append(out, Finding{UndeclaredAsset, im.File, fmt.Sprintf("image %q starts with a folder that is not a declared alias", im.Src)})
 		case ImageNotFound:
 			out = append(out, Finding{BrokenLink, im.File, fmt.Sprintf("image %q is not in any declared asset folder (letter case must match)", im.Src)})
+		case ImageNotPicture:
+			out = append(out, Finding{BadOption, im.File, fmt.Sprintf("image %q cannot be placed: a picture is a png, jpg, jpeg, gif, svg or webp file, and its name does not start with a dot", im.Src)})
 		}
 	}
 	return out

@@ -2,6 +2,11 @@
 
 What changed for people who use smitten, newest first. Until 0.0.8 it was called docsmith.
 
+## 0.0.33 (2026-12-29)
+
+- `smitten vet` reports a picture no export can place: a file that is not a png, jpg, jpeg, gif, svg or webp, such as a `.tiff`, or one whose name starts with a dot. It passed vet, then the PDF stopped and a web page came out with the picture missing.
+- `smitten syntax show pic` is a short list, one line for each option. It was one paragraph of 2,768 characters. It now says what `margin: 0` does.
+
 ## 0.0.32 (2026-12-29)
 
 - `smitten reviews close` keeps the first day when a run is closed twice. It wrote the new day over it. `reviews close` and `reviews reopen` now stop when a run's `run.json` cannot be read, and `reviews list` and `reviews show` say so. Before, the run looked open and the file was written over.

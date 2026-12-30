@@ -221,10 +221,19 @@ func PageFiles(format string) string {
 
 // FormatOrder is every format export makes, in export order. A format's name is the extension of its
 // file, but for the booklets: see ExportFile and PageFiles.
-var FormatOrder = []string{"pdf", PDFBooklet, PDFBookletSeq, "png", PNGBooklet, PNGBookletSeq, "svg", "html", "docx", "pptx", "epub", "md", "adoc", "txt"}
+var FormatOrder = []string{"pdf", PDFBooklet, PDFBookletSeq, "png", PNGBooklet, PNGBookletSeq, "svg", "html", "pptx", "epub", "md", "adoc", "txt"}
 
 // ValidFormat reports whether name is one of FormatOrder.
 func ValidFormat(name string) bool { return slices.Contains(FormatOrder, name) }
+
+// WhyNoFormat is what to add after saying that name is not a format, or "": a Word file can be brought
+// in, so a person may expect to get one out.
+func WhyNoFormat(name string) string {
+	if name == "docx" {
+		return ". smitten brings Word files in but does not make them"
+	}
+	return ""
+}
 
 // PageFormat reports whether the format draws the page header and footer: the ones Typst makes and html do.
 func PageFormat(name string) bool { return typstFormats[name] || name == "html" }
@@ -361,11 +370,11 @@ func listMarked(dir, marker string) []string {
 }
 
 // ThemeFile is the file a theme must hold for a format: the Typst template for pdf, png, svg and
-// the booklets, the reference document for docx and pptx, the style sheet for html and epub. md, adoc and
+// the booklets, the reference document for pptx, the style sheet for html and epub. md, adoc and
 // txt carry no look, so they need no file and it is "".
 func ThemeFile(format string) string {
 	return map[string]string{"pdf": "template.typ", PDFBooklet: "template.typ", PDFBookletSeq: "template.typ", "png": "template.typ", PNGBooklet: "template.typ", PNGBookletSeq: "template.typ", "svg": "template.typ",
-		"docx": "reference.docx", "pptx": "reference.pptx", "html": "style.css", "epub": "style.css"}[format]
+		"pptx": "reference.pptx", "html": "style.css", "epub": "style.css"}[format]
 }
 
 // ThemeFormats lists the formats the theme folder dir can make, in export order: a format is

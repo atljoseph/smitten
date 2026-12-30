@@ -2,6 +2,13 @@
 
 What changed for people who use smitten, newest first. Until 0.0.8 it was called docsmith.
 
+## 0.0.39 (2026-12-30)
+
+- smitten no longer makes Word files. `docx` is not a format any more: `--format docx` and `"docx"` in `formats` stop with an error, and `smitten vet` says so. If a doc of yours lists it, take it out. A reviewer cannot read one either. Use the PDF.
+- You can still bring a Word file in, with its words, headings, tables, links and pictures. Its look does not come in. The intake skill now tells your agent to say so, and how to keep the look: save the file as a PDF too, and rebuild the pages from it. The same goes for PowerPoint.
+- PowerPoint slides from the `smit-slides` theme look more like the PDF. The bar is still gray, and there are no slide numbers. The font is Times New Roman, which Windows and macOS have. It was Cambria, which comes with Office, so without Office the text got wider and could run off the slide. The title and the text sit where the PDF has them, with more room under them. Export your slides again to get it.
+- smitten works in a sandbox that blocks your cache folder. The first run after an update used to stop with "the themes folder was not found"; now smitten keeps its themes in the temp folder when it cannot write to the cache.
+
 ## 0.0.38 (2026-12-29)
 
 - `smitten config set <setting> "<value>"` saves a setting, so you need not find the file. On its own it is your setting for every workspace on this computer; add `--workspace <name>`, `--doc <doc>` or `--doc <doc>/<version>` to save it there instead. `""` takes it out. It says which file it changed, and it changes nothing when that file does not take the setting or the value is wrong. `smitten config man` has the table.

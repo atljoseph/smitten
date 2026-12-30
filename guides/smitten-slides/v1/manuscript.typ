@@ -42,23 +42,42 @@ It can’t check words inside a picture or a scan, and it skips page headers and
 
 #pagebreak()
 
-= Up to ten kinds of file\*
+= What goes in
 
 #[
-#set text(size: 26pt)
+#set text(size: 24pt)
 #table(
-  columns: (1fr, 1.4fr),
-  [*To…*], [*smitten makes*],
-  [print it or email it], [PDF],
-  [show a page as a picture], [PNG, SVG],
-  [put it on the web], [HTML],
-  [open it in Word or PowerPoint], [DOCX, PPTX],
-  [read it on an e-reader], [EPUB],
-  [keep it as simple text], [Markdown, AsciiDoc, plain text],
+  columns: (1fr, 1.98fr),
+  [*You have…*], [*Notes*],
+  [PDF], [words and pictures; the agent rebuilds the look],
+  [Word (DOCX)], [words, tables, pictures, not the look; in only, for now],
+  [PowerPoint (PPTX)], [words, tables, pictures, not the look],
+  [web page (HTML)], [a saved page, or the address of a website],
+  [picture (PNG, JPG, SVG)], [used as it is, or the agent rebuilds it in Typst and reviewers check the match],
+  [anything else], [if your agent can read it, it can write it in Typst],
 )
 ]
 
-\* The next slide says which to pick.
+To keep the look of a Word file or slides, save a PDF too.
+
+#pagebreak()
+
+= What comes out
+
+#[
+#set text(size: 24pt)
+#table(
+  columns: (1fr, 1.2fr, 1.1fr),
+  [*To…*], [*You get*], [*Notes*],
+  [print it or email it], [PDF], [looks as you made it],
+  [print it and fold it], [PDF booklet], [a small book to staple],
+  [show it as a picture], [PNG, SVG], [one picture for each page],
+  [put it on the web], [HTML], [one file, pictures inside],
+  [open it in PowerPoint], [PPTX], [best for short slides],
+  [read it on an e-reader], [EPUB], [text fits the screen],
+  [keep it as simple text], [Markdown, AsciiDoc, text], [no page layout],
+)
+]
 
 #pagebreak()
 
@@ -69,8 +88,8 @@ It can’t check words inside a picture or a scan, and it skips page headers and
 #table(
   columns: (1fr, 1.7fr),
   [*You made…*], [*Send it as…*],
-  [slides], [PowerPoint or PDF. The other kinds work too, except Word.],
-  [a report or a guide], [PDF, Word, a web page or an e-book. Not PowerPoint: long text runs off the slide.],
+  [slides], [PowerPoint or PDF. The other kinds work too.],
+  [a report or a guide], [PDF, a web page or an e-book. Not PowerPoint: long text runs off the slide.],
   [a brochure, a booklet or a card], [PDF or a picture. Other kinds lose the layout, or can’t be made.],
 )
 ]
@@ -81,18 +100,21 @@ Need another kind? Ask your agent for a second document, such as short slides ma
 
 = All made with smitten
 
+// The pictures are page 1 of each example, from examples/covers, so they are never out of date.
 #[
-#set text(size: 24pt)
+#set text(size: 22pt)
 #grid(
-  columns: (1fr, 1.5fr, 1fr),
-  column-gutter: 0.5in,
+  columns: (464fr, 464fr, 464fr, 776fr),
+  column-gutter: 0.3in,
   align: center + horizon,
-  box(stroke: 0.5pt, pic("menu.png", height: 4.2in)),
-  box(stroke: 0.5pt, inset: 6pt, pic("recipe-card.png", width: 100%)),
-  box(stroke: 0.5pt, pic("book-cover.png", height: 4.2in)),
+  box(stroke: 0.5pt, pic("covers/nail-menu-for-fry.png", width: 100%, caption: none)),
+  box(stroke: 0.5pt, pic("covers/fry-say-less-better-more.png", width: 100%, caption: none)),
+  box(stroke: 0.5pt, pic("covers/smol-fry-business-cards.png", width: 100%, caption: none)),
+  box(stroke: 0.5pt, pic("covers/goat-certificate.png", width: 100%, caption: none)),
   grid.cell(inset: (top: 0.15in))[a menu],
-  grid.cell(inset: (top: 0.15in))[a recipe card],
-  grid.cell(inset: (top: 0.15in))[a picture book],
+  grid.cell(inset: (top: 0.15in))[a book],
+  grid.cell(inset: (top: 0.15in))[business cards],
+  grid.cell(inset: (top: 0.15in))[a certificate],
 )
 ]
 
@@ -158,7 +180,11 @@ smitten, Go, Typst and Pandoc are free.
 
     The GitHub page has each command. Your AI agent can walk you through them.
   ],
-  qr("https://github.com/atljoseph/smitten", size: 2.5in, alt: "QR code that opens smitten's page on GitHub", caption-size: 20pt, caption-width: 4.4in),
+  align(center)[
+    #qr("https://github.com/atljoseph/smitten", size: 2.5in, alt: "QR code that opens smitten's page on GitHub", caption: none)
+
+    #text(size: 20pt)[github.com/atljoseph/smitten]
+  ],
 )
 
 #pagebreak()

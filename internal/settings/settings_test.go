@@ -510,8 +510,8 @@ func TestManuscriptDate(t *testing.T) {
 	}
 }
 
-// A format's own page object replaces the top-level page for that format only; docx and pptx
-// refuse one, and a key the page object does not have is bad-option.
+// A format's own page object replaces the top-level page for that format only; pptx
+// refuses one, and a key the page object does not have is bad-option.
 func TestFormatPageReplacesTheTopLevelPageForThatFormat(t *testing.T) {
 	dir := t.TempDir()
 	write(t, filepath.Join(dir, "ms.json"), `{"title":"T","page":{"header":"H","footer":"F","skip":["first"]},"formats":{"pdf":{},"html":{"page":{"footer":"HF"}}}}`)
@@ -530,7 +530,9 @@ func TestFormatPageReplacesTheTopLevelPageForThatFormat(t *testing.T) {
 
 func TestFormatPageErrors(t *testing.T) {
 	for name, c := range map[string]struct{ body, want string }{
-		"docx":        {`{"title":"T","formats":{"docx":{"page":{"footer":"x"}}}}`, "formats.docx.page"},
+		"docx":        {`{"title":"T","formats":{"docx":{}}}`, `"docx" is not pdf`},
+		"docx, why":   {`{"title":"T","formats":{"docx":{}}}`, "brings Word files in but does not make them"},
+		"docx off":    {`{"title":"T","formats":{"docx":false}}`, `"docx" is not pdf`},
 		"pptx":        {`{"title":"T","formats":{"pptx":{"page":{"footer":"x"}}}}`, "formats.pptx.page"},
 		"epub":        {`{"title":"T","formats":{"epub":{"page":{"footer":"x"}}}}`, "formats.epub.page"},
 		"md":          {`{"title":"T","formats":{"md":{"page":{"footer":"x"}}}}`, "formats.md.page"},
@@ -538,7 +540,7 @@ func TestFormatPageErrors(t *testing.T) {
 		"bad skip":    {`{"title":"T","formats":{"pdf":{"page":{"skip":["last"]}}}}`, "formats.pdf.page.skip"},
 		"bad text":    {`{"title":"T","formats":{"html":{"page":{"footer":7}}}}`, "formats.html.page"},
 		"bad folder":  {`{"title":"T","formats":{"html":{"folder":"yes"}}}`, "formats.html.folder"},
-		"docx folder": {`{"title":"T","formats":{"docx":{"folder":true}}}`, "formats.docx.folder"},
+		"pptx folder": {`{"title":"T","formats":{"pptx":{"folder":true}}}`, "formats.pptx.folder"},
 	} {
 		dir := t.TempDir()
 		write(t, filepath.Join(dir, "ms.json"), c.body)

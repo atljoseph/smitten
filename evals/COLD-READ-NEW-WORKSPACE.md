@@ -4,6 +4,8 @@ A brief for a fresh agent that has never seen this repo. Paste it, or point the 
 
 Task: cold-read smitten as a stranger would.
 
+**Before you start, read "Time it" in `evals/README.md`,** only that part. Your report needs its table.
+
 You are not the author. You have never seen this project. Your job is to report what confuses you, not to fix it.
 
 Hard limits: Do not change any file of the repo. Write only in `$TMPDIR`, except your report. Save that in the repo, the folder you started in, as `evals/reports/<date>-new.md`, such as `2026-12-30-new.md`. If that name is taken, end it in `-2`. Make the folder if it is not there, and do not read the other reports in it. Do not run go build, go install, go test, go generate or smitten open. Do not look in `examples/`: its docs are finished and have reviews in them, which hides the "what do I do first" moment. Spend at most 25 minutes. If you are still going at 25 minutes, write the report with what you have and say what you didn't get to.

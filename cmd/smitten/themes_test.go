@@ -39,7 +39,7 @@ func TestNewThemeCopiesAThemeFolder(t *testing.T) {
 	if code != 0 || strings.TrimSpace(out) != target {
 		t.Fatalf("%d %q %s", code, out, errOut)
 	}
-	for _, f := range []string{"template.typ", "style.css", "reference.docx", "reference.pptx"} {
+	for _, f := range []string{"template.typ", "style.css", "reference.pptx"} {
 		if _, err := os.Stat(filepath.Join(target, f)); err != nil {
 			t.Errorf("the copy of default lacks %s", f)
 		}
@@ -117,7 +117,7 @@ func TestListThemes(t *testing.T) {
 	code, out, errOut := e.run("themes", "list", "--config", e.config)
 	out = testutil.Cells(out)
 	if code != 0 || strings.Contains(out, "---") || strings.Contains(out, "mine") ||
-		!strings.Contains(out, "smit-default  built-in  pdf, png, svg, html, docx, pptx, epub, md, adoc, txt\n") ||
+		!strings.Contains(out, "smit-default  built-in  pdf, png, svg, html, pptx, epub, md, adoc, txt\n") ||
 		!strings.Contains(out, "smit-card  built-in  pdf, png, svg, html, epub, md, adoc, txt\n") {
 		t.Fatalf("built-ins: %d\n%s%s", code, out, errOut)
 	}
@@ -128,7 +128,7 @@ func TestListThemes(t *testing.T) {
 		t.Fatalf("no split:\n%s", out)
 	}
 	rest := out[i:]
-	for _, w := range []string{"smit-default  themes/smit-default/ (replaces the built-in)  no doc  pdf, png, svg, html, epub, md, adoc, txt\n", "mine  themes/mine/  guide/v1  pdf, png, svg, html, docx, pptx, epub, md, adoc, txt\n"} {
+	for _, w := range []string{"smit-default  themes/smit-default/ (replaces the built-in)  no doc  pdf, png, svg, html, epub, md, adoc, txt\n", "mine  themes/mine/  guide/v1  pdf, png, svg, html, pptx, epub, md, adoc, txt\n"} {
 		if !strings.Contains(rest, w) {
 			t.Errorf("workspace block lacks %q:\n%s", w, rest)
 		}
@@ -226,7 +226,7 @@ func TestPreviewRefusesAThemeWithoutHTML(t *testing.T) {
 	e.run("docs", "new", "d", "--as", "v1", "--workspace", ws, "--config", e.config)
 	put(t, filepath.Join(ws, "documents", "d", "v1", "manuscript.smit.json"), `{"title": "D", "theme": "nohtml"}`)
 	code, _, se := e.run("preview", "d", "--workspace", ws, "--config", e.config)
-	if code != 2 || !strings.Contains(se, "no style.css") || !strings.Contains(se, "pdf, png, svg, docx, pptx, md, adoc, txt") {
+	if code != 2 || !strings.Contains(se, "no style.css") || !strings.Contains(se, "pdf, png, svg, pptx, md, adoc, txt") {
 		t.Errorf("preview: %d %s", code, se)
 	}
 }

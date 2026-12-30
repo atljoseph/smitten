@@ -1,6 +1,6 @@
 # Notes for Claude
 
-smitten takes Typst as its source format. Typst makes the PDF, PNG and SVG. Pandoc reads old files in and makes the HTML, DOCX, PPTX, EPUB, Markdown, AsciiDoc and plain text.
+smitten takes Typst as its source format. Typst makes the PDF, PNG and SVG. Pandoc reads old files in and makes the HTML, PPTX, EPUB, Markdown, AsciiDoc and plain text.
 
 This folder is the source of smitten itself.
 

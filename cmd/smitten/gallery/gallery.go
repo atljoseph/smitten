@@ -66,7 +66,7 @@ type Maker struct {
 
 // Open finds Typst and makes the folder.
 func Open(c cli.IO) (*Maker, error) {
-	ti := tools.Inspect(tools.Home{Env: c.Env, Executable: c.Executable}, "typst")
+	ti := tools.Inspect(tools.Home{Env: c.Env, Executable: c.Executable, Temp: c.TempDir}, "typst")
 	if msg := ti.Problem(); msg != "" {
 		return nil, errors.New(msg)
 	}

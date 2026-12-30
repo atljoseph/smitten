@@ -69,7 +69,7 @@ func run(ctx context.Context, args []string, c cli.IO) int {
 		return 2
 	}
 	if o.format != "" && !settings.ValidFormat(o.format) {
-		c.Errf("export: --format must be %s, not %q", settings.FormatChoice(), o.format)
+		c.Errf("export: --format must be %s, not %q%s", settings.FormatChoice(), o.format, settings.WhyNoFormat(o.format))
 		return 2
 	}
 	if o.sheet != "" {

@@ -919,7 +919,7 @@ func topics() []string {
 
 func overview() string {
 	var b strings.Builder
-	b.WriteString("# smitten manual\n\nsmitten turns Typst documents into PDF, PNG, SVG, HTML, DOCX, PPTX, EPUB, Markdown, AsciiDoc and plain text, checks them, and keeps your docs, roles and themes in a workspace folder. The words it uses in its own sense are in `smitten man show words`. The commands are in three groups:\n")
+	b.WriteString("# smitten manual\n\nsmitten turns Typst documents into PDF, PNG, SVG, HTML, PPTX, EPUB, Markdown, AsciiDoc and plain text, checks them, and keeps your docs, roles and themes in a workspace folder. The words it uses in its own sense are in `smitten man show words`. The commands are in three groups:\n")
 	for _, h := range helpGroups {
 		fmt.Fprintf(&b, "\n%s, %s: %s.\n", h.Title, h.Text, strings.Join(h.Names, ", "))
 	}
@@ -1143,7 +1143,7 @@ func printVersionJSON(c cli.IO) int {
 	if t, ok := version.BuildTime(c.Executable); ok {
 		out.BuildTime = t.UTC().Format("2006-01-02T15:04:05Z")
 	}
-	h := tools.Home{Env: c.Env, Executable: c.Executable}
+	h := tools.Home{Env: c.Env, Executable: c.Executable, Temp: c.TempDir}
 	for name, p := range map[string]*program{"pandoc": &out.Pandoc, "typst": &out.Typst} {
 		i := tools.Inspect(h, name)
 		*p = program{Version: i.Version, Lowest: i.Lowest, Status: "ok"}
@@ -1180,7 +1180,7 @@ func printVersion(c cli.IO) {
 		line += " built " + t.Format("2006-01-02 15:04") + " UTC"
 	}
 	c.Outf("%s %s/%s", line, runtime.GOOS, runtime.GOARCH)
-	h := tools.Home{Env: c.Env, Executable: c.Executable}
+	h := tools.Home{Env: c.Env, Executable: c.Executable, Temp: c.TempDir}
 	for _, name := range []string{"pandoc", "typst"} {
 		i := tools.Inspect(h, name)
 		switch {

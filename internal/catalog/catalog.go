@@ -264,7 +264,7 @@ func builtIns(s *session.Session, kind string) ([]Item, error) {
 }
 
 // themeKnownFiles are the files a theme may hold for a format, in the order they are listed.
-var themeKnownFiles = []string{"template.typ", "style.css", "reference.docx", "reference.pptx"}
+var themeKnownFiles = []string{"template.typ", "style.css", "reference.pptx"}
 
 // themeItems lists the theme folders in dir: each one's files and the formats it can make.
 func themeItems(dir string) []Item {

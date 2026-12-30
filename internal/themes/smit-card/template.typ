@@ -5,8 +5,8 @@
 // in bold. The theme has no header, footer or contents, and takes no color except colors.accent for the
 // thin rule under a label. Headings and body text stay the text color and color never carries meaning
 // alone. The card is 2 pages: text that runs on to a third is an error, never a smaller
-// type. The theme has a style.css but no reference.docx or reference.pptx, so it exports to html as
-// well as pdf, png and svg, but not to docx or pptx.
+// type. The theme has a style.css but no reference.pptx, so it exports to html as
+// well as pdf, png and svg, but not to pptx.
 
 #let conf(s, body) = {
   let colors = s.at("colors", default: (:))

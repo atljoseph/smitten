@@ -4,3 +4,4 @@
 2026-12-27 · v1.1 · review · a gate and the doc's readers read it once; the set-up page now links to Installing smitten inside the guide; not approved
 2026-12-28 · v1 · edit · v1.1 is folded into v1, with its reviews, and its folder is gone; not approved
 2026-12-28 · v1 · edit · the set-up page names Installing smitten without a link again: smitten man prints the same page and cannot open one; not approved
+2026-12-30 · v1 · edit · Word is off the list of what smitten makes; it still comes in; not approved

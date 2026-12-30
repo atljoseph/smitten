@@ -314,8 +314,7 @@ func TestWordsOnAPictureAreDrawnOnIt(t *testing.T) {
 		t.Errorf("the drawing lacks the picture or the words:\n%.400s", svg)
 	}
 	wantAll(t, "txt", readText(t, "txt", body), "A stone.", "first rule", "second rule")
-	docx := zipText(t, filepath.Join(exportText(t, "docx", body), "chili-book-v1.docx"))["word/document.xml"]
-	wantAll(t, "docx", docx, "A stone. Rules: 1. first rule", "sign words")
+	wantAll(t, "pptx", slideText(t, filepath.Join(exportText(t, "pptx", body), "chili-book-v1.pptx")), "A stone. Rules: 1. first rule", "sign words")
 }
 
 // The page of rules carved on a stone, from the Clawd and Smol Fry book: every format shows the
@@ -328,7 +327,7 @@ func TestRulesStayOnTheStone(t *testing.T) {
 	writeManuscript(t, ws, read(t, filepath.Join(from, "manuscript.typ")))
 	writeFile(t, filepath.Join(ws, "documents", "chili-book", "v1", "assets", "rule-stone-wide.svg"), read(t, filepath.Join(from, "rule-stone-wide.svg")))
 	editManuscriptJSON(t, ws, func(m map[string]any) {
-		m["formats"] = map[string]any{"html": map[string]any{"folder": true}, "md": map[string]any{}, "adoc": map[string]any{}, "epub": map[string]any{}, "docx": map[string]any{}, "pptx": map[string]any{}}
+		m["formats"] = map[string]any{"html": map[string]any{"folder": true}, "md": map[string]any{}, "adoc": map[string]any{}, "epub": map[string]any{}, "pptx": map[string]any{}}
 	})
 	out := t.TempDir()
 	r := call(t, env, cfg, "chili-book", "--workspace", ws, "--out", out)
@@ -342,14 +341,8 @@ func TestRulesStayOnTheStone(t *testing.T) {
 			epub += text
 		}
 	}
-	slides := ""
-	for n, text := range zipText(t, base+".pptx") {
-		if strings.HasPrefix(n, "ppt/slides/slide") {
-			slides += text
-		}
-	}
 	for f, text := range map[string]string{"md": read(t, base+".md"), "adoc": read(t, base+".adoc"), "html": read(t, base+".html"),
-		"epub": epub, "docx": zipText(t, base+".docx")["word/document.xml"], "pptx": slides} {
+		"epub": epub, "pptx": slideText(t, base+".pptx")} {
 		wantAll(t, f, text, "A big gray stone", "goat no eat page, page no good. write again.", "clawd already break two rule")
 		if n := strings.Count(text, "fry ask nail, clawd bring nail"); n != 1 {
 			t.Errorf("%s says the first rule %d times, want 1, in the description of the picture", f, n)

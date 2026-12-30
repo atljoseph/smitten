@@ -1,8 +1,8 @@
 {
   "assets": [
     {
-      "alias": "local",
-      "path": "assets"
+      "alias": "covers",
+      "path": "../../../examples/covers"
     }
   ],
   "date": "2026-12-27",

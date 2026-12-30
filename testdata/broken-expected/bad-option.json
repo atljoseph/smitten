@@ -8,7 +8,7 @@
     {
       "rule": "bad-option",
       "file": "manuscript.smit.json",
-      "message": "formats key \"gif\" is not pdf, pdf-booklet, pdf-booklet-seq, png, png-booklet, png-booklet-seq, svg, html, docx, pptx, epub, md, adoc or txt"
+      "message": "formats key \"gif\" is not pdf, pdf-booklet, pdf-booklet-seq, png, png-booklet, png-booklet-seq, svg, html, pptx, epub, md, adoc or txt"
     }
   ],
   "warnings": [],

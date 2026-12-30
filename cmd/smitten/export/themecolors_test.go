@@ -1,8 +1,6 @@
 package export
 
 import (
-	"archive/zip"
-	"io"
 	"os"
 	"path/filepath"
 	"strings"
@@ -65,18 +63,15 @@ func TestUnknownSwatchStopsTheExport(t *testing.T) {
 	}
 }
 
-// The To-do note keeps its bar in html and in docx, where Pandoc cannot see a hand-drawn block: html
-// gets a div of class todo with the rule of style.css and the note colour, docx the Todo style, which
-// has a left border.
-func TestTodoKeepsItsBarInHTMLAndDocx(t *testing.T) {
+// The To-do note keeps its bar in html, where Pandoc cannot see a hand-drawn block: it gets a div of
+// class todo with the rule of style.css and the note colour.
+func TestTodoKeepsItsBarInHTML(t *testing.T) {
 	testutil.RequireTools(t)
 	env, cfg := setup(t)
-	ws := writeThemeDoc(t, `{"title":"T","colors":{"note":"#0b5345","named":{"planning":"#1757ac"}},"formats":{"html":{},"docx":{}}}`)
+	ws := writeThemeDoc(t, `{"title":"T","colors":{"note":"#0b5345","named":{"planning":"#1757ac"}},"formats":{"html":{}}}`)
 	out := t.TempDir()
-	for _, f := range []string{"html", "docx"} {
-		if r := call(t, env, cfg, "chili-book", "--workspace", ws, "--format", f, "--out", out); r.code != 0 {
-			t.Fatalf("%s: exit %d: %s", f, r.code, r.errOut)
-		}
+	if r := call(t, env, cfg, "chili-book", "--workspace", ws, "--format", "html", "--out", out); r.code != 0 {
+		t.Fatalf("exit %d: %s", r.code, r.errOut)
 	}
 	dir := out
 	page, err := os.ReadFile(filepath.Join(dir, "chili-book", "chili-book-v1.html"))
@@ -90,31 +85,6 @@ func TestTodoKeepsItsBarInHTMLAndDocx(t *testing.T) {
 	}
 	if strings.Contains(string(page), "smitten-todo") {
 		t.Error("the html keeps the lib's marker")
-	}
-	zr, err := zip.OpenReader(filepath.Join(dir, "chili-book", "chili-book-v1.docx"))
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer zr.Close()
-	parts := map[string]string{}
-	for _, f := range zr.File {
-		if f.Name == "word/document.xml" || f.Name == "word/styles.xml" {
-			rc, err := f.Open()
-			if err != nil {
-				t.Fatal(err)
-			}
-			b, _ := io.ReadAll(rc)
-			rc.Close()
-			parts[f.Name] = string(b)
-		}
-	}
-	if !strings.Contains(parts["word/document.xml"], `<w:pStyle w:val="Todo"`) {
-		t.Error("no paragraph of the docx has the Todo style")
-	}
-	st := parts["word/styles.xml"]
-	i := strings.Index(st, `w:styleId="Todo"`)
-	if i < 0 || !strings.Contains(st[i:i+strings.Index(st[i:], "</w:style>")], "<w:pBdr>") || !strings.Contains(st[i:], `<w:left w:val="single"`) {
-		t.Error("the Todo style of the docx has no left border")
 	}
 }
 

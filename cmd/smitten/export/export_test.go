@@ -336,7 +336,7 @@ func TestHostileTitleReachesTheHeaderAsPlainText(t *testing.T) {
 // A theme folder that lacks the file a format needs is unknown-theme.
 func TestThemeMissingAFileIsUnknownTheme(t *testing.T) {
 	testutil.RequireTools(t)
-	for _, c := range []struct{ gone, format string }{{"template.typ", "pdf"}, {"reference.docx", "docx"}, {"reference.pptx", "pptx"}, {"style.css", "html"}, {"style.css", "epub"}} {
+	for _, c := range []struct{ gone, format string }{{"template.typ", "pdf"}, {"reference.pptx", "pptx"}, {"style.css", "html"}, {"style.css", "epub"}} {
 		home := testutil.Home(t)
 		if err := os.Remove(filepath.Join(home, "themes", "smit-default", c.gone)); err != nil {
 			t.Fatal(err)

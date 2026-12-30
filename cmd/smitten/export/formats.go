@@ -35,7 +35,7 @@ func RunFormats(args []string, c cli.IO) int {
 		c.Errf("export formats list: takes only --json")
 		return 2
 	}
-	dir, looked := tools.Home{Env: c.Env, Executable: c.Executable}.FindItem("themes")
+	dir, looked := tools.Home{Env: c.Env, Executable: c.Executable, Temp: c.TempDir}.FindItem("themes")
 	if dir == "" {
 		c.Errf("export formats list: the themes folder was not found. Looked in: %s", strings.Join(looked, "; "))
 		return 2

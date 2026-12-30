@@ -371,7 +371,7 @@ func readsOf(raw json.RawMessage, r *Reviewer) error {
 }
 
 // readable are the exports a reviewer may read: those that extract can turn back into text or pages.
-var readable = []string{"pdf", "png", "svg", "html", "docx", "pptx"}
+var readable = []string{"pdf", "png", "svg", "html", "pptx"}
 
 // ReadableChoice is every name in readable as prose.
 func ReadableChoice() string {

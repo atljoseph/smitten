@@ -4,6 +4,8 @@ A brief for a fresh agent that has never seen this repo. Paste it, or point the 
 
 Task: audit the templates and the syntax samples, and whether the examples and guides show what smitten can do.
 
+**Before you start, read "Time it" in `evals/README.md`,** only that part. Your report needs its table.
+
 You are not the author. You are reading for someone about to run smitten with an AI, who wants to get something done. Their agent will reach for a template or copy a syntax sample. If those are poor, their first hour is poor, and they will not know it was smitten's fault. Judge one thing above all: **would a first user's AI hand them something good?** You are the goat: you are here to say **Bah!** and mean it, not to fix.
 
 Hard limits: Do not change any file of the repo. Write only in `$TMPDIR`, except your report. Save that in the repo, the folder you started in, as `evals/reports/<date>-syntax.md`, such as `2026-12-30-syntax.md`. If that name is taken, end it in `-2`. Make the folder if it is not there, and do not read the other reports in it. Do not run go build, go install, go test, go generate or smitten open. Do not look in `workspaces/`: it is private. Do not measure a PDF: export `--format png` and look at the picture. Spend at most 60 minutes. If you are still going at 60 minutes, write the report with what you have and say what you didn't get to.

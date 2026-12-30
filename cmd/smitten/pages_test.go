@@ -312,7 +312,7 @@ func TestThemesPageExplainsMakingATheme(t *testing.T) {
 	if !strings.Contains(page, "\n## Making your own theme\n") || !strings.Contains(page, "smitten man show roles") {
 		t.Error("themes.md lacks the making section or its opening line pointing at the roles man topic")
 	}
-	for _, f := range []string{"pdf", "png", "svg", "html", "docx", "pptx", "epub"} {
+	for _, f := range []string{"pdf", "png", "svg", "html", "pptx", "epub"} {
 		if file := settings.ThemeFile(f); !strings.Contains(page, "| `"+file+"` |") || !strings.Contains(page, f) {
 			t.Errorf("themes.md does not name %s for %s", file, f)
 		}
@@ -380,6 +380,16 @@ func TestFoldersPageNamesEveryItem(t *testing.T) {
 	for i, f := range folders.SmitFiles() {
 		if !strings.Contains(page, fmt.Sprintf("| %d | `%s` |", i+1, f.Name)) {
 			t.Errorf("folders.md has no table row %d for %s", i+1, f.Name)
+		}
+	}
+}
+
+// The intake skill says that the look of a Word or PowerPoint file does not come in, and how to keep it.
+func TestIntakeSaysHowToKeepTheLook(t *testing.T) {
+	code, out, se := newEnv(t).run("skills", "show", "intake")
+	for _, want := range []string{"without its look", "Save As, PDF", "soffice --headless --convert-to pdf"} {
+		if code != 0 || !strings.Contains(out, want) {
+			t.Errorf("skills show intake: exit %d, lacks %q: %s", code, want, se)
 		}
 	}
 }

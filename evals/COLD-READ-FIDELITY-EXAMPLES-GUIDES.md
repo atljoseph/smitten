@@ -4,9 +4,11 @@ A brief for a fresh agent. Paste it, or point the agent at this file. The other 
 
 Task: export every example and guide to a temporary folder, look at every page there, and say what came out wrong.
 
+**Before you start, read "Time it" in `evals/README.md`,** only that part. Your report needs its table.
+
 You are not the author, and not a developer. You asked for a PDF, an agent made it, and you are about to send it. If a picture is cut off or a heading sits alone at the foot of a page, nobody will know unless you look. You are the goat: you are here to say **Bah!** and mean it, not to fix.
 
-Hard limits: Do not change any file of the repo. Write only in `$TMPDIR`, except your report. Save that in the repo, the folder you started in, as `evals/reports/<date>-fidelity.md`, such as `2026-12-30-fidelity.md`. If that name is taken, end it in `-2`. Make the folder if it is not there, and do not read the other reports in it. Do not run go build, go install, go test, go generate or smitten open. Do not look in `workspaces/`: it is private. Do not install anything and do not use Python: `sips`, `unzip`, Typst and Pandoc are all you need. Do not measure a PDF: look at the PNG. Spend at most 70 minutes. If you are still going at 70 minutes, write the report with what you have and say what you didn't get to.
+Hard limits: Do not change any file of the repo. Write only in `$TMPDIR`, except your report. Save that in the repo, the folder you started in, as `evals/reports/<date>-fidelity.md`, such as `2026-12-30-fidelity.md`. If that name is taken, end it in `-2`. Make the folder if it is not there, and do not read the other reports in it. Do not run go build, go install, go test, go generate or smitten open. Do not look in `workspaces/`: it is private. Do not install anything and do not use Python: `sips`, `unzip`, Typst and Pandoc are all you need, and `soffice` for the PowerPoint. Do not measure a PDF: look at the PNG. Spend at most 70 minutes. If you are still going at 70 minutes, write the report with what you have and say what you didn't get to.
 
 Setup: Start in the root of this repo. Put this before every command (pandoc and typst live in `~/.local/bin`):
 
@@ -82,6 +84,22 @@ ls "$OUT/look" | wc -l
 
 Look at every sheet. For anything that looks wrong, open the real page by itself. **A sheet is never the evidence.** On a sheet you can see a stranded heading, a cut-off picture or a blank page. You cannot read the body text.
 
+**The PowerPoint.** No PNG shows it, so draw it and put it on sheets too. `smitten-slides` makes one:
+
+```
+soffice --headless --convert-to pdf --outdir "$OUT/pptx" "$OUT/smitten-slides/smitten-slides-v1.pptx"
+for i in 1 5 9 13; do
+  typst compile --root / cmd/smitten/export/look.typ "$OUT/look/pptx-$i.png" \
+    --input doc="$OUT/pptx/smitten-slides-v1.pdf" --input from=$i --input to=$((i + 3 < 15 ? i + 3 : 15))
+done
+unzip -p "$OUT/smitten-slides/smitten-slides-v1.pptx" ppt/theme/theme1.xml | grep -o 'latin typeface="[^"]*"' | sort -u
+```
+
+- Open every slide beside the same page of the PDF. Is the font like the PDF's, and the gap under the title the same? Say what differs.
+- Is any text off the slide, or close to its foot? A program with a wider font pushes it off.
+- The last line prints the font it names. One that comes only with Office is a finding: a computer without it uses another.
+- No `soffice`? Write "not checked".
+
 Some things show only in print, not in a page's own PNG:
 
 - **The fold.** `<book>-v1-png-booklet` holds the sheets of the folded booklet as they print. Are the two covers together on sheet 1, and is anything cut off at the fold or the edge? The pages are out of order on purpose. `clawd-booklet` is drawn two pages to a sheet, so its own PNG pages show its fold.
@@ -110,7 +128,7 @@ smitten compare "examples/documents/strunk-elements-of-style/sources/elements-of
 3. Read the passages it lists as different. Is each one meant?
 4. Which of the other docs were brought in from an old file and have no record? Their words cannot be checked at all.
 
-For a second opinion that does not come from smitten: `pandoc -t plain` on a finished `.html`, `.epub` or `.docx`, and `unzip -l` on an `.epub`, `.docx` or `.pptx`, to see that its parts are there.
+For a second opinion that does not come from smitten: `pandoc -t plain` on a finished `.html` or `.epub`, and `unzip -l` on an `.epub` or `.pptx`, to see that its parts are there.
 
 ## Part 3: meaning (10 min)
 

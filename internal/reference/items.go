@@ -89,7 +89,7 @@ Each doc has a folder in the exports folder, with every version in it: ` + "`<do
 
 **Which formats.** The ` + "`formats`" + ` setting of the workspace, the doc or the version names them; ` + "`smitten config <doc>`" + ` prints the ones in use and where each was set. ` + "`--format`" + ` makes one format for this run only and changes no setting.
 
-**What each keeps.** PDF, PNG and SVG come from Typst and show the page as designed; PNG and SVG are one file per page, in a folder of their own. HTML, DOCX and PPTX come from Pandoc: they keep the text, headings, lists, tables, links and pictures, but page layout is lost or flattened.
+**What each keeps.** PDF, PNG and SVG come from Typst and show the page as designed; PNG and SVG are one file per page, in a folder of their own. HTML and PPTX come from Pandoc: they keep the text, headings, lists, tables, links and pictures, but page layout is lost or flattened. smitten brings Word files in but does not make them: send the PDF.
 
 **Which size do I set?** There are three, and most docs need only the first.
 

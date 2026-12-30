@@ -84,7 +84,7 @@ func openDoc(pos []string, o options, only bool, c cli.IO) int {
 		return 2
 	}
 	if o.format != "" && o.format != sourceFormat && !settings.ValidFormat(o.format) {
-		c.Errf("open: --format must be %s, or %s, not %q", settings.FormatChoice(), sourceFormat, o.format)
+		c.Errf("open: --format must be %s, or %s, not %q%s", settings.FormatChoice(), sourceFormat, o.format, settings.WhyNoFormat(o.format))
 		return 2
 	}
 	s, e := newSession(c, o)

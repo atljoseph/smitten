@@ -38,7 +38,7 @@ It works with an AI agent, and it saves tokens: the agent writes only the conten
 
 The skills and the man pages are inside the program, and the agent loads one only when it needs it.
 
-Each document is kept as Typst source. Typst makes the PDF, PNG and SVG, and a booklet to print, fold and staple. Pandoc makes the HTML, DOCX, PPTX, EPUB, Markdown, AsciiDoc and plain text: those keep the words and pictures (plain text has each picture's description), but not the page layout. Word and PowerPoint also need a [theme](guides/reference/themes.md) that makes them. What you already have can come in as a Word, PowerPoint, HTML or PDF file, or from a web address.
+Each document is kept as Typst source. Typst makes the PDF, PNG and SVG, and a booklet to print, fold and staple. Pandoc makes the HTML, PPTX, EPUB, Markdown, AsciiDoc and plain text: those keep the words and pictures (plain text has each picture's description), but not the page layout. PowerPoint also needs a [theme](guides/reference/themes.md) that makes it. What you already have can come in as a Word, PowerPoint, HTML or PDF file, or from a web address.
 
 ## Examples
 
@@ -137,7 +137,7 @@ smitten logs each command it runs to a file on your computer, one file per day. 
 
 Each of these has more flags: see the reference below.
 
-**To bring in an old Word, PowerPoint, HTML or PDF file, or a website,** open your agent in the workspace, tell it which file or address, and ask: "bring in this document". `smitten docs new <doc> --as v1 --source <file or web address>` pulls the text and pictures out into the version's `extracted/` folder. The agent then writes the sections from them and compares the result with the original word for word, following the `intake` skill (`smitten skills show intake`).
+**To bring in an old Word, PowerPoint, HTML or PDF file, or a website,** open your agent in the workspace, tell it which file or address, and ask: "bring in this document". `smitten docs new <doc> --as v1 --source <file or web address>` pulls the text and pictures out into the version's `extracted/` folder. The agent then writes the sections from them and compares the result with the original word for word, following the `intake` skill (`smitten skills show intake`). A Word or PowerPoint file comes in without its look: to keep that, save it as a PDF too and give your agent both.
 
 ## Words used here
 
@@ -206,4 +206,4 @@ On a Mac where Homebrew has no prebuilt package, it builds 19 formulae from sour
 
 ## License
 
-MIT. See [LICENSE](LICENSE). The example `strunk-elements-of-style` is a chapter of William Strunk's own book, which is in the public domain in the United States. The example `clawd-and-smol-fry` and the eight made from it, `fry-say-less-better-more`, `clawd-booklet`, `clawd-picture-book`, `clawd-second-barn-menu`, `clawd-nail-salon-menu`, `clawd-goat-certificate`, `clawd-fry-travel-checklist` and `clawd-fry-two-lists`, the picture in `art/` and the book cover shown in the slides (`guides/smitten-slides`), are not under the MIT license: they are © 2026 Joseph Gill, all rights reserved. See [its LICENSE](examples/documents/clawd-and-smol-fry/LICENSE).
+MIT. See [LICENSE](LICENSE). The example `strunk-elements-of-style` is a chapter of William Strunk's own book, which is in the public domain in the United States. The example `clawd-and-smol-fry` and the eight made from it, `fry-say-less-better-more`, `clawd-booklet`, `clawd-picture-book`, `clawd-second-barn-menu`, `clawd-nail-salon-menu`, `clawd-goat-certificate`, `clawd-fry-travel-checklist` and `clawd-fry-two-lists`, the picture in `art/` and the pictures of them in the slides (`guides/smitten-slides`), are not under the MIT license: they are © 2026 Joseph Gill, all rights reserved. See [its LICENSE](examples/documents/clawd-and-smol-fry/LICENSE).

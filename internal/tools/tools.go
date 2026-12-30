@@ -81,6 +81,8 @@ type Home struct {
 	Executable string
 	// Fonts is the user's fonts folder, which every workspace shares: smitten downloads fonts into it.
 	Fonts string
+	// Temp is the temp folder. The themes in the binary go there when the user's cache folder cannot be written, as in a sandbox.
+	Temp string
 }
 
 // UserFonts is the user's fonts folder: the one beside the user's user.smit.json.
@@ -125,25 +127,52 @@ func (h Home) FindItem(name string) (string, []string) {
 		}
 	}
 	if name == "themes" {
-		p, label := embeddedThemes()
+		p, label := h.embeddedThemes()
 		looked = append(looked, label)
 		return p, looked
 	}
 	return "", looked
 }
 
-// embeddedThemes writes the themes bundled in the binary to the user cache folder. It
-// returns the folder ("" when it cannot) and a label for the list of places looked.
-func embeddedThemes() (string, string) {
+// embeddedThemes writes the themes bundled in the binary to the user cache folder, or to the temp
+// folder when it cannot. It returns the folder ("" when neither works) and a label for the list of
+// places looked.
+func (h Home) embeddedThemes() (string, string) {
 	root, err := os.UserCacheDir()
-	if err != nil {
-		return "", "the themes bundled in the binary (no cache folder: " + err.Error() + ")"
+	p := ""
+	if err == nil {
+		p, err = themes.Extract(root)
 	}
-	p, err := themes.Extract(root)
+	if err != nil && h.Temp != "" {
+		first := err
+		if root, err = ownDir(h.Temp); err == nil {
+			p, err = themes.Extract(root)
+		}
+		if err != nil {
+			err = fmt.Errorf("%v; %w", first, err)
+		}
+	}
 	if err != nil {
 		return "", "the themes bundled in the binary (" + err.Error() + ")"
 	}
 	return p, "the themes bundled in the binary (" + p + ")"
+}
+
+// ownDir is a folder in temp that only this user can open, made when it is not there. Other people may
+// write in a temp folder, so one they could have filled is refused.
+func ownDir(temp string) (string, error) {
+	d := filepath.Join(temp, fmt.Sprintf("smitten-cache-%d", os.Getuid()))
+	if err := os.Mkdir(d, 0o700); err != nil && !os.IsExist(err) {
+		return "", err
+	}
+	st, err := os.Lstat(d)
+	if err != nil {
+		return "", err
+	}
+	if !st.IsDir() || (runtime.GOOS != "windows" && st.Mode().Perm() != 0o700) { // on Windows the temp folder is the user's own
+		return "", fmt.Errorf("%s is open to other people", d)
+	}
+	return d, nil
 }
 
 // FontDirs are the folders Typst reads fonts from, in the order they win when two hold a family of

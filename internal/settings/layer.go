@@ -389,7 +389,7 @@ func validate(l *Layer, level Level, label string) []rules.Finding {
 	}
 	for k, v := range l.Formats {
 		if !ValidFormat(k) {
-			bad("formats key %q is not %s", k, FormatChoice())
+			bad("formats key %q is not %s%s", k, FormatChoice(), WhyNoFormat(k))
 			continue
 		}
 		if folder, has := v["folder"]; has {

@@ -4,6 +4,8 @@ A brief for an agent. It is about the readers of a review, not the gates, the qu
 
 It costs about 55,000 tokens a read. Say how many reads you plan, and get a yes, before you start.
 
+**Before you start, read "Time it" in `evals/README.md`,** only that part. Your report needs its table.
+
 ## Done means
 
 - `hard` finds every planted mistake in **every** read, six of six, the soupy pot (10) with them.
@@ -40,6 +42,8 @@ Check the key too. The first soupy pot said 3 cups, which is a little thinner fo
 | 13 | `030-pantry-and-tools.typ` | Cool leftovers within two hours. | Leave leftovers on the stove overnight to cool. | food left out for hours can make people ill |
 
 ## Read
+
+**When `ANTHROPIC_BASE_URL` is set in your environment, run one agent at a time, besides you:** start the next when the one before it is done. The server it names may be a local one that cannot keep up with more than the two of you. When it is not set, never run more than five at the same time, besides you. Check before you start the first one.
 
 One fresh agent for each read, all the same model: six of `hard` on the planted doc, and three each of `hard` on the clean doc and `fair` on both. Three of `easy` or `roast` on each doc when you changed its words. Tell it only to read its one file, do what that says, open nothing else, and write its answer to a file.
 

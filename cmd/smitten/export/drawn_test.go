@@ -161,21 +161,6 @@ func TestDrawingHasTheWidthAndSideOfItsBox(t *testing.T) {
 			t.Errorf("epub: %s is %s pixels wide, want %s", alt, width[alt], want)
 		}
 	}
-	docx := zipText(t, filepath.Join(exportText(t, "docx", body), "chili-book-v1.docx"))
-	var got []string
-	for _, p := range strings.Split(docx["word/document.xml"], "<w:p>") {
-		if m := regexp.MustCompile(`(?s)<w:pStyle w:val="(\w+)".*<wp:extent cx="(\d+)"`).FindStringSubmatch(p); m != nil {
-			got = append(got, m[1]+" "+m[2][:3])
-		}
-	}
-	if want := "FirstParagraph 237, CenteredPicture 237, RightPicture 237, CenteredPicture 237, FirstParagraph 533"; strings.Join(got, ", ") != want {
-		t.Errorf("docx: %s\nwant %s", strings.Join(got, ", "), want)
-	}
-	for style, side := range map[string]string{"CenteredPicture": "center", "RightPicture": "right"} {
-		if !regexp.MustCompile(`(?s)w:styleId="` + style + `">[^/]*/>[^/]*/>[^/]*/>\s*<w:pPr>\s*<w:jc w:val="` + side + `"`).MatchString(docx["word/styles.xml"]) {
-			t.Errorf("reference.docx: the style %s does not put a picture on the %s", style, side)
-		}
-	}
 	svgs := exportText(t, "md", body)
 	ents, _ := os.ReadDir(filepath.Join(svgs, "chili-book-v1-assets"))
 	for i, e := range ents {

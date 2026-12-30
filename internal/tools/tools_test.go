@@ -3,6 +3,8 @@ package tools
 import (
 	"os"
 	"path/filepath"
+	"runtime"
+	"strings"
 	"testing"
 )
 
@@ -80,19 +82,19 @@ func isolateCache(t *testing.T) string {
 
 func TestEmbeddedThemesFallback(t *testing.T) {
 	cache := isolateCache(t)
-	p, label := embeddedThemes()
+	p, label := Home{}.embeddedThemes()
 	if p == "" {
 		t.Fatalf("no embedded themes folder: %s", label)
 	}
 	if rel, err := filepath.Rel(cache, p); err != nil || rel == "" || rel[0] == '.' {
 		t.Fatalf("folder %s is not under the cache %s", p, cache)
 	}
-	for _, f := range []string{"smit-default/template.typ", "smit-default/reference.docx", "smit-card/style.css", "smit-program/template.typ"} {
+	for _, f := range []string{"smit-default/template.typ", "smit-default/reference.pptx", "smit-card/style.css", "smit-program/template.typ"} {
 		if !isFile(filepath.Join(p, f)) {
 			t.Errorf("missing %s in %s", f, p)
 		}
 	}
-	again, _ := embeddedThemes()
+	again, _ := Home{}.embeddedThemes()
 	if again != p {
 		t.Errorf("second call gave %s, want %s", again, p)
 	}
@@ -107,5 +109,39 @@ func TestFindItemThemesWithoutFolders(t *testing.T) {
 	}
 	if q, _ := h.FindItem("fonts"); q != "" && !isDir(q) {
 		t.Errorf("fonts = %q", q)
+	}
+}
+
+// In a sandbox the user's cache folder cannot be written: the themes in the binary go to the temp folder,
+// in a folder no one else can open, and a file a cleaner took from it comes back.
+func TestThemesGoToTheTempFolderWhenTheCacheCannotBeWritten(t *testing.T) {
+	file := filepath.Join(t.TempDir(), "a-file")
+	if err := os.WriteFile(file, nil, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	for _, k := range []string{"HOME", "XDG_CACHE_HOME", "LocalAppData"} {
+		t.Setenv(k, filepath.Join(file, "home")) // no folder can be made under a file
+	}
+	h := Home{Temp: t.TempDir()}
+	p, label := h.embeddedThemes()
+	template := filepath.Join(p, "smit-default", "template.typ")
+	if !strings.HasPrefix(p, h.Temp) || !isFile(template) {
+		t.Fatalf("themes in %q, want them in %s: %s", p, h.Temp, label)
+	}
+	if err := os.Remove(template); err != nil {
+		t.Fatal(err)
+	}
+	if again, label := h.embeddedThemes(); again != p || !isFile(template) {
+		t.Errorf("a file that was cleaned away did not come back: %q, %s", again, label)
+	}
+	if runtime.GOOS == "windows" {
+		return
+	}
+	own, _ := ownDir(h.Temp)
+	if err := os.Chmod(own, 0o777); err != nil {
+		t.Fatal(err)
+	}
+	if p, label := h.embeddedThemes(); p != "" || !strings.Contains(label, "open to other people") {
+		t.Errorf("a folder others can write in was used: %q, %s", p, label)
 	}
 }

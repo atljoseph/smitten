@@ -63,7 +63,7 @@ type rebuilt struct {
 }
 
 func newSession(c cli.IO, o options) (*session, *exitErr) {
-	s := &session{c: c, o: o, home: tools.Home{Env: c.Env, Executable: c.Executable}}
+	s := &session{c: c, o: o, home: tools.Home{Env: c.Env, Executable: c.Executable, Temp: c.TempDir}}
 	cfg, err := settings.UserConfigPath(o.config, c.HomeDir, c.WorkDir, c.ConfigDir)
 	if err != nil {
 		return nil, could("cannot find the user's config folder: %v", err)

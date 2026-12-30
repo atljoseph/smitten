@@ -1,6 +1,6 @@
 # Roles
 
-smitten 0.0.38
+smitten 0.0.39
 
 Reviewers, proofreaders and iterators are all roles: templates for the agents that read and change a document. A reviewer gives one point of view on a finished version (a parent, a fact checker) and runs when you review. A proofreader checks that no words were lost or changed by accident and runs after each iterate round, comparing the new export with the old file; it is the checker for the iterator's round. An iterator is the persona the LLM assumes when editing. All three live in roles/, one <name>.json file each, and every file says its type; list them with roles list (or with --type for one type) and make one with roles new. The built-ins are named `smit-<type>-<name>`. `smitten roles list` prints them all.
 
@@ -26,7 +26,7 @@ The iterator is the one the `iterator` setting names: in `work.smit.json` for th
 
 | What | Field | What it means | What it can be |
 | --- | --- | --- | --- |
-| Looks at | `reads` | What it is given to read | The text (the default), or an export: pdf, png, svg, html, docx or pptx. png is the pages as pictures |
+| Looks at | `reads` | What it is given to read | The text (the default), or an export: pdf, png, svg, html or pptx. png is the pages as pictures |
 | Weight | `weight` | How large a model reads | light (Haiku), standard (Sonnet, the default), heavy (Opus) |
 | Disposition | `disposition` | The temper it reads in | easy, fair, hard, roast. Left out, it is the `reviewerDispositionDefault` setting; else fair |
 | Persona | `who` | Who it reads as | Your own words |
@@ -282,7 +282,7 @@ Example: `"disposition": "hard"`
 
 Type: "manuscript", "export" or {"export": format}. Optional.
 
-What the reviewer reads: the manuscript text (the default) or an export of the document, as a pdf unless a format (pdf, png, svg, html, docx or pptx) is named. A reviewer that reads a format the doc does not export is listed as skipped.
+What the reviewer reads: the manuscript text (the default) or an export of the document, as a pdf unless a format (pdf, png, svg, html or pptx) is named. A reviewer that reads a format the doc does not export is listed as skipped.
 
 Example: `"reads": {"export": "html"}`
 

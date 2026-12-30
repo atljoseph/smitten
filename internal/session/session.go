@@ -39,7 +39,7 @@ type Session struct {
 
 // Open reads the settings. An error means the command could not run: print it and exit 2.
 func Open(c cli.IO, o Options) (*Session, error) {
-	s := &Session{C: c, Home: tools.Home{Env: c.Env, Executable: c.Executable}}
+	s := &Session{C: c, Home: tools.Home{Env: c.Env, Executable: c.Executable, Temp: c.TempDir}}
 	var err error
 	s.UserPath, err = settings.UserConfigPath(o.Config, c.HomeDir, c.WorkDir, c.ConfigDir)
 	if err != nil {

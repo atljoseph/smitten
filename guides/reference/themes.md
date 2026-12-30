@@ -1,6 +1,6 @@
 # Themes
 
-smitten 0.0.38
+smitten 0.0.39
 
 A theme is how a document looks: the page, the fonts, the header and footer, the tables. It is not an agent: roles read a document (see `smitten man show roles`), a theme only lays it out.
 
@@ -20,7 +20,6 @@ A theme makes a format only when the folder holds that format's file (md, adoc a
 | --- | --- | --- |
 | `template.typ` | pdf, pdf-booklet, pdf-booklet-seq, png, png-booklet, png-booklet-seq, svg | The Typst template: the layout of pdf, png, svg and the booklets. It must define `conf(s, body)` (below). |
 | `style.css` | html, epub | The style sheet of the html and epub exports. |
-| `reference.docx` | docx | The Word document whose styles the docx export takes (Pandoc's reference document). |
 | `reference.pptx` | pptx | The PowerPoint document whose layouts the pptx export takes (Pandoc's reference document). |
 
 Other files in the folder are copied beside the template, so the template can use them.
@@ -82,11 +81,10 @@ Files:
 
 ## smit-default
 
-Makes: pdf, png, svg, html, docx, pptx, epub, md, adoc and txt.
+Makes: pdf, png, svg, html, pptx, epub, md, adoc and txt.
 
 Files:
 
-- `reference.docx`
 - `reference.pptx`
 - `style.css`
 - `template.typ`

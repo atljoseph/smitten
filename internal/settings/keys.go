@@ -77,7 +77,7 @@ var KeyDocs = []KeyDoc{
 			"Headings and body text are never colored.",
 		},
 		Sub: []KeyDoc{
-			{Name: "accent", Type: "#rrggbb", Text: "The rule above the footer and below the header. The smit-program, smit-brochure and smit-slides themes draw the bar at the top of each panel or slide with it, the smit-booklet theme the bar on the front cover, and the smit-card theme the thin rule under a label. A docx or pptx takes no color from here."},
+			{Name: "accent", Type: "#rrggbb", Text: "The rule above the footer and below the header. The smit-program, smit-brochure and smit-slides themes draw the bar at the top of each panel or slide with it, the smit-booklet theme the bar on the front cover, and the smit-card theme the thin rule under a label. A pptx takes no color from here."},
 			{Name: "tableHeader", Type: "#rrggbb", Text: "The fill of a table's header row."},
 			{Name: "tableHeaderText", Type: "#rrggbb", Text: "The text color of a table's header row."},
 			{Name: "tableRule", Type: "#rrggbb", Text: "The table rule, 0.5pt wide. #e2e2e2 when unset."},
@@ -149,7 +149,7 @@ var KeyDocs = []KeyDoc{
 			{Name: "skip", Type: "list of first, toc", Text: "Pages left with no header and footer: first is page 1, toc is the pages the contents take (the pages of an #outline). Any other value is bad-option. The html honors first only."},
 		}},
 	{Name: "preview", Type: "object of format to command",
-		Text:  "The command that smitten open and export --preview run for one format, instead of openCmdDefault: {\"docx\": \"soffice {file}\"}. The name is a format, source or any file extension, such as csv.",
+		Text:  "The command that smitten open and export --preview run for one format, instead of openCmdDefault: {\"pptx\": \"soffice {file}\"}. The name is a format, source or any file extension, such as csv.",
 		Notes: []string{"Taken in your own user.smit.json only. A format it does not name uses open."}},
 	{Name: "qr", Type: "object",
 		Text:  "The default size of a QR code that #qr or #pic(\"qr:...\") draws, and how the caption under it is set. A size, caption-size, caption-wrap, caption-width or caption-align written on one call still wins.",
@@ -177,7 +177,7 @@ var KeyDocs = []KeyDoc{
 		Notes: []string{
 			"Each key is replaced on its own by the most local level that sets it, so a workspace can set the font for every doc and one doc its own sizes. smitten config shows each value and where it comes from.",
 			"It is a starting point, not a lock: a #text(size: 18pt)[...] or a #set in a section still wins where it is written, and vet does not complain.",
-			"It is used for pdf, png, svg, the booklets, html and epub. docx and pptx take their fonts and sizes from the theme's reference files; md, adoc and txt have none.",
+			"It is used for pdf, png, svg, the booklets, html and epub. pptx takes its fonts and sizes from the theme's reference file; md, adoc and txt have none.",
 			"A theme that writes a heading's size on the text itself, not with a set rule, keeps that size.",
 		},
 		Sub: []KeyDoc{
@@ -187,7 +187,7 @@ var KeyDocs = []KeyDoc{
 			{Name: "h2", Type: "length", Text: "The size of a level 2 heading."},
 			{Name: "h3", Type: "length", Text: "The size of a level 3 heading."},
 		}},
-	{Name: "theme", Type: "string", Text: "The theme that lays the document out: a folder in the workspace's themesDir, else a built-in theme of that name (smit-default, smit-booklet, smit-brochure, smit-card, smit-program or smit-slides); a workspace theme with a built-in's name replaces it. The built-in setting is smit-default. A theme without the file a format needs is unknown-theme (template.typ for pdf, png and svg; style.css for html; reference.docx for docx; reference.pptx for pptx)."},
+	{Name: "theme", Type: "string", Text: "The theme that lays the document out: a folder in the workspace's themesDir, else a built-in theme of that name (smit-default, smit-booklet, smit-brochure, smit-card, smit-program or smit-slides); a workspace theme with a built-in's name replaces it. The built-in setting is smit-default. A theme without the file a format needs is unknown-theme (template.typ for pdf, png and svg; style.css for html; reference.pptx for pptx)."},
 	{Name: "themesDir", Type: "folder", Text: "The folder of the workspace's own themes, one folder each. Default themes."},
 	{Name: "title", Type: "string", Text: "The title of the version, {title} in the header and footer. Required."},
 	{Name: "web", Type: "object",

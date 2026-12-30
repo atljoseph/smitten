@@ -13,7 +13,7 @@ const (
 	ImageOK       ImageStatus = iota // found in a declared alias folder
 	ImageWeb                         // http:// or https://
 	ImageAbsolute                    // an absolute path
-	ImageDotPath                     // starts with . or ..
+	ImageDotPath                     // starts with a dot, or has an empty, . or .. part
 	ImageNotAlias                    // starts with a folder that is not a declared alias
 	ImageNotFound                    // a valid source that no alias folder holds
 )
@@ -36,7 +36,7 @@ func CheckImages(images []ImageRef) []Finding {
 		case ImageAbsolute:
 			out = append(out, Finding{UndeclaredAsset, im.File, fmt.Sprintf("image %q is an absolute path; use a bare file name or a path that starts with a declared alias", im.Src)})
 		case ImageDotPath:
-			out = append(out, Finding{UndeclaredAsset, im.File, fmt.Sprintf("image %q starts with a dot; use a bare file name or a path that starts with a declared alias", im.Src)})
+			out = append(out, Finding{UndeclaredAsset, im.File, fmt.Sprintf("image %q starts with a dot or has //, . or .. in its path; use a bare file name or a path that starts with a declared alias", im.Src)})
 		case ImageNotAlias:
 			out = append(out, Finding{UndeclaredAsset, im.File, fmt.Sprintf("image %q starts with a folder that is not a declared alias", im.Src)})
 		case ImageNotFound:

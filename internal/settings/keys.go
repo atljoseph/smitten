@@ -159,7 +159,7 @@ var KeyDocs = []KeyDoc{
 		Notes: []string{"Taken at the manuscript level only. smitten vet <doc> --proofread <kind> prints the one chosen."}},
 	{Name: "rolesDir", Type: "folder", Text: "The folder of the workspace's own role files, reviewers, proofreaders and iterators alike, one <name>.json file each. Default roles. A doc may hold roles of its own in a roles/ folder beside doc.smit.json, which this key does not rename."},
 	{Name: "srcDir", Type: "folder", Text: "The folder that holds the docs. Default documents. \".\" is the workspace folder itself: each doc sits right beside exports/ and the other folders."},
-	{Name: "systems", Type: "object of name to {skills, agent}", Text: "Agent tools smitten install can write for, beyond the built-in claude: {\"mytool\": {\"skills\": \".mytool/skills\", \"agent\": \"MYTOOL.md\"}}. skills is the folder under the install folder where the tool reads skills; agent is the file name of its agent file. A name equal to a built-in system replaces it. smitten skills man lists them all."},
+	{Name: "systems", Type: "object of name to {agent}", Text: "Agent tools smitten install can write for, beyond the built-in claude: {\"mytool\": {\"agent\": \"MYTOOL.md\"}}. agent is the file name of its agent file. A name equal to a built-in system replaces it. smitten skills man lists them all."},
 	{Name: "text", Type: "object",
 		Text: "The font and the sizes of the text, over the theme's own. Every key is optional; one left out keeps what the theme does.",
 		Notes: []string{

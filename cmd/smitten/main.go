@@ -115,7 +115,7 @@ var commands = map[string]command{
 	},
 	"reviews list": {
 		Summary:   "Lists the review runs of a version (one folder per run): whether each is closed, and the findings files it holds",
-		Detail:    "A run is <version>/reviews/<run>/: one findings file per reviewer and a run.json saying whether the run is closed. A run folder with no run.json is open. --open lists only the runs still to answer, which is how review loads its memory before a round; --closed lists only the ones it closed. A run.json that does not fit the schema is listed as open and reported. With --json the report goes to stderr, since stdout holds the one JSON document.",
+		Detail:    "A run is <version>/reviews/<run>/: one findings file per reviewer and a run.json saying whether the run is closed. A run folder with no run.json is open. --open lists only the runs still to answer, which is how review loads its memory before a round; --closed lists only the ones it closed. A run.json that cannot be read or does not fit the schema is listed as open and reported. With --json the report goes to stderr, since stdout holds the one JSON document.",
 		Usage:     "reviews list [--doc <doc>] [--version <version>] [--open | --closed] [--json] [--workspace <name or folder>] [--config <path>]",
 		JSONShape: "array of {doc, version, run, closed, findings}",
 		Flags:     reviews.ListFlags,
@@ -139,7 +139,7 @@ var commands = map[string]command{
 	},
 	"reviews close": {
 		Summary:   "Closes a review run: writes run.json with closed and the day it was closed, so reviews list --open leaves it out",
-		Detail:    "The run is over: its findings are answered or set aside. reviews reopen puts it back in the open list.",
+		Detail:    "The run is over: its findings are answered or set aside. A run already closed keeps its first day. A run.json that cannot be read exits 2 and is left alone. reviews reopen puts it back in the open list.",
 		Usage:     "reviews close <doc> <version> <run> [--json] [--workspace <name or folder>] [--config <path>]",
 		JSONShape: "{doc, version, run, closed, closedOn, path}",
 		Flags:     reviews.CloseFlags,

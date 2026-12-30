@@ -29,7 +29,12 @@ func (d *Doc) rawStream(v lp.Value) ([]byte, error) {
 	if !off.IsValid() || off.Kind() != reflect.Int64 {
 		return nil, fmt.Errorf("stream offset not found")
 	}
-	n := v.Key("Length").Int64()
+	st, err := d.f.Stat()
+	if err != nil {
+		return nil, err
+	}
+	// the length is what the PDF claims: never make room for more than the file still holds
+	n := min(v.Key("Length").Int64(), st.Size()-off.Int())
 	if n <= 0 || n > 1<<30 {
 		return nil, fmt.Errorf("stream length not usable")
 	}

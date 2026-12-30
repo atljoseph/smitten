@@ -391,6 +391,9 @@ func CheckReferences(ws string, r *Reviewer, label string) []rules.Finding {
 // ReferenceText reads a reference file. It returns an error when the file is not in the
 // workspace or cannot be read, so a caller can tell that from an empty file.
 func ReferenceText(ws, ref string) (string, error) {
+	if !inside(ref) {
+		return "", fmt.Errorf("reference %q must be a relative path that stays inside the workspace", ref)
+	}
 	p, ok := settings.ExactPath(ws, ref)
 	if !ok {
 		return "", fmt.Errorf("reference %q is not a file in the workspace", ref)

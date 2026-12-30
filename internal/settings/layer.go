@@ -238,7 +238,7 @@ type Layer struct {
 	ThemesDir *string `json:"themesDir,omitempty"`
 	// user
 	Workspaces map[string]string `json:"workspaces,omitempty"`
-	// Systems adds agent tools to smitten install: a name, its skills folder and its agent file name.
+	// Systems adds agent tools to smitten install: a name and its agent file name.
 	Systems map[string]System `json:"systems,omitempty"`
 	Default string            `json:"default,omitempty"`
 	// Open is the command that open runs for every file, with {file} for its path; "" is the default.

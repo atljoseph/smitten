@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 
 	"smitten/internal/rules"
@@ -73,7 +74,7 @@ func FindImage(src string, aliases []AliasDecl) (string, rules.ImageStatus) {
 		return "", rules.ImageWeb
 	case filepath.IsAbs(src) || (len(src) > 0 && (src[0] == '/' || src[0] == '\\')) || (len(src) > 1 && src[1] == ':'):
 		return "", rules.ImageAbsolute
-	case len(src) > 0 && src[0] == '.':
+	case len(src) > 0 && (src[0] == '.' || strayPart(src)):
 		return "", rules.ImageDotPath
 	}
 	for i := 0; i < len(src); i++ {
@@ -96,6 +97,12 @@ func FindImage(src string, aliases []AliasDecl) (string, rules.ImageStatus) {
 		}
 	}
 	return "", rules.ImageNotFound
+}
+
+// strayPart reports whether a path has an empty, . or .. part. The lib of a page knows each picture as
+// <alias>/<file> and nothing else, so a path that only leads there would pass vet and show no picture.
+func strayPart(src string) bool {
+	return slices.ContainsFunc(splitSlash(src), func(p string) bool { return p == "" || p == "." || p == ".." })
 }
 
 func lowerPrefix(s string) string {

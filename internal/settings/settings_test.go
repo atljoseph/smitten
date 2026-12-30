@@ -241,6 +241,18 @@ func TestAliasesAndLookup(t *testing.T) {
 			t.Errorf("%s: got %v want %v", src, st, want)
 		}
 	}
+	// A path with an empty, . or .. part never matches a picture the lib knows, so no such path resolves,
+	// even when it comes back to a file of the folder or leads to one outside it.
+	write(t, filepath.Join(root, "ws", "shared", "secret.png"), "x")
+	write(t, filepath.Join(root, "ws", "shared", "logos", "sub", "in.png"), "x")
+	if _, st := FindImage("logos/sub/in.png", al); st != rules.ImageOK {
+		t.Error("a file in a folder inside the alias resolves")
+	}
+	for _, src := range []string{"logos/../secret.png", "logos/sub/../club.png", "logos/./club.png", "logos//club.png"} {
+		if p, st := FindImage(src, al); st != rules.ImageDotPath {
+			t.Errorf("%s: got %q %v, want ImageDotPath", src, p, st)
+		}
+	}
 	wsl2 := &Layer{Dir: filepath.Join(root, "ws"), Label: "ws.json", Assets: []Alias{{"logos", "elsewhere"}}}
 	_, fs = Aliases("", "", ms, nil, wsl2, nil)
 	if !ruleSet(fs)[rules.AliasClash] {

@@ -73,3 +73,24 @@ func TestKeyDocsCoverTheCode(t *testing.T) {
 		}
 	}
 }
+
+// The systems example in KeyDocs is one a person can paste into user.smit.json. The struct holds
+// maps, which TestKeyDocsCoverTheCode does not look into.
+func TestTheSystemsExampleLoads(t *testing.T) {
+	k, ok := KeyDocFor("systems")
+	if !ok {
+		t.Fatal("KeyDocs has no row for systems")
+	}
+	from, to := strings.Index(k.Text, "{"), strings.LastIndex(k.Text, "}")
+	if from < 0 || to < from {
+		t.Fatalf("no example in %q", k.Text)
+	}
+	l, fs := ReadBytes([]byte(`{"systems": `+k.Text[from:to+1]+`}`), User, "user.smit.json", "")
+	if len(fs) != 0 || len(l.Systems) != 1 {
+		t.Errorf("the example gives %v, systems %v", fs, l.Systems)
+	}
+	want := tags(reflect.TypeOf(System{}))
+	if got := "object of name to {" + strings.Join(want, ", ") + "}"; k.Type != got {
+		t.Errorf("the type says %q, the struct %q", k.Type, got)
+	}
+}

@@ -2,6 +2,14 @@
 
 What changed for people who use smitten, newest first. Until 0.0.8 it was called docsmith.
 
+## 0.0.32 (2026-12-29)
+
+- `smitten reviews close` keeps the first day when a run is closed twice. It wrote the new day over it. `reviews close` and `reviews reopen` now stop when a run's `run.json` cannot be read, and `reviews list` and `reviews show` say so. Before, the run looked open and the file was written over.
+- `smitten vet` reports a picture with `..`, `.` or `//` in its path, such as `#pic("local/../cat.png")`. It passed vet, then the PDF stopped and a web page came out with the picture missing. Write `#pic("local/cat.png")`.
+- A reviewer's `references` can name only files inside the workspace. `vet` said so already, but still put the text of an outside file in the reviewer's prompt.
+- The `systems` setting showed an example that gave an error. It has only `agent`, never `skills`: `{"systems": {"mytool": {"agent": "MYTOOL.md"}}}`.
+- `smitten extract` no longer sets aside up to 1 GB of memory for a small PDF that says a picture in it is that big.
+
 ## 0.0.31 (2026-12-29)
 
 - `smitten image convert "picture.svg" --out "picture.png" --width 1200` is new: it makes a PNG or a JPEG from an SVG, PNG, JPEG, GIF or WebP file. You name the file and the place. It needs no workspace, writes nothing else and never changes the original.

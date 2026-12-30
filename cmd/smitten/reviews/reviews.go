@@ -10,6 +10,7 @@ package reviews
 import (
 	"bytes"
 	"encoding/json"
+	"errors"
 	"flag"
 	"os"
 	"path/filepath"
@@ -355,7 +356,8 @@ func RunClose(args []string, c cli.IO) int { return setStatus(c, "reviews close"
 // RunReopen opens a review run again, after close.
 func RunReopen(args []string, c cli.IO) int { return setStatus(c, "reviews reopen", args, false) }
 
-// setStatus writes the run.json of one run, closed or open.
+// setStatus writes the run.json of one run, closed or open. A run closed before keeps its first day, which
+// is written nowhere else, so a run.json that is there and cannot be read stops the command.
 func setStatus(c cli.IO, cmd string, args []string, closed bool) int {
 	fs := cli.NewFlagSet(cmd, CloseFlags)
 	pos, err := cli.Parse(fs, args)
@@ -385,13 +387,21 @@ func setStatus(c cli.IO, cmd string, args []string, closed bool) int {
 		return code
 	}
 	path := filepath.Join(dir, journal.RunFile)
-	if err := fsutil.WriteAtomic(path, journal.StatusJSON(c, closed)); err != nil {
-		c.Errf("%s: %v", cmd, err)
+	if _, err := os.ReadFile(path); err != nil && !errors.Is(err, os.ErrNotExist) {
+		c.Errf("%s: cannot read %s, so it was left alone: %v", cmd, path, err)
 		return 2
 	}
 	on := ""
-	if closed {
-		on = journal.Date(c)
+	if st, _ := journal.ReadStatus(dir); closed && st.Closed {
+		on = st.ClosedOn
+	} else {
+		if err := fsutil.WriteAtomic(path, journal.StatusJSON(c, closed)); err != nil {
+			c.Errf("%s: %v", cmd, err)
+			return 2
+		}
+		if closed {
+			on = journal.Date(c)
+		}
 	}
 	if yes("json") {
 		printJSON(c, cmd, statusOut{Doc: v.Doc, Version: v.Version, Run: pos[2], Closed: closed, ClosedOn: on, Path: path})

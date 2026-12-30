@@ -58,13 +58,16 @@ func TestIsWhiteByColourSpace(t *testing.T) {
 
 // buildPDF writes a one-page PDF whose content stream is content, with Helvetica as /F1 and a
 // Separation space as /Cs1. It returns the path.
-func buildPDF(t *testing.T, content string) string {
+func buildPDF(t *testing.T, content string) string { return buildPDFClaiming(t, content, len(content)) }
+
+// buildPDFClaiming is buildPDF with a content stream that says it is length bytes long.
+func buildPDFClaiming(t *testing.T, content string, length int) string {
 	t.Helper()
 	objs := []string{
 		"<< /Type /Catalog /Pages 2 0 R >>",
 		"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
 		"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 600 800] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> /ColorSpace << /Cs1 [/Separation /Black /DeviceGray << /FunctionType 2 /Domain [0 1] /C0 [1] /C1 [0] /N 1 >>] >> >> >>",
-		"<< /Length " + strconv.Itoa(len(content)) + " >>\nstream\n" + content + "\nendstream",
+		"<< /Length " + strconv.Itoa(length) + " >>\nstream\n" + content + "\nendstream",
 		"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>",
 	}
 	var b strings.Builder
@@ -165,5 +168,26 @@ func TestPerGlyphPositioningDoesNotSpaceLetters(t *testing.T) {
 	}
 	if len(pg.Lines) != 1 || pg.Lines[0] != "Hi all." {
 		t.Errorf("lines %q, want [\"Hi all.\"]", pg.Lines)
+	}
+}
+
+// A stream that claims more bytes than the file holds gets what is there, not the memory it claims.
+func TestRawStreamIsNoLongerThanTheFile(t *testing.T) {
+	p := buildPDFClaiming(t, "BT /F1 12 Tf 50 700 Td (Body) Tj ET", 900000000)
+	st, err := os.Stat(p)
+	if err != nil {
+		t.Fatal(err)
+	}
+	d, err := Open(p)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer d.Close()
+	raw, err := d.rawStream(d.r.Page(1).V.Key("Contents"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(raw) == 0 || int64(len(raw)) > st.Size() {
+		t.Errorf("%d bytes from a file of %d", len(raw), st.Size())
 	}
 }

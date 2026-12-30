@@ -48,7 +48,12 @@ You have copied a bad sample before, and paid for it. Be hard on the samples and
 - **Be the new user.** They have no idea which line matters. What would they delete, and what would they be afraid to?
 - **Ask why, three or four times,** before you call a template odd. Say the reason if you find one.
 - **Say how you know.** Each finding gets a `file:line`, a count, or a command and what it printed.
-- **Never pad.** If only two templates are poor, give two. Praise only what you checked.
+- **Expect a bad one, and don't stop at the first.** After your last finding, go round once more and look only for what you waved through.
+- **Read every one.** All the templates and all the samples, each with its own row in the tables. "I read four" is not a read. If time runs out, the row says NOT READ.
+- **Make "fine" prove itself.** OK is a claim too: say what you ran or looked at. Without that, write NOT CHECKED.
+- **Use it as a new user would.** For three templates, change the title and one block, delete what you don't need, and export again. What broke, and did the message say how to mend it?
+- **Not sure? Say it, and say you are not sure.** A doubt that is marked costs a minute. One you kept to yourself costs a user an hour.
+- **Never pad.** If only two templates are poor, give two. Do not invent a problem. Praise only what you checked.
 
 ## Part 1: templates as starters (15 min)
 
@@ -78,7 +83,7 @@ Report format, short, blunt, no preamble:
 3. A table of the samples: runs or not, plain or not, says when not to use it or not
 4. The templates to cut down, five at most, worst first
 5. The things that need an example, five at most, most used first
-6. The templates to add, each marked "Joseph's call, not a plan"
+6. The templates to add, each marked "the owner's call, not a plan"
 7. The templates to update from an example, and what each takes back
 8. Things that are documented but don't work
 9. What surprised you (things that are better than you expected)

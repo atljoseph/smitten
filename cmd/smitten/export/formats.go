@@ -91,5 +91,6 @@ func RunFormats(args []string, c cli.IO) int {
 		t.Rows = append(t.Rows, []string{r.Format, r.Program, file, in})
 	}
 	c.Table(t)
+	c.Outf("\nPage size: see \"Which size do I set?\" in smitten export man.\n")
 	return 0
 }

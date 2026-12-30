@@ -27,6 +27,8 @@ type Settings struct {
 	Web     Web
 	// Iterator is the iterator role iterate edits as; "" when none is named.
 	Iterator string
+	// ReviewerDispositionDefault is the temper of the reviewers whose own file sets none; "" when no level sets one.
+	ReviewerDispositionDefault string
 }
 
 // Merge runs the cascade over layers given from the least local to the most local.
@@ -41,6 +43,9 @@ func Merge(layers ...*Layer) Settings {
 		}
 		if l.Iterator != nil {
 			s.Iterator = *l.Iterator
+		}
+		if l.ReviewerDispositionDefault != nil {
+			s.ReviewerDispositionDefault = *l.ReviewerDispositionDefault
 		}
 		if l.OutDir != nil {
 			s.OutDir = *l.OutDir
@@ -233,17 +238,20 @@ var typstFormats = map[string]bool{"pdf": true, PDFBooklet: true, PDFBookletSeq:
 // nothing to cut.
 var halfPaper = map[string]string{"us-letter": "us-digest", "a4": "a5"}
 
-// OptionsFor is the options a Typst format is made with. A format the doc does not list takes the
-// pdf's (see CanExport). A booklet takes them listed too, under its own, and lays the pages out on half
-// of the pdf's paper. PDFBookletSeq takes the booklet's under its own, so it shows its pages, and the pictures
+// OptionsFor is the options a Typst format is made with. Every one starts from the pdf's, listed or
+// not (see CanExport), and its own win, so the pages are the same size in each. A booklet
+// lays them out on half of the pdf's paper. PDFBookletSeq takes the booklet's under its own, so it shows its pages, and the pictures
 // of each take its options the same way.
 func (s Settings) OptionsFor(format string) map[string]any {
-	own, listed := s.Formats[format]
-	if !BookletPages(format) {
-		if !listed {
-			return s.Formats["pdf"]
-		}
+	own := s.Formats[format]
+	if format == "pdf" {
 		return own
+	}
+	if !BookletPages(format) {
+		out := map[string]any{}
+		maps.Copy(out, s.Formats["pdf"])
+		maps.Copy(out, own)
+		return out
 	}
 	out := map[string]any{"papersize": DefaultPaper}
 	maps.Copy(out, s.Formats["pdf"])

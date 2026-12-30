@@ -21,7 +21,7 @@ var FieldDocs = []FieldDoc{
 		Example: `"description": "Checks every date and number against the source"`},
 	{Name: "extends", Type: "name of a built-in reviewer",
 		Text: "Starts from a built-in reviewer, so the file holds only what is different. " +
-			"`check`, `alwaysMust` and `references` are added after the built-in's own. `who`, `caresAbout`, `outOfScope`, `weight` and `reads` replace the built-in's when they are set, and are the built-in's when they are left out, so none of the fields below is required. " +
+			"`check`, `alwaysMust` and `references` are added after the built-in's own. `who`, `caresAbout`, `outOfScope`, `weight`, `disposition` and `reads` replace the built-in's when they are set, and are the built-in's when they are left out, so none of the fields below is required. " +
 			"Only a built-in that is not a composite can be extended, and a file has `extends` or `members`, not both; anything else is `bad-option`. " +
 			"`smitten roles show <name>` prints the file and then the role filled in, as the reader gets it.",
 		Example: `"extends": "smit-reviewer-what-if"`},
@@ -32,15 +32,18 @@ var FieldDocs = []FieldDoc{
 		Text: "Makes the file a composite: one agent that reads the manuscript once and wears each member's role as a hat. A member is a reviewer or another composite, named as anywhere else (a file in the doc's roles/, else in rolesDir, else a built-in; any other name is `unknown-reviewer`, and a composite that contains itself is `reviewer-cycle`). " +
 			"A member's `weight` is a positive number and is required: a member's share of the agent's attention is its weight over the sum of its siblings' weights (weights 2 and 1 are shares of 2/3 and 1/3), and the effective share of a member inside a nested composite is the product of the shares down the tree. " +
 			"It is not the model `weight` (light, standard or heavy): a larger share only tells the agent to spend more attention on that hat and never changes what is a must. " +
-			"A composite sets its own `description`, `weight`, `reads` and `references`; a member's own `weight` and `reads` are ignored inside it, never merged. " +
+			"A composite sets its own `description`, `weight`, `disposition`, `reads` and `references`; a member's own `weight`, `disposition` and `reads` are ignored inside it, never merged. " +
 			"A composite may set `who`, its own personality, which the prompt writes before the hats; it takes no `caresAbout`, `check`, `outOfScope` or `alwaysMust` (each member's role is its hat) and is `bad-option` when it sets one. " +
 			"Every finding of a composite names its hat. `smitten roles show <name>` prints the file as written, the role filled in with every hat, and then the tree with each member's share and effective share.",
 		Example: `"members": [{"reviewer": "smit-reviewer-fact-checker", "weight": 2}, {"reviewer": "your-reviewer", "weight": 1}]`},
 	{Name: "weight", Type: `"light", "standard" or "heavy"`,
 		Text:    "How large a model the reviewer needs. Left out, it is \"standard\". `smitten roles weights` lists the weights and the model each maps to.",
 		Example: `"weight": "light"`},
+	{Name: "disposition", Type: `"easy", "fair", "hard" or "roast"`,
+		Text:    "The reviewer disposition: how gently or bluntly this reviewer reads, the same in every doc. Left out, it is the `reviewerDispositionDefault` of the manuscript, the doc, the workspace or your own `user.smit.json`, the closest first, and with none of those it is \"fair\". `smitten vet <doc> --disposition <name>` sets it for one run. What each one does: `smitten roles man`.",
+		Example: `"disposition": "hard"`},
 	{Name: "reads", Type: `"manuscript", "export" or {"export": format}`,
-		Text:    "What the reviewer reads: the manuscript text (the default) or an export of the document, as a pdf unless a format (pdf, html, docx or pptx) is named. A reviewer that reads a format the doc does not export is listed as skipped.",
+		Text:    "What the reviewer reads: the manuscript text (the default) or an export of the document, as a pdf unless a format (" + ReadableChoice() + ") is named. A reviewer that reads a format the doc does not export is listed as skipped.",
 		Example: `"reads": {"export": "html"}`},
 	{Name: "who", Type: "text", Needed: true,
 		Text:    "Who the reviewer is, in a sentence. It opens the reviewer's role in the prompt. A composite may set it as its own personality, and the prompt writes it before the hats; there it is optional.",

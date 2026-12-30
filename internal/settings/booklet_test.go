@@ -82,3 +82,37 @@ func TestBookletPicturesFollowTheBooklet(t *testing.T) {
 		}
 	}
 }
+
+// png and svg are the pdf's pages as pictures: listed or not they start from the pdf's options, and
+// their own win.
+func TestPicturesOfThePagesTakeThePdfsOptions(t *testing.T) {
+	type m = map[string]any
+	pdf := m{"papersize": "a5", "lang": "fr"}
+	for _, f := range []string{"png", "svg"} {
+		for name, c := range map[string]struct {
+			own         m
+			paper, lang string
+		}{
+			"not listed":    {nil, "a5", "fr"},
+			"listed":        {m{}, "a5", "fr"},
+			"its own paper": {m{"papersize": "a4"}, "a4", "fr"},
+			"its own lang":  {m{"lang": "de"}, "a5", "de"},
+		} {
+			s := Settings{Formats: map[string]map[string]any{"pdf": pdf}}
+			if c.own != nil {
+				s.Formats[f] = c.own
+			}
+			got := s.OptionsFor(f)
+			if got["papersize"] != c.paper || got["lang"] != c.lang {
+				t.Errorf("%s, %s: %v, want %s and %s", f, name, got, c.paper, c.lang)
+			}
+		}
+	}
+	if len(pdf) != 2 || pdf["papersize"] != "a5" || pdf["lang"] != "fr" {
+		t.Errorf("the pdf's own options changed: %v", pdf)
+	}
+	alone := Settings{Formats: map[string]map[string]any{"png": m{"papersize": "a4"}}}
+	if got := alone.OptionsFor("png")["papersize"]; got != "a4" {
+		t.Errorf("a png with no pdf: %v", got)
+	}
+}

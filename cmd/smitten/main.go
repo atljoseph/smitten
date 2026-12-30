@@ -108,7 +108,7 @@ var commands = map[string]command{
 	"vet": {
 		Summary:   "Runs rule checks, confirms Pandoc can read the manuscript, finds dead files and lists matching feedback entries",
 		Detail:    "It also lists the configured reviewers (the manuscript's reviewers) with their composed prompts, for the review skill. A review runs those by default, or only the ones the person names; with none configured it runs a default set (roles man). --no-feedback leaves feedback out.",
-		Usage:     "vet [<doc> [<version>]] [--json] [--no-feedback] [--reviewer <name>] [--workspace <name or folder>] [--config <path>]",
+		Usage:     "vet [<doc> [<version>]] [--json] [--no-feedback] [--reviewer <name>] [--disposition <easy|fair|hard|roast>] [--workspace <name or folder>] [--config <path>]",
 		JSONShape: "{doc, version, contextHash, context, ok, errors, warnings, feedback, reviewers: array of {name, from, reads, description, weight, composite, members, prompt, skipped}}",
 		Flags:     vet.Flags,
 		Run:       vet.Run,

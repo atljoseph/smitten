@@ -15,5 +15,6 @@ var (
 	UnknownLink       = register("unknown-link", Error, "A #go or #qr call names a link that links in manuscript.smit.json does not define")
 	MovedSetting      = register("moved-setting", Warning, "A setting that this file no longer sets; the message says where it goes now")
 	UnusedLink        = register("unused-link", Warning, "A name in links in manuscript.smit.json that no #go, #qr or #pic(\"qr:...\") uses")
+	UnusedPapersize   = register("unused-papersize", Warning, "A papersize for the pdf that no page has, because #set page in the doc or the theme sets the page itself")
 	UncheckedIntake   = register("unchecked-intake", Warning, "A link or personal detail from intake that a person has not checked")
 )

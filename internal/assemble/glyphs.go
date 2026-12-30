@@ -17,11 +17,15 @@ var (
 	glyphLoc = regexp.MustCompile(`┌─ ([\w./\-]+\.typ):(\d+):(\d+)`)
 )
 
+// GlyphPDF is the file MissingGlyphs compiles to, in its folder.
+const GlyphPDF = "glyphs.pdf"
+
 // MissingGlyphs builds the stage folder and compiles it with Typst.s
 // PDF/A-2b check turned on, which is the one mode where Typst reports a character no font in
 // reach can draw (a plain compile prints nothing and puts a boxed "?" in the page). Each report
 // becomes a missing-glyph finding naming the file, line and character. The compile's pdf is
-// thrown away. A document Typst cannot compile at all gives an error.
+// left in dir as GlyphPDF, and is there only when every character could be drawn. A document Typst cannot
+// compile at all gives an error.
 func MissingGlyphs(typst string, env, fontDirs []string, dir string, res *settings.Resolved, files []string, themeDir string, themeSettings any) ([]rules.Finding, error) {
 	if err := Stage(dir, res, files, themeDir, themeSettings); err != nil {
 		return nil, err
@@ -35,7 +39,7 @@ func MissingGlyphs(typst string, env, fontDirs []string, dir string, res *settin
 	}
 	args := []string{"compile", "--root", ".", "--pdf-standard", "a-2b"}
 	args = append(args, tools.FontArgs(fontDirs)...)
-	args = append(args, "_main.typ", "glyphs.pdf")
+	args = append(args, "_main.typ", GlyphPDF)
 	_, stderr, runErr := tools.Run(typst, args, dir, env, nil)
 	text := TypstError(dir, res.VersionDir, files, string(stderr))
 	var out []rules.Finding

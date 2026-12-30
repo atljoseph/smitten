@@ -12,13 +12,15 @@ Use plain words: "the readers", "a finding", "must fix", "should fix", "nice to 
 ## Before the readers
 
 1. **Read what is known:** `ABOUT.md`, any `TODO.md` of the doc and version, and `feedback/skill-review.json`. `reviews list --doc <doc>/<version> --open` names the runs still open and `reviews show <doc> <version> <run>` prints one. Say in one line what is still open. On "continue", pick up the newest open run. Read the `reject` decisions in this version and the one before: a rejected finding that is the same is not asked again.
-2. **Run `vet <doc> --json`.** An error stops the review: say what it is and offer to fix it with iterate. It lists each reader with its `prompt`, `weight` and `contextHash`, or a `skipped` reason; tell the person who was skipped. Which readers run, the first that fits:
+2. **Run `vet <doc> --json`.** An error stops the review: say what it is and offer to fix it with iterate. It lists each reader with its `prompt`, `weight`, `disposition` and `contextHash`, or a `skipped` reason; tell the person who was skipped. Which readers run, the first that fits:
    - the person named some: only those
    - else the configured ones, the manuscript's `reviewers`: all of them, which is what `vet` lists
    - else, with none configured, the default set: `smit-reviewer-fact-checker`, `smit-reviewer-first-timer`, `smit-reviewer-layout-checker`. Say that you used it.
 
+   When the person wants a gentler or a tougher review, add `--disposition easy`, `hard` or `roast`: every reader in that run reads that way. To keep it, put `disposition` in the reader's file, or `reviewerDispositionDefault` in the settings of the version, the doc, the workspace or the person's own `user.smit.json`. What each one does: `smitten roles man`.
+
    `vet <doc> --json --reviewer <name>` gives the prompt of a reader `vet` did not list. If it lists none, or none that would say no, also offer the ones that fit who the document is for (`smitten roles list --type reviewer`), and put those the person accepts in the manuscript's `reviewers`. Never report a review no reader ran. When the person wants a reader of their own and a built-in is close, do not copy it: write a role file that inherits from it with `extends` and holds only what is different, and show it filled in with `smitten roles show <name>`. How a reader is made and chosen: `smitten roles man`.
-3. **Say the size of the run:** each reader in a phrase, with its weight in plain words (`smitten roles weights` maps each to a model). Offer to add or drop one. Say that if the chat closes, "continue" picks it up.
+3. **Say the size of the run:** each reader in a phrase, with its weight in plain words (`smitten roles weights` maps each to a model), and its disposition when it is not `fair`. Offer to add or drop one. Say that if the chat closes, "continue" picks it up.
 
 ## Read
 
@@ -26,7 +28,7 @@ Use plain words: "the readers", "a finding", "must fix", "should fix", "nice to 
 2. Each agent returns only a JSON list of findings (`where`, `quote`, `issue`, `fix`, `severity`). A reply that is not valid JSON is run once more, then reported as a failed read, never as no findings.
 3. **Save each reader's findings:** `reviews save <doc> <version> --reviewer <reader> --file <path> --json` (every key is in `smitten man show reviews`; `manuscriptHash` is the `contextHash` from `vet`). The first save has no `--run`; read `run` from its output and pass `--run <run>` for every other reader and every later edit. A reader who looks again after a fix is added to its own file in that run: read the file, add the new findings, set `manuscriptHash` to the text it read now, and save the whole list. The save replaces the file. Never make up a run name. A file the command refuses is fixed and saved again, never written around. A reader with no findings is saved too, with an empty list and `"summary": "no issues found"`.
 4. **`human` is the person.** No agent runs for it: their own words are its findings, word for word, with the severity they give, else `must`. If the manuscript names `human` and they gave no words, save an empty list with `"summary": "the author gave no words this run"`.
-5. **When every reader returns nothing,** read once more, with a sentence added to each prompt: an empty list is a verdict, not a default, so reread what you skimmed. Say you did. Only then is the review clean.
+5. **When every reader returns nothing,** read once more, with a sentence added to each prompt: an empty list is a verdict, not a default, so reread what you skimmed. Say you did. Only then is the review clean. Skip this for a reader that is `easy` or `roast`: an empty list is a good answer there.
 
 ## Ask
 

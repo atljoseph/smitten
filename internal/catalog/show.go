@@ -3,6 +3,7 @@ package catalog
 import (
 	"bytes"
 	"encoding/json"
+	"fmt"
 	"os"
 	"path/filepath"
 	"sort"
@@ -141,7 +142,11 @@ func RunShow(cmd, kind string, args []string, c cli.IO) int {
 			}
 			if f := t.Filled; f != nil {
 				c.Outf("")
-				c.Outf("filled in, as the reader gets it (weight %s, reads %s):", f.Weight, f.Reads)
+				set := fmt.Sprintf("weight %s, reads %s", f.Weight, f.Reads)
+				if f.Disposition != "" {
+					set += ", disposition " + f.Disposition
+				}
+				c.Outf("filled in, as the reader gets it (%s):", set)
 				for _, l := range strings.Split(strings.TrimRight(f.Role, "\n"), "\n") {
 					c.Outf("%s", strings.TrimRight("  "+l, " "))
 				}

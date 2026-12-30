@@ -1,6 +1,7 @@
 package vet
 
 import (
+	"cmp"
 	"fmt"
 	"sort"
 	"strings"
@@ -51,6 +52,16 @@ func contains(list []string, s string) bool {
 	return false
 }
 
+// disposition is the temper a reader reads in, the first that is set: the command's, the reader's own file's,
+// the settings', else fair. The settings do not reach a gate, which reads after every change.
+func (v *vetter) disposition(name string, r *pool.Reviewer) string {
+	set := v.res.Settings.ReviewerDispositionDefault
+	if pool.IsGate(v.rev(name)) {
+		set = ""
+	}
+	return cmp.Or(v.disp, r.Disposition, set, review.Fair)
+}
+
 // panel lists the readers: the pool reviewers the manuscript names, sorted by name.
 // --reviewer lists any one reviewer. A reader that reads a format the doc does
 // not export is listed with a skipped reason and no prompt; png counts as exported when pdf is.
@@ -76,7 +87,7 @@ func (v *vetter) panel() []ReviewerItem {
 		if r.Export {
 			reads = map[string]string{"export": r.Format}
 		}
-		item := ReviewerItem{Name: n, From: from, Reads: reads, Description: r.Description, Weight: r.Weight}
+		item := ReviewerItem{Name: n, From: from, Reads: reads, Description: r.Description, Weight: r.Weight, Disposition: v.disposition(n, r)}
 		var tree *pool.Node
 		if r.Composite() {
 			tree, _ = pool.Expand(n, v.lookup)
@@ -88,7 +99,7 @@ func (v *vetter) panel() []ReviewerItem {
 		if r.Export && !v.res.Settings.CanExport(r.Format) {
 			item.Skipped = fmt.Sprintf("this doc does not export %s", r.Format)
 		} else {
-			item.Prompt = v.prompt(r.Rubric, n, r, tree)
+			item.Prompt = v.prompt(r.Rubric, n, r, tree, item.Disposition)
 		}
 		out = append(out, item)
 	}
@@ -99,11 +110,11 @@ func (v *vetter) panel() []ReviewerItem {
 }
 
 // prompt composes one reader's prompt from the parts, in order: the frame, the rubric,
-// the context and the known issues. The manuscript itself is held
+// the context, headed by the disposition's words, and the known issues. The manuscript itself is held
 // once, in the report's context field; the prompt carries {{context}} where it belongs. A
 // composite (tree is its expansion) has one prompt: the manuscript once, and each leaf reviewer's
 // role as a hat in place of a role of its own.
-func (v *vetter) prompt(rub pool.Rubric, name string, r *pool.Reviewer, tree *pool.Node) string {
+func (v *vetter) prompt(rub pool.Rubric, name string, r *pool.Reviewer, tree *pool.Node, disposition string) string {
 	var b strings.Builder
 	var hats []*pool.Node
 	b.WriteString(review.Frame())
@@ -117,6 +128,7 @@ func (v *vetter) prompt(rub pool.Rubric, name string, r *pool.Reviewer, tree *po
 	b.WriteString("\n## Context\n")
 	fmt.Fprintf(&b, "Title: %s\n", v.res.Layers.Manuscript.Title)
 	b.WriteString("\n")
+	b.WriteString(review.DispositionBlock(disposition))
 	if r != nil && r.Export {
 		fmt.Fprintf(&b, "{{export:%s}}\n", r.Format)
 	} else {

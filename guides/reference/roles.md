@@ -1,6 +1,6 @@
 # Roles
 
-smitten 0.0.35
+smitten 0.0.36
 
 Reviewers, proofreaders and iterators are all roles: templates for the agents that read and change a document. A reviewer gives one point of view on a finished version (a parent, a fact checker) and runs when you review. A proofreader checks that no words were lost or changed by accident and runs after each iterate round, comparing the new export with the old file; it is the checker for the iterator's round. An iterator is the persona the LLM assumes when editing. All three live in roles/, one <name>.json file each, and every file says its type; list them with roles list (or with --type for one type) and make one with roles new. The built-ins are named `smit-<type>-<name>`. `smitten roles list` prints them all.
 
@@ -22,6 +22,46 @@ The proofreader for a kind of round: the one the manuscript's `proofreaders` key
 
 The iterator is the one the `iterator` setting names: in `work.smit.json` for the whole workspace, `doc.smit.json` for one doc or `manuscript.smit.json` for one version, the most local winning (`{"iterator": "smit-iterator-plain-spoken"}`). `""` turns off one a less local file names. With none set the edits have no persona. A name found nowhere, or a role that is not an iterator, is an error.
 
+## What a reviewer is made of
+
+| What | Field | What it means | What it can be |
+| --- | --- | --- | --- |
+| Looks at | `reads` | What it is given to read | The text (the default), or an export: pdf, png, svg, html, docx or pptx. png is the pages as pictures |
+| Weight | `weight` | How large a model reads | light (Haiku), standard (Sonnet, the default), heavy (Opus) |
+| Disposition | `disposition` | The temper it reads in | easy, fair, hard, roast. Left out, it is the `reviewerDispositionDefault` setting; else fair |
+| Persona | `who` | Who it reads as | Your own words |
+| Cares about | `caresAbout` | The one question it asks | Your own words |
+
+It also has a list of what to check, a list of what is always a `must`, and what to leave alone. Each field is below, with an example.
+
+## Reviewer disposition
+
+Reviewer disposition is how gently or bluntly a reviewer reads. It adds a few lines to the prompt, and changes nothing else about the reviewer.
+
+| Disposition | How it reads |
+| --- | --- |
+| `easy` | Reports only what would stop the reader, send them wrong or hurt someone. No polish. |
+| `fair` | Reads as its file says, with nothing added. What a reviewer gets when nothing is set. |
+| `hard` | Expects something to be wrong, goes through it more than once, and says so when it is not sure. More comments, and more small ones. |
+| `roast` | A friend back from the future, who loves the writer. A few big true things no one else would say, and no small ones. |
+
+Where it is set. The first one that is set wins:
+
+| Order | Where | How | Who it changes |
+| --- | --- | --- | --- |
+| 1 | The command, for one run | `smitten vet <doc> --disposition hard` | Every reviewer in that run |
+| 2 | The reviewer's own file | `"disposition": "hard"` | That reviewer, wherever it is used |
+| 3 | `manuscript.smit.json` | `"reviewerDispositionDefault": "hard"` | Every reviewer of that version whose file sets none |
+| 4 | `doc.smit.json` | the same line | The same, for every version of the doc |
+| 5 | `work.smit.json` | the same line | The same, for every doc |
+| 6 | `user.smit.json`, your own | the same line | The same, for every workspace on this computer |
+| 7 | Nowhere | nothing to write | Every reviewer is `fair` |
+
+- **A built-in at another level:** a file with `type`, `description`, `extends` and `disposition` is enough (Start from a built-in, below).
+- **The gates** take only 1 and 2, because one reads after every change.
+- **It is not the weight:** a bigger model is `weight`.
+- **To see the words** a reader gets: `smitten vet <doc> --disposition hard --json`.
+
 ## The built-in reviewers
 
 Each looks for one kind of failure.
@@ -41,6 +81,31 @@ Each looks for one kind of failure.
 | `smit-reviewer-skimmer` | A page that does not get its point across in two seconds | When configured or picked | - | light | the pages (png) | New in 0.0.29 |
 | `smit-reviewer-safe-to-send` | Anything private, hurtful or risky, before it goes to other people | When configured or picked | - | standard | the pages (png) | New in 0.0.29 |
 | `smit-reviewer-fry-goat` | A barn where the reader asked for a door | When configured or picked | - | light | the text | The goat of Fry Say Less Better More |
+
+### Who each one is
+
+The gates, one quick look after a change:
+
+| Reviewer | Looks at | Weight | Persona | Cares about |
+| --- | --- | --- | --- | --- |
+| `smit-reviewer-gate-skeptic` | the text | light | A skeptic who expects the document to be wrong somewhere and goes looking for where. | What here is wrong, would fail if a reader did what it says, or is not finished? |
+| `smit-reviewer-gate-layout` | the pages | light | The last person to look at each page before it goes to print. | Is anything on any page broken, or does it look like a mistake? |
+| `smit-reviewer-gate-combined` | the pages | light | The gates above, as one reader | What both of them care about |
+
+In a review:
+
+| Reviewer | Looks at | Weight | Persona | Cares about |
+| --- | --- | --- | --- | --- |
+| `smit-reviewer-fact-checker` | the text | standard | A careful fact checker who ties every current fact in the text (a rule, a requirement, a price, a date, a limit, a contact) to an official source the workspace supplies. | Can a reader trust each fact, and can they find where it came from? |
+| `smit-reviewer-first-timer` | the text | light | A stranger to the subject, the author and the people named. | Can I follow this the first time, with only what the page has told me? |
+| `smit-reviewer-layout-checker` | the pages | standard | A picture editor and a printer in one person. | Is every page finished, and does every picture show what it should? |
+| `smit-reviewer-hungry-reader` | the pages | heavy | A hungry reader. Reads every page twice, remembers everything, and wants each thing that is set up to pay off. | Does every thread start somewhere, go somewhere and end, in the right order? |
+| `smit-reviewer-strunk-and-white` | the text | standard | Strunk and White at one desk. | Does every word earn its place? |
+| `smit-reviewer-skeptic` | the text | standard | A skeptic with time to read it twice. | Why should I believe this, and what is it not telling me? |
+| `smit-reviewer-what-if` | the text | standard | A shrewd old hand who has seen good advice go wrong. | If someone does exactly this, what goes wrong, and did the page warn them? |
+| `smit-reviewer-skimmer` | the pages | light | Someone standing up, phone in the other hand. | Would I stop here, and do I know what this is and what I have to do? |
+| `smit-reviewer-safe-to-send` | the pages | standard | A calm friend who reads it before it is sent, and pictures it in the hands of the wrong person: a stranger, the person it talks about, the whole town. | Is there anything here someone will be sorry they sent? |
+| `smit-reviewer-fry-goat` | the text | light | Fry and the goat, at one fire. | Fry ask for door. Is this door? |
 
 ### Which ones to name
 
@@ -112,7 +177,7 @@ When a built-in is nearly what you want, do not copy it. `extends` starts from i
 ```
 
 - **Added to the built-in's:** `check`, `alwaysMust` and `references`. To have yours stand alone, name the list in `replace`, such as `"replace": ["check"]`.
-- **Replaced when you set them:** `who`, `caresAbout`, `outOfScope`, `weight` and `reads`. Leave one out and the built-in's stays.
+- **Replaced when you set them:** `who`, `caresAbout`, `outOfScope`, `weight`, `disposition` and `reads`. Leave one out and the built-in's stays.
 - **Only a new name:** set `type`, `description` and `extends`, and nothing else.
 
 When the built-in gets better, so does your role. `smitten roles show <name>` prints the file and then the whole role filled in, as the reader gets it. To keep some of a list and drop a line of it, replace the list and write out the lines you keep. Use `members` (below) to put several readers in one.
@@ -133,12 +198,13 @@ A gate can be yours too, for the whole workspace or for one doc. The iterate ski
 - **Where:** the workspace's `roles/` for every doc, or a doc's own `roles/` for that doc alone. The doc's wins over the workspace's.
 - **The look:** the same with `smit-reviewer-gate-layout`. `smit-reviewer-gate-combined` is made of the two, so it uses yours by itself.
 - **Add, do not set `who`:** the built-in's `who` holds "one quick look" and "report what is wrong, not what could be nicer". Set your own and both are gone, so write them again.
+- **Harder or gentler:** set `disposition` in that file. The `reviewerDispositionDefault` setting does not reach a gate.
 - **Only the gate changes:** `smit-reviewer-skeptic` and `smit-reviewer-layout-checker` start from the built-in gates, never from yours.
 - **Check it:** `smitten roles list --type reviewer` says `replaces the built-in` beside it. To go back, delete the file.
 
 ## Composites
 
-A reviewer file with `members` is a composite: one agent wearing several hats. It reads the manuscript once and wears each member's role as a hat, spending attention in proportion to the member's share, and each of its findings names its hat. A composite sets its own `description` and may set `weight`, `reads` and `who` — the composite's own personality, which the prompt writes before the hats; it needs no `caresAbout`, `check`, `outOfScope` or `alwaysMust` (a file that has `members` and one of those is `bad-option`), and every other reviewer still needs them. A member is a reviewer or another composite, and its own `weight` and `reads` are ignored inside the composite. It runs as one reviewer wherever a reviewer name goes, such as a manuscript's `reviewers`. `smitten roles show <name>` prints the file and then its tree of shares; `roles new --from <composite>` copies it. One is built in: `smit-reviewer-gate-combined`.
+A reviewer file with `members` is a composite: one agent wearing several hats. It reads the manuscript once and wears each member's role as a hat, spending attention in proportion to the member's share, and each of its findings names its hat. A composite sets its own `description` and may set `weight`, `disposition`, `reads` and `who` — the composite's own personality, which the prompt writes before the hats; it needs no `caresAbout`, `check`, `outOfScope` or `alwaysMust` (a file that has `members` and one of those is `bad-option`), and every other reviewer still needs them. A member is a reviewer or another composite, and its own `weight`, `disposition` and `reads` are ignored inside the composite. It runs as one reviewer wherever a reviewer name goes, such as a manuscript's `reviewers`. `smitten roles show <name>` prints the file and then its tree of shares; `roles new --from <composite>` copies it. One is built in: `smit-reviewer-gate-combined`.
 
 ## Weights
 
@@ -176,7 +242,7 @@ Example: `"description": "Checks every date and number against the source"`
 
 Type: name of a built-in reviewer. Optional.
 
-Starts from a built-in reviewer, so the file holds only what is different. `check`, `alwaysMust` and `references` are added after the built-in's own. `who`, `caresAbout`, `outOfScope`, `weight` and `reads` replace the built-in's when they are set, and are the built-in's when they are left out, so none of the fields below is required. Only a built-in that is not a composite can be extended, and a file has `extends` or `members`, not both; anything else is `bad-option`. `smitten roles show <name>` prints the file and then the role filled in, as the reader gets it.
+Starts from a built-in reviewer, so the file holds only what is different. `check`, `alwaysMust` and `references` are added after the built-in's own. `who`, `caresAbout`, `outOfScope`, `weight`, `disposition` and `reads` replace the built-in's when they are set, and are the built-in's when they are left out, so none of the fields below is required. Only a built-in that is not a composite can be extended, and a file has `extends` or `members`, not both; anything else is `bad-option`. `smitten roles show <name>` prints the file and then the role filled in, as the reader gets it.
 
 Example: `"extends": "smit-reviewer-what-if"`
 
@@ -192,7 +258,7 @@ Example: `"replace": ["check"]`
 
 Type: list of {reviewer, weight}. Optional.
 
-Makes the file a composite: one agent that reads the manuscript once and wears each member's role as a hat. A member is a reviewer or another composite, named as anywhere else (a file in the doc's roles/, else in rolesDir, else a built-in; any other name is `unknown-reviewer`, and a composite that contains itself is `reviewer-cycle`). A member's `weight` is a positive number and is required: a member's share of the agent's attention is its weight over the sum of its siblings' weights (weights 2 and 1 are shares of 2/3 and 1/3), and the effective share of a member inside a nested composite is the product of the shares down the tree. It is not the model `weight` (light, standard or heavy): a larger share only tells the agent to spend more attention on that hat and never changes what is a must. A composite sets its own `description`, `weight`, `reads` and `references`; a member's own `weight` and `reads` are ignored inside it, never merged. A composite may set `who`, its own personality, which the prompt writes before the hats; it takes no `caresAbout`, `check`, `outOfScope` or `alwaysMust` (each member's role is its hat) and is `bad-option` when it sets one. Every finding of a composite names its hat. `smitten roles show <name>` prints the file as written, the role filled in with every hat, and then the tree with each member's share and effective share.
+Makes the file a composite: one agent that reads the manuscript once and wears each member's role as a hat. A member is a reviewer or another composite, named as anywhere else (a file in the doc's roles/, else in rolesDir, else a built-in; any other name is `unknown-reviewer`, and a composite that contains itself is `reviewer-cycle`). A member's `weight` is a positive number and is required: a member's share of the agent's attention is its weight over the sum of its siblings' weights (weights 2 and 1 are shares of 2/3 and 1/3), and the effective share of a member inside a nested composite is the product of the shares down the tree. It is not the model `weight` (light, standard or heavy): a larger share only tells the agent to spend more attention on that hat and never changes what is a must. A composite sets its own `description`, `weight`, `disposition`, `reads` and `references`; a member's own `weight`, `disposition` and `reads` are ignored inside it, never merged. A composite may set `who`, its own personality, which the prompt writes before the hats; it takes no `caresAbout`, `check`, `outOfScope` or `alwaysMust` (each member's role is its hat) and is `bad-option` when it sets one. Every finding of a composite names its hat. `smitten roles show <name>` prints the file as written, the role filled in with every hat, and then the tree with each member's share and effective share.
 
 Example: `"members": [{"reviewer": "smit-reviewer-fact-checker", "weight": 2}, {"reviewer": "your-reviewer", "weight": 1}]`
 
@@ -204,11 +270,19 @@ How large a model the reviewer needs. Left out, it is "standard". `smitten roles
 
 Example: `"weight": "light"`
 
+### disposition
+
+Type: "easy", "fair", "hard" or "roast". Optional.
+
+The reviewer disposition: how gently or bluntly this reviewer reads, the same in every doc. Left out, it is the `reviewerDispositionDefault` of the manuscript, the doc, the workspace or your own `user.smit.json`, the closest first, and with none of those it is "fair". `smitten vet <doc> --disposition <name>` sets it for one run. What each one does: `smitten roles man`.
+
+Example: `"disposition": "hard"`
+
 ### reads
 
 Type: "manuscript", "export" or {"export": format}. Optional.
 
-What the reviewer reads: the manuscript text (the default) or an export of the document, as a pdf unless a format (pdf, html, docx or pptx) is named. A reviewer that reads a format the doc does not export is listed as skipped.
+What the reviewer reads: the manuscript text (the default) or an export of the document, as a pdf unless a format (pdf, png, svg, html, docx or pptx) is named. A reviewer that reads a format the doc does not export is listed as skipped.
 
 Example: `"reads": {"export": "html"}`
 

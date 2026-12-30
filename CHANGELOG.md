@@ -2,6 +2,16 @@
 
 What changed for people who use smitten, newest first. Until 0.0.8 it was called docsmith.
 
+## 0.0.36 (2026-12-29)
+
+- Reviewer disposition: how gently or bluntly a reviewer reads. It is `easy`, `fair`, `hard` or `roast`. `easy` reports only what would stop, mislead or hurt the reader. `fair` is how they have always read, and what you get when nothing is set. `hard` expects something to be wrong and digs. `roast` is a friend back from the future who says the few big true things no one else would. Set it with `disposition` in a reviewer's own file, or for every reviewer with `reviewerDispositionDefault` in `manuscript.smit.json`, `doc.smit.json`, `work.smit.json` or your own `user.smit.json`. `smitten vet <doc> --disposition hard` sets it for one run. The gates take it only from their own file or the command. `smitten roles man` has the tables.
+- PNG and SVG pages are the size of the PDF's. A doc with `papersize` set to `a5` under `pdf`, and `png` listed too, made an A5 PDF and letter PNGs. `png` and `svg` now start from all of the PDF's options (`papersize`, `lang` and `page`), and what you set under them still wins.
+- `smitten vet` says when the PDF's `papersize` does nothing, because `#set page` in the doc or the theme sets the page: the new warning is `unused-papersize`. A `papersize` that the workspace sets for all its docs is not reported.
+- `smitten vet` reports a `papersize` of the PDF that Typst does not know, such as `letter`. It passed vet, then the PDF stopped.
+- `smitten export man` has a short "Which size do I set?", and `smitten export formats list` points to it.
+- `smitten roles man` has three more tables: what a reviewer is made of, and who each built-in reviewer is and what it cares about, the gates first.
+- `smitten man show role-fields` lists every export a reviewer can read. It left out `png` and `svg`.
+
 ## 0.0.35 (2026-12-29)
 
 - The booklet formats have new names, with the kind of file first: `booklet` is `pdf-booklet` and `booklet-seq` is `pdf-booklet-seq`. The old names stop with an error, with `--format` and in `formats`. The files keep their names.

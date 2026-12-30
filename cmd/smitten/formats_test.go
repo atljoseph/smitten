@@ -36,6 +36,8 @@ func TestExportFormatsList(t *testing.T) {
 		"md Pandoc none all",
 		"adoc Pandoc none all",
 		"txt Pandoc none all",
+		"",
+		"Page size: see \"Which size do I set?\" in smitten export man.",
 	}
 	if strings.Join(got, "\n") != strings.Join(want, "\n") {
 		t.Errorf("got\n%s\nwant\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"))

@@ -1,5 +1,5 @@
 // Puts pages of one doc on a picture, two by two with their numbers, to scan them fast. It is for the cold
-// reads (COLD-READ-FIDELITY-EXAMPLES-GUIDES.md) and is not part of smitten. doc is the full path of the
+// reads (eval-prompts/COLD-READ-FIDELITY-EXAMPLES-GUIDES.md) and is not part of smitten. doc is the full path of the
 // folder an export wrote the pages in, or of a PDF; from and to are page numbers.
 //
 //   typst compile --root / cmd/smitten/export/look.typ out.png --input doc=/tmp/menu-v1-png --input from=1 --input to=4

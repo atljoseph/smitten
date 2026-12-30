@@ -15,6 +15,7 @@ import (
 	"time"
 
 	"smitten/internal/jsonc"
+	"smitten/internal/review"
 	"smitten/internal/rules"
 )
 
@@ -36,10 +37,10 @@ func (l Level) String() string {
 // allowed lists the top-level fields each level takes. Any other field is unknown-field.
 var allowed = map[Level][]string{
 	BuiltIn:    {"theme", "outDir", "formats"},
-	User:       {"workspaces", "systems", "default", "open", "preview", "assets", "install", "theme", "page", "text", "web", "formats"},
-	Workspace:  {"theme", "srcDir", "outDir", "rolesDir", "themesDir", "headers", "footers", "assets", "page", "colors", "text", "iterator", "web", "formats"},
-	Doc:        {"current", "assets", "theme", "page", "text", "iterator", "formats"},
-	Manuscript: {"title", "theme", "reviewers", "proofreaders", "iterator", "authors", "date", "assets", "page", "colors", "text", "qr", "image", "links", "formats"},
+	User:       {"workspaces", "systems", "default", "open", "preview", "assets", "install", "theme", "page", "text", "reviewerDispositionDefault", "web", "formats"},
+	Workspace:  {"theme", "srcDir", "outDir", "rolesDir", "themesDir", "headers", "footers", "assets", "page", "colors", "text", "iterator", "reviewerDispositionDefault", "web", "formats"},
+	Doc:        {"current", "assets", "theme", "page", "text", "iterator", "reviewerDispositionDefault", "formats"},
+	Manuscript: {"title", "theme", "reviewers", "proofreaders", "iterator", "reviewerDispositionDefault", "authors", "date", "assets", "page", "colors", "text", "qr", "image", "links", "formats"},
 }
 
 // System is one agent tool a user adds to smitten install: Agent the file name of its agent file.
@@ -231,6 +232,8 @@ type Layer struct {
 	Assets  []Alias           `json:"assets,omitempty"`
 	// Iterator is the name of the iterator role the edits are made as; "" is none.
 	Iterator *string `json:"iterator,omitempty"`
+	// ReviewerDispositionDefault is the temper of the reviewers whose own file sets none.
+	ReviewerDispositionDefault *string `json:"reviewerDispositionDefault,omitempty"`
 
 	// workspace
 	SrcDir    *string `json:"srcDir,omitempty"`
@@ -405,6 +408,9 @@ func validate(l *Layer, level Level, label string) []rules.Finding {
 		if a.Path == "" {
 			bad("assets entry %d has no path", i+1)
 		}
+	}
+	if d := l.ReviewerDispositionDefault; d != nil && !review.ValidDisposition(*d) {
+		bad("reviewerDispositionDefault must be %s, not %q", review.DispositionChoice(), *d)
 	}
 	if l.Date != nil {
 		if _, err := time.Parse("2006-01-02", *l.Date); err != nil {

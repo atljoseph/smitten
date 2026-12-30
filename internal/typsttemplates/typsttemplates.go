@@ -1,7 +1,7 @@
 // Package typsttemplates holds the Typst starter documents smitten carries: each one is a single
 // self-contained .typ file, so an author or an agent can read it, copy it, or start a doc from it with
 // no network. Two kinds: the Typst Universe templates (the package's own code, flattened, and its
-// starter) and the curated ones smitten wrote (a bare skeleton of #todo placeholders).
+// starter), of which there are none today, and the curated ones smitten wrote (a bare skeleton of #todo placeholders).
 package typsttemplates
 
 import (
@@ -39,7 +39,7 @@ func (i Info) Curated() bool { return i.Source == curatedSource }
 
 // Settings are the manuscript.smit.json keys a doc made from the template starts with.
 func (i Info) Settings() map[string]any {
-	out := map[string]any{"formats": map[string]any{"pdf": map[string]any{}}} // Pandoc cannot read a template, so it exports pdf only
+	out := map[string]any{"formats": map[string]any{"pdf": map[string]any{}}} // a new doc makes a pdf until its author asks for more
 	if i.Theme != "" {
 		out["theme"] = i.Theme
 	}

@@ -2,6 +2,10 @@
 
 What changed for people who use smitten, newest first. Until 0.0.8 it was called docsmith.
 
+## 0.0.34 (2026-12-29)
+
+- The templates `appreciated-letter` and `charged-ieee` are short blank forms with `#todo`, like the other eleven. A doc made from the old ones failed `smitten vet` and could not become a web page. They no longer set fonts, page numbers or a bibliography of their own.
+
 ## 0.0.33 (2026-12-29)
 
 - `smitten vet` reports a picture no export can place: a file that is not a png, jpg, jpeg, gif, svg or webp, such as a `.tiff`, or one whose name starts with a dot. It passed vet, then the PDF stopped and a web page came out with the picture missing.

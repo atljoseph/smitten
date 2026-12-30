@@ -97,15 +97,8 @@ func TestCuratedTemplatesAreBareSkeletons(t *testing.T) {
 			t.Errorf("%s: sources.json says %d lines, the file has %d", i.Name, i.Lines, got)
 		}
 	}
-	if n != 11 {
-		t.Errorf("%d curated templates, want 11", n)
-	}
-}
-
-func TestBibliographyIsInlined(t *testing.T) {
-	text, _ := Get("charged-ieee")
-	if strings.Contains(text, `bibliography("refs.bib")`) || !strings.Contains(text, "bibliography(bytes(\"") {
-		t.Error("charged-ieee does not inline its refs.bib")
+	if n != 13 {
+		t.Errorf("%d curated templates, want 13", n)
 	}
 }
 

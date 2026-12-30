@@ -613,7 +613,7 @@ func init() {
 		Run:     syntaxcmd.RunGallery,
 	}
 	commands["syntax templates list"] = command{
-		Summary:   "Lists the Typst templates smitten carries, curated and Typst Universe, one line each: name, kind, lines and source; --json is the form to parse",
+		Summary:   "Lists the Typst templates smitten carries, one line each: name, kind, lines and source; --json is the form to parse",
 		Usage:     "syntax templates list [--json]",
 		JSONShape: "array of {name, kind, version, license, source, lines, theme, bare, colors}",
 		Flags:     syntaxtemplates.ListFlags,

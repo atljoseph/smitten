@@ -2,19 +2,15 @@
   {
     "name": "appreciated-letter",
     "kind": "letter",
-    "version": "0.2.0",
-    "license": "MIT-0",
-    "source": "https://typst.app/universe/package/appreciated-letter",
-    "lines": 109,
+    "source": "smitten",
+    "lines": 27,
     "bare": true
   },
   {
     "name": "charged-ieee",
     "kind": "paper",
-    "version": "0.1.4",
-    "license": "MIT-0",
-    "source": "https://typst.app/universe/package/charged-ieee",
-    "lines": 365
+    "source": "smitten",
+    "lines": 36
   },
   {
     "name": "plain-sheet",

@@ -127,7 +127,7 @@ func Run(args []string, c cli.IO) int {
 		return 2
 	}
 	if !copying && names.In(doc, names.ReservedDocs) {
-		c.Errf("docs new: the name %q is reserved: a command reads it as a verb (vet rules, export formats, config list|show|man)", doc)
+		c.Errf("docs new: the name %q is reserved: a command reads it as a verb (vet rules, export formats, config list|show|set|man)", doc)
 		return 2
 	}
 	for _, n := range reservedBy(doc, label, copying) {

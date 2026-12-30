@@ -153,7 +153,7 @@ func openCommand(format, path string, user *settings.Layer, c cli.IO) string {
 		app = strings.TrimSpace(user.Preview[cmp.Or(settings.PageFiles(format), "pdf")])
 	}
 	if app == "" {
-		app = strings.TrimSpace(user.Open)
+		app = strings.TrimSpace(user.OpenCmdDefault)
 	}
 	if app == "" {
 		app = defaultApp(runtime.GOOS, format, func(command string) bool {

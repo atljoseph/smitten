@@ -58,19 +58,9 @@ func Run(args []string, c cli.IO) int {
 	}
 	target := filepath.Join(s.Workspace, "work.smit.json")
 	if d := fs.Lookup("doc").Value.String(); d != "" {
-		doc, version, _ := strings.Cut(d, "/")
-		dir := settings.DocDir(s.Workspace, doc)
-		if st, err := os.Stat(filepath.Join(dir, "doc.smit.json")); err != nil || st.IsDir() || doc == "" || strings.HasPrefix(doc, ".") {
-			c.Errf("%s: the doc %q does not exist in %s", cmd, doc, s.Workspace)
+		if target, _, err = settings.DocFile(s.Workspace, d); err != nil {
+			c.Errf("%s: %v", cmd, err)
 			return 2
-		}
-		target = filepath.Join(dir, "doc.smit.json")
-		if version != "" {
-			if _, err := os.Stat(filepath.Join(dir, version, "manuscript.smit.json")); err != nil {
-				c.Errf("%s: the version %q does not exist in the doc %q", cmd, version, doc)
-				return 2
-			}
-			target = filepath.Join(dir, version, "manuscript.smit.json")
 		}
 	}
 	abs := settings.AbsFrom(c.HomeDir, c.WorkDir, folder)

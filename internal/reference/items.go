@@ -29,7 +29,7 @@ type Kind struct {
 // Kinds returns the reference kinds.
 func Kinds() []Kind {
 	return []Kind{
-		{"settings", "config", []string{"SETTING", "HOLDS", "WHAT IT IS"}, settingsItems},
+		{"settings", "config", nil, settingsItems}, // its list is RunSettingsList,
 		{"rules", "vet rules", []string{"RULE", "LEVEL", "WHAT IT FINDS"}, rulesItems},
 		{"syntax", "syntax", []string{"NAME", "WHAT IT IS"}, functionsItems},
 	}
@@ -59,7 +59,7 @@ func pointer(cmd, what string) string {
 
 // ConfigMan is the man text of config: what it prints, and the settings behind config list and show.
 func ConfigMan() string {
-	return "# Config\n\n`smitten config [<doc> [<version>]]` prints the settings a workspace, a doc or a version ends up with, and who set each.\n\nIt names the settings file of each level first, least local to most local, then one line per value:\n\n```\ntheme: \"smit-card\" (from doc, over workspace, built-in)\n```\n\nHere the doc set the theme, and the workspace and the built-in settings had one too and lost. To change a value, edit the file of the level after `from`, or set it in a more local file. The folder names, the header and footer templates and the keys that only `user.smit.json` takes are not in the list.\n\nThe levels and what each file takes: `smitten man show settings`.\n" + pointer("config", "key")
+	return "# Config\n\n`smitten config [<doc> [<version>]]` prints the settings a workspace, a doc or a version ends up with, and who set each.\n\nIt names the settings file of each level first, least local to most local, then one line per value:\n\n```\ntheme: \"smit-card\" (from doc, over workspace, built-in)\n```\n\nHere the doc set the theme, and the workspace and the built-in settings had one too and lost. To change a value, edit the file of the level after `from`, or set it in a more local file. The folder names, the header and footer templates and the keys that only `user.smit.json` takes are not in the list.\n\n## Change one\n\n`smitten config set <setting> \"<value>\"` saves one setting. What you name picks the file:\n\n| Run | It is for | The file |\n| --- | --- | --- |\n| `smitten config set reviewerDispositionDefault hard` | You, in every workspace on this computer | your own `user.smit.json` |\n| the same with `--workspace <name>` | One workspace | its `work.smit.json` |\n| the same with `--doc <doc>` | One doc | its `doc.smit.json` |\n| the same with `--doc <doc>/<version>` | One version | its `manuscript.smit.json` |\n\nAn empty value, `\"\"`, takes the setting out of that file. A setting that holds a list or a group, such as `formats` or `page`, you write in the file.\n\nThe levels and what each file takes: `smitten man show settings`.\n" + pointer("config", "key")
 }
 
 // VetMan is the man text of vet: what it checks, and the rules behind vet rules list and show.

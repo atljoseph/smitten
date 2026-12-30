@@ -764,3 +764,23 @@ func TestWorkspacePreviewIsMoved(t *testing.T) {
 		t.Errorf("%v, preview %v, outDir %v", fs, l.Preview, l.OutDir)
 	}
 }
+
+// A user file that still says open keeps its command, with a warning that names the new setting.
+// The new name wins when both are there.
+func TestOpenIsNowOpenCmdDefault(t *testing.T) {
+	for body, want := range map[string]string{
+		`{"open": "zed {file}", "default": "a"}`:                  "zed {file}",
+		`{"open": "old {file}", "openCmdDefault": "code {file}"}`: "code {file}",
+	} {
+		l, fs := ReadBytes([]byte(body), User, "user.smit.json", "")
+		if rules.HasErrors(fs) || len(fs) != 1 || fs[0].Rule != rules.MovedSetting || !strings.Contains(fs[0].Message, "openCmdDefault") || l.OpenCmdDefault != want {
+			t.Errorf("%s: %v, the command is %q, want %q", body, fs, l.OpenCmdDefault, want)
+		}
+	}
+	if _, fs := ReadBytes([]byte(`{"open": 1}`), User, "user.smit.json", ""); !rules.HasErrors(fs) {
+		t.Error("open with a number passed")
+	}
+	if _, fs := ReadBytes([]byte(`{"open": "x"}`), Workspace, "work.smit.json", ""); !rules.HasErrors(fs) {
+		t.Error("a workspace may not pick the program that opens files")
+	}
+}

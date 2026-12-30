@@ -28,7 +28,7 @@ type Disposition struct {
 }
 
 // Dispositions is the one table of dispositions, gentle to blunt. A change to the words needs the eval
-// in eval-prompts/EVAL-REVIEWER-DISPOSITION.md: no Go test can say how a model reads them. Fair has none, so a prompt
+// in evals/EVAL-REVIEWER-DISPOSITION.md: no Go test can say how a model reads them. Fair has none, so a prompt
 // with no disposition is a fair one.
 var Dispositions = []Disposition{
 	{Easy, "Reports only what would stop the reader, send them wrong or hurt someone. No polish.", easy},

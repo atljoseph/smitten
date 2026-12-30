@@ -41,8 +41,8 @@ func WindowsDevice(s string) bool {
 var ReservedLabels = []string{"sources", "roles", "ABOUT.md", "changelog.md", "doc.smit.json"}
 
 // ReservedDocs are the names a doc may not take, because a command reads the word after its own
-// name as a verb: vet rules, export formats, and config list, show and man.
-var ReservedDocs = []string{"list", "show", "man", "rules", "formats"}
+// name as a verb: vet rules, export formats, and config list, show, set and man.
+var ReservedDocs = []string{"list", "show", "set", "man", "rules", "formats"}
 
 // In reports whether s is in list, ignoring letter case.
 func In(s string, list []string) bool {

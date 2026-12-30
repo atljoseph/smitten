@@ -190,19 +190,27 @@ func TestSkillWriteStepsNameTheirSchema(t *testing.T) {
 	}
 }
 
-// TestRepoClaudeMdIsTheExample: the repo's own CLAUDE.md carries the smitten block
-// install agent writes, word for word, and points to the development file DEVELOPING.md.
-func TestRepoClaudeMdIsTheExample(t *testing.T) {
+// TestRepoClaudeMd: guides/CLAUDE.md shows what a workspace has, so it carries the smitten block
+// install agent writes, word for word (examples/CLAUDE.md has it too, but no test reads examples/).
+// The CLAUDE.md of the repo is for work on smitten: it has no block, and it names DEVELOPING.md
+// without the @ that would load it in every session.
+func TestRepoClaudeMd(t *testing.T) {
 	root := testutil.Root()
-	b, err := os.ReadFile(filepath.Join(root, "CLAUDE.md"))
-	if err != nil {
-		t.Fatal(err)
+	read := func(name string) string {
+		b, err := os.ReadFile(filepath.Join(root, name))
+		if err != nil {
+			t.Fatal(err)
+		}
+		return string(b)
 	}
-	text := string(b)
-	if !strings.Contains(text, manual.AgentBlock()) {
-		t.Error("CLAUDE.md does not carry the smitten block (manual.AgentBlock) word for word")
+	if !strings.Contains(read(filepath.Join("guides", "CLAUDE.md")), manual.AgentBlock()) {
+		t.Error("guides/CLAUDE.md does not carry the smitten block (manual.AgentBlock) word for word; run go generate")
 	}
-	if !strings.Contains(text, "DEVELOPING.md") {
+	text := read("CLAUDE.md")
+	if strings.Contains(text, "smitten:begin") || strings.Contains(text, "@DEVELOPING.md") {
+		t.Error("CLAUDE.md loads the smitten block or DEVELOPING.md in every session")
+	}
+	if !strings.Contains(text, "`DEVELOPING.md`") {
 		t.Error("CLAUDE.md has no line pointing to DEVELOPING.md")
 	}
 	if _, err := os.Stat(filepath.Join(root, "DEVELOPING.md")); err != nil {

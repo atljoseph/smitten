@@ -149,7 +149,7 @@ func schemaCases(f *schemaFixture) []schemaCase {
 		{"export formats list", []string{"export", "formats", "list", "--json"}, true, []string{"format", "program", "themeFile", "themes"}, 0},
 		{"vet rules list", []string{"vet", "rules", "list", "--json"}, true, []string{"name", "summary"}, 0},
 		{"config", in("config"), false, []string{"docs", "feedback", "levels", "outDir", "rolesDir", "settings", "srcDir", "themesDir", "userConfig", "workspace"}, 0},
-		{"config list", []string{"config", "list", "--json"}, true, []string{"name", "summary"}, 0},
+		{"config list", []string{"config", "list", "--json"}, true, []string{"configSet", "holds", "levels", "name", "summary"}, 0},
 		{"syntax list", []string{"syntax", "list", "--json"}, true, []string{"branch", "name", "summary", "type"}, 0},
 		{"syntax find", []string{"syntax", "find", "table", "--json"}, true, []string{"branch", "name", "summary", "type"}, 0},
 		{"syntax templates list", []string{"syntax", "templates", "list", "--json"}, true, []string{"bare", "colors", "kind", "license", "lines", "name", "source", "theme", "version"}, 0},

@@ -2,69 +2,10 @@
 
 smitten takes Typst as its source format. Typst makes the PDF, PNG and SVG. Pandoc reads old files in and makes the HTML, DOCX, PPTX, EPUB, Markdown, AsciiDoc and plain text.
 
-The "smitten" section below is the sample `smitten install agent claude <folder>` writes into an agent file. This repo keeps it word for word; a test fails when it drifts.
+This folder is the source of smitten itself.
 
-<!-- smitten:begin (written by smitten install agent; edit outside these lines) -->
-## smitten
-
-```
-smitten               every command takes --help · --config
-j --json · w --workspace · a --all-workspaces · d --doc <doc>[/<version>]
-name! required
-│
-├── Library            what your docs use
-│   ├── docs           list{jw} · new{as! w}
-│   ├── search{jwad}
-│   ├── workspaces     list{j} · show{j} · new
-│   ├── assets         list{jwad} · new{dw}
-│   ├── image          list{jwad} · show{jwd} · add{alt! dw} · update{dw} · remove{dw} · convert{out!}
-│   ├── qr             list{jwad} · encode{out!} · decode{j}
-│   ├── themes         list{jwad} · show{jw} · gallery{w} · new{name! from! w j}
-│   │   ├── fonts      list{jwad} · gallery{w}
-│   │   ├── colors     list{jwad} · new{w}
-│   │   ├── headers    list{jwad} · gallery{w} · new{w}
-│   │   └── footers    list{jwad} · gallery{w} · new{w}
-│   ├── roles          list{jwad} · show{jw} · new{name! from! w d j} · weights{j}
-│   └── syntax         list{j} · show · find{j} · try · gallery
-│       └── templates  list{j} · show · gallery
-│
-├── Workbench          working on a doc, in order
-│   ├── extract
-│   ├── config{jw}
-│   ├── preview{w}
-│   ├── open{w}        list{j}
-│   ├── vet{jw}
-│   │   └── rules      list{j} · show
-│   ├── reviews        list{jwd} · show{jw} · save{reviewer! file! jw} · close{jw} · reopen{jw}
-│   ├── iterations     list{jwd} · show{jw} · save{file! jw}
-│   ├── compare
-│   └── export{w}
-│       └── formats    list{j}
-│
-└── Utilities          help and setup
-    ├── start-here
-    ├── man            list{j} · show
-    ├── skills         list{j} · show
-    ├── install        agent · fonts{w} · deps{j}
-    ├── tidy{jw}
-    ├── version{j}
-    └── completion     bash · zsh · fish · powershell
-```
-
-- Run `smitten start-here` first for the command and `smitten skills list` for the skill; `smitten <thing> man` for detail.
-- Reach for smitten before Typst or Pandoc from memory. Run `smitten version` to learn the Typst and Pandoc here, and `smitten <thing> man` before writing markup you have not checked.
-- Put every argument in double quotes: `smitten extract "path/to/old file.docx"`.
-- Write a doc in its workspace from the start, so the person can watch and stop you early. A temporary folder is for a check. If a draft must start in one, say so first.
-- Run `smitten vet <doc>` after every edit. To see the pages, export with `--format png`; never measure the PDF.
-- Convert, resize or crop a picture: `smitten image convert "in.svg" --out "out.png" --width 1200`. Ask where, if unsaid.
-- Run `smitten open` alone, once, only when asked: no pipe or `&&`.
-- Before the person sees a change, have one cheap agent read it as a gate, unasked: `smit-reviewer-gate-skeptic` (words), `-layout` (look) or `-combined` (both). Then only the readers the change touches. Steps: "The gate" in `smitten skills show iterate`.
-- When the person points at a problem, ask yourself why three or four times, then make the smallest change that fixes the cause, even when that is a big one. Asked for a door, do not build a barn. Do not just say yes, to the person or to a reader: when you see it another way, say so in a line. Take a minute for it, not a day.
-- Never invent content. A fix never adds a fact the workspace did not supply (policy, time, number, price, date, contact, safety wording): leave a `TODO:` line and ask.
-- With no `--out`, export writes to the workspace's `exports/` folder. `--out` can name any other folder, never the workspace folder or one of its source folders.
-- Headings and body text are never colored, and a section never writes a color literal (`rgb(`, `luma(`, `cmyk(`): the theme and `colors` in manuscript.smit.json own them.
-- Author files are Typst. They never read a file (`image(`, `read(`, `plugin(`) or `#import`. Pictures go through `#pic`, QR codes through `#qr(url)`.
-- In Typst a `;` right after `#call(...)[...]` is lost: write `\;`.
-<!-- smitten:end -->
-
-The development side of this repo lives in DEVELOPING.md: the layout, running Go, the proof bar and the full repo rules. @DEVELOPING.md
+- **Before you change or commit anything here, read `DEVELOPING.md`:** the layout, running Go, how a change is proven and the rules of this repo. It is not loaded for you.
+- **Before you work on a document, read the smitten block in `examples/CLAUDE.md`,** and that whole file for one in `examples/`, or `guides/CLAUDE.md` for one in `guides/`.
+- **Never commit or push unless asked.**
+- **`workspaces/` is private.** Git ignores it on purpose. Never commit any of it, and never copy a file or any text from it into something git tracks.
+- **Files that `go generate` writes are never edited by hand:** `README.md`, `internal/manual/setup.md`, `guides/reference/`, `examples/index.html` and `examples/covers/`.

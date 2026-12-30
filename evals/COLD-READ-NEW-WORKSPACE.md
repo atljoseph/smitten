@@ -32,7 +32,7 @@ You have been let down by software before. Be hard on smitten and fair to the pe
 
 ## Part 1: the cold open (7 min)
 
-Read only README.md and CLAUDE.md. CLAUDE.md pulls in DEVELOPING.md, the rules for working on smitten itself: if it is already loaded, ignore it and answer from the other two. Then, without reading anything else, try to answer these in writing:
+Read only `README.md` and `guides/CLAUDE.md`, which has the block an agent sees in a person's own workspace. The `CLAUDE.md` in the root is for work on smitten itself: if it is already loaded, ignore it and answer from the other two. Then, without reading anything else, try to answer these in writing:
 
 1. What is smitten for, in your own words?
 2. If someone hands you a Word file, what are the exact commands from start to a finished PDF?

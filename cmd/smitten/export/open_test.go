@@ -31,7 +31,7 @@ func writeFile(t *testing.T, path, body string) string {
 
 func TestOpenDoc(t *testing.T) {
 	ws := copySample(t)
-	cfg := writeFile(t, filepath.Join(t.TempDir(), "user.smit.json"), `{"open": "view {file} --new"}`)
+	cfg := writeFile(t, filepath.Join(t.TempDir(), "user.smit.json"), `{"openCmdDefault": "view {file} --new"}`)
 	flags := []string{"--workspace", ws, "--config", cfg}
 	dir := filepath.Join(ws, "exports")
 	if err := os.RemoveAll(dir); err != nil { // the test's own copy
@@ -71,7 +71,7 @@ func TestOpenDoc(t *testing.T) {
 // Any file works with no workspace.
 func TestOpenFile(t *testing.T) {
 	dir := t.TempDir()
-	cfg := writeFile(t, filepath.Join(dir, "user.smit.json"), `{"open": "zed {file}", "preview": {"csv": "sheets"}}`)
+	cfg := writeFile(t, filepath.Join(dir, "user.smit.json"), `{"openCmdDefault": "zed {file}", "preview": {"csv": "sheets"}}`)
 	a, b := writeFile(t, filepath.Join(dir, "a b.pdf"), "x"), writeFile(t, filepath.Join(dir, "b.csv"), "x")
 	for _, tc := range []struct {
 		args     []string
@@ -92,7 +92,7 @@ func TestOpenFile(t *testing.T) {
 			t.Errorf("%q: exit %d, stdout %q, stderr %q", tc.args, code, so, se)
 		}
 	}
-	bad := writeFile(t, filepath.Join(dir, "bad.smit.json"), `{"open": zed}`)
+	bad := writeFile(t, filepath.Join(dir, "bad.smit.json"), `{"openCmdDefault": zed}`)
 	if code, so, se := openRun(t, "--file", b, "--config", bad); code != 0 || !strings.Contains(so, b) || se == "" {
 		t.Errorf("a broken settings file: exit %d, stdout %q, stderr %q", code, so, se)
 	}
@@ -103,7 +103,7 @@ func TestOpenRuns(t *testing.T) {
 	dir := t.TempDir()
 	file := writeFile(t, filepath.Join(dir, "a b.txt"), "x")
 	open := func(command string) (int, string, string) {
-		cfg := writeFile(t, filepath.Join(dir, "user.smit.json"), `{"open": "`+command+`"}`)
+		cfg := writeFile(t, filepath.Join(dir, "user.smit.json"), `{"openCmdDefault": "`+command+`"}`)
 		c, so, se := ioFor(t, testutil.Env(t, testutil.Home(t)))
 		return RunOpen([]string{"--file", file, "--config", cfg}, c), so.String(), se.String()
 	}
@@ -131,7 +131,7 @@ func TestOpenRuns(t *testing.T) {
 
 // export --preview opens its file with the same command as open.
 func TestExportPreviewUsesTheOpenSetting(t *testing.T) {
-	cfg := writeFile(t, filepath.Join(t.TempDir(), "user.smit.json"), `{"open": "view {file} --new"}`)
+	cfg := writeFile(t, filepath.Join(t.TempDir(), "user.smit.json"), `{"openCmdDefault": "view {file} --new"}`)
 	var ran string
 	old := startApp
 	startApp = func(command string, _ []string) error { ran = command; return nil }
@@ -153,7 +153,7 @@ func TestOpenList(t *testing.T) {
 		arg       string
 		has, lack []string
 	}{
-		{"macOS", []string{"code {file}", "Preview", "config --set-open-cmd"}, []string{"xdg-open", "explorer"}},
+		{"macOS", []string{"code {file}", "Preview", "config set openCmdDefault"}, []string{"xdg-open", "explorer"}},
 		{"linux", []string{"code {file}", "xdg-open"}, []string{"Preview", "explorer"}},
 		{"all", []string{"code {file}", "Preview", "xdg-open", "explorer"}, nil},
 	} {

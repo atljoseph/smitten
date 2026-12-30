@@ -1,6 +1,9 @@
 package settings
 
-import "slices"
+import (
+	"slices"
+	"strings"
+)
 
 // KeyDoc describes one setting for the generated reference page. Name is the key as it is
 // written in a config file; Sub lists the keys inside an object. The table below sits beside
@@ -12,6 +15,12 @@ type KeyDoc struct {
 	Text  string
 	Notes []string
 	Sub   []KeyDoc
+}
+
+// OneValue says whether the setting holds one word or line, which config set can save. A list or a
+// group of keys is written in the file.
+func (k KeyDoc) OneValue() bool {
+	return !strings.HasPrefix(k.Type, "object") && !strings.HasPrefix(k.Type, "list")
 }
 
 // LevelFiles names the file of each level, in cascade order from the least local.
@@ -123,9 +132,9 @@ var KeyDocs = []KeyDoc{
 			"A name is lower-case letters, digits and -, such as health-risk-factors or local-library-locator, never a cryptic one such as risk. A URL must hold ://. Anything else is bad-option.",
 			"A #go or #qr name that links does not define is unknown-link in vet and stops an export. A name that no source uses is the warning unused-link. A string with :// in #qr or #pic(\"qr:...\") is still a literal URL.",
 		}},
-	{Name: "open", Type: "command",
-		Text:  "The command smitten open and export --preview run for every file. {file} in it is replaced by the path of the file, in quotes when it needs them; without {file} the path is added at the end. smitten config --set-open-cmd saves it, and smitten open list shows some to choose from.",
-		Notes: []string{"Taken in your own user.smit.json only. Unset, it is VS Code (code), else LibreOffice or OpenOffice (soffice) for an office file, else the computer's own app for the file, whichever is there.", "A format named in preview uses that command instead."}},
+	{Name: "openCmdDefault", Type: "command",
+		Text:  "The command smitten open and export --preview run for every file that preview names no command for. {file} in it is replaced by the path of the file, in quotes when it needs them; without {file} the path is added at the end. smitten config set openCmdDefault \"<command>\" saves it, and smitten open list shows some to choose from.",
+		Notes: []string{"Taken in your own user.smit.json only. Unset, it is VS Code (code), else LibreOffice or OpenOffice (soffice) for an office file, else the computer's own app for the file, whichever is there.", "A format named in preview uses that command instead.", "It was called open until 0.0.38. The old name still works, with the warning moved-setting."}},
 	{Name: "outDir", Type: "folder", Text: "The export folder, read from the workspace folder; it may also be an absolute path or start with ~. The built-in setting is exports.",
 		Notes: []string{"Export refuses the workspace folder itself, and srcDir, rolesDir, themesDir, feedback/ and fonts/ and anything inside them, as bad-option. In a workspace file outDir is also checked against the other folder keys."}},
 	{Name: "page", Type: "object",
@@ -140,7 +149,7 @@ var KeyDocs = []KeyDoc{
 			{Name: "skip", Type: "list of first, toc", Text: "Pages left with no header and footer: first is page 1, toc is the pages the contents take (the pages of an #outline). Any other value is bad-option. The html honors first only."},
 		}},
 	{Name: "preview", Type: "object of format to command",
-		Text:  "The command that smitten open and export --preview run for one format, instead of open: {\"docx\": \"soffice {file}\"}. The name is a format, source or any file extension, such as csv.",
+		Text:  "The command that smitten open and export --preview run for one format, instead of openCmdDefault: {\"docx\": \"soffice {file}\"}. The name is a format, source or any file extension, such as csv.",
 		Notes: []string{"Taken in your own user.smit.json only. A format it does not name uses open."}},
 	{Name: "qr", Type: "object",
 		Text:  "The default size of a QR code that #qr or #pic(\"qr:...\") draws, and how the caption under it is set. A size, caption-size, caption-wrap, caption-width or caption-align written on one call still wins.",

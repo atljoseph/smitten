@@ -2,6 +2,14 @@
 
 What changed for people who use smitten, newest first. Until 0.0.8 it was called docsmith.
 
+## 0.0.38 (2026-12-29)
+
+- `smitten config set <setting> "<value>"` saves a setting, so you need not find the file. On its own it is your setting for every workspace on this computer; add `--workspace <name>`, `--doc <doc>` or `--doc <doc>/<version>` to save it there instead. `""` takes it out. It says which file it changed, and it changes nothing when that file does not take the setting or the value is wrong. `smitten config man` has the table.
+- `smitten config list` says which settings `config set` saves and which settings files take each one, with the flag for each. Its `--json` has `configSet`, `levels` and `holds` beside `name` and `summary`. `smitten start-here` points to it.
+- `smitten config set openCmdDefault "<command>"` replaces `smitten config --set-open-cmd`, which is gone.
+- The setting `open` in `user.smit.json` is now `openCmdDefault`, because it is the command for every file that `preview` names none for. The old name still works, and `vet` says to change it.
+- A new doc cannot be called `set`, because `smitten config set` reads it as a command.
+
 ## 0.0.37 (2026-12-29)
 
 - The agent block tells a model to reach for smitten before Typst or Pandoc from memory, and to run `smitten version` to learn the Typst and Pandoc on the machine, so it writes for those versions and not for the ones it remembers.

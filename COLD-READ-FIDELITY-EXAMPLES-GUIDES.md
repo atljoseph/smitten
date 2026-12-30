@@ -14,7 +14,7 @@ Setup: Start in the root of this repo. Put this before every command (pandoc and
 export PATH="$HOME/.local/bin:$PATH" OUT="$TMPDIR/fidelity"
 ```
 
-Then export everything once. It takes under a minute. Each doc gets its own formats, and a PNG of every page:
+Then export everything once. It takes under a minute. Each doc gets its own formats, and a PNG of every page. The two books also get a PNG of every sheet of the folded booklet:
 
 ```
 mkdir -p "$OUT"
@@ -24,7 +24,10 @@ for w in examples guides; do
     smitten export "$d" --workspace $w --out "$OUT" --format png >/dev/null || echo "FAILED as png: $d"
   done
 done
-for p in "$OUT"/*/*-png; do echo "$(ls "$p" | wc -l) pages  $p"; done
+for d in fry-say-less-better-more clawd-and-smol-fry; do
+  smitten export "$d" --workspace examples --out "$OUT" --format png-booklet >/dev/null || echo "FAILED as png-booklet: $d"
+done
+for p in "$OUT"/*/*-png "$OUT"/*/*-png-booklet; do echo "$(ls "$p" | wc -l) pages  $p"; done
 ```
 
 From here on, everything you check is in `$OUT`. A `FAILED` line is your first finding.
@@ -33,7 +36,8 @@ From here on, everything you check is in `$OUT`. A `FAILED` line is your first f
 
 Write this down before you open a page, and stop when it says done:
 
-- Every doc exported, and every page looked at. The list above gives the number of pages.
+- The numbers: how many docs, how many pages, how many sheets of four to scan. The list above gives the pages. At the end, add how many sheets you scanned and how many pages you opened alone. "I looked at every page" is not a number.
+- Every doc exported, and every sheet scanned.
 - No page is the wrong shape, and none is blank by accident.
 - Every doc with an `intake.smit.json` has its loss measured.
 
@@ -60,23 +64,41 @@ This is the big one. Open the PNG files and look at them. For every page, ask:
 - Do the colors look like one theme, or like someone typed a color in?
 - Where there are cut lines or cut marks: are they where a person would cut?
 
-`sips -g pixelWidth -g pixelHeight "<page>.png"` gives the shape. A letter page is 1224 x 1584. Cards, posters and slides have their own shapes: ask whether the shape fits the thing.
+`sips -g pixelWidth -g pixelHeight "<page>.png"` gives the shape. There is no one right size: a page of `fry-say-less-better-more` is 946 x 1224, `chili-card` is 720 x 432, `smitten-slides` is 1920 x 1080. Ask whether the shape fits the thing the doc is.
 
-Do the business cards last. There are about 170 pages of them, so look at twelve at a time. This puts pages 1 to 12 on one picture; change the three values for the rest, and open any page that looks odd by itself:
+Scan first, then look. This puts the pages of every doc on sheets of four, with their numbers, in `$OUT/look`. Run it as it is:
 
 ```
-cat > "$OUT/sheet.typ" <<'EOF'
-#set page(width: 13in, height: auto, margin: 0.2in, fill: gray)
-#let doc = sys.inputs.doc
-#grid(columns: 4, gutter: 0.15in, ..range(int(sys.inputs.from), int(sys.inputs.to) + 1).map(n =>
-  [#n #image(doc + "/" + doc + "-v1-png/" + doc + "-v1-" + str(n) + ".png")]))
-EOF
-typst compile "$OUT/sheet.typ" "$OUT/sheet-1.png" --input doc=clawd-hopper-business-cards --input from=1 --input to=12
+mkdir -p "$OUT/look"
+for p in "$OUT"/*/*-png "$OUT"/*/*-png-booklet; do
+  n=$(ls "$p" | wc -l)
+  for i in $(seq 1 4 $n); do
+    typst compile --root / cmd/smitten/export/look.typ "$OUT/look/$(basename "$p" -png)-$i.png" \
+      --input doc="$p" --input from=$i --input to=$((i + 3 < n ? i + 3 : n))
+  done
+done
+ls "$OUT/look" | wc -l
 ```
+
+Look at every sheet. For anything that looks wrong, open the real page by itself. **A sheet is never the evidence.** On a sheet you can see a stranded heading, a cut-off picture or a blank page. You cannot read the body text.
+
+Some things show only in print, not in a page's own PNG:
+
+- **The fold.** `<book>-v1-png-booklet` holds the sheets of the folded booklet as they print. Are the two covers together on sheet 1, and is anything cut off at the fold or the edge? The pages are out of order on purpose. `clawd-booklet` is drawn two pages to a sheet, so its own PNG pages show its fold.
+- **The page made larger by `--sheet`.** It is a PDF only. `look.typ` reads a PDF too: `fry-say-less-better-more` has one, with as many pages as its PNG folder.
+
+```
+typst compile --root / cmd/smitten/export/look.typ "$OUT/look/us-letter-1.png" \
+  --input doc="$OUT/fry-say-less-better-more/fry-say-less-better-more-v1-us-letter.pdf" --input from=1 --input to=4
+```
+
+If you could not look at something, write "not checked" and why. That is a finding, not a skip.
 
 ## Part 2: words (10 min)
 
 A doc brought in from an old file keeps every word the old file had. One doc has a record of that: `examples/documents/strunk-elements-of-style/v1/intake.smit.json`. It names the source, maps each section to its pages, and holds four flags.
+
+That is one doc out of 21. Say so plainly in the report: the words of the other 20 were not checked against anything.
 
 1. For each flag: answered, or still open? A flag nobody answered is the finding.
 2. Take the number from the tool. Do not count words by eye:
@@ -112,9 +134,9 @@ Did the gate find what you found in part 1? What did it miss?
 
 Report format, short, blunt, no preamble:
 
-1. The measure you wrote down, and the result
+1. The numbers you wrote down, and the result: docs, pages, sheets scanned, pages opened alone, and what was not checked
 2. What is wrong, worst first: the doc, the page number, the fault, and what the person who gets it would think. Then the clean docs, one line each
-3. The intake record, flag by flag, answered or open, with the `compare` number
+3. The intake record, flag by flag, answered or open, with the `compare` number, and that this is one doc of 21
 4. The docs that were brought in and have no record
 5. The places a round made a doc shorter and worse, five at most. If there are fewer, say how many
 6. What the gates found, what they missed, and which three docs you ran them on

@@ -1,6 +1,7 @@
 package export
 
 import (
+	"cmp"
 	"flag"
 	"fmt"
 	"os"
@@ -131,12 +132,12 @@ func openDoc(pos []string, o options, only bool, c cli.IO) int {
 	return 1
 }
 
-// exported is the file export wrote for the format, the first page of a png or svg, or "" when
-// there is none.
+// exported is the file export wrote for the format, the first page when it writes one file for each, or ""
+// when there is none.
 func exported(dir, name, format string) string {
 	path := settings.ExportFile(dir, name, format)
-	if format == "png" || format == "svg" {
-		path = filepath.Join(settings.ExportFolder(dir, name, format), name+"-1."+format)
+	if ext := settings.PageFiles(format); ext != "" {
+		path = filepath.Join(settings.ExportFolder(dir, name, format), settings.PageName(name, format)+"-1."+ext)
 	}
 	if !fileExists(path) {
 		return ""
@@ -148,8 +149,8 @@ func exported(dir, name, format string) string {
 // from someone else cannot pick a program to run.
 func openCommand(format, path string, user *settings.Layer, c cli.IO) string {
 	app := strings.TrimSpace(user.Preview[format])
-	if app == "" && settings.BookletPages(format) { // it is a PDF
-		app = strings.TrimSpace(user.Preview["pdf"])
+	if app == "" && settings.BookletPages(format) { // it is a PDF, or a picture of one
+		app = strings.TrimSpace(user.Preview[cmp.Or(settings.PageFiles(format), "pdf")])
 	}
 	if app == "" {
 		app = strings.TrimSpace(user.Open)

@@ -1,6 +1,6 @@
 # Roles
 
-smitten 0.0.34
+smitten 0.0.35
 
 Reviewers, proofreaders and iterators are all roles: templates for the agents that read and change a document. A reviewer gives one point of view on a finished version (a parent, a fact checker) and runs when you review. A proofreader checks that no words were lost or changed by accident and runs after each iterate round, comparing the new export with the old file; it is the checker for the iterator's round. An iterator is the persona the LLM assumes when editing. All three live in roles/, one <name>.json file each, and every file says its type; list them with roles list (or with --type for one type) and make one with roles new. The built-ins are named `smit-<type>-<name>`. `smitten roles list` prints them all.
 
@@ -116,6 +116,25 @@ When a built-in is nearly what you want, do not copy it. `extends` starts from i
 - **Only a new name:** set `type`, `description` and `extends`, and nothing else.
 
 When the built-in gets better, so does your role. `smitten roles show <name>` prints the file and then the whole role filled in, as the reader gets it. To keep some of a list and drop a line of it, replace the list and write out the lines you keep. Use `members` (below) to put several readers in one.
+
+### Replace a gate
+
+A gate can be yours too, for the whole workspace or for one doc. The iterate skill asks for a gate by its name, and the closest file with that name wins, so give your file the gate's own name. This one, `roles/smit-reviewer-gate-skeptic.json`, is the built-in gate for the words with one more thing to stop for:
+
+```json
+{
+  "type": "reviewer",
+  "description": "The gate for the words, and it stops for a step that only works in daylight",
+  "extends": "smit-reviewer-gate-skeptic",
+  "alwaysMust": ["A step that only works in daylight."]
+}
+```
+
+- **Where:** the workspace's `roles/` for every doc, or a doc's own `roles/` for that doc alone. The doc's wins over the workspace's.
+- **The look:** the same with `smit-reviewer-gate-layout`. `smit-reviewer-gate-combined` is made of the two, so it uses yours by itself.
+- **Add, do not set `who`:** the built-in's `who` holds "one quick look" and "report what is wrong, not what could be nicer". Set your own and both are gone, so write them again.
+- **Only the gate changes:** `smit-reviewer-skeptic` and `smit-reviewer-layout-checker` start from the built-in gates, never from yours.
+- **Check it:** `smitten roles list --type reviewer` says `replaces the built-in` beside it. To go back, delete the file.
 
 ## Composites
 

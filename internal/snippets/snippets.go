@@ -121,7 +121,7 @@ var Examples = []Example{
 		{"\"back\"", "This page is the inside of the back cover."},
 	}},
 	{Name: "inner-cover-opposite", Summary: "The page that faces the inside of the front or back cover of the open booklet.", Words: "booklet book facing beside spread page mark blank white fold", Booklet: true,
-		Note: "The other pages of the book go before the one marked here. Only the booklet changes: smitten export <doc> --format booklet.", Options: []Option{
+		Note: "The other pages of the book go before the one marked here. Only the booklet changes: smitten export <doc> --format pdf-booklet.", Options: []Option{
 			{"\"front\"", "This page faces the inside of the front cover."},
 			{"\"back\"", "This page faces the inside of the back cover."},
 		}},
@@ -133,7 +133,7 @@ var Examples = []Example{
 }
 
 // coverNote goes with both cover marks, which make one sheet together.
-const coverNote = "The other pages of the book go between the two insides. Only the booklet changes: smitten export <doc> --format booklet."
+const coverNote = "The other pages of the book go between the two insides. Only the booklet changes: smitten export <doc> --format pdf-booklet."
 
 // Text returns the Typst of a snippet in All.
 func Text(name string) string { return read(name + ".typ") }

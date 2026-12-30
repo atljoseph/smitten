@@ -183,20 +183,40 @@ func (s Settings) HTMLFolder() bool {
 	return on
 }
 
-// Booklet is the format that prints a doc as a small book: half-size pages, two on each side of a
-// full sheet, in the order the folded stack needs. Its file is a PDF.
-const Booklet = "booklet"
-
-// BookletSeq is the format that shows the booklet as the open book: the same pages, two side by side, in the
-// order a reader turns them. It is to look at, not to fold. Its file is a PDF.
-const BookletSeq = "booklet-seq"
+// A format is the kind of file and then, for a booklet, the way its pages go on the sheet: pdf-booklet.
+//
+// PDFBooklet prints a doc as a small book: half-size pages, two on each side of a full sheet, in the order
+// the folded stack needs. PDFBookletSeq shows that book lying open: the same pages, two side by side, in the
+// order a reader turns them, to look at and not to fold. PNGBooklet and PNGBookletSeq are the sheets of those
+// two as pictures, one file for each side, so a person can look before printing.
+const (
+	PDFBooklet    = "pdf-booklet"
+	PDFBookletSeq = "pdf-booklet-seq"
+	PNGBooklet    = "png-booklet"
+	PNGBookletSeq = "png-booklet-seq"
+)
 
 // BookletPages says whether the format is laid out on the pages of the folded booklet.
-func BookletPages(format string) bool { return format == Booklet || format == BookletSeq }
+func BookletPages(format string) bool { return layout(format) != "" }
+
+// layout is the part of a format after the kind of file: booklet, booklet-seq or "".
+func layout(format string) string {
+	_, l, _ := strings.Cut(format, "-")
+	return l
+}
+
+// PageFiles is the ending of the files of a format that writes one for each page, in an ExportFolder: png
+// or svg. It is "" for a format that is one file.
+func PageFiles(format string) string {
+	if kind, _, _ := strings.Cut(format, "-"); kind == "png" || kind == "svg" {
+		return kind
+	}
+	return ""
+}
 
 // FormatOrder is every format export makes, in export order. A format's name is the extension of its
-// file, but for Booklet and BookletSeq: see ExportFile.
-var FormatOrder = []string{"pdf", Booklet, BookletSeq, "png", "svg", "html", "docx", "pptx", "epub", "md", "adoc", "txt"}
+// file, but for the booklets: see ExportFile and PageFiles.
+var FormatOrder = []string{"pdf", PDFBooklet, PDFBookletSeq, "png", PNGBooklet, PNGBookletSeq, "svg", "html", "docx", "pptx", "epub", "md", "adoc", "txt"}
 
 // ValidFormat reports whether name is one of FormatOrder.
 func ValidFormat(name string) bool { return slices.Contains(FormatOrder, name) }
@@ -207,7 +227,7 @@ func PageFormat(name string) bool { return typstFormats[name] || name == "html" 
 // TypstFormat reports whether Typst makes the format; Pandoc makes the others.
 func TypstFormat(name string) bool { return typstFormats[name] }
 
-var typstFormats = map[string]bool{"pdf": true, Booklet: true, BookletSeq: true, "png": true, "svg": true}
+var typstFormats = map[string]bool{"pdf": true, PDFBooklet: true, PDFBookletSeq: true, "png": true, PNGBooklet: true, PNGBookletSeq: true, "svg": true}
 
 // halfPaper is the paper that is half of another: two of them side by side fill the sheet with
 // nothing to cut.
@@ -215,7 +235,8 @@ var halfPaper = map[string]string{"us-letter": "us-digest", "a4": "a5"}
 
 // OptionsFor is the options a Typst format is made with. A format the doc does not list takes the
 // pdf's (see CanExport). A booklet takes them listed too, under its own, and lays the pages out on half
-// of the pdf's paper. BookletSeq takes the booklet's under its own, so it shows its pages.
+// of the pdf's paper. PDFBookletSeq takes the booklet's under its own, so it shows its pages, and the pictures
+// of each take its options the same way.
 func (s Settings) OptionsFor(format string) map[string]any {
 	own, listed := s.Formats[format]
 	if !BookletPages(format) {
@@ -229,7 +250,8 @@ func (s Settings) OptionsFor(format string) map[string]any {
 	if paper, _ := out["papersize"].(string); halfPaper[paper] != "" {
 		out["papersize"] = halfPaper[paper]
 	}
-	maps.Copy(out, s.Formats[Booklet])
+	maps.Copy(out, s.Formats[PDFBooklet])
+	maps.Copy(out, s.Formats["pdf-"+layout(format)])
 	maps.Copy(out, own)
 	return out
 }
@@ -271,7 +293,7 @@ func FormatChoice() string {
 }
 
 // CanExport reports whether the doc can be asked for the format: it lists it, or lists pdf and the
-// format is the pdf's pages in another form, png, booklet or booklet-seq.
+// format is the pdf's pages in another form, png or a booklet.
 func (s Settings) CanExport(format string) bool {
 	_, listed := s.Formats[format]
 	_, pdf := s.Formats["pdf"]
@@ -330,11 +352,11 @@ func listMarked(dir, marker string) []string {
 	return out
 }
 
-// ThemeFile is the file a theme must hold for a format: the Typst template for pdf, booklet, booklet-seq, png and
-// svg, the reference document for docx and pptx, the style sheet for html and epub. md, adoc and
+// ThemeFile is the file a theme must hold for a format: the Typst template for pdf, png, svg and
+// the booklets, the reference document for docx and pptx, the style sheet for html and epub. md, adoc and
 // txt carry no look, so they need no file and it is "".
 func ThemeFile(format string) string {
-	return map[string]string{"pdf": "template.typ", Booklet: "template.typ", BookletSeq: "template.typ", "png": "template.typ", "svg": "template.typ",
+	return map[string]string{"pdf": "template.typ", PDFBooklet: "template.typ", PDFBookletSeq: "template.typ", "png": "template.typ", PNGBooklet: "template.typ", PNGBookletSeq: "template.typ", "svg": "template.typ",
 		"docx": "reference.docx", "pptx": "reference.pptx", "html": "style.css", "epub": "style.css"}[format]
 }
 

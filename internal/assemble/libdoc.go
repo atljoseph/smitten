@@ -7,7 +7,7 @@ type LibFunc struct {
 	Name      string
 	Signature string
 	Text      string
-	Pdf       string // what it does in the pdf, booklet, booklet-seq, png and svg
+	Pdf       string // what it does in the pdf, png, svg and the booklets
 	Other     string // what it does in every other format, and in vet
 }
 

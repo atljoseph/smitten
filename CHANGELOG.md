@@ -2,6 +2,12 @@
 
 What changed for people who use smitten, newest first. Until 0.0.8 it was called docsmith.
 
+## 0.0.35 (2026-12-29)
+
+- The booklet formats have new names, with the kind of file first: `booklet` is `pdf-booklet` and `booklet-seq` is `pdf-booklet-seq`. The old names stop with an error, with `--format` and in `formats`. The files keep their names.
+- Look at a booklet before you print it: `smitten export <doc> --format png-booklet` and `--format png-booklet-seq` make a picture of each side of each sheet, in `<doc>-<version>-png-booklet/` and `<doc>-<version>-png-booklet-seq/`. `--ppi` works on both.
+- `smitten roles man` says how to replace a gate, the quick reader that looks after each change, with one of your own: "Replace a gate". It already worked, and nothing said so.
+
 ## 0.0.34 (2026-12-29)
 
 - The templates `appreciated-letter` and `charged-ieee` are short blank forms with `#todo`, like the other eleven. A doc made from the old ones failed `smitten vet` and could not become a web page. They no longer set fonts, page numbers or a bibliography of their own.

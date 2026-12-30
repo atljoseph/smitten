@@ -127,10 +127,16 @@ func (j *job) themeSettings(format string) map[string]any {
 }
 
 // pagePPI is how many pixels an inch of a page has in a png export, unless --ppi says another number.
+// A sheet of a booklet holds two pages at their own size, so its words are as sharp as those of a page.
 const pagePPI = 144
 
-// makeTypst compiles the stage folder for a format Typst makes. For pdf, booklet and booklet-seq, dest is the file;
-// for png and svg it is a folder that gets one file per page, named <doc>-<version>-<page>.<ext>.
+// pngArgs asks Typst for a picture of each page.
+func (j *job) pngArgs() []string {
+	return []string{"--format", "png", "--ppi", strconv.Itoa(cmp.Or(j.s.o.ppi, pagePPI))}
+}
+
+// makeTypst compiles the stage folder for a format Typst makes. dest is the file, or for a format of
+// settings.PageFiles the folder that gets one file per page, named by settings.PageName.
 func (j *job) makeTypst(p *assemble.Prepared, format, dest string) ([]string, error) {
 	stage, err := j.stage(p, format)
 	if err != nil {
@@ -138,14 +144,13 @@ func (j *job) makeTypst(p *assemble.Prepared, format, dest string) ([]string, er
 	}
 	args := []string{"compile", "--root", "."}
 	args = append(args, tools.FontArgs(j.fontDirs)...)
-	switch format {
-	case "pdf", settings.Booklet, settings.BookletSeq:
-		if settings.BookletPages(format) {
-			args = append(args, bookletArgs...)
-		}
+	switch {
+	case settings.BookletPages(format): // its pages go on the sheets as a pdf, whatever the sheets come out as
+		args = append(append(args, bookletArgs...), "_main.typ", "out.pdf")
+	case format == "pdf":
 		args = append(args, "_main.typ", "out.pdf")
-	case "png":
-		args = append(args, "--format", "png", "--ppi", strconv.Itoa(cmp.Or(j.s.o.ppi, pagePPI)), "_main.typ", "out-{0p}.png")
+	case format == "png":
+		args = append(append(args, j.pngArgs()...), "_main.typ", "out-{0p}.png")
 	default:
 		args = append(args, "--format", "svg", "_main.typ", "out-{0p}.svg")
 	}
@@ -155,16 +160,20 @@ func (j *job) makeTypst(p *assemble.Prepared, format, dest string) ([]string, er
 	switch format {
 	case "pdf":
 		return nil, j.finishPDF(stage, "out.pdf", dest)
-	case settings.Booklet:
-		return nil, j.fold(stage, "out.pdf", dest, format, bookletSides)
-	case settings.BookletSeq:
-		return nil, j.fold(stage, "out.pdf", dest, format, bookletPairs)
+	case settings.PDFBooklet, settings.PNGBooklet:
+		err = j.fold(stage, "out.pdf", dest, format, bookletSides)
+	case settings.PDFBookletSeq, settings.PNGBookletSeq:
+		err = j.fold(stage, "out.pdf", dest, format, bookletPairs)
 	}
-	pages, _ := filepath.Glob(filepath.Join(stage, "out-*."+format))
+	ext := settings.PageFiles(format)
+	if err != nil || ext == "" {
+		return nil, err
+	}
+	pages, _ := filepath.Glob(filepath.Join(stage, "out-*."+ext))
 	sort.Strings(pages) // {0p} pads the page numbers to one width, so byte order is page order
 	var moved []string
 	for i, pg := range pages {
-		to := filepath.Join(dest, fmt.Sprintf("%s-%d.%s", settings.ExportName(j.res.Doc, j.res.Version), i+1, format))
+		to := filepath.Join(dest, fmt.Sprintf("%s-%d.%s", settings.PageName(settings.ExportName(j.res.Doc, j.res.Version), format), i+1, ext))
 		if err := moveFile(pg, to); err != nil {
 			return moved, err
 		}

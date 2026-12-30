@@ -123,3 +123,11 @@ const startFromBuiltIn = "\n### Start from a built-in\n\nWhen a built-in is near
 	"- **Replaced when you set them:** `who`, `caresAbout`, `outOfScope`, `weight` and `reads`. Leave one out and the built-in's stays.\n" +
 	"- **Only a new name:** set `type`, `description` and `extends`, and nothing else.\n" +
 	"\nWhen the built-in gets better, so does your role. `smitten roles show <name>` prints the file and then the whole role filled in, as the reader gets it. To keep some of a list and drop a line of it, replace the list and write out the lines you keep. Use `members` (below) to put several readers in one.\n"
+
+// replaceAGate is the section of the roles page about a workspace's or a doc's own gate.
+const replaceAGate = "\n### Replace a gate\n\nA gate can be yours too, for the whole workspace or for one doc. The iterate skill asks for a gate by its name, and the closest file with that name wins, so give your file the gate's own name. This one, `roles/smit-reviewer-gate-skeptic.json`, is the built-in gate for the words with one more thing to stop for:\n\n```json\n{\n  \"type\": \"reviewer\",\n  \"description\": \"The gate for the words, and it stops for a step that only works in daylight\",\n  \"extends\": \"smit-reviewer-gate-skeptic\",\n  \"alwaysMust\": [\"A step that only works in daylight.\"]\n}\n```\n\n" +
+	"- **Where:** the workspace's `roles/` for every doc, or a doc's own `roles/` for that doc alone. The doc's wins over the workspace's.\n" +
+	"- **The look:** the same with `smit-reviewer-gate-layout`. `smit-reviewer-gate-combined` is made of the two, so it uses yours by itself.\n" +
+	"- **Add, do not set `who`:** the built-in's `who` holds \"one quick look\" and \"report what is wrong, not what could be nicer\". Set your own and both are gone, so write them again.\n" +
+	"- **Only the gate changes:** `smit-reviewer-skeptic` and `smit-reviewer-layout-checker` start from the built-in gates, never from yours.\n" +
+	"- **Check it:** `smitten roles list --type reviewer` says `replaces the built-in` beside it. To go back, delete the file.\n"

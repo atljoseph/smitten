@@ -27,9 +27,9 @@ import (
 var Flags = []cli.Flag{
 	{Name: "workspace", Type: "string", Default: "", Text: "workspace name or folder"},
 	{Name: "config", Type: "string", Default: "", Text: "path of the user's user.smit.json"},
-	{Name: "format", Type: "string", Default: "", Text: "one format: " + settings.FormatChoice() + ". png and svg write one file per page, in a folder of their own, <doc>-<version>-png/ or <doc>-<version>-svg/. booklet is the doc as a small book to print and fold, <doc>-<version>-booklet.pdf: half-size pages, two on each side of a sheet. booklet-seq is that book lying open, <doc>-<version>-booklet-seq.pdf: the same pages, two side by side in reading order, to look at and not to fold. The formats after svg keep text, headings, lists, tables, links, images, alt text and captions; page layout (#grid, #align, #place, page size) is lost or flattened; html keeps the page header and footer as bars. epub is an e-book, md is GitHub Markdown, adoc is AsciiDoc and txt is plain text, with the alt text in place of each picture. md and adoc link to their pictures, which go in one folder beside them, <doc>-<version>-assets/. html is one file with its pictures inside; with \"folder\": true in formats.html it links to that same folder"},
+	{Name: "format", Type: "string", Default: "", Text: "one format: " + settings.FormatChoice() + ". png and svg write one file per page, in a folder of their own, <doc>-<version>-png/ or <doc>-<version>-svg/. pdf-booklet is the doc as a small book to print and fold, <doc>-<version>-booklet.pdf: half-size pages, two on each side of a sheet. pdf-booklet-seq is that book lying open, <doc>-<version>-booklet-seq.pdf: the same pages, two side by side in reading order, to look at and not to fold. png-booklet and png-booklet-seq are the sheets of those two as pictures, one file for each side, in <doc>-<version>-png-booklet/ and <doc>-<version>-png-booklet-seq/. The formats after svg keep text, headings, lists, tables, links, images, alt text and captions; page layout (#grid, #align, #place, page size) is lost or flattened; html keeps the page header and footer as bars. epub is an e-book, md is GitHub Markdown, adoc is AsciiDoc and txt is plain text, with the alt text in place of each picture. md and adoc link to their pictures, which go in one folder beside them, <doc>-<version>-assets/. html is one file with its pictures inside; with \"folder\": true in formats.html it links to that same folder"},
 	{Name: "sheet", Type: "string", Default: "", Text: "for the pdf: the paper it comes out on, " + settings.SheetChoice() + ". The page takes the shape of the sheet, by growing in width or height, and is then made as large as the sheet. It makes the pdf alone, as <doc>-<version>-<sheet>.pdf, and leaves the other files as they are; formats.pdf.sheet does the same at every export"},
-	{Name: "ppi", Type: "string", Default: "", Text: "for png: how many pixels to an inch of the page, 36 to 600; " + strconv.Itoa(pagePPI) + " if omitted. It makes the png alone, in the same folder as any png export"},
+	{Name: "ppi", Type: "string", Default: "", Text: "for png, png-booklet and png-booklet-seq: how many pixels to an inch of the page, 36 to 600; " + strconv.Itoa(pagePPI) + " if omitted. With no --format it makes the png alone, in the same folder as any png export"},
 	{Name: "out", Type: "string", Default: "", Text: "output folder; the workspace outDir setting (exports/ if unset) if omitted"},
 	{Name: "preview", Type: "bool", Default: "false", Text: "export to the temp folder and open the result"},
 	{Name: "all-versions", Type: "bool", Default: "false", Text: "export every version of the doc (or of every doc with no <doc>), each to its own files, <doc>/<doc>-<version>.<format>; a version that fails does not stop the rest; cannot be used with a <version>, --watch or --preview"},
@@ -94,8 +94,8 @@ func run(ctx context.Context, args []string, c cli.IO) int {
 		if o.format == "" {
 			o.format = "png"
 		}
-		if o.format != "png" {
-			c.Errf("export: --ppi is for png, not %s", o.format)
+		if settings.PageFiles(o.format) != "png" {
+			c.Errf("export: --ppi is for png, %s and %s, not %s", settings.PNGBooklet, settings.PNGBookletSeq, o.format)
 			return 2
 		}
 		o.ppi = n
@@ -233,8 +233,8 @@ func (s *session) exportDoc(doc, version string) int {
 		var files []string
 		var pics map[string]string // the pictures the file links to
 		var err error
-		switch f {
-		case "png", "svg":
+		switch ext := settings.PageFiles(f); {
+		case ext != "":
 			folder := settings.ExportFolder(dir, name, f)
 			if err = os.MkdirAll(folder, 0o755); err == nil {
 				files, err = j.makeTypst(p, f, folder)
@@ -243,7 +243,7 @@ func (s *session) exportDoc(doc, version string) int {
 				err = fmt.Errorf("the %s export wrote no file", f)
 			}
 			if err == nil {
-				err = removeOldPages(folder, name, f, len(files))
+				err = removeOldPages(folder, settings.PageName(name, f), ext, len(files))
 			}
 			if err != nil {
 				os.Remove(folder) // fails if not empty

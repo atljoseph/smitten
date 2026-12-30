@@ -34,7 +34,7 @@ It works with an AI agent, and it saves tokens: the agent writes only the conten
 </tr>
 </table>
 
-[See all 18 examples](examples/README.md)
+[See all 19 examples](examples/README.md)
 
 The skills and the man pages are inside the program, and the agent loads one only when it needs it.
 

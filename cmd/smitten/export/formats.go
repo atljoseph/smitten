@@ -52,7 +52,7 @@ func RunFormats(args []string, c cli.IO) int {
 			made[f] = append(made[f], e.Name())
 		}
 	}
-	for _, f := range []string{settings.Booklet, settings.BookletSeq} {
+	for _, f := range []string{settings.PDFBooklet, settings.PDFBookletSeq, settings.PNGBooklet, settings.PNGBookletSeq} {
 		made[f] = []string{"smit-default"} // the others set their own page, wider than tall
 	}
 	rows := []formatRow{}

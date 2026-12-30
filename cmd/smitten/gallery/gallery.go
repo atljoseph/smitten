@@ -184,8 +184,8 @@ func (m *Maker) Export(ws string, d Doc, format string) ([]string, error) {
 		return nil, fmt.Errorf("the export stopped: %s", strings.TrimSpace(se.String()))
 	}
 	out = settings.ExportDir(out, "example")
-	if format == "png" || format == "svg" { // the pages have a folder of their own
-		out = settings.ExportFolder(out, settings.ExportName("example", "v1"), format)
+	if ext := settings.PageFiles(format); ext != "" { // the pages have a folder of their own
+		out, format = settings.ExportFolder(out, settings.ExportName("example", "v1"), format), ext
 	}
 	if settings.BookletPages(format) { // a PDF, with a name of its own
 		format = "pdf"

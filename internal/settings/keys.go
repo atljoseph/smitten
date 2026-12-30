@@ -59,7 +59,7 @@ var KeyDocs = []KeyDoc{
 			{Name: "alias", Type: "string", Text: "The name a #pic source starts with. Required."},
 			{Name: "path", Type: "string", Text: "The folder. Required."},
 		}},
-	{Name: "authors", Type: "list of strings", Text: "The authors, written into the document properties of the pdf, booklet, booklet-seq, png and svg."},
+	{Name: "authors", Type: "list of strings", Text: "The authors, written into the document properties of the pdf, png, svg and the booklets."},
 	{Name: "colors", Type: "object",
 		Text: "The colors a document carries over from its source, as \"#rrggbb\", set in a manuscript or shared by the whole workspace in work.smit.json. The theme draws them; a section never writes a color literal (vet reports color-literal).",
 		Notes: []string{
@@ -84,14 +84,14 @@ var KeyDocs = []KeyDoc{
 		Notes: []string{
 			"The levels add up: a doc makes the formats every level names. false in place of the options turns off one a less local level names, so {\"html\": false, \"epub\": {}} makes an epub and no html.",
 			"A format's options are replaced whole by the most local level that names the format; options from less local levels are dropped.",
-			"booklet prints the doc as a small book: half-size pages, two on each side of a sheet, in the order the folded stack needs. booklet-seq shows that book lying open: the same pages in reading order, with the options of booklet. Booklet takes the options of pdf where it has none of its own, and a doc that lists pdf can be exported with --format booklet, booklet-seq or png without listing it. #cover and #inner-cover in the text say which pages are its covers.",
-			"lang and papersize are read when the format goes through Typst, which is pdf, booklet, booklet-seq, png and svg. epub reads lang too, for the language the book is marked with. The code reads neither for the other formats, and it does not check their values. page is read for every format that has a header and footer.",
+			"pdf-booklet prints the doc as a small book: half-size pages, two on each side of a sheet, in the order the folded stack needs. pdf-booklet-seq shows that book lying open: the same pages in reading order, with the options of pdf-booklet. png-booklet and png-booklet-seq are the sheets of each as pictures, with its options. pdf-booklet takes the options of pdf where it has none of its own, and a doc that lists pdf can be exported with --format png or any of the four booklets without listing it. #cover and #inner-cover in the text say which pages are its covers.",
+			"lang and papersize are read when the format goes through Typst, which is pdf, png, svg and the booklets. epub reads lang too, for the language the book is marked with. The code reads neither for the other formats, and it does not check their values. page is read for every format that has a header and footer.",
 		},
 		Sub: []KeyDoc{
-			{Name: "page", Type: "object", Text: "A page object for this format alone, with the keys of the top-level page. It replaces the top-level page whole for this format. pdf, booklet, booklet-seq, png, svg and html take it; the other formats have no header or footer, so a page there is bad-option."},
+			{Name: "page", Type: "object", Text: "A page object for this format alone, with the keys of the top-level page. It replaces the top-level page whole for this format. pdf, png, svg, the booklets and html take it; the other formats have no header or footer, so a page there is bad-option."},
 			{Name: "lang", Type: "string", Text: "The text language Typst hyphenates and quotes by, and the language an epub is marked with. en when unset."},
 			{Name: "folder", Type: "true or false", Text: "For html alone. false (the default) makes one <doc>-<version>.html with its pictures inside, easy to send. true keeps its pictures as files in the folder <doc>-<version>-assets/ beside it, for a website; md and adoc use the same folder. The style sheet and its fonts stay inside the page. smitten preview shows one file either way. In any other format it is bad-option."},
-			{Name: "papersize", Type: "string", Text: "The paper size name Typst takes for the page. us-letter when unset. For booklet it is the size of one page of the folded book, and two of them make the sheet: half of the pdf's paper when that is us-letter (us-digest) or a4 (a5), else the pdf's own. The other built-in themes (smit-booklet, smit-brochure, smit-card, smit-program and smit-slides) set their own page."},
+			{Name: "papersize", Type: "string", Text: "The paper size name Typst takes for the page. us-letter when unset. For pdf-booklet it is the size of one page of the folded book, and two of them make the sheet: half of the pdf's paper when that is us-letter (us-digest) or a4 (a5), else the pdf's own. The other built-in themes (smit-booklet, smit-brochure, smit-card, smit-program and smit-slides) set their own page."},
 			{Name: "sheet", Type: "string", Text: "For pdf alone. The paper the finished pdf comes out on: " + SheetChoice() + ". The file's name says it: <doc>-<version>-us-letter.pdf. The doc is laid out on papersize, grown in width or height to the shape of the sheet, and each page is then made as large as the sheet, so it fills it. For a small book to print on the paper you have: papersize us-digest, sheet us-letter. A picture that runs to the edges must be drawn as wide as the grown page (6.57 inches for that one) and placed in the middle; the small page then shows its middle. A theme that sets its own page does not grow it, and the page keeps an even margin on two sides. Links and bookmarks still work. When unset the pages stay their own size. smitten export --sheet makes one more pdf on another paper. In any other format it is bad-option."},
 		}},
 	{Name: "image", Type: "object",
@@ -129,7 +129,7 @@ var KeyDocs = []KeyDoc{
 		Text: "The header and footer printed on each page, and the pages left bare. A placeholder in the text is filled as the Placeholders section below says.",
 		Notes: []string{
 			"header, footer and skip are each replaced on their own by the most local level that sets them. A page object under formats replaces this one whole for its format.",
-			"The pdf, booklet, booklet-seq, png and svg draw the header and footer from the theme. The html draws them as bars at the top and bottom of each level 2 section. The other formats have none. Of the built-in themes, only smit-default draws them.",
+			"The pdf, png, svg and the booklets draw the header and footer from the theme. The html draws them as bars at the top and bottom of each level 2 section. The other formats have none. Of the built-in themes, only smit-default draws them.",
 		},
 		Sub: []KeyDoc{
 			{Name: "header", Type: "string, list of 2 or 3 strings, or false", Text: "A string is left-aligned. A list of 2 is left and right; a list of 3 is left, center and right. false turns it off. A string of lowercase letters, digits and hyphens is the name of a header template (headers in work.smit.json, else a built-in such as smit-header-nav) and prints that template's text; a name that is nowhere is unknown-template. Any other string is the text itself."},
@@ -165,7 +165,7 @@ var KeyDocs = []KeyDoc{
 		Notes: []string{
 			"Each key is replaced on its own by the most local level that sets it, so a workspace can set the font for every doc and one doc its own sizes. smitten config shows each value and where it comes from.",
 			"It is a starting point, not a lock: a #text(size: 18pt)[...] or a #set in a section still wins where it is written, and vet does not complain.",
-			"It is used for pdf, booklet, booklet-seq, png, svg, html and epub. docx and pptx take their fonts and sizes from the theme's reference files; md, adoc and txt have none.",
+			"It is used for pdf, png, svg, the booklets, html and epub. docx and pptx take their fonts and sizes from the theme's reference files; md, adoc and txt have none.",
 			"A theme that writes a heading's size on the text itself, not with a set rule, keeps that size.",
 		},
 		Sub: []KeyDoc{

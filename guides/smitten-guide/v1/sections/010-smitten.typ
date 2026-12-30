@@ -20,7 +20,7 @@ It works with an AI agent, and it saves tokens: the agent writes only the conten
   repo("guides/exports/smitten-slides/smitten-slides-v1.pdf")[#pic("covers/smitten-slides.png", height: 0.85in, caption: none) Meet smitten],
 ))
 
-#repo("examples/README.md")[See all 18 examples]
+#repo("examples/README.md")[See all 19 examples]
 
 The skills and the man pages are inside the program, and the agent loads one only when it needs it.
 

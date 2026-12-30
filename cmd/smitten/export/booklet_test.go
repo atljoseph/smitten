@@ -1,6 +1,9 @@
 package export
 
 import (
+	"fmt"
+	"image"
+	"image/png"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -115,13 +118,13 @@ func TestBookletPutsTwoSmallPagesOnASheet(t *testing.T) {
 	testutil.RequireTools(t)
 	env, cfg := setup(t)
 	ws, out := copySample(t), t.TempDir()
-	smallDoc(t, ws, `{"title":"Small","page":{"header":false,"footer":false},"formats":{"pdf":{"papersize":"us-letter"},"booklet":{},"html":false}}`,
+	smallDoc(t, ws, `{"title":"Small","page":{"header":false,"footer":false},"formats":{"pdf":{"papersize":"us-letter"},"pdf-booklet":{},"html":false}}`,
 		"Front", "Two", "Three", "Four", "Back")
 	if r := call(t, env, cfg, "small", "--workspace", ws, "--out", out); r.code != 0 {
 		t.Fatalf("exit %d, stderr %q", r.code, r.errOut)
 	}
 	name := settings.ExportName("small", "v1")
-	d, err := pdf.Open(settings.ExportFile(filepath.Join(out, "small"), name, settings.Booklet))
+	d, err := pdf.Open(settings.ExportFile(filepath.Join(out, "small"), name, settings.PDFBooklet))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -141,7 +144,7 @@ func TestBookletNeedsNoSetting(t *testing.T) {
 	env, cfg := setup(t)
 	ws, out := copySample(t), t.TempDir()
 	smallDoc(t, ws, `{"title":"Small","formats":{"pdf":{"papersize":"a4"}}}`, "One")
-	r := call(t, env, cfg, "small", "--workspace", ws, "--out", out, "--format", settings.Booklet)
+	r := call(t, env, cfg, "small", "--workspace", ws, "--out", out, "--format", settings.PDFBooklet)
 	if r.code != 0 {
 		t.Fatalf("exit %d, stderr %q", r.code, r.errOut)
 	}
@@ -166,7 +169,7 @@ func TestBookletRefusesPagesThatDoNotFold(t *testing.T) {
 		ws, out := copySample(t), t.TempDir()
 		smallDoc(t, ws, c.settings, "One")
 		writeFile(t, filepath.Join(ws, "documents", "small", "v1", "manuscript.typ"), "One\n\n"+c.page+"\n")
-		r := call(t, env, cfg, "small", "--workspace", ws, "--out", out, "--format", settings.Booklet)
+		r := call(t, env, cfg, "small", "--workspace", ws, "--out", out, "--format", settings.PDFBooklet)
 		if r.code != 1 || !strings.Contains(r.errOut, c.want) {
 			t.Errorf("%s: exit %d, stderr %q", name, r.code, r.errOut)
 		}
@@ -199,8 +202,8 @@ func TestBookletSeqShowsTheOpenBook(t *testing.T) {
 	ws, out := copySample(t), t.TempDir()
 	smallDoc(t, ws, `{"title":"Small","page":{"header":false,"footer":false},"formats":{"pdf":{"papersize":"us-letter"}}}`)
 	writeFile(t, filepath.Join(ws, "documents", "small", "v1", "manuscript.typ"), coverDoc(true, "One", "Two", "Three"))
-	r := call(t, env, cfg, "small", "--workspace", ws, "--out", out, "--format", settings.BookletSeq)
-	if want := "booklet-seq: 1 white page added: page 6 of the booklet"; r.code != 0 || strings.TrimSpace(r.errOut) != want {
+	r := call(t, env, cfg, "small", "--workspace", ws, "--out", out, "--format", settings.PDFBookletSeq)
+	if want := "pdf-booklet-seq: 1 white page added: page 6 of the booklet"; r.code != 0 || strings.TrimSpace(r.errOut) != want {
 		t.Fatalf("exit %d, stderr %q, want %q", r.code, r.errOut, want)
 	}
 	d, err := pdf.Open(filepath.Join(out, "small", "small-v1-booklet-seq.pdf"))
@@ -232,15 +235,15 @@ func TestMarkedCoversStayOnTheCover(t *testing.T) {
 	env, cfg := setup(t)
 	middle := []string{"One", "Two", "Three", "Four"}
 	for n, white := range map[int]string{
-		1: "booklet: 3 white pages added: pages 4, 5 and 6 of the booklet",
-		2: "booklet: 2 white pages added: pages 5 and 6 of the booklet",
-		3: "booklet: 1 white page added: page 6 of the booklet",
+		1: "pdf-booklet: 3 white pages added: pages 4, 5 and 6 of the booklet",
+		2: "pdf-booklet: 2 white pages added: pages 5 and 6 of the booklet",
+		3: "pdf-booklet: 1 white page added: page 6 of the booklet",
 		4: "",
 	} {
 		ws, out := copySample(t), t.TempDir()
 		smallDoc(t, ws, `{"title":"Small","page":{"header":false,"footer":false},"formats":{"pdf":{}}}`)
 		writeFile(t, filepath.Join(ws, "documents", "small", "v1", "manuscript.typ"), coverDoc(true, middle[:n]...))
-		r := call(t, env, cfg, "small", "--workspace", ws, "--out", out, "--format", settings.Booklet)
+		r := call(t, env, cfg, "small", "--workspace", ws, "--out", out, "--format", settings.PDFBooklet)
 		if r.code != 0 || strings.TrimSpace(r.errOut) != white {
 			t.Errorf("%d pages between: exit %d, stderr %q, want %q", n, r.code, r.errOut, white)
 			continue
@@ -315,9 +318,79 @@ func TestBadCoverMarksStopTheBooklet(t *testing.T) {
 	} {
 		ws, out := copySample(t), t.TempDir()
 		smallDoc(t, ws, `{"title":"Small","formats":{"pdf":{}}}`, text)
-		r := call(t, env, cfg, "small", "--workspace", ws, "--out", out, "--format", settings.Booklet)
+		r := call(t, env, cfg, "small", "--workspace", ws, "--out", out, "--format", settings.PDFBooklet)
 		if r.code != 1 || !strings.Contains(r.errOut, want) {
 			t.Errorf("%q: exit %d, stderr %q, want %q", text, r.code, r.errOut, want)
 		}
+	}
+}
+
+// The sheets of both booklets come out as pictures, one a sheet, with each page on the side the PDF has
+// it: the pages are plain colors, and the test looks at the middle of each half.
+func TestBookletSheetsAsPictures(t *testing.T) {
+	testutil.RequireTools(t)
+	env, cfg := setup(t)
+	ws, out := copySample(t), t.TempDir()
+	names := []string{"red", "green", "blue", "yellow"}
+	colors := map[string][3]uint32{"red": {255, 65, 54}, "green": {46, 204, 64}, "blue": {0, 116, 217}, "yellow": {255, 220, 0}, "white": {255, 255, 255}}
+	manuscript := func(n int) string {
+		var pages []string
+		for _, c := range names[:n] {
+			pages = append(pages, "#page(margin: 0pt, fill: "+c+")[]")
+		}
+		return strings.Join(pages, "\n")
+	}
+	smallDoc(t, ws, `{"title":"Small","page":{"header":false,"footer":false},"formats":{"pdf":{"papersize":"us-letter"}}}`)
+	typ := filepath.Join(ws, "documents", "small", "v1", "manuscript.typ")
+	for _, c := range []struct {
+		format, folder string
+		ppi            []string
+		size           image.Point
+		sheets         [][2]string
+	}{
+		{settings.PNGBooklet, "small-v1-png-booklet", nil, image.Pt(1584, 1224), [][2]string{{"yellow", "red"}, {"green", "blue"}}},
+		{settings.PNGBookletSeq, "small-v1-png-booklet-seq", []string{"--ppi", "72"}, image.Pt(792, 612), [][2]string{{"yellow", "red"}, {"green", "blue"}}},
+	} {
+		writeFile(t, typ, manuscript(4))
+		r := call(t, env, cfg, append([]string{"small", "--workspace", ws, "--out", out, "--format", c.format}, c.ppi...)...)
+		base := strings.Replace(c.folder, "-png", "", 1)
+		want := filepath.Join(out, "small", c.folder, base+"-1.png") + "\n" + filepath.Join(out, "small", c.folder, base+"-2.png")
+		if r.code != 0 || strings.TrimSpace(r.out) != want {
+			t.Fatalf("%s: exit %d, stderr %q, printed\n%s\nwant\n%s", c.format, r.code, r.errOut, r.out, want)
+		}
+		for i, sheet := range c.sheets {
+			f, err := os.Open(filepath.Join(out, "small", c.folder, fmt.Sprintf("%s-%d.png", base, i+1)))
+			if err != nil {
+				t.Fatal(err)
+			}
+			img, err := png.Decode(f)
+			f.Close()
+			if err != nil {
+				t.Fatal(err)
+			}
+			if img.Bounds().Size() != c.size {
+				t.Errorf("%s: sheet %d is %v, want %v", c.format, i+1, img.Bounds().Size(), c.size)
+			}
+			for side, color := range sheet {
+				r, g, b, _ := img.At(c.size.X/4+side*c.size.X/2, c.size.Y/2).RGBA()
+				if got := [3]uint32{r >> 8, g >> 8, b >> 8}; got != colors[color] {
+					t.Errorf("%s: sheet %d, side %d is %v, want %s", c.format, i+1, side, got, color)
+				}
+			}
+		}
+	}
+	// a shorter booklet leaves no old sheet behind, and no pdf is made
+	writeFile(t, typ, manuscript(4)+"\n"+manuscript(1))
+	call(t, env, cfg, "small", "--workspace", ws, "--out", out, "--format", settings.PNGBooklet)
+	writeFile(t, typ, manuscript(4))
+	call(t, env, cfg, "small", "--workspace", ws, "--out", out, "--format", settings.PNGBooklet)
+	if got, _ := filepath.Glob(filepath.Join(out, "small", "small-v1-png-booklet", "*")); len(got) != 2 {
+		t.Errorf("want the 2 sheets of 4 pages: %v", got)
+	}
+	if got, _ := filepath.Glob(filepath.Join(out, "small", "*.pdf")); len(got) != 0 {
+		t.Errorf("a pdf was made too: %v", got)
+	}
+	if got := exported(filepath.Join(out, "small"), "small-v1", settings.PNGBooklet); filepath.Base(got) != "small-v1-booklet-1.png" {
+		t.Errorf("open finds %q", got)
 	}
 }

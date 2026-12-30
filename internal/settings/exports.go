@@ -13,10 +13,10 @@ func ExportDir(out, doc string) string { return filepath.Join(out, doc) }
 func ExportName(doc, version string) string { return doc + "-" + version }
 
 // ExportFile is the one file of a format: <doc>-<version>.<format>. A booklet is a PDF beside the
-// pdf, so it is <doc>-<version>-booklet.pdf, and booklet-seq is too. png and svg have an ExportFolder instead.
+// pdf, so it is <doc>-<version>-booklet.pdf or -booklet-seq.pdf. A format of PageFiles has an ExportFolder instead.
 func ExportFile(dir, name, format string) string {
 	if BookletPages(format) {
-		return filepath.Join(dir, name+"-"+format+".pdf")
+		return filepath.Join(dir, PageName(name, format)+".pdf")
 	}
 	return filepath.Join(dir, name+"."+format)
 }
@@ -30,9 +30,18 @@ func PDFName(name, sheet string) string {
 	return name + "-" + sheet
 }
 
-// ExportFolder is a folder beside a version's files: <doc>-<version>-png or -svg for the pages, and
-// <doc>-<version>-assets for the pictures.
+// ExportFolder is a folder beside a version's files: <doc>-<version>-png, -svg, -png-booklet or
+// -png-booklet-seq for the pages, and <doc>-<version>-assets for the pictures.
 func ExportFolder(dir, name, what string) string { return filepath.Join(dir, name+"-"+what) }
+
+// PageName is the name of a format's file without the ending, and without -<page> when it has one for each:
+// <doc>-<version>, or <doc>-<version>-booklet or -booklet-seq for a booklet.
+func PageName(name, format string) string {
+	if l := layout(format); l != "" {
+		return name + "-" + l
+	}
+	return name
+}
 
 // HasExports says whether the doc's folder holds a file or a folder of the version.
 func HasExports(dir, doc, version string) bool {

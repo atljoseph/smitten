@@ -16,7 +16,7 @@ import (
 
 // fold puts the pages of the PDF file in the stage folder side by side, in the pairs that pair makes of
 // the booklet's pages: bookletSides for the sheets to print and fold, bookletPairs for the open book.
-// dest is the finished file.
+// dest and format are as layOut takes them.
 func (j *job) fold(stage, file, dest, format string, pair func([]int) [][2]int) error {
 	width, height, pages, err := bookPages(filepath.Join(stage, file))
 	if err != nil {
@@ -37,7 +37,7 @@ func (j *job) fold(stage, file, dest, format string, pair func([]int) [][2]int) 
 		}
 		sheets = append(sheets, s)
 	}
-	if err := j.layOut(stage, file, dest, sheets); err != nil {
+	if err := j.layOut(stage, file, dest, format, sheets); err != nil {
 		return err
 	}
 	if white := whitePages(order); white != "" && !j.s.quiet {

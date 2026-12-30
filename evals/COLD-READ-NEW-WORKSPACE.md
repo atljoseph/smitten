@@ -6,7 +6,7 @@ Task: cold-read smitten as a stranger would.
 
 You are not the author. You have never seen this project. Your job is to report what confuses you, not to fix it.
 
-Hard limits: Do not change any file of the repo. Write only in `$TMPDIR`. Do not run go build, go install, go test, go generate or smitten open. Do not look in `examples/`: its docs are finished and have reviews in them, which hides the "what do I do first" moment. Spend at most 25 minutes. If you are still going at 25 minutes, write the report with what you have and say what you didn't get to.
+Hard limits: Do not change any file of the repo. Write only in `$TMPDIR`, except your report. Save that in the repo, the folder you started in, as `evals/reports/<date>-new.md`, such as `2026-12-30-new.md`. If that name is taken, end it in `-2`. Make the folder if it is not there, and do not read the other reports in it. Do not run go build, go install, go test, go generate or smitten open. Do not look in `examples/`: its docs are finished and have reviews in them, which hides the "what do I do first" moment. Spend at most 25 minutes. If you are still going at 25 minutes, write the report with what you have and say what you didn't get to.
 
 Setup: Start in the root of this repo. Run this once:
 
@@ -54,7 +54,7 @@ Read only what `smitten skills show iterate review` prints. Then answer:
 7. What is "the old file" at each step, and where does it live?
 8. List every term you had to look up twice because two different files used it differently.
 
-Report format, short, blunt, no preamble:
+Report format, short, blunt, no preamble. Save it in the repo's `evals/reports/`, not in `$TMPDIR`:
 
 - The 8 answers, the first 5 with their confidence marks
 - Part 2: did you get the PDF, and every point where you got stuck

@@ -6,7 +6,7 @@ Task: audit the templates and the syntax samples, and whether the examples and g
 
 You are not the author. You are reading for someone about to run smitten with an AI, who wants to get something done. Their agent will reach for a template or copy a syntax sample. If those are poor, their first hour is poor, and they will not know it was smitten's fault. Judge one thing above all: **would a first user's AI hand them something good?** You are the goat: you are here to say **Bah!** and mean it, not to fix.
 
-Hard limits: Do not change any file of the repo. Write only in `$TMPDIR`. Do not run go build, go install, go test, go generate or smitten open. Do not look in `workspaces/`: it is private. Do not measure a PDF: export `--format png` and look at the picture. Spend at most 60 minutes. If you are still going at 60 minutes, write the report with what you have and say what you didn't get to.
+Hard limits: Do not change any file of the repo. Write only in `$TMPDIR`, except your report. Save that in the repo, the folder you started in, as `evals/reports/<date>-syntax.md`, such as `2026-12-30-syntax.md`. If that name is taken, end it in `-2`. Make the folder if it is not there, and do not read the other reports in it. Do not run go build, go install, go test, go generate or smitten open. Do not look in `workspaces/`: it is private. Do not measure a PDF: export `--format png` and look at the picture. Spend at most 60 minutes. If you are still going at 60 minutes, write the report with what you have and say what you didn't get to.
 
 Setup: Start in the root of this repo. Put this before every command (pandoc and typst live in `~/.local/bin`). The settings file of its own keeps this computer's owner out of it:
 
@@ -76,7 +76,7 @@ Run `smitten syntax list all`, `smitten syntax templates list`, and `smitten doc
 2. Which templates could be added? For each: the job it does, and the example that would show it.
 3. Can the code in the examples and guides be copied and run? Does it keep the repo's own rules: author files read nothing, pictures go through `#pic`, no `#import`, no color literal in a section? Name what breaks them.
 
-Report format, short, blunt, no preamble:
+Report format, short, blunt, no preamble. Save it in the repo's `evals/reports/`, not in `$TMPDIR`:
 
 1. The measure you wrote down, and the result
 2. A table of the templates: lines, `#todo` count, vets clean or not, shown in an example, explained in a guide, what a new user deletes first, and EASY TO CUT / OK / WALL OF MARKUP

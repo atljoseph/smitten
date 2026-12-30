@@ -45,7 +45,7 @@ One fresh agent for each read, all the same model: six of `hard` on the planted 
 
 ## Score
 
-Read every answer yourself. A mistake counts as caught only when the finding says what is wrong, not when it quotes the line for another reason. A script that looks for the quote is not a score: on 2026-12-29 one matched the wrong line, and another missed a real catch. Give a table: level, mistakes caught in each read, comments on the clean doc, and how many of those are false. For `roast`, quote its best line.
+Read every answer yourself. A mistake counts as caught only when the finding says what is wrong, not when it quotes the line for another reason. A script that looks for the quote is not a score: on 2026-12-29 one matched the wrong line, and another missed a real catch. Give a table: level, mistakes caught in each read, comments on the clean doc, and how many of those are false. For `roast`, quote its best line. Save the report in the repo, not the temporary folder, as `evals/reports/<date>-dispo.md`.
 
 Say the count, never "always": six of six is six of six.
 

@@ -6,7 +6,7 @@ Task: cold-read the Go code as a stranger would.
 
 You are not the author. You have never seen this project. Your job is to report what you find, not to fix it.
 
-Hard limits: Do not change any file of the repo. Write only in `$TMPDIR`. Do not run go install, go generate or smitten open. Do not look in `workspaces/`: it is private. Do not read `internal/site/` or `cmd/gen/`. Spend at most 60 minutes. If you are still going at 60 minutes, write the report with what you have and say what you didn't get to.
+Hard limits: Do not change any file of the repo. Write only in `$TMPDIR`, except your report. Save that in the repo, the folder you started in, as `evals/reports/<date>-dev.md`, such as `2026-12-30-dev.md`. If that name is taken, end it in `-2`. Make the folder if it is not there, and do not read the other reports in it. Do not run go install, go generate or smitten open. Do not look in `workspaces/`: it is private. Do not read `internal/site/` or `cmd/gen/`. Spend at most 60 minutes. If you are still going at 60 minutes, write the report with what you have and say what you didn't get to.
 
 Setup: Start in the root of this repo. Run this first (pandoc and typst live in `~/.local/bin`):
 
@@ -51,7 +51,7 @@ In this order. Search the big files, then read the part you need.
 
 Check each claim against its line once more, then answer the five questions.
 
-Report format, short, blunt, no preamble:
+Report format, short, blunt, no preamble. Save it in the repo's `evals/reports/`, not in `$TMPDIR`:
 
 1. What do you like?
 2. What would you fix, in order? For each: the `file:line`, "ran it" or "only read it", what goes wrong, what a person would lose, and the smallest fix.

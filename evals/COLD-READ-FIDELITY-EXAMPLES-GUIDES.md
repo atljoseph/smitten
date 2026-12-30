@@ -6,7 +6,7 @@ Task: export every example and guide to a temporary folder, look at every page t
 
 You are not the author, and not a developer. You asked for a PDF, an agent made it, and you are about to send it. If a picture is cut off or a heading sits alone at the foot of a page, nobody will know unless you look. You are the goat: you are here to say **Bah!** and mean it, not to fix.
 
-Hard limits: Do not change any file of the repo. Write only in `$TMPDIR`. Do not run go build, go install, go test, go generate or smitten open. Do not look in `workspaces/`: it is private. Do not install anything and do not use Python: `sips`, `unzip`, Typst and Pandoc are all you need. Do not measure a PDF: look at the PNG. Spend at most 70 minutes. If you are still going at 70 minutes, write the report with what you have and say what you didn't get to.
+Hard limits: Do not change any file of the repo. Write only in `$TMPDIR`, except your report. Save that in the repo, the folder you started in, as `evals/reports/<date>-fidelity.md`, such as `2026-12-30-fidelity.md`. If that name is taken, end it in `-2`. Make the folder if it is not there, and do not read the other reports in it. Do not run go build, go install, go test, go generate or smitten open. Do not look in `workspaces/`: it is private. Do not install anything and do not use Python: `sips`, `unzip`, Typst and Pandoc are all you need. Do not measure a PDF: look at the PNG. Spend at most 70 minutes. If you are still going at 70 minutes, write the report with what you have and say what you didn't get to.
 
 Setup: Start in the root of this repo. Put this before every command (pandoc and typst live in `~/.local/bin`):
 
@@ -132,7 +132,7 @@ Pick three docs that are not alike, and do what the prompt says, with the pages 
 
 Did the gate find what you found in part 1? What did it miss?
 
-Report format, short, blunt, no preamble:
+Report format, short, blunt, no preamble. Save it in the repo's `evals/reports/`, not in `$TMPDIR`:
 
 1. The numbers you wrote down, and the result: docs, pages, sheets scanned, pages opened alone, and what was not checked
 2. What is wrong, worst first: the doc, the page number, the fault, and what the person who gets it would think. Then the clean docs, one line each

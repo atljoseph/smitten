@@ -8,6 +8,9 @@
 # Joseph's own workspaces. The slash in front keeps cmd/smitten/workspaces/, which is code.
 /workspaces/
 
+# New evals that are not ready, and the reports. The evals already in git stay in it; git add -f lets a ready one in.
+/evals/*
+
 # And other planning docs noone needs but me
 BOOKS.md
 PLAN.md

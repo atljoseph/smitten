@@ -48,6 +48,6 @@ func Run(args []string, c cli.IO) int {
 	}
 	c.Table(t)
 	c.Outf("")
-	c.Outf("A reviewer sets its weight in the \"weight\" field of its file; left out, it is standard.")
+	c.Outf("A reviewer sets its weight in the \"weight\" field of its file; left out, it is the reviewerWeightDefault setting, else standard.")
 	return 0
 }

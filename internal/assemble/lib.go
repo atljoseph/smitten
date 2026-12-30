@@ -166,6 +166,9 @@ func (c Caption) typst() string {
 	return "(size: " + size + ", wrap: " + wrap + ", width: " + width + ", align: " + align + ")"
 }
 
+// pandocPages keeps the text of a #page(...)[ ] call for Pandoc. Typst has no such rule and warns of it.
+const pandocPages = "#show page: it => { parbreak(); it.body; parbreak() }\n"
+
 // Lib writes _smitten/lib.typ: a dictionary that maps every source form pic() takes to the
 // image's path in the stage folder, its alt text and its caption, and the pic function. The
 // source forms are `alias/rel` for every image and the bare `rel` of a file that sits at the top
@@ -385,7 +388,7 @@ func Lib(files []ImageFile, qrs []string, links map[string]string, qrSize, image
 		b.WriteString("#let swatch(name) = black\n")
 		b.WriteString("#let landscape(body) = body\n")
 		// Pandoc drops the text of a #page(...)[ ] call; this keeps it, as blocks of its own.
-		b.WriteString("#show page: it => { parbreak(); it.body; parbreak() }\n")
+		b.WriteString(pandocPages)
 	}
 	return b.String()
 }

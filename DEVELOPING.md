@@ -51,9 +51,12 @@ export PATH="$HOME/.local/bin:$PATH" SMITTEN_REQUIRE_TOOLS=1
 go run -tags dev . <command> ...
 ```
 
+- `go run` ends with 1 whatever number smitten ended with. To check an exit code, build smitten and run that.
+
 - An AI in Claude's sandbox: start Claude in the repo root, so it reads `.claude/settings.json`. That file lets the tests open a local port, and runs `go install` and `smitten open` outside the sandbox: give each as its own command, with nothing before it. Go also needs a build cache it can write: `export GOCACHE="$TMPDIR/gocache"`.
 - Typst and Pandoc live in `~/.local/bin`. Without them, the tests that need them print a skip; `SMITTEN_REQUIRE_TOOLS=1` turns a skip into a failure. poppler is not installed. To see a PDF page, render it with Typst (`#image("x.pdf", page: N)`, compiled to PNG).
 - A change is proven by a test that fails without it and passes with it. While working, test only the package you changed (`go test ./cmd/smitten/export`), without `-count=1`. Once, at the end of the task, run `./test.sh`: the full suite (`go test -count=1 ./...`) and `go vet ./...`. The only allowed skips are `TestMakeJPEG` and `TestMakeFixtures`.
+- If only docs changed since the last full run (`guides/`, `examples/`, `CHANGELOG.md`, `TODO.md`), do not run it again. Run `go generate ./...`, `smitten vet` on the docs, and the tests that read them: `go test ./cmd/gen ./internal/manual ./internal/version` and `go test ./cmd/smitten -run 'Payload|StartHere|RepoClaudeMd'`.
 
 ## Rules
 

@@ -35,7 +35,7 @@
     "name": "program",
     "kind": "program",
     "source": "smitten",
-    "lines": 21,
+    "lines": 22,
     "theme": "smit-program"
   },
   {
@@ -56,7 +56,7 @@
     "name": "brochure",
     "kind": "brochure",
     "source": "smitten",
-    "lines": 34,
+    "lines": 35,
     "theme": "smit-brochure"
   },
   {
@@ -70,7 +70,7 @@
     "name": "business-cards",
     "kind": "cards",
     "source": "smitten",
-    "lines": 156,
+    "lines": 158,
     "bare": true,
     "colors": {
       "card": "#17202b",

@@ -1,7 +1,8 @@
 {
   "type": "reviewer",
   "description": "Reads for the straight face, in the manner of P.D.Q. Bach: the sillier the thing, the more serious the telling",
-  "weight": "light",
+  "weight": "standard",
+  "disposition": "fair",
   "reads": "manuscript",
   "who": "A very serious scholar of very silly works, in the tradition of P.D.Q. Bach, the composer Peter Schickele made up and then lectured on with a straight face. Has never once laughed on stage, and notices at once when the page does.",
   "caresAbout": "Does the page ever let on that it knows it is funny?",

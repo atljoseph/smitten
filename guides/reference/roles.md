@@ -1,6 +1,6 @@
 # Roles
 
-smitten 0.0.39
+smitten 0.0.40
 
 Reviewers, proofreaders and iterators are all roles: templates for the agents that read and change a document. A reviewer gives one point of view on a finished version (a parent, a fact checker) and runs when you review. A proofreader checks that no words were lost or changed by accident and runs after each iterate round, comparing the new export with the old file; it is the checker for the iterator's round. An iterator is the persona the LLM assumes when editing. All three live in roles/, one <name>.json file each, and every file says its type; list them with roles list (or with --type for one type) and make one with roles new. The built-ins are named `smit-<type>-<name>`. `smitten roles list` prints them all.
 
@@ -27,7 +27,7 @@ The iterator is the one the `iterator` setting names: in `work.smit.json` for th
 | What | Field | What it means | What it can be |
 | --- | --- | --- | --- |
 | Looks at | `reads` | What it is given to read | The text (the default), or an export: pdf, png, svg, html or pptx. png is the pages as pictures |
-| Weight | `weight` | How large a model reads | light (Haiku), standard (Sonnet, the default), heavy (Opus) |
+| Weight | `weight` | How large a model reads | light (Haiku), standard (Sonnet), heavy (Opus). Left out, it is the `reviewerWeightDefault` setting; else standard |
 | Disposition | `disposition` | The temper it reads in | easy, fair, hard, roast. Left out, it is the `reviewerDispositionDefault` setting; else fair |
 | Persona | `who` | Who it reads as | Your own words |
 | Cares about | `caresAbout` | The one question it asks | Your own words |
@@ -58,54 +58,58 @@ Where it is set. The first one that is set wins:
 | 7 | Nowhere | nothing to write | Every reviewer is `fair` |
 
 - **A built-in at another level:** a file with `type`, `description`, `extends` and `disposition` is enough (Start from a built-in, below).
+- **Every built-in sets its own,** so 3 to 6 reach only a reader you make, and not one that extends a built-in.
 - **The gates** take only 1 and 2, because one reads after every change.
-- **It is not the weight:** a bigger model is `weight`.
+- **It is not the weight:** a bigger model is `weight`. That is set in the same places, 2 to 6, with `weight` and `reviewerWeightDefault`, and nowhere is `standard`.
+- **To see who set it:** `smitten vet <doc>` puts a star before a weight or a disposition that is a default, and names the file.
 - **To see the words** a reader gets: `smitten vet <doc> --disposition hard --json`.
 
 ## The built-in reviewers
 
 Each looks for one kind of failure.
 
-| Reviewer | What it catches | When it runs | Inherits from | Weight | Reads | Source |
-| --- | --- | --- | --- | --- | --- | --- |
-| `smit-reviewer-gate-skeptic` | Wrong, unclear or unfinished words | After a change to the words only | - | light | the text | New in 0.0.29 |
-| `smit-reviewer-gate-layout` | Pages that look broken | After a change to the look only | - | light | the pages (png) | New in 0.0.29 |
-| `smit-reviewer-gate-combined` | Both of the above, in one read | After a change to the words and the look | `smit-reviewer-gate-skeptic` and `smit-reviewer-gate-layout` | light | the pages (png) | New in 0.0.29 |
-| `smit-reviewer-fact-checker` | A fact with no official source | When configured or picked, and in the default set | - | standard | the text | Built in before 0.0.29 |
-| `smit-reviewer-first-timer` | Where a stranger gets lost | When configured or picked, and in the default set | - | light | the text | First-time readers made for earlier docs |
-| `smit-reviewer-layout-checker` | A bad page, and a picture that shows the wrong thing | When configured or picked, and in the default set | `smit-reviewer-gate-layout` | standard | the pages (png) | Layout readers made for earlier docs |
-| `smit-reviewer-hungry-reader` | Things out of order, and threads that go nowhere, in words and pictures | When configured or picked | - | heavy | the pages (png) | The example book Fry Say Less Better More |
-| `smit-reviewer-strunk-and-white` | Words to cut | When configured or picked | - | standard | the text | Strunk readers made for earlier docs |
-| `smit-reviewer-skeptic` | A claim the page has not earned, and what it leaves out | When configured or picked | `smit-reviewer-gate-skeptic` | standard | the text | New in 0.0.29 |
-| `smit-reviewer-what-if` | An instruction that backfires | When configured or picked | - | standard | the text | The senior developer of Fry Say Less Better More |
-| `smit-reviewer-skimmer` | A page that does not get its point across in two seconds | When configured or picked | - | light | the pages (png) | New in 0.0.29 |
-| `smit-reviewer-safe-to-send` | Anything private, hurtful or risky, before it goes to other people | When configured or picked | - | standard | the pages (png) | New in 0.0.29 |
-| `smit-reviewer-fry-goat` | A barn where the reader asked for a door | When configured or picked | - | light | the text | The goat of Fry Say Less Better More |
+| Reviewer | What it catches | When it runs | Inherits from | Weight | Disposition | Reads | Source |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `smit-reviewer-gate-skeptic` | Wrong, unclear or unfinished words | After a change to the words only | - | light | fair | the text | New in 0.0.29 |
+| `smit-reviewer-gate-layout` | Pages that look broken | After a change to the look only | - | light | fair | the pages (png) | New in 0.0.29 |
+| `smit-reviewer-gate-combined` | Both of the above, in one read | After a change to the words and the look | `smit-reviewer-gate-skeptic` and `smit-reviewer-gate-layout` | light | fair | the pages (png) | New in 0.0.29 |
+| `smit-reviewer-fact-checker` | A fact with no official source | When configured or picked, and in the default set | - | standard | hard | the text | Built in before 0.0.29 |
+| `smit-reviewer-first-timer` | Where a stranger gets lost | When configured or picked, and in the default set | - | light | fair | the text | First-time readers made for earlier docs |
+| `smit-reviewer-layout-checker` | A bad page, and a picture that shows the wrong thing | When configured or picked, and in the default set | `smit-reviewer-gate-layout` | standard | hard | the pages (png) | Layout readers made for earlier docs |
+| `smit-reviewer-hungry-reader` | Things out of order, and threads that go nowhere, in words and pictures | When configured or picked | - | heavy | hard | the pages (png) | The example book Fry Say Less Better More |
+| `smit-reviewer-strunk-and-white` | Words to cut | When configured or picked | - | standard | fair | the text | Strunk readers made for earlier docs |
+| `smit-reviewer-skeptic` | A claim the page has not earned, and what it leaves out | When configured or picked | `smit-reviewer-gate-skeptic` | standard | hard | the text | New in 0.0.29 |
+| `smit-reviewer-what-if` | An instruction that backfires | When configured or picked | - | standard | hard | the text | The senior developer of Fry Say Less Better More |
+| `smit-reviewer-skimmer` | A page that does not get its point across in two seconds | When configured or picked | - | light | fair | the pages (png) | New in 0.0.29 |
+| `smit-reviewer-safe-to-send` | Anything private, hurtful or risky, before it goes to other people | When configured or picked | - | standard | hard | the pages (png) | New in 0.0.29 |
+| `smit-reviewer-fry-goat` | A barn where the reader asked for a door | When configured or picked | - | light | roast | the text | The goat of Fry Say Less Better More |
+
+A star marks a default: the reviewer's own file does not set it, so `reviewerWeightDefault` or `reviewerDispositionDefault` can. A gate takes neither.
 
 ### Who each one is
 
 The gates, one quick look after a change:
 
-| Reviewer | Looks at | Weight | Persona | Cares about |
-| --- | --- | --- | --- | --- |
-| `smit-reviewer-gate-skeptic` | the text | light | A skeptic who expects the document to be wrong somewhere and goes looking for where. | What here is wrong, would fail if a reader did what it says, or is not finished? |
-| `smit-reviewer-gate-layout` | the pages | light | The last person to look at each page before it goes to print. | Is anything on any page broken, or does it look like a mistake? |
-| `smit-reviewer-gate-combined` | the pages | light | The gates above, as one reader | What both of them care about |
+| Reviewer | Looks at | Weight | Disposition | Persona | Cares about |
+| --- | --- | --- | --- | --- | --- |
+| `smit-reviewer-gate-skeptic` | the text | light | fair | A skeptic who expects the document to be wrong somewhere and goes looking for where. | What here is wrong, would fail if a reader did what it says, or is not finished? |
+| `smit-reviewer-gate-layout` | the pages | light | fair | The last person to look at each page before it goes to print. | Is anything on any page broken, or does it look like a mistake? |
+| `smit-reviewer-gate-combined` | the pages | light | fair | The gates above, as one reader | What both of them care about |
 
 In a review:
 
-| Reviewer | Looks at | Weight | Persona | Cares about |
-| --- | --- | --- | --- | --- |
-| `smit-reviewer-fact-checker` | the text | standard | A careful fact checker who ties every current fact in the text (a rule, a requirement, a price, a date, a limit, a contact) to an official source the workspace supplies. | Can a reader trust each fact, and can they find where it came from? |
-| `smit-reviewer-first-timer` | the text | light | A stranger to the subject, the author and the people named. | Can I follow this the first time, with only what the page has told me? |
-| `smit-reviewer-layout-checker` | the pages | standard | A picture editor and a printer in one person. | Is every page finished, and does every picture show what it should? |
-| `smit-reviewer-hungry-reader` | the pages | heavy | A hungry reader. Reads every page twice, remembers everything, and wants each thing that is set up to pay off. | Does every thread start somewhere, go somewhere and end, in the right order? |
-| `smit-reviewer-strunk-and-white` | the text | standard | Strunk and White at one desk. | Does every word earn its place? |
-| `smit-reviewer-skeptic` | the text | standard | A skeptic with time to read it twice. | Why should I believe this, and what is it not telling me? |
-| `smit-reviewer-what-if` | the text | standard | A shrewd old hand who has seen good advice go wrong. | If someone does exactly this, what goes wrong, and did the page warn them? |
-| `smit-reviewer-skimmer` | the pages | light | Someone standing up, phone in the other hand. | Would I stop here, and do I know what this is and what I have to do? |
-| `smit-reviewer-safe-to-send` | the pages | standard | A calm friend who reads it before it is sent, and pictures it in the hands of the wrong person: a stranger, the person it talks about, the whole town. | Is there anything here someone will be sorry they sent? |
-| `smit-reviewer-fry-goat` | the text | light | Fry and the goat, at one fire. | Fry ask for door. Is this door? |
+| Reviewer | Looks at | Weight | Disposition | Persona | Cares about |
+| --- | --- | --- | --- | --- | --- |
+| `smit-reviewer-fact-checker` | the text | standard | hard | A careful fact checker who ties every current fact in the text (a rule, a requirement, a price, a date, a limit, a contact) to an official source the workspace supplies. | Can a reader trust each fact, and can they find where it came from? |
+| `smit-reviewer-first-timer` | the text | light | fair | A stranger to the subject, the author and the people named. | Can I follow this the first time, with only what the page has told me? |
+| `smit-reviewer-layout-checker` | the pages | standard | hard | A picture editor and a printer in one person. | Is every page finished, and does every picture show what it should? |
+| `smit-reviewer-hungry-reader` | the pages | heavy | hard | A hungry reader. Reads every page twice, remembers everything, and wants each thing that is set up to pay off. | Does every thread start somewhere, go somewhere and end, in the right order? |
+| `smit-reviewer-strunk-and-white` | the text | standard | fair | Strunk and White at one desk. | Does every word earn its place? |
+| `smit-reviewer-skeptic` | the text | standard | hard | A skeptic with time to read it twice. | Why should I believe this, and what is it not telling me? |
+| `smit-reviewer-what-if` | the text | standard | hard | A shrewd old hand who has seen good advice go wrong. | If someone does exactly this, what goes wrong, and did the page warn them? |
+| `smit-reviewer-skimmer` | the pages | light | fair | Someone standing up, phone in the other hand. | Would I stop here, and do I know what this is and what I have to do? |
+| `smit-reviewer-safe-to-send` | the pages | standard | hard | A calm friend who reads it before it is sent, and pictures it in the hands of the wrong person: a stranger, the person it talks about, the whole town. | Is there anything here someone will be sorry they sent? |
+| `smit-reviewer-fry-goat` | the text | light | roast | Fry and the goat, at one fire. | Fry ask for door. Is this door? |
 
 ### Which ones to name
 
@@ -208,7 +212,7 @@ A reviewer file with `members` is a composite: one agent wearing several hats. I
 
 ## Weights
 
-A reviewer's `weight` field (`light`, `standard` or `heavy`, `standard` when left out) says how large a model it needs. `smitten roles weights [--json]` prints each weight, what it means and the model it maps to.
+A reviewer's `weight` field (`light`, `standard` or `heavy`) says how large a model it needs. Left out, it is the `reviewerWeightDefault` setting, else `standard`. `smitten roles weights [--json]` prints each weight, what it means and the model it maps to.
 
 ## Fields
 
@@ -266,7 +270,7 @@ Example: `"members": [{"reviewer": "smit-reviewer-fact-checker", "weight": 2}, {
 
 Type: "light", "standard" or "heavy". Optional.
 
-How large a model the reviewer needs. Left out, it is "standard". `smitten roles weights` lists the weights and the model each maps to.
+How large a model the reviewer needs. Every built-in sets its own. Left out of a reviewer you make, it is the `reviewerWeightDefault` of the manuscript, the doc, the workspace or your own `user.smit.json`, the closest first, and with none of those it is "standard". `smitten roles weights` lists the weights and the model each maps to.
 
 Example: `"weight": "light"`
 
@@ -274,7 +278,7 @@ Example: `"weight": "light"`
 
 Type: "easy", "fair", "hard" or "roast". Optional.
 
-The reviewer disposition: how gently or bluntly this reviewer reads, the same in every doc. Left out, it is the `reviewerDispositionDefault` of the manuscript, the doc, the workspace or your own `user.smit.json`, the closest first, and with none of those it is "fair". `smitten vet <doc> --disposition <name>` sets it for one run. What each one does: `smitten roles man`.
+The reviewer disposition: how gently or bluntly this reviewer reads, the same in every doc. Left out, it is that of the built-in it extends, else the `reviewerDispositionDefault` of the manuscript, the doc, the workspace or your own `user.smit.json`, the closest first, and with none of those it is "fair". `smitten vet <doc> --disposition <name>` sets it for one run. What each one does: `smitten roles man`.
 
 Example: `"disposition": "hard"`
 

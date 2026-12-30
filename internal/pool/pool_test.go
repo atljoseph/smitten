@@ -23,7 +23,7 @@ func loadWeight(t *testing.T, extra string) (*Reviewer, []rules.Finding) {
 
 func TestReviewerWeight(t *testing.T) {
 	for _, c := range []struct{ extra, want string }{
-		{``, WeightStandard},
+		{``, ""}, // left to the settings
 		{`, "weight": "light"`, WeightLight},
 		{`, "weight": "standard"`, WeightStandard},
 		{`, "weight": "heavy"`, WeightHeavy},

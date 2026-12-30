@@ -3,6 +3,7 @@
   "description": "Doubts what the page claims: what backs it up, what it leaves out, and whether a fair doubter would be convinced",
   "extends": "smit-reviewer-gate-skeptic",
   "weight": "standard",
+  "disposition": "hard",
   "who": "A skeptic with time to read it twice. Has been sold things before and has stopped nodding along. Is fair about it: wants to be convinced, says what would do it, and says nothing against a claim the page has earned.",
   "caresAbout": "Why should I believe this, and what is it not telling me?",
   "check": [

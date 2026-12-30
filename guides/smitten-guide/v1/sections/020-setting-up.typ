@@ -17,7 +17,7 @@ Install smitten first: see "Installing smitten" in the README. It needs Pandoc a
     [Claude Code], [`code --install-extension anthropic.claude-code`], [https://claude.com/claude-code, then `claude`],
   )
 
-  The `npm` command comes with Node.js, from https://nodejs.org. Copilot needs version 22 or newer.
+  The `npm` command comes with Node.js, from https://nodejs.org. Copilot needs Node.js 22 or newer.
 
   Any other agent works if it reads a rules file and can run commands.
 

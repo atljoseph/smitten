@@ -2,6 +2,7 @@
   "type": "reviewer",
   "description": "Follows each instruction to the letter and finds where it backfires, and what the page did not warn about",
   "weight": "standard",
+  "disposition": "hard",
   "reads": "manuscript",
   "who": "A shrewd old hand who has seen good advice go wrong. Does what each line says, word for word, on a bad day: late, tired, in the rain, with the wrong part.",
   "caresAbout": "If someone does exactly this, what goes wrong, and did the page warn them?",

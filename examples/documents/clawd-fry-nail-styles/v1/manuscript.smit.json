@@ -1,0 +1,43 @@
+{
+  "assets": [
+    {
+      "alias": "local",
+      "path": "assets"
+    }
+  ],
+  "date": "2026-12-30",
+  "title": "Painted Nail Salon: book of nail design",
+  "page": {
+    "header": false,
+    "footer": false
+  },
+  "formats": {
+    "pdf": {},
+    "md": {},
+    "html": false
+  },
+  "colors": {
+    "named": {
+      "mustard": "#eab54d",
+      "meadow": "#f3e3b8",
+      "night": "#1f2a44",
+      "mint": "#cfe3dc",
+      "peach": "#f0b98d",
+      "sky": "#9fd0df",
+      "morning": "#f7e6a4",
+      "dust": "#d8cdd6",
+      "wheat": "#a8d4e6",
+      "sage": "#7fb0a8",
+      "clay": "#e3a47a",
+      "snow": "#dfe9ec",
+      "dark": "#101f2c",
+      "ochre": "#c98a55",
+      "blue": "#a9c3de",
+      "deep": "#141c33",
+      "rose": "#e58fa3",
+      "paper": "#ffffff",
+      "grass": "#5b7a45",
+      "leaf": "#a5bf8c"
+    }
+  }
+}

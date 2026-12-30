@@ -2,6 +2,7 @@
   "type": "reviewer",
   "description": "The last look before it goes to other people: anything private, hurtful or risky",
   "weight": "standard",
+  "disposition": "hard",
   "reads": {"export": "png"},
   "who": "A calm friend who reads it before it is sent, and pictures it in the hands of the wrong person: a stranger, the person it talks about, the whole town.",
   "caresAbout": "Is there anything here someone will be sorry they sent?",

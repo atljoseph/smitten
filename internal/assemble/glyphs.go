@@ -5,6 +5,7 @@ import (
 	"path/filepath"
 	"regexp"
 	"strconv"
+	"strings"
 
 	"smitten/internal/rules"
 	"smitten/internal/settings"
@@ -34,7 +35,7 @@ func MissingGlyphs(typst string, env, fontDirs []string, dir string, res *settin
 	if err != nil {
 		return nil, err
 	}
-	if err := writeFile(filepath.Join(dir, "_smitten", "lib.typ"), Lib(ImageFiles(res.Aliases), qrs, res.Settings.Links, qrSizeOf(res), imageWidthOf(res), captionsOf(res), false)+coverCalls); err != nil {
+	if err := writeFile(filepath.Join(dir, "_smitten", "lib.typ"), strings.Replace(Lib(ImageFiles(res.Aliases), qrs, res.Settings.Links, qrSizeOf(res), imageWidthOf(res), captionsOf(res), false)+coverCalls, pandocPages, "", 1)); err != nil {
 		return nil, err
 	}
 	args := []string{"compile", "--root", ".", "--pdf-standard", "a-2b"}

@@ -49,16 +49,16 @@ It can’t check words inside a picture or a scan, and it skips page headers and
 #table(
   columns: (1fr, 1.98fr),
   [*You have…*], [*Notes*],
-  [PDF], [words and pictures; the agent rebuilds the look],
+  [PDF], [words and pictures; your agent rebuilds the look],
   [Word (DOCX)], [words, tables, pictures, not the look; in only, for now],
   [PowerPoint (PPTX)], [words, tables, pictures, not the look],
-  [web page (HTML)], [a saved page, or the address of a website],
-  [picture (PNG, JPG, SVG)], [used as it is, or the agent rebuilds it in Typst and reviewers check the match],
-  [anything else], [if your agent can read it, it can write it in Typst],
+  [web page (HTML)], [a saved page or a web address],
+  [picture (PNG, JPG, SVG)], [used as is, or redrawn in Typst; reviewers check it],
+  [anything else], [your agent reads it and writes Typst or HTML],
 )
 ]
 
-To keep the look of a Word file or slides, save a PDF too.
+To keep the look of Word or PowerPoint, save a PDF too.
 
 #pagebreak()
 
@@ -101,21 +101,21 @@ Need another kind? Ask your agent for a second document, such as short slides ma
 = All made with smitten
 
 // The pictures are page 1 of each example, from examples/covers, so they are never out of date.
-#[
-#set text(size: 22pt)
-#grid(
-  columns: (464fr, 464fr, 464fr, 776fr),
-  column-gutter: 0.3in,
-  align: center + horizon,
-  box(stroke: 0.5pt, pic("covers/nail-menu-for-fry.png", width: 100%, caption: none)),
-  box(stroke: 0.5pt, pic("covers/fry-say-less-better-more.png", width: 100%, caption: none)),
-  box(stroke: 0.5pt, pic("covers/smol-fry-business-cards.png", width: 100%, caption: none)),
-  box(stroke: 0.5pt, pic("covers/goat-certificate.png", width: 100%, caption: none)),
-  grid.cell(inset: (top: 0.15in))[a menu],
-  grid.cell(inset: (top: 0.15in))[a book],
-  grid.cell(inset: (top: 0.15in))[business cards],
-  grid.cell(inset: (top: 0.15in))[a certificate],
-)
+// They are laid on one block, words and all, so PowerPoint gets them as one picture on one slide.
+#block(width: 100%, height: 3.35in)[
+  #set text(size: 22pt)
+  #pic("covers/nail-menu-for-fry.png", width: 160.77pt, caption: none)
+  #place(top + left, dx: 0pt, dy: 213.5pt, box(width: 160.77pt, align(center)[a menu]))
+  #place(top + left, dx: 182.37pt, pic("covers/fry-say-less-better-more.png", width: 160.77pt, caption: none))
+  #place(top + left, dx: 182.37pt, dy: 213.5pt, box(width: 160.77pt, align(center)[a book]))
+  #place(top + left, dx: 364.74pt, pic("covers/smol-fry-business-cards.png", width: 160.77pt, caption: none))
+  #place(top + left, dx: 364.74pt, dy: 213.5pt, box(width: 160.77pt, align(center)[business cards]))
+  #place(top + left, dx: 547.11pt, pic("covers/goat-certificate.png", width: 268.87pt, caption: none))
+  #place(top + left, dx: 547.11pt, dy: 213.5pt, box(width: 268.87pt, align(center)[a certificate]))
+  #place(top + left, dx: 0pt, rect(width: 160.77pt, height: 207.89pt, stroke: 0.5pt))
+  #place(top + left, dx: 182.37pt, rect(width: 160.77pt, height: 207.89pt, stroke: 0.5pt))
+  #place(top + left, dx: 364.74pt, rect(width: 160.77pt, height: 207.89pt, stroke: 0.5pt))
+  #place(top + left, dx: 547.11pt, rect(width: 268.87pt, height: 207.89pt, stroke: 0.5pt))
 ]
 
 #pagebreak()

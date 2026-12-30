@@ -2,13 +2,13 @@
 This book gives home cooks seven chili recipes, from a 40-minute weeknight pot to a slow beef and bean chili, plus a pantry list and notes on beans and safe handling. You need no chili experience. Chili is forgiving: a pot of onion, spice, tomato and something hearty, cooked until the flavors join. Weeknight chili, the first recipe, uses canned beans and needs no soaking. To start, go to #link(<weeknight-chili>)[the first recipe].
 
 === How to use this book
-Read a recipe through before you start. Chop everything first, because the early steps move quickly. Prep time is the work with knife and board. Cook time is mostly waiting. Every recipe makes about six servings unless it says otherwise. Dried beans need soaking and a hard boil first. A hard boil is a full, rolling boil for at least 10 minutes. See #link(<canned-or-dried-beans>)[Canned or dried beans].
+Read a recipe through before you start. Chop everything first, because the early steps move quickly. Prep time is the work with knife and board. Cook time is mostly waiting, and it counts the wait for a pot to boil. Every recipe makes about six servings unless it says otherwise. Dried beans need soaking and a hard boil first. A hard boil is a full, rolling boil for at least 10 minutes. See #link(<canned-or-dried-beans>)[Canned or dried beans].
 
 Salt a little at the start and again at the end. Taste before you serve, and fix the pot, not the bowl.
 
 At a boil, large bubbles break the surface fast. At a simmer, over lower heat, small bubbles break it now and then.
 
-On a home stove, use medium-high for a boil. When a recipe says to lower the heat, turn the burner to medium-low and adjust it until the bubbles are small and slow.
+On a home stove, use medium-high for a boil, and high for the hard boil of dried beans. When a recipe says to lower the heat, turn the burner to medium-low and adjust it until the bubbles are small and slow.
 
 === Heat and spice
 <heat-and-spice>
@@ -22,7 +22,7 @@ Add a diced jalapeno or minced serrano with the onion. Add cayenne with the othe
     align: (auto,auto,auto,),
     table.header([Heat level], [What to add], [Good for],),
     table.hline(),
-    [Mild], [Chili powder and cumin only], [Children and large groups],
+    [Mild], [Nothing extra], [Children and large groups],
     [Medium], [Add one diced jalapeno], [Most weeknights],
     [Hot], [Add cayenne or a minced serrano], [Cooks who like a kick],
   )]

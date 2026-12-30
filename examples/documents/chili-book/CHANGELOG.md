@@ -11,3 +11,7 @@
 2026-12-27 · v1.1 · new · from v1, same words; its readers now include the ones built in to smitten; v1 stays the current version; not approved
 2026-12-27 · v1.1 · review · a gate and the doc's readers read it once; Pantry and tools starts on its own page; not approved
 2026-12-28 · v1 · edit · v1.1 is folded into v1, with its reviews, and its folder is gone; not approved
+2026-12-30 · v1 · edit · mended: the turkey is broken up, black pepper goes in where the list has it, the slow beef stages add up to 3 hours, the thinner white bean pot skips the mashing, and the last page says what the code opens; 12 pages; not approved
+2026-12-30 · v1 · edit · Safe handling says to wash hands, board and knife after raw meat, with its source, the CDC; not approved
+2026-12-30 · v1 · edit · after a gate: the hard boil is at high heat in both places, the bean table says its simmer comes after the boil, a bean name no longer splits, and the last page says to scan the code; not approved
+2026-12-30 · v1 · edit · the sweet potato tip no longer goes against the list: peeling is up to the cook; the review of 2026-12-28 is a line in ABOUT.md; not approved

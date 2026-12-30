@@ -3,6 +3,7 @@ package starters_test
 import (
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"smitten/internal/pool"
@@ -29,6 +30,9 @@ func TestEveryStarterPassesVet(t *testing.T) {
 			r, fs := pool.LoadReviewer(p, n, n)
 			if len(fs) != 0 {
 				t.Errorf("reviewer %s: %v", n, fs)
+			}
+			if own := string(b); !strings.Contains(own, `"weight": "`) || !strings.Contains(own, `"disposition": "`) {
+				t.Errorf("reviewer %s does not set its own weight and disposition", n)
 			}
 			if r != nil && len(pool.CheckReferences(dir, r, n)) != 0 {
 				t.Errorf("reviewer %s sets a reference; starters set none", n)

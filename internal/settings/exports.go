@@ -1,6 +1,7 @@
 package settings
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 )
@@ -43,6 +44,21 @@ func PageName(name, format string) string {
 	return name
 }
 
+// PerImageMin and PerImageMax are how many pages export --per-image can put on one picture.
+const (
+	PerImageMin = 2
+	PerImageMax = 9
+)
+
+// PerImage is the name of a png's folder or of its pictures when each holds n pages, so they never mix
+// with the single pages: <doc>-<version>-png-4-per-image. With n 0 the name stays.
+func PerImage(name string, n int) string {
+	if n == 0 {
+		return name
+	}
+	return fmt.Sprintf("%s-%d-per-image", name, n)
+}
+
 // HasExports says whether the doc's folder holds a file or a folder of the version.
 func HasExports(dir, doc, version string) bool {
 	name := ExportName(doc, version)
@@ -52,7 +68,13 @@ func HasExports(dir, doc, version string) bool {
 		}
 	}
 	for _, f := range FormatOrder {
-		for _, p := range []string{ExportFile(dir, name, f), ExportFolder(dir, name, f)} {
+		places := []string{ExportFile(dir, name, f), ExportFolder(dir, name, f)}
+		if PageFiles(f) == "png" {
+			for n := PerImageMin; n <= PerImageMax; n++ {
+				places = append(places, ExportFolder(dir, name, PerImage(f, n)))
+			}
+		}
+		for _, p := range places {
 			if _, err := os.Stat(p); err == nil {
 				return true
 			}

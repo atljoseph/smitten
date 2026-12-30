@@ -393,3 +393,27 @@ func TestIntakeSaysHowToKeepTheLook(t *testing.T) {
 		}
 	}
 }
+
+// The step that gives a reader the page pictures says to add the pictures of four for a long doc, and keeps
+// the single pages, because small text blurs on the fours. The reader whose job is every page still opens each.
+func TestReviewGivesAReaderTheFoursToo(t *testing.T) {
+	code, out, se := newEnv(t).run("skills", "show", "review")
+	if code != 0 {
+		t.Fatalf("exit %d: %s", code, se)
+	}
+	found := false
+	for _, line := range strings.Split(out, "\n") {
+		if !strings.Contains(line, "`{{export:png}}`") {
+			continue
+		}
+		found = true
+		for _, want := range []string{"the path of every page picture", "`--per-image 4`", "a quarter as many pictures", "open the single page before you call anything wrong", "`smit-reviewer-layout-checker` opens every single page all the same"} {
+			if !strings.Contains(line, want) {
+				t.Errorf("the step lacks %q: %s", want, line)
+			}
+		}
+	}
+	if !found {
+		t.Error("skills show review has no step for `{{export:png}}`")
+	}
+}

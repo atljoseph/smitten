@@ -275,7 +275,7 @@ func TestVetJSONKeysOnACleanDoc(t *testing.T) {
 		t.Fatalf("exit %d: %q", code, se)
 	}
 	obj, _ := oneDocument(t, "vet", out).(map[string]any)
-	want := []string{"context", "contextHash", "doc", "errors", "feedback", "ok", "reviewers", "version", "warnings"}
+	want := []string{"context", "contextHash", "doc", "errors", "feedback", "noReviewers", "ok", "reviewers", "version", "warnings"}
 	if got := sortedKeys(obj); !reflect.DeepEqual(got, want) {
 		t.Errorf("keys of vet changed:\n got %v\nwant %v", got, want)
 	}
@@ -285,7 +285,7 @@ func TestVetJSONKeysOnACleanDoc(t *testing.T) {
 // and commands.md prints it as a "JSON:" line under that command.
 func TestEveryJSONCommandCarriesItsShape(t *testing.T) {
 	f := newSchemaFixture(t)
-	pinned := map[string][]string{"vet": {"context", "contextHash", "doc", "errors", "feedback", "ok", "reviewers", "version", "warnings"}}
+	pinned := map[string][]string{"vet": {"context", "contextHash", "doc", "errors", "feedback", "noReviewers", "ok", "reviewers", "version", "warnings"}}
 	arrays := map[string]bool{}
 	for _, c := range schemaCases(f) {
 		pinned[c.name] = c.keys

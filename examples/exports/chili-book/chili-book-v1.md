@@ -29,13 +29,13 @@ This book gives home cooks seven chili recipes, from a 40-minute weeknight pot t
 
 ### How to use this book
 
-Read a recipe through before you start. Chop everything first, because the early steps move quickly. Prep time is the work with knife and board. Cook time is mostly waiting. Every recipe makes about six servings unless it says otherwise. Dried beans need soaking and a hard boil first. A hard boil is a full, rolling boil for at least 10 minutes. See [Canned or dried beans](#canned-or-dried-beans).
+Read a recipe through before you start. Chop everything first, because the early steps move quickly. Prep time is the work with knife and board. Cook time is mostly waiting, and it counts the wait for a pot to boil. Every recipe makes about six servings unless it says otherwise. Dried beans need soaking and a hard boil first. A hard boil is a full, rolling boil for at least 10 minutes. See [Canned or dried beans](#canned-or-dried-beans).
 
 Salt a little at the start and again at the end. Taste before you serve, and fix the pot, not the bowl.
 
 At a boil, large bubbles break the surface fast. At a simmer, over lower heat, small bubbles break it now and then.
 
-On a home stove, use medium-high for a boil. When a recipe says to lower the heat, turn the burner to medium-low and adjust it until the bubbles are small and slow.
+On a home stove, use medium-high for a boil, and high for the hard boil of dried beans. When a recipe says to lower the heat, turn the burner to medium-low and adjust it until the bubbles are small and slow.
 
 ### Heat and spice
 
@@ -45,7 +45,7 @@ Add a diced jalapeno or minced serrano with the onion. Add cayenne with the othe
 
 | Heat level | What to add                     | Good for                  |
 |------------|---------------------------------|---------------------------|
-| Mild       | Chili powder and cumin only     | Children and large groups |
+| Mild       | Nothing extra                   | Children and large groups |
 | Medium     | Add one diced jalapeno          | Most weeknights           |
 | Hot        | Add cayenne or a minced serrano | Cooks who like a kick     |
 
@@ -95,7 +95,7 @@ Do not cook dried beans from raw at a low temperature, such as in a slow cooker.
 
 The boil for kidney beans follows [University of Illinois Extension](https://extension.illinois.edu/blogs/live-well-eat-well/2024-02-29-kidney-beans-and-slow-cookers).
 
-| Bean | Soak overnight | Simmer after soaking | One can equals |
+| Bean | Soak overnight | Simmer after the boil | One can equals |
 |----|----|----|----|
 | Kidney | Yes | 60 to 90 minutes | About 1.5 cups cooked |
 | Black | Yes | 60 minutes | About 1.5 cups cooked |
@@ -104,7 +104,7 @@ The boil for kidney beans follows [University of Illinois Extension](https://ext
 
 One pound of dried beans, about 2 1/4 cups, makes about 6 cups cooked. That is the same as four cans. The amounts and simmer times are approximate. Older beans take longer, so cook until a bean mashes easily.
 
-Do not add acid such as tomatoes to dried beans until they are nearly tender. Acid keeps the skins firm.
+Do not add acid such as tomatoes to dried beans until they are nearly tender. Acid keeps the skins firm, so a pot with tomatoes in it takes longer than the table says.
 
 ### Tools
 
@@ -127,6 +127,8 @@ To use the thermometer, put the tip in the center of the thickest piece of meat,
 ### Safe handling
 
 These times and temperatures follow USDA guidance on [safe temperatures](https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart) and [leftovers](https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety).
+
+After raw meat, wash your hands with soap for 20 seconds, and the board and knife in hot, soapy water. That follows the CDC on [preventing food poisoning](https://www.cdc.gov/food-safety/prevention/index.html).
 
 Cook ground beef to 160 degrees Fahrenheit, and ground turkey and chicken to 165. Cool leftovers within two hours. Divide a big pot into shallow containers so it cools fast, then refrigerate for up to four days. Chili freezes well for up to three months. Reheat it until it is steaming hot, 165 degrees Fahrenheit, all the way through.
 
@@ -246,7 +248,7 @@ Tips:
 
 - This is the mildest chili in the book. Add a diced jalapeno for heat (see [Heat and spice](#heat-and-spice)).
 
-- For a thinner, soupier pot, use two cans of beans and 5 cups of stock.
+- For a thinner, soupier pot, use two cans of beans and 5 cups of stock, and skip step 5.
 
 ### Vegetarian chili
 
@@ -346,7 +348,7 @@ Steps:
 
 1.  Heat the oil in a pot over medium heat. Cook the onion and bell pepper for 6 minutes.
 
-2.  Add the garlic and turkey. Cook for about 7 minutes, until the turkey reaches 165 degrees Fahrenheit.
+2.  Add the garlic and turkey, and break the turkey up. Cook for about 7 minutes, until the turkey reaches 165 degrees Fahrenheit.
 
 3.  Stir in the spices for 1 minute.
 
@@ -410,7 +412,7 @@ Steps:
 
 5.  Add the tomatoes and the salt. Simmer for 20 to 30 minutes, until a bean mashes easily against the pot.
 
-6.  Remove the bay leaf, which stays too tough to eat. Mash some beans to thicken. Serve with lime.
+6.  Remove the bay leaf, which stays too tough to eat. Mash some beans to thicken. Season with black pepper. Serve with lime.
 
 Tips:
 
@@ -450,13 +452,15 @@ You need:
 
 - 2 cans (15 ounces each) kidney beans, drained and rinsed
 
-- 1 1/2 teaspoons salt and black pepper
+- 1 1/2 teaspoons salt
+
+- black pepper, to taste
 
 Steps:
 
-1.  Pat the beef dry and season it with salt. Heat 1 tablespoon oil in a Dutch oven over medium-high heat.
+1.  Pat the beef dry and season it with the salt and some black pepper. Heat 1 tablespoon oil in a Dutch oven over medium-high heat.
 
-2.  Brown the beef in two batches, turning the cubes so each side browns, about 4 minutes a side, until deep brown. Move it to a plate.
+2.  Brown the beef in two batches, about 10 minutes each, turning the cubes until every side is deep brown. Move it to a plate.
 
 3.  Lower the heat to medium. Add the remaining oil and the onions. Cook for 8 minutes.
 
@@ -480,6 +484,7 @@ Tips:
 |--------------------------|------------|
 | Browning                 | 20 minutes |
 | Onions, spices and paste | 10 minutes |
+| Coming to a simmer       | 10 minutes |
 | Simmer before beans      | 2 hours    |
 | Simmer with beans        | 20 minutes |
 
@@ -529,7 +534,7 @@ Tips:
 
 - Cut the cubes evenly so they cook at the same rate.
 
-- Scrubbed skins can stay on.
+- Peeling is up to you: scrubbed skins can stay on.
 
 - For three kinds of beans, make [Vegetarian chili](#vegetarian-chili).
 
@@ -545,8 +550,6 @@ Start with [Weeknight chili](#weeknight-chili). It teaches the base that every o
 
 - Have a free Sunday? Make [Slow beef and bean chili](#slow-beef-and-bean-chili).
 
-Cook a recipe twice before you change it, then change one thing at a time.
+Cook a recipe twice before you change it, then change one thing at a time. For more about chili, scan the code or open [the Wikipedia page](https://en.wikipedia.org/wiki/Chili_con_carne).
 
 ![https://en.wikipedia.org/wiki/Chili_con_carne](chili-book-v1-assets/qr-more-about-chili.png)
-
-more-about-chili

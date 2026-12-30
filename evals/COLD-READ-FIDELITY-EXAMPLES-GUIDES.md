@@ -16,7 +16,7 @@ Setup: Start in the root of this repo. Put this before every command (pandoc and
 export PATH="$HOME/.local/bin:$PATH" OUT="$TMPDIR/fidelity"
 ```
 
-Then export everything once. It takes under a minute. Each doc gets its own formats, and a PNG of every page. The two books also get a PNG of every sheet of the folded booklet:
+Then export everything once. It takes about a minute and a half. Each doc gets its own formats, a PNG of every page, and the same pages four to a sheet. The two books also get every side of the folded booklet, both ways:
 
 ```
 mkdir -p "$OUT"
@@ -24,12 +24,15 @@ for w in examples guides; do
   for d in $(smitten docs list --workspace $w --json | grep -oE '"doc": *"[^"]+"' | cut -d'"' -f4 | sort -u); do
     smitten export "$d" --workspace $w --out "$OUT" >/dev/null || echo "FAILED: $d"
     smitten export "$d" --workspace $w --out "$OUT" --format png >/dev/null || echo "FAILED as png: $d"
+    smitten export "$d" --workspace $w --out "$OUT" --per-image 4 >/dev/null || echo "FAILED four to a sheet: $d"
   done
 done
 for d in fry-say-less-better-more clawd-and-smol-fry; do
   smitten export "$d" --workspace examples --out "$OUT" --format png-booklet >/dev/null || echo "FAILED as png-booklet: $d"
+  smitten export "$d" --workspace examples --out "$OUT" --format png-booklet --per-image 4 >/dev/null || echo "FAILED as png-booklet, four to a sheet: $d"
 done
 for p in "$OUT"/*/*-png "$OUT"/*/*-png-booklet; do echo "$(ls "$p" | wc -l) pages  $p"; done
+ls "$OUT"/*/*-4-per-image/*.png | wc -l   # the sheets of four
 ```
 
 From here on, everything you check is in `$OUT`. A `FAILED` line is your first finding.
@@ -38,7 +41,7 @@ From here on, everything you check is in `$OUT`. A `FAILED` line is your first f
 
 Write this down before you open a page, and stop when it says done:
 
-- The numbers: how many docs, how many pages, how many sheets of four to scan. The list above gives the pages. At the end, add how many sheets you scanned and how many pages you opened alone. "I looked at every page" is not a number.
+- The numbers: how many docs, how many pages, how many sheets of four to scan. The list above gives the pages, and its last line the sheets. At the end, add how many sheets you scanned and how many pages you opened alone. "I looked at every page" is not a number.
 - Every doc exported, and every sheet scanned.
 - No page is the wrong shape, and none is blank by accident.
 - Every doc with an `intake.smit.json` has its loss measured.
@@ -68,18 +71,10 @@ This is the big one. Open the PNG files and look at them. For every page, ask:
 
 `sips -g pixelWidth -g pixelHeight "<page>.png"` gives the shape. There is no one right size: a page of `fry-say-less-better-more` is 946 x 1224, `chili-card` is 720 x 432, `smitten-slides` is 1920 x 1080. Ask whether the shape fits the thing the doc is.
 
-Scan first, then look. This puts the pages of every doc on sheets of four, with their numbers, in `$OUT/look`. Run it as it is:
+Scan first, then look. The pages of every doc are on sheets of four, each with its number, in the folders that end in `-4-per-image`:
 
 ```
-mkdir -p "$OUT/look"
-for p in "$OUT"/*/*-png "$OUT"/*/*-png-booklet; do
-  n=$(ls "$p" | wc -l)
-  for i in $(seq 1 4 $n); do
-    typst compile --root / cmd/smitten/export/look.typ "$OUT/look/$(basename "$p" -png)-$i.png" \
-      --input doc="$p" --input from=$i --input to=$((i + 3 < n ? i + 3 : n))
-  done
-done
-ls "$OUT/look" | wc -l
+ls "$OUT"/*/*-4-per-image/*.png
 ```
 
 Look at every sheet. For anything that looks wrong, open the real page by itself. **A sheet is never the evidence.** On a sheet you can see a stranded heading, a cut-off picture or a blank page. You cannot read the body text.
@@ -88,9 +83,13 @@ Look at every sheet. For anything that looks wrong, open the real page by itself
 
 ```
 soffice --headless --convert-to pdf --outdir "$OUT/pptx" "$OUT/smitten-slides/smitten-slides-v1.pptx"
+cat > "$OUT/pptx/four.typ" <<'END'
+#set page(width: auto, height: auto, margin: 6pt, fill: gray)
+#grid(columns: 2, gutter: 6pt, ..range(int(sys.inputs.from), int(sys.inputs.to) + 1)
+  .map(n => image("smitten-slides-v1.pdf", page: n, width: 480pt)))
+END
 for i in 1 5 9 13; do
-  typst compile --root / cmd/smitten/export/look.typ "$OUT/look/pptx-$i.png" \
-    --input doc="$OUT/pptx/smitten-slides-v1.pdf" --input from=$i --input to=$((i + 3 < 15 ? i + 3 : 15))
+  typst compile "$OUT/pptx/four.typ" "$OUT/pptx/slides-$i.png" --input from=$i --input to=$((i + 3 < 15 ? i + 3 : 15))
 done
 unzip -p "$OUT/smitten-slides/smitten-slides-v1.pptx" ppt/theme/theme1.xml | grep -o 'latin typeface="[^"]*"' | sort -u
 ```
@@ -102,12 +101,12 @@ unzip -p "$OUT/smitten-slides/smitten-slides-v1.pptx" ppt/theme/theme1.xml | gre
 
 Some things show only in print, not in a page's own PNG:
 
-- **The fold.** `<book>-v1-png-booklet` holds the sheets of the folded booklet as they print. Are the two covers together on sheet 1, and is anything cut off at the fold or the edge? The pages are out of order on purpose. `clawd-booklet` is drawn two pages to a sheet, so its own PNG pages show its fold.
-- **The page made larger by `--sheet`.** It is a PDF only. `look.typ` reads a PDF too: `fry-say-less-better-more` has one, with as many pages as its PNG folder.
+- **The fold.** `<book>-v1-png-booklet` holds the sheets of the folded booklet as they print. Are the two covers together on sheet 1, and is anything cut off at the fold or the edge? The pages are out of order on purpose.
+- **The page made larger by `--sheet`.** It is a PDF only, so it is on no sheet of four. `fry-say-less-better-more` has one, with as many pages as its PNG folder. Open the PDF itself. If you cannot, this makes a picture of page 1:
 
 ```
-typst compile --root / cmd/smitten/export/look.typ "$OUT/look/us-letter-1.png" \
-  --input doc="$OUT/fry-say-less-better-more/fry-say-less-better-more-v1-us-letter.pdf" --input from=1 --input to=4
+echo "#set page(width: auto, height: auto, margin: 0pt)
+#image(\"$OUT/fry-say-less-better-more/fry-say-less-better-more-v1-us-letter.pdf\", page: 1)" | typst compile --root / - "$OUT/us-letter-1.png"
 ```
 
 If you could not look at something, write "not checked" and why. That is a finding, not a skip.
@@ -116,7 +115,7 @@ If you could not look at something, write "not checked" and why. That is a findi
 
 A doc brought in from an old file keeps every word the old file had. One doc has a record of that: `examples/documents/strunk-elements-of-style/v1/intake.smit.json`. It names the source, maps each section to its pages, and holds four flags.
 
-That is one doc out of 21. Say so plainly in the report: the words of the other 20 were not checked against anything.
+That is one doc out of 22. Say so plainly in the report: the words of the other 21 were not checked against anything.
 
 1. For each flag: answered, or still open? A flag nobody answered is the finding.
 2. Take the number from the tool. Do not count words by eye:
@@ -154,7 +153,7 @@ Report format, short, blunt, no preamble. Save it in the repo's `evals/reports/`
 
 1. The numbers you wrote down, and the result: docs, pages, sheets scanned, pages opened alone, and what was not checked
 2. What is wrong, worst first: the doc, the page number, the fault, and what the person who gets it would think. Then the clean docs, one line each
-3. The intake record, flag by flag, answered or open, with the `compare` number, and that this is one doc of 21
+3. The intake record, flag by flag, answered or open, with the `compare` number, and that this is one doc of 22
 4. The docs that were brought in and have no record
 5. The places a round made a doc shorter and worse, five at most. If there are fewer, say how many
 6. What the gates found, what they missed, and which three docs you ran them on

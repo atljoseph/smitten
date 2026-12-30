@@ -2,6 +2,7 @@
   "type": "reviewer",
   "description": "A believer at the Christmas table: is the ending reverent and glad",
   "weight": "standard",
+  "disposition": "fair",
   "reads": {
     "export": "png"
   },

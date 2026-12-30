@@ -73,7 +73,7 @@ func (j *job) layOut(stage, file, dest, format string, sheets []sheet) error {
 	}
 	args, pictures := []string{"compile", "--root", "."}, settings.PageFiles(format) != ""
 	if pictures {
-		args = append(append(args, j.pngArgs()...), "_sheets.typ", "out-{0p}.png")
+		args = append(append(args, pngArgs(float64(j.pagePixels()))...), "_sheets.typ", "out-{0p}.png")
 	} else {
 		args = append(args, "_sheets.typ", "sheets.pdf")
 	}

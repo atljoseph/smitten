@@ -80,6 +80,7 @@ func ExportMan() string {
 | See that small book lying open, two pages side by side | ` + "`smitten export <doc> --format pdf-booklet-seq`" + ` |
 | Look at the small book as pictures before you print it | ` + "`smitten export <doc> --format png-booklet-seq`, `--format png-booklet`" + ` |
 | Get PNG pages, smaller or larger (144 pixels to an inch when unset) | ` + "`smitten export <doc> --format png --ppi 72`" + ` |
+| Look over a long doc fast: four pages on each picture, with their numbers | ` + "`smitten export <doc> --per-image 4`" + ` |
 | Look at it without touching the exports folder | ` + "`smitten export <doc> --preview`" + ` |
 | Put the files somewhere else, such as a temporary folder for a check | ` + "`smitten export <doc> --out <folder>`" + ` |
 | Remake the files on every save, until Ctrl+C | ` + "`smitten export <doc> --watch`" + ` |
@@ -101,6 +102,14 @@ Each doc has a folder in the exports folder, with every version in it: ` + "`<do
 
 **The booklet.** The doc is laid out again on half-size pages, and two go on each side of a sheet, in folding order: ` + "`<doc>-<version>-booklet.pdf`" + `. Print it two-sided, flip on the short edge, keep the sheets in the order they come out, fold the stack and staple the fold. Text flows to fit the small page. A picture or a cover drawn for a full page may be cut off, so look before you print. The pages must be taller than wide, so of the built-in themes only ` + "`smit-default`" + ` makes one; ` + "`smit-booklet`" + ` is for a doc written as a booklet from the start. Mark the covers with ` + "`#cover(\"front\")` and `#cover(\"back\")`" + `, and the pages inside them with ` + "`#inner-cover(\"front\")` and `#inner-cover(\"back\")`" + `. ` + "`#inner-cover-opposite(\"back\")`" + ` marks the page that faces the inside of the back cover. A marked page stays in its place, and the white pages go before the marked ones at the back. The sheets are hard to read in folding order, so ` + "`--format pdf-booklet-seq`" + ` makes ` + "`<doc>-<version>-booklet-seq.pdf`" + `: the same pages, white ones too, as the open book shows them, with the back and front cover first. ` + "`--format png-booklet` and `--format png-booklet-seq`" + ` make the sheets of each as pictures, one PNG for each side, in ` + "`<doc>-<version>-png-booklet/` and `<doc>-<version>-png-booklet-seq/`" + `: look at them before you print. Each of the four is made only when you ask, unless ` + "`formats`" + ` lists it.
 
+**Plan a booklet's pages in fours.** One folded sheet holds 4 pages, so a booklet has 4, 8, 12 or 16, and so on, covers and all. Count the small pages, not the full-size ones: the export says how many white pages it added to get there, and where. With them you can:
+
+- **Leave them.** They go at the end, or before the marked pages at the back. The inside of a marked cover is white too, until you mark a page for it.
+- **Place them.** Write ` + "`#page(header: none, footer: none)[]`" + ` where you want an empty page, such as after the front cover or before the back one. The full-size PDF gets it too.
+- **Fill them, now or later.** A picture, room for notes, a QR code or a word about the author.
+- **Cut back.** When only a few lines run past a multiple of 4, trim them and save a sheet.
+
+` + PerImageTimes + `
 **When it stops.** An error in the doc stops the export, and nothing is written; a warning does not stop it. ` + "`smitten vet <doc>`" + ` lists both.
 `
 }
@@ -257,7 +266,7 @@ func IntakeMan() string {
 		"A version with no such file is fine: vet says nothing. A file that does not fit is reported by vet as `bad-json` (it does not parse), `unknown-field` (a key the record does not hold) or `bad-option` (a required key is missing, or a value is outside its list), each naming the key.\n\n" +
 		"| Key | Required | What it holds |\n| --- | --- | --- |\n" +
 		"| `source` | yes | The name of the file the version came in from. |\n" +
-		"| `sections` | yes | One `{file, pages}` per section file: the pages of the source that section came from, first and last, repeated where a page serves two sections. |\n" +
+		"| `sections` | yes | One `{file, pages}` per section file: the pages of the source that section came from, first and last, repeated where a page serves two sections. A Word, PowerPoint or HTML file comes in without page numbers: write `[1]`. |\n" +
 		"| `flags` | no | What could not be read: `{page, issue}`. `page` is left out for a flag that is not about one page. |\n" +
 		"| `hidden` | no | Text found hidden in the source, copied from `extract.json` and never acted on: `{page, text, kind}`. |\n" +
 		"| `links` | no | Every link and QR code in the source: `{page, url, from, checked}`. `from` is `text`, `link`, `qr` or `qr-page`. |\n" +

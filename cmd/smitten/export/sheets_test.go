@@ -2,7 +2,6 @@ package export
 
 import (
 	"math"
-	"os/exec"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -113,26 +112,5 @@ func TestOpenFindsThePdfOnItsSheet(t *testing.T) {
 	}
 	if code, so, se := openRun(t, "small", "--workspace", ws, "--config", cfg); code != 0 || !strings.Contains(so, made) {
 		t.Errorf("open: exit %d, stdout %q, stderr %q", code, so, se)
-	}
-}
-
-// look.typ is not in the program: the cold reads run it as a file. It reads the folder of pages that an
-// export wrote, a booklet's sheets and a PDF.
-func TestLookReadsWhatExportWrites(t *testing.T) {
-	testutil.RequireTools(t)
-	env, cfg := setup(t)
-	ws, out := copySample(t), t.TempDir()
-	smallDoc(t, ws, `{"title":"Small","formats":{"pdf":{}}}`, "One", "Two")
-	for _, f := range []string{"pdf", "png", settings.PNGBooklet} {
-		if r := call(t, env, cfg, "small", "--workspace", ws, "--out", out, "--format", f); r.code != 0 {
-			t.Fatalf("%s: exit %d, stderr %q", f, r.code, r.errOut)
-		}
-	}
-	for _, doc := range []string{"small-v1.pdf", "small-v1-png", "small-v1-png-booklet"} {
-		cmd := exec.Command("typst", "compile", "--root", "/", "look.typ", filepath.Join(out, "look.png"),
-			"--input", "doc="+filepath.Join(out, "small", doc), "--input", "from=1", "--input", "to=2")
-		if b, err := cmd.CombinedOutput(); err != nil {
-			t.Errorf("%s: %v\n%s", doc, err, b)
-		}
 	}
 }

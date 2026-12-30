@@ -35,7 +35,7 @@ You have seen good code go wrong. Be hard on the code and fair to the people.
 
 ## Part 1: run it (10 min)
 
-Run `./test.sh`: every test, then `go vet`. Note how long it took, and what failed or was skipped. Then run smitten from the code, `go run -tags dev . <command>`, with `start-here`, `docs list --workspace examples` and `vet chili-book --workspace examples`.
+Run `./test.sh`: every test, then `go vet`. Note how long it took, and what failed or was skipped. Then run smitten from the code, `go run -tags dev . <command>`, with `start-here`, `docs list --workspace examples` and `vet chili-book --workspace examples`. `go run` always ends with 1 when a command fails: to see smitten's own exit code, build it first.
 
 ## Part 2: read it (35 min)
 

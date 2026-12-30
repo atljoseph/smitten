@@ -37,5 +37,5 @@ Steps:
 Tips:
 
 - Cut the cubes evenly so they cook at the same rate.
-- Scrubbed skins can stay on.
+- Peeling is up to you: scrubbed skins can stay on.
 - For three kinds of beans, make #link(<vegetarian-chili>)[Vegetarian chili].

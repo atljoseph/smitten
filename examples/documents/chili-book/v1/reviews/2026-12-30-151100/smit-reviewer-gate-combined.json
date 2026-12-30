@@ -1,0 +1,80 @@
+{
+  "reviewer": "smit-reviewer-gate-combined",
+  "manuscriptHash": "e18eec8a41c6029177c7f254cf7a68ece61e749c9c6900f48cf83e9645ec5548",
+  "from": "iterate",
+  "reads": "export:png",
+  "findings": [
+    {
+      "where": "Start here > How to use this book, and Black bean chili, step 3",
+      "quote": "On a home stove, use medium-high for a boil.",
+      "issue": "The rule says medium-high for a boil, and the black bean step boils hard over high heat.",
+      "fix": "Say in the rule that the hard boil of dried beans is at high heat.",
+      "severity": "must",
+      "hat": "smit-reviewer-gate-skeptic",
+      "decision": "accept"
+    },
+    {
+      "where": "Pantry and tools > Canned or dried beans",
+      "quote": "Boil kidney beans for 30 minutes.",
+      "issue": "A reader cannot tell whether the 30-minute boil is part of the 60 to 90 minutes in the table.",
+      "fix": "Name the column for what the text says: the simmer comes after the boil.",
+      "severity": "must",
+      "hat": "smit-reviewer-gate-skeptic",
+      "decision": "accept"
+    },
+    {
+      "where": "Black bean chili",
+      "quote": "1 hour 45 minutes, plus soaking",
+      "issue": "The steps add up to about 90 minutes. Turned down: Start here says the cook time counts the wait for a pot to boil.",
+      "fix": "Say where the rest of the time goes.",
+      "severity": "should",
+      "hat": "smit-reviewer-gate-skeptic",
+      "decision": "reject"
+    },
+    {
+      "where": "Vegetarian chili, tips",
+      "quote": "Add a square (1 ounce) of dark chocolate with the tomatoes for depth.",
+      "issue": "The chocolate is not in the You need list. Turned down: it is a tip, to take or leave, and the book says to read a recipe through first.",
+      "fix": "Add it to the list as optional.",
+      "severity": "should",
+      "hat": "smit-reviewer-gate-skeptic",
+      "decision": "reject"
+    },
+    {
+      "where": "What to cook next, last paragraph",
+      "quote": "The code opens more about chili on Wikipedia.",
+      "issue": "It does not say to scan the code.",
+      "fix": "Say to scan it.",
+      "severity": "should",
+      "hat": "smit-reviewer-gate-skeptic",
+      "decision": "accept"
+    },
+    {
+      "where": "What to cook next, page 12, under the QR code",
+      "quote": "more-about-chili",
+      "issue": "The words under the code are the name of the link, not words for a reader.",
+      "fix": "Take them out. The line above says what the code opens.",
+      "severity": "should",
+      "hat": "smit-reviewer-gate-layout",
+      "decision": "accept"
+    },
+    {
+      "where": "Page 12, header",
+      "quote": "What to cook next",
+      "issue": "The header names the last part, and the page starts with the sweet potato recipe. Turned down: both are on the page, and the header names the part that starts there.",
+      "fix": "Name Recipes in the header.",
+      "severity": "should",
+      "hat": "smit-reviewer-gate-layout",
+      "decision": "reject"
+    },
+    {
+      "where": "Pantry and tools, bean table, page 4",
+      "quote": "White (navy or cannellini)",
+      "issue": "The name breaks across two lines and its words are spread wide.",
+      "fix": "Widen the first column.",
+      "severity": "should",
+      "hat": "smit-reviewer-gate-layout",
+      "decision": "accept"
+    }
+  ]
+}

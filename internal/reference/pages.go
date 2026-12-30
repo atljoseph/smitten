@@ -120,6 +120,9 @@ func commandsPage() (string, error) {
 				fmt.Fprintf(&b, "| `--%s` | %s | %s | %s |\n", f.Name, f.Type, def, f.Text)
 			}
 		}
+		if e.Name == "export" {
+			b.WriteString("\n" + PerImageTimes)
+		}
 	}
 	specs, err := tools.Specs()
 	if err != nil {

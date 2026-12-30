@@ -1,7 +1,7 @@
 {
   "date": "2026-12-27",
   "title": "Fry Say Less Better More",
-  "reviewers": ["combined-voice", "combined-strangers", "combined-rules", "combined-look"],
+  "reviewers": ["combined-voice", "combined-strangers", "ceo", "combined-rules", "combined-look"],
   "authors": ["Joseph Gill"],
   "theme": "smit-default",
   "text": { "font": "smit-book", "size": "15.5pt", "h1": "84pt", "h2": "28pt", "h3": "19pt" },

@@ -14,6 +14,9 @@ func referencePages() error {
 	if err != nil {
 		return err
 	}
+	if pages["reviewers.md"], err = reviewersPage("examples", "guides"); err != nil {
+		return err
+	}
 	for name, text := range pages {
 		if err := os.WriteFile(filepath.Join("guides/reference", name), []byte(text), 0o644); err != nil {
 			return err

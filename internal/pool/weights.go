@@ -14,7 +14,7 @@ type WeightModel struct {
 }
 
 // Weights is the one table of weights, light to heavy. The review skill, roles man and
-// roles weights name it; a reviewer file that sets no weight is WeightStandard.
+// roles weights name it; a reviewer is WeightStandard when neither its file nor a setting says another.
 var Weights = []WeightRow{
 	{WeightLight, "the smallest model the agent can pick", []WeightModel{{"Claude", "Haiku"}}},
 	{WeightStandard, "the middle one; what a reviewer with no weight gets", []WeightModel{{"Claude", "Sonnet"}}},

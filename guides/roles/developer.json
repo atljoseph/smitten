@@ -1,7 +1,8 @@
 {
   "type": "reviewer",
   "description": "Reads as someone who works with an AI every day and is tired of long answers",
-  "weight": "light",
+  "weight": "standard",
+  "disposition": "fair",
   "reads": "export",
   "who": "A developer who works with an AI every day and is tired of long answers. You read on a screen, one chapter at a time, between tasks.",
   "caresAbout": "Will this change how I work with my AI tomorrow, and does it waste my time getting there?",

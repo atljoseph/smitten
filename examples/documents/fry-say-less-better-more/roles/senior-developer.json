@@ -3,6 +3,7 @@
   "description": "A shrewd senior developer: tests each rule against real work and doubts every claim",
   "extends": "smit-reviewer-what-if",
   "weight": "standard",
+  "disposition": "hard",
   "reads": {"export": "png"},
   "who": "A shrewd senior developer. Has used AI coding tools all day for years, has seen many lists of prompt rules, and trusts none of them without a reason.",
   "caresAbout": "Would these rules hold up in real work, or make the AI worse?",

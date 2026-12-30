@@ -13,5 +13,6 @@
     }
   ],
   "feedback": [],
-  "reviewers": []
+  "reviewers": [],
+  "noReviewers": "this version names none. A review then uses a default set (smitten skills show review), and --reviewer <name> gives the prompt of any one"
 }

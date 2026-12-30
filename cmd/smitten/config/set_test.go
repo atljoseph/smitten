@@ -111,6 +111,7 @@ func TestSet(t *testing.T) {
 		args []string
 	}{
 		{"easy, fair, hard or roast", []string{"reviewerDispositionDefault", "harsh"}},
+		{"light, standard or heavy", []string{"reviewerWeightDefault", "opus"}},
 		{`no setting "nope"`, []string{"nope", "x"}},
 		{"openCmdDefault is not a setting of work.smit.json; it goes in your own user.smit.json", []string{"openCmdDefault", "zed", "--workspace", ws}},
 		{"openCmdDefault is not a setting of doc.smit.json", []string{"openCmdDefault", "zed", "--doc", "guide"}},
@@ -123,6 +124,8 @@ func TestSet(t *testing.T) {
 		{`no version "v9"`, []string{"current", "v9", "--doc", "guide"}},
 		{"needs a current version", []string{"current", "", "--doc", "guide"}},
 		{`no workspace is called "b"`, []string{"default", "b"}},
+		{"there is no smitten program in", []string{"install", filepath.Join(t.TempDir(), "gone")}},
+		{"there is no smitten program in", []string{"install", t.TempDir()}},
 		{"one setting and its value", []string{"openCmdDefault", "zed", "{file}"}}, // not in quotes
 		{"one setting and its value", []string{"openCmdDefault"}},
 	} {
@@ -132,6 +135,21 @@ func TestSet(t *testing.T) {
 			is(f, before[i])
 		}
 	}
+
+	// The folder of the program is taken when the program is in it.
+	bin := t.TempDir()
+	if err := os.WriteFile(filepath.Join(bin, "smitten"), nil, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	set(0, "install", bin)
+	set(0, "install", "")
+
+	// The weight goes where the disposition goes.
+	set(0, "reviewerWeightDefault", "light", "--workspace", ws)
+	if b, err := os.ReadFile(work); err != nil || !strings.Contains(string(b), `"reviewerWeightDefault": "light"`) {
+		t.Errorf("work.smit.json is %s, %v", b, err)
+	}
+	set(0, "reviewerWeightDefault", "", "--workspace", ws)
 
 	// A file with a mistake in it is left alone.
 	for _, bad := range []string{`{"broken`, `{"reviewerDispositionDefault": "hard", "nope": 1}`} {

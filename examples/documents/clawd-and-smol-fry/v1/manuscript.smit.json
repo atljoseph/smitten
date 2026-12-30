@@ -35,6 +35,10 @@
     "pdf": {
       "papersize": "us-letter"
     },
+    "pdf-booklet": {
+      "papersize": "us-letter"
+    },
+    "pdf-booklet-seq": {},
     "html": {
       "folder": true
     },

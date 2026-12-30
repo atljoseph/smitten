@@ -3,6 +3,7 @@ package export
 import (
 	"bytes"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"image/png"
 	"os"
@@ -221,7 +222,10 @@ func (j *job) drawings(p *assemble.Prepared, ext string, want int) ([]drawing, e
 		failed = nil
 		_, stderr, err := tools.Run(typst, args, dir, j.s.c.Env, nil)
 		if err != nil {
-			failed = fmt.Errorf("typst failed: %v: %s", err, strings.TrimSpace(string(stderr)))
+			failed = fmt.Errorf("typst failed: %w: %s", err, strings.TrimSpace(string(stderr)))
+			if errors.Is(err, tools.ErrTooLong) {
+				return nil, failed
+			}
 			continue
 		}
 		pages, _ := filepath.Glob(filepath.Join(dir, "out-*."+ext))

@@ -27,8 +27,13 @@ type Settings struct {
 	Web     Web
 	// Iterator is the iterator role iterate edits as; "" when none is named.
 	Iterator string
-	// ReviewerDispositionDefault is the temper of the reviewers whose own file sets none; "" when no level sets one.
-	ReviewerDispositionDefault string
+}
+
+// take sets a value when the layer names it.
+func take[T any](to **T, from *T) {
+	if from != nil {
+		*to = from
+	}
 }
 
 // Merge runs the cascade over layers given from the least local to the most local.
@@ -43,9 +48,6 @@ func Merge(layers ...*Layer) Settings {
 		}
 		if l.Iterator != nil {
 			s.Iterator = *l.Iterator
-		}
-		if l.ReviewerDispositionDefault != nil {
-			s.ReviewerDispositionDefault = *l.ReviewerDispositionDefault
 		}
 		if l.OutDir != nil {
 			s.OutDir = *l.OutDir
@@ -72,53 +74,29 @@ func Merge(layers ...*Layer) Settings {
 				s.Text.Font = &f
 			}
 		}
-		if l.QR != nil && l.QR.Size != nil {
-			s.QR.Size = l.QR.Size
+		if q := l.QR; q != nil {
+			take(&s.QR.Size, q.Size)
+			take(&s.QR.CaptionSize, q.CaptionSize)
+			take(&s.QR.CaptionWrap, q.CaptionWrap)
+			take(&s.QR.CaptionWidth, q.CaptionWidth)
+			take(&s.QR.CaptionAlign, q.CaptionAlign)
+			take(&s.QR.LabelSize, q.LabelSize)
+			take(&s.QR.LabelWrap, q.LabelWrap)
+			take(&s.QR.LabelWidth, q.LabelWidth)
+			take(&s.QR.LabelAlign, q.LabelAlign)
 		}
-		if l.QR != nil && l.QR.CaptionSize != nil {
-			s.QR.CaptionSize = l.QR.CaptionSize
-		}
-		if l.QR != nil && l.QR.CaptionWrap != nil {
-			s.QR.CaptionWrap = l.QR.CaptionWrap
-		}
-		if l.QR != nil && l.QR.CaptionWidth != nil {
-			s.QR.CaptionWidth = l.QR.CaptionWidth
-		}
-		if l.QR != nil && l.QR.CaptionAlign != nil {
-			s.QR.CaptionAlign = l.QR.CaptionAlign
-		}
-		if l.Image != nil && l.Image.CaptionSize != nil {
-			s.Image.CaptionSize = l.Image.CaptionSize
-		}
-		if l.Image != nil && l.Image.CaptionWrap != nil {
-			s.Image.CaptionWrap = l.Image.CaptionWrap
-		}
-		if l.Image != nil && l.Image.CaptionWidth != nil {
-			s.Image.CaptionWidth = l.Image.CaptionWidth
-		}
-		if l.Image != nil && l.Image.CaptionAlign != nil {
-			s.Image.CaptionAlign = l.Image.CaptionAlign
-		}
-		if l.QR != nil && l.QR.LabelSize != nil {
-			s.QR.LabelSize = l.QR.LabelSize
-		}
-		if l.QR != nil && l.QR.LabelWrap != nil {
-			s.QR.LabelWrap = l.QR.LabelWrap
-		}
-		if l.QR != nil && l.QR.LabelWidth != nil {
-			s.QR.LabelWidth = l.QR.LabelWidth
-		}
-		if l.QR != nil && l.QR.LabelAlign != nil {
-			s.QR.LabelAlign = l.QR.LabelAlign
+		if im := l.Image; im != nil {
+			take(&s.Image.Width, im.Width)
+			take(&s.Image.CaptionSize, im.CaptionSize)
+			take(&s.Image.CaptionWrap, im.CaptionWrap)
+			take(&s.Image.CaptionWidth, im.CaptionWidth)
+			take(&s.Image.CaptionAlign, im.CaptionAlign)
 		}
 		for k, v := range l.Links {
 			if s.Links == nil {
 				s.Links = map[string]string{}
 			}
 			s.Links[k] = v
-		}
-		if l.Image != nil && l.Image.Width != nil {
-			s.Image.Width = l.Image.Width
 		}
 		if l.Colors != nil {
 			if l.Colors.Accent != nil {
@@ -352,7 +330,12 @@ func AbsFrom(home, dir, p string) string {
 func ListDocs(ws string) []string { return listMarked(SrcDir(ws), "doc.smit.json") }
 
 // ListVersions returns the versions in a doc: folders holding manuscript.smit.json.
-func ListVersions(docDir string) []string { return listMarked(docDir, "manuscript.smit.json") }
+// They are in number order, v2 before v10, so the last one is the newest in every command.
+func ListVersions(docDir string) []string {
+	out := listMarked(docDir, "manuscript.smit.json")
+	sort.Slice(out, func(i, j int) bool { return versionLess(out[i], out[j]) })
+	return out
+}
 
 func listMarked(dir, marker string) []string {
 	ents, _ := os.ReadDir(dir)

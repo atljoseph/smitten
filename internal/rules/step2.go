@@ -11,6 +11,7 @@ var (
 	QRAsPicture       = register("qr-as-picture", Error, "A #pic whose image file is a QR code, instead of #pic(\"qr:<link>\")")
 	UnusedAlias       = register("unused-alias", Warning, "An alias this manuscript or its doc declares that nothing uses")
 	MissingAssetEntry = register("missing-asset-entry", Warning, "An image with no assets.smit.json entry, or an entry with no image")
+	EmptyDoc          = register("empty-doc", Warning, "A doc that holds only headings, so its export is a page with a title")
 	OpenTodo          = register("open-todo", Warning, "A line that starts with TODO:")
 	UnknownLink       = register("unknown-link", Error, "A #go or #qr call names a link that links in manuscript.smit.json does not define")
 	MovedSetting      = register("moved-setting", Warning, "A setting that this file no longer sets, or that has a new name; the message says what to do")

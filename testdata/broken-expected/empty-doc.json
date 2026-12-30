@@ -1,0 +1,18 @@
+{
+  "doc": "d",
+  "version": "v1",
+  "contextHash": "a9f983cdf9264ab9f6f4fd386cea29829b623df372474bb7e7e98f58baba7f6c",
+  "context": "// Only headings, comments and blank lines: nothing to read.\n= T\n\n/* a note\nto myself */\n== Part one\n",
+  "ok": true,
+  "errors": [],
+  "warnings": [
+    {
+      "rule": "empty-doc",
+      "file": "manuscript.typ",
+      "message": "the doc holds only headings, no text"
+    }
+  ],
+  "feedback": [],
+  "reviewers": [],
+  "noReviewers": "this version names none. A review then uses a default set (smitten skills show review), and --reviewer <name> gives the prompt of any one"
+}

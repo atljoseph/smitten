@@ -2,7 +2,7 @@
 // The frame: a border whose corners curve in, inset from the page edge.
 #let frame(inset, r, stroke) = place(top + left, layout(size => {
   let (w, h) = (size.width - 2 * inset, size.height - 2 * inset)
-  let k = 0.5523 * r
+  let k = 0.5523 * r // makes a corner a true quarter circle: leave it
   place(top + left, dx: inset, dy: inset, curve(stroke: stroke,
     curve.move((r, 0pt)), curve.line((w - r, 0pt)),
     curve.cubic((w - r, k), (w - k, r), (w, r)), curve.line((w, h - r)),

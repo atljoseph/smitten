@@ -3,6 +3,8 @@ package tools
 
 import (
 	"bytes"
+	"context"
+	"errors"
 	"fmt"
 	"os"
 	"os/exec"
@@ -11,6 +13,7 @@ import (
 	"runtime"
 	"strconv"
 	"strings"
+	"time"
 
 	"smitten/internal/cli"
 	"smitten/internal/defaults"
@@ -298,7 +301,7 @@ func Inspect(h Home, name string) Info {
 	if info.Path == "" {
 		return info
 	}
-	out, _, err := Run(info.Path, []string{"--version"}, "", h.Env, nil)
+	out, _, err := RunWithin(min(RunLimit, time.Minute), info.Path, []string{"--version"}, "", h.Env, nil)
 	if err == nil {
 		info.Version = ParseVersion(string(out))
 	}
@@ -334,10 +337,26 @@ func (i Info) Problem() string {
 	return ""
 }
 
+// RunLimit is the longest smitten waits for one run of Typst or Pandoc. The largest documents take well
+// under a minute, so a program that is still going after this is stuck. Tests lower it.
+var RunLimit = 10 * time.Minute
+
+// ErrTooLong is wrapped in the error of a program that was stopped at its limit.
+var ErrTooLong = errors.New("it was stopped")
+
 // Run starts a program with env as its whole environment and returns stdout and stderr.
-// dir is the working folder ("" for the current one).
+// dir is the working folder ("" for the current one). It waits no longer than RunLimit.
 func Run(path string, args []string, dir string, env []string, stdin []byte) (stdout, stderr []byte, err error) {
-	cmd := exec.Command(path, args...)
+	return RunWithin(RunLimit, path, args, dir, env, stdin)
+}
+
+// RunWithin is Run with a limit of its own.
+func RunWithin(limit time.Duration, path string, args []string, dir string, env []string, stdin []byte) (stdout, stderr []byte, err error) {
+	ctx, cancel := context.WithTimeout(context.Background(), limit)
+	defer cancel()
+	cmd := exec.CommandContext(ctx, path, args...)
+	// A program that started another one leaves it holding the output, and Run would wait for that one too.
+	cmd.WaitDelay = time.Second
 	cmd.Dir = dir
 	cmd.Env = env
 	if stdin != nil {
@@ -345,6 +364,8 @@ func Run(path string, args []string, dir string, env []string, stdin []byte) (st
 	}
 	var so, se bytes.Buffer
 	cmd.Stdout, cmd.Stderr = &so, &se
-	err = cmd.Run()
+	if err = cmd.Run(); err != nil && ctx.Err() != nil {
+		err = fmt.Errorf("%w, because it was still running after %s", ErrTooLong, limit)
+	}
 	return so.Bytes(), se.Bytes(), err
 }

@@ -25,12 +25,13 @@ You need:
 - 1 can (28 ounces) crushed tomatoes
 - 2 cups beef stock
 - 2 cans (15 ounces each) kidney beans, drained and rinsed
-- 1 1/2 teaspoons salt and black pepper
+- 1 1/2 teaspoons salt
+- black pepper, to taste
 
 Steps:
 
-+ Pat the beef dry and season it with salt. Heat 1 tablespoon oil in a Dutch oven over medium-high heat.
-+ Brown the beef in two batches, turning the cubes so each side browns, about 4 minutes a side, until deep brown. Move it to a plate.
++ Pat the beef dry and season it with the salt and some black pepper. Heat 1 tablespoon oil in a Dutch oven over medium-high heat.
++ Brown the beef in two batches, about 10 minutes each, turning the cubes until every side is deep brown. Move it to a plate.
 + Lower the heat to medium. Add the remaining oil and the onions. Cook for 8 minutes.
 + Add the garlic, spices and tomato paste. Cook for 2 minutes.
 + Return the beef. Add the tomatoes and stock and bring to a simmer.
@@ -51,6 +52,7 @@ Tips:
     table.hline(),
     [Browning], [20 minutes],
     [Onions, spices and paste], [10 minutes],
+    [Coming to a simmer], [10 minutes],
     [Simmer before beans], [2 hours],
     [Simmer with beans], [20 minutes],
   )]

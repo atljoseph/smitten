@@ -79,7 +79,7 @@ var commands = map[string]command{
 	"export": {
 		Summary: "Exports every doc, one doc, or one version, in all formats or one, to the folder given with --out",
 		Detail:  "With no --out the folder is the workspace's outDir folder (exports/ when unset). The files are <doc>/<doc>-<version>.<format>.",
-		Usage:   "export [<doc> [<version>]] [--format pdf] [--ppi <n>] [--out <folder>] [--preview] [--watch] [--all-versions] [--workspace <name or folder>] [--config <path>]",
+		Usage:   "export [<doc> [<version>]] [--format pdf] [--ppi <n>] [--per-image <n>] [--out <folder>] [--preview] [--watch] [--all-versions] [--workspace <name or folder>] [--config <path>]",
 		Flags:   export.Flags,
 		Run:     export.Run,
 	},
@@ -109,7 +109,7 @@ var commands = map[string]command{
 		Summary:   "Runs rule checks, confirms Pandoc can read the manuscript, finds dead files and lists matching feedback entries",
 		Detail:    "It also lists the configured reviewers (the manuscript's reviewers) with their composed prompts, for the review skill. A review runs those by default, or only the ones the person names; with none configured it runs a default set (roles man). --no-feedback leaves feedback out.",
 		Usage:     "vet [<doc> [<version>]] [--json] [--no-feedback] [--reviewer <name>] [--disposition <easy|fair|hard|roast>] [--workspace <name or folder>] [--config <path>]",
-		JSONShape: "{doc, version, contextHash, context, ok, errors, warnings, feedback, reviewers: array of {name, from, reads, description, weight, composite, members, prompt, skipped}}",
+		JSONShape: "{doc, version, contextHash, context, ok, errors, warnings, feedback, reviewers: array of {name, from, reads, description, weight, weightFrom, disposition, dispositionFrom, composite, members, prompt, skipped}, noReviewers}",
 		Flags:     vet.Flags,
 		Run:       vet.Run,
 	},
@@ -1117,7 +1117,7 @@ func startHereRun(args []string, c cli.IO) int {
 		return session.Fail(c, err)
 	}
 	if s.Workspace == "" {
-		c.Outf("No workspace found, so here is the set-up guide instead of the command tree.\n\n%s\n", manual.FirstRun())
+		c.Outf("No workspace found, so here is the set-up guide instead of the command tree. It is written for an AI agent.\nTo start without one: smitten workspaces new \"my documents\"\n\n%s\n", manual.FirstRun())
 		return 0
 	}
 	c.Outf("%s\n```\n%s```\n", manual.Tasks(), manual.CommandTree())

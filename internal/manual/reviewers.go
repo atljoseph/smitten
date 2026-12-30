@@ -1,6 +1,7 @@
 package manual
 
 import (
+	"cmp"
 	"fmt"
 	"strings"
 
@@ -59,6 +60,19 @@ var OtherBuiltIns = []struct{ Name, Does, Runs string }{
 	{"smit-iterator-strunk-and-white", "Edits for short, plain sentences in the active voice", "When the `iterator` setting names it"},
 }
 
+// StarNote says what a star means, under every table that has one.
+const StarNote = "A star marks a default: the reviewer's own file does not set it, so `reviewerWeightDefault` or `reviewerDispositionDefault` can. A gate takes neither.\n"
+
+// Tuning is the weight and the disposition of a reviewer as its file gives them, with a star before a default,
+// for a table in Markdown.
+func Tuning(r *pool.Reviewer) (weight, disposition string) {
+	return MarkdownStar(review.Starred(cmp.Or(r.Weight, review.Standard), r.Weight == "")),
+		MarkdownStar(review.Starred(cmp.Or(r.Disposition, review.Fair), r.Disposition == ""))
+}
+
+// MarkdownStar keeps a star a star in Markdown.
+func MarkdownStar(s string) string { return strings.ReplaceAll(s, "*", `\*`) }
+
 // DefaultReviewers names the default set: the readers of a review when the manuscript names none.
 func DefaultReviewers() []string {
 	var out []string
@@ -73,12 +87,12 @@ func DefaultReviewers() []string {
 // builtInReviewers is the section of the roles page about them.
 func builtInReviewers() string {
 	var b strings.Builder
-	b.WriteString("\n## The built-in reviewers\n\nEach looks for one kind of failure.\n\n| Reviewer | What it catches | When it runs | Inherits from | Weight | Reads | Source |\n| --- | --- | --- | --- | --- | --- | --- |\n")
+	b.WriteString("\n## The built-in reviewers\n\nEach looks for one kind of failure.\n\n| Reviewer | What it catches | When it runs | Inherits from | Weight | Disposition | Reads | Source |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n")
 	for _, r := range BuiltInReviewers {
-		from, weight, reads := "-", "", "the text"
+		from, weight, disposition, reads := "-", "", "", "the text"
 		if data, ok := starters.Get(starters.Roles, r.Name); ok {
 			if role, _ := pool.ParseReviewer(data, r.Name, r.Name); role != nil {
-				weight = role.Weight
+				weight, disposition = Tuning(role)
 				if role.Extends != "" {
 					from = "`" + role.Extends + "`"
 				}
@@ -94,8 +108,9 @@ func builtInReviewers() string {
 				}
 			}
 		}
-		fmt.Fprintf(&b, "| `%s` | %s | %s | %s | %s | %s | %s |\n", r.Name, r.Catches, r.Runs, from, weight, reads, r.Source)
+		fmt.Fprintf(&b, "| `%s` | %s | %s | %s | %s | %s | %s | %s |\n", r.Name, r.Catches, r.Runs, from, weight, disposition, reads, r.Source)
 	}
+	b.WriteString("\n" + StarNote)
 	b.WriteString("\n### Who each one is\n\n" + whoTheyAre())
 	b.WriteString("\n### Which ones to name\n\nA place to start. Copy the line into `manuscript.smit.json`, then add a reader of your own.\n\n| The doc | The line |\n| --- | --- |\n")
 	for _, d := range ReviewersFor {
@@ -122,7 +137,7 @@ func builtInReviewers() string {
 // reviewerSettings are the things that make a reader who it is, and the field of the file that sets each.
 var reviewerSettings = []struct{ What, Field, Means, Choices string }{
 	{"Looks at", "reads", "What it is given to read", "The text (the default), or an export: " + pool.ReadableChoice() + ". png is the pages as pictures"},
-	{"Weight", "weight", "How large a model reads", weightChoice()},
+	{"Weight", "weight", "How large a model reads", weightChoice() + ". Left out, it is the `reviewerWeightDefault` setting; else standard"},
 	{"Disposition", "disposition", "The temper it reads in", strings.Join(review.DispositionNames(), ", ") + ". Left out, it is the `reviewerDispositionDefault` setting; else fair"},
 	{"Persona", "who", "Who it reads as", "Your own words"},
 	{"Cares about", "caresAbout", "The one question it asks", "Your own words"},
@@ -133,9 +148,6 @@ func weightChoice() string {
 	var out []string
 	for _, w := range pool.Weights {
 		s := w.Weight + " (" + w.Models[0].Model
-		if w.Weight == pool.WeightStandard {
-			s += ", the default"
-		}
 		out = append(out, s+")")
 	}
 	return strings.Join(out, ", ")
@@ -168,8 +180,10 @@ func dispositions() string {
 		"| 6 | `user.smit.json`, your own | the same line | The same, for every workspace on this computer |\n" +
 		"| 7 | Nowhere | nothing to write | Every reviewer is `fair` |\n" +
 		"\n- **A built-in at another level:** a file with `type`, `description`, `extends` and `disposition` is enough (Start from a built-in, below).\n" +
+		"- **Every built-in sets its own,** so 3 to 6 reach only a reader you make, and not one that extends a built-in.\n" +
 		"- **The gates** take only 1 and 2, because one reads after every change.\n" +
-		"- **It is not the weight:** a bigger model is `weight`.\n" +
+		"- **It is not the weight:** a bigger model is `weight`. That is set in the same places, 2 to 6, with `weight` and `reviewerWeightDefault`, and nowhere is `standard`.\n" +
+		"- **To see who set it:** `smitten vet <doc>` puts a star before a weight or a disposition that is a default, and names the file.\n" +
 		"- **To see the words** a reader gets: `smitten vet <doc> --disposition hard --json`.\n")
 	return b.String()
 }
@@ -177,7 +191,7 @@ func dispositions() string {
 // whoTheyAre is one table for the gates and one for the other built-in reviewers: what each looks at, how
 // large a model it takes, who it is and what it cares about. All of it is read from the role files.
 func whoTheyAre() string {
-	const head = "| Reviewer | Looks at | Weight | Persona | Cares about |\n| --- | --- | --- | --- | --- |\n"
+	const head = "| Reviewer | Looks at | Weight | Disposition | Persona | Cares about |\n| --- | --- | --- | --- | --- | --- |\n"
 	var gates, rest strings.Builder
 	for _, r := range BuiltInReviewers {
 		data, _ := starters.Get(starters.Roles, r.Name)
@@ -196,7 +210,8 @@ func whoTheyAre() string {
 		if pool.IsGate(r.Name) {
 			b = &gates
 		}
-		fmt.Fprintf(b, "| `%s` | %s | %s | %s | %s |\n", r.Name, reads, role.Weight, who, cares)
+		weight, disposition := Tuning(role)
+		fmt.Fprintf(b, "| `%s` | %s | %s | %s | %s | %s |\n", r.Name, reads, weight, disposition, who, cares)
 	}
 	return "The gates, one quick look after a change:\n\n" + head + gates.String() + "\nIn a review:\n\n" + head + rest.String()
 }

@@ -1,8 +1,8 @@
 {
   "doc": "d",
   "version": "v1",
-  "contextHash": "c5803d241e0493c87da09c624a4e38757bedfe4bcddc42c75c00ffa162d2ebdd",
-  "context": "= T\n",
+  "contextHash": "e81b14465b9f159d0273750efce58dc7929be41011e8c40e6dbad30a88c35124",
+  "context": "= T\n\nSome text.\n",
   "ok": true,
   "errors": [],
   "warnings": [
@@ -13,5 +13,6 @@
     }
   ],
   "feedback": [],
-  "reviewers": []
+  "reviewers": [],
+  "noReviewers": "this version names none. A review then uses a default set (smitten skills show review), and --reviewer <name> gives the prompt of any one"
 }

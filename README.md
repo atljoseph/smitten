@@ -34,7 +34,7 @@ It works with an AI agent, and it saves tokens: the agent writes only the conten
 </tr>
 </table>
 
-[See all 19 examples](examples/README.md)
+[See all 20 examples](examples/README.md)
 
 The skills and the man pages are inside the program, and the agent loads one only when it needs it.
 
@@ -44,14 +44,15 @@ Each document is kept as Typst source. Typst makes the PDF, PNG and SVG, and a b
 
 Books:
 
-- [Clawd and Smol Fry](examples/exports/clawd-and-smol-fry/clawd-and-smol-fry-v1.pdf): seven short stories about working with an AI. Also as an [EPUB](examples/exports/clawd-and-smol-fry/clawd-and-smol-fry-v1.epub), [Markdown](examples/exports/clawd-and-smol-fry/clawd-and-smol-fry-v1.md), [AsciiDoc](examples/exports/clawd-and-smol-fry/clawd-and-smol-fry-v1.adoc), a [booklet](examples/exports/clawd-booklet/clawd-booklet-v1.pdf) to fold and staple, and a [picture book](examples/exports/clawd-picture-book/clawd-picture-book-v1.pdf).
+- [Clawd and Smol Fry](examples/exports/clawd-and-smol-fry/clawd-and-smol-fry-v1.pdf): seven short stories about working with an AI. Also as an [EPUB](examples/exports/clawd-and-smol-fry/clawd-and-smol-fry-v1.epub), [Markdown](examples/exports/clawd-and-smol-fry/clawd-and-smol-fry-v1.md), [AsciiDoc](examples/exports/clawd-and-smol-fry/clawd-and-smol-fry-v1.adoc), a [booklet](examples/exports/clawd-and-smol-fry/clawd-and-smol-fry-v1-booklet.pdf) to fold and staple, and a [picture book](examples/exports/clawd-picture-book/clawd-picture-book-v1.pdf).
 - [Fry Say Less Better More](examples/exports/fry-say-less-better-more/fry-say-less-better-more-v1-us-letter.pdf): seven rules for your AI. Also as an [EPUB](examples/exports/fry-say-less-better-more/fry-say-less-better-more-v1.epub), [Markdown](examples/exports/fry-say-less-better-more/fry-say-less-better-more-v1.md) and [AsciiDoc](examples/exports/fry-say-less-better-more/fry-say-less-better-more-v1.adoc).
 - [Chili Recipe Book](examples/exports/chili-book/chili-book-v1.pdf): for home cooks who want a good pot of chili without fuss. Also as [Markdown](examples/exports/chili-book/chili-book-v1.md).
 - [The Elements of Style](examples/exports/strunk-elements-of-style/strunk-elements-of-style-v1.pdf): Chapter II, seven rules of usage. It shows how an old document is brought in. Also as [Markdown](examples/exports/strunk-elements-of-style/strunk-elements-of-style-v1.md).
+- [Painted Nail Salon: book of nail design](examples/exports/clawd-fry-nail-styles/clawd-fry-nail-styles-v1.pdf): a picture book of 18 designs, one to a page. Also as [Markdown](examples/exports/clawd-fry-nail-styles/clawd-fry-nail-styles-v1.md).
 
 Smaller things:
 
-- Menus: [Second Barn](examples/exports/clawd-second-barn-menu/clawd-second-barn-menu-v1.pdf), where Fry likes to eat, the [Painted Nail Salon](examples/exports/nail-salon-menu/nail-salon-menu-v1.pdf), and [another](examples/exports/clawd-nail-salon-menu/clawd-nail-salon-menu-v1.pdf) where Fry gets nails done.
+- Menus: [Second Barn](examples/exports/clawd-second-barn-menu/clawd-second-barn-menu-v1.pdf), where Fry likes to eat, the [Painted Nail Salon](examples/exports/nail-salon-menu/nail-salon-menu-v1.pdf), and [another](examples/exports/clawd-fry-nail-salon-menu/clawd-fry-nail-salon-menu-v1.pdf) where Fry gets nails done, with [a picture of every nail style](examples/exports/clawd-fry-nail-salon-menu-2/clawd-fry-nail-salon-menu-2-v1.pdf).
 - Certificates: [Goat's](examples/exports/clawd-goat-certificate/clawd-goat-certificate-v1.pdf) and a [gift certificate](examples/exports/nail-salon-gift-certificate/nail-salon-gift-certificate-v1.pdf).
 - Checklists: the [Clawd and Smol Fry Travel Checklist](examples/exports/clawd-fry-travel-checklist/clawd-fry-travel-checklist-v1.pdf), and [Two Lists](examples/exports/clawd-fry-two-lists/clawd-fry-two-lists-v1.pdf), where Clawd plans and Fry waits.
 - Cards: seven [recipe cards](examples/exports/chili-card/chili-card-v1.pdf) and [Strunk's rules](examples/exports/strunk-rule-cards/strunk-rule-cards-v1.pdf) to cut out.
@@ -137,7 +138,7 @@ smitten logs each command it runs to a file on your computer, one file per day. 
 
 Each of these has more flags: see the reference below.
 
-**To bring in an old Word, PowerPoint, HTML or PDF file, or a website,** open your agent in the workspace, tell it which file or address, and ask: "bring in this document". `smitten docs new <doc> --as v1 --source <file or web address>` pulls the text and pictures out into the version's `extracted/` folder. The agent then writes the sections from them and compares the result with the original word for word, following the `intake` skill (`smitten skills show intake`). A Word or PowerPoint file comes in without its look: to keep that, save it as a PDF too and give your agent both.
+**To bring in an old Word, PowerPoint, HTML or PDF file, or a website,** open your agent in the workspace, tell it which file or address, and ask: "bring in this document". `smitten docs new <doc> --as v1 --source <file or web address>` pulls the text and pictures out into the version's `extracted/` folder. The document holds only a title until the text goes in: copy the files of `extracted/sections/` to `sections/`, and add a line such as `#include "sections/010-start.typ"` to `manuscript.typ` for each. The pictures are already in `assets/`. The agent does this for you, and compares the result with the original word for word, following the `intake` skill (`smitten skills show intake`). A Word or PowerPoint file comes in without its look: to keep that, save it as a PDF too and give your agent both.
 
 ## Words used here
 
@@ -162,6 +163,7 @@ Rounds and review runs are files, so you can stop and pick up later: tell your a
 - [rules.md](guides/reference/rules.md): what vet checks.
 - [themes.md](guides/reference/themes.md): the themes and the formats each makes.
 - [roles.md](guides/reference/roles.md): what a reviewer, a proofreader and an iterator are.
+- [reviewers.md](guides/reference/reviewers.md): who reads each example and guide, how large a model, and in what temper.
 - [starters.md](guides/reference/starters.md): the built-in role starters, each a donor for `roles new --from`.
 
 From the terminal, `smitten man` prints the whole manual and `smitten man list` names its topics.
@@ -182,7 +184,7 @@ On a Mac where Homebrew has no prebuilt package, it builds 19 formulae from sour
 
 3. Go to the folder they landed in: `cd ~/Downloads`.
 
-4. Compare each file's SHA-256 with the digest GitHub shows: `shasum -a 256 <file>`.
+4. Compare each file's SHA-256 with the digest GitHub shows: `shasum -a 256 <file>`. If they differ, do not install it: delete the file and download it again.
 
 5. Install:
 
@@ -206,4 +208,4 @@ On a Mac where Homebrew has no prebuilt package, it builds 19 formulae from sour
 
 ## License
 
-MIT. See [LICENSE](LICENSE). The example `strunk-elements-of-style` is a chapter of William Strunk's own book, which is in the public domain in the United States. The example `clawd-and-smol-fry` and the eight made from it, `fry-say-less-better-more`, `clawd-booklet`, `clawd-picture-book`, `clawd-second-barn-menu`, `clawd-nail-salon-menu`, `clawd-goat-certificate`, `clawd-fry-travel-checklist` and `clawd-fry-two-lists`, the picture in `art/` and the pictures of them in the slides (`guides/smitten-slides`), are not under the MIT license: they are © 2026 Joseph Gill, all rights reserved. See [its LICENSE](examples/documents/clawd-and-smol-fry/LICENSE).
+MIT. See [LICENSE](LICENSE). The example `strunk-elements-of-style` is a chapter of William Strunk's own book, which is in the public domain in the United States. The example `clawd-and-smol-fry` and the eleven made from it, `fry-say-less-better-more`, `clawd-picture-book`, `clawd-second-barn-menu`, `clawd-fry-nail-salon-menu`, `clawd-fry-nail-salon-menu-2`, `clawd-fry-nail-styles`, `clawd-goat-certificate`, `clawd-fry-travel-checklist`, `clawd-fry-two-lists`, `smol-fry-business-cards` and `clawd-hopper-business-cards`, the picture in `art/` and the pictures of them in the slides (`guides/smitten-slides`), are not under the MIT license: they are © 2026 Joseph Gill, all rights reserved. See [its LICENSE](examples/documents/clawd-and-smol-fry/LICENSE).

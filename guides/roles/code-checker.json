@@ -2,6 +2,7 @@
   "type": "reviewer",
   "description": "Checks what the page says about smitten against smitten itself: commands, flags, settings, file names and counts",
   "weight": "heavy",
+  "disposition": "hard",
   "reads": "manuscript",
   "who": "The person who gets the bug report when the page is wrong. Believes the program, not the page, and looks each thing up before saying anything about it.",
   "caresAbout": "Does smitten really do what this says, today?",

@@ -92,7 +92,7 @@ func RunSet(args []string, c cli.IO) int {
 		c.Errf("%s: %s was not changed:\n%s", cmd, file, strings.TrimRight(rules.Lines(found), "\n"))
 		return 2
 	}
-	if why := points(key, value, file, l); why != "" {
+	if why := points(key, value, file, c.HomeDir, l); why != "" {
 		c.Errf("%s: %s was not changed: %s", cmd, file, why)
 		return 2
 	}
@@ -180,9 +180,10 @@ func with(b []byte, level settings.Level, key, value string) ([]byte, error) {
 	return out, err
 }
 
-// points says what is wrong with a setting that names something which is not there, for the two
-// that would stop every command after it: the current version of a doc and the default workspace.
-func points(key, value, file string, l *settings.Layer) string {
+// points says what is wrong with a setting that names something which is not there, for the current
+// version of a doc and the default workspace, which would stop every command after it, and for the folder of
+// the smitten program, which would only fail later, in an agent that looks for it there.
+func points(key, value, file, home string, l *settings.Layer) string {
 	switch {
 	case key == "current" && value == "":
 		return "a doc needs a current version"
@@ -190,6 +191,13 @@ func points(key, value, file string, l *settings.Layer) string {
 		if _, err := os.Stat(filepath.Join(filepath.Dir(file), value, "manuscript.smit.json")); err != nil {
 			return fmt.Sprintf("the doc has no version %q", value)
 		}
+	case key == "install" && value != "":
+		for _, name := range []string{"smitten", "smitten.exe"} {
+			if st, err := os.Stat(filepath.Join(settings.ExpandHome(home, l.Install), name)); err == nil && !st.IsDir() {
+				return ""
+			}
+		}
+		return fmt.Sprintf("there is no smitten program in %s", l.Install)
 	case key == "default" && value != "" && l.Workspaces[value] == "":
 		return fmt.Sprintf("no workspace is called %q; smitten workspaces list shows them", value)
 	}

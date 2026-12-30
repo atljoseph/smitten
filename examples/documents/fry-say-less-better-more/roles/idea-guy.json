@@ -2,6 +2,7 @@
   "type": "reviewer",
   "description": "The idea guy: heart in it, full of ideas, years in software, QA, docs and with customers",
   "weight": "heavy",
+  "disposition": "hard",
   "reads": {
     "export": "png"
   },

@@ -38,10 +38,10 @@ func (l Level) String() string {
 // allowed lists the top-level fields each level takes. Any other field is unknown-field.
 var allowed = map[Level][]string{
 	BuiltIn:    {"theme", "outDir", "formats"},
-	User:       {"workspaces", "systems", "default", "openCmdDefault", "preview", "assets", "install", "theme", "page", "text", "reviewerDispositionDefault", "web", "formats"},
-	Workspace:  {"theme", "srcDir", "outDir", "rolesDir", "themesDir", "headers", "footers", "assets", "page", "colors", "text", "iterator", "reviewerDispositionDefault", "web", "formats"},
-	Doc:        {"current", "assets", "theme", "page", "text", "iterator", "reviewerDispositionDefault", "formats"},
-	Manuscript: {"title", "theme", "reviewers", "proofreaders", "iterator", "reviewerDispositionDefault", "authors", "date", "assets", "page", "colors", "text", "qr", "image", "links", "formats"},
+	User:       {"workspaces", "systems", "default", "openCmdDefault", "preview", "assets", "install", "theme", "page", "text", "reviewerDispositionDefault", "reviewerWeightDefault", "web", "formats"},
+	Workspace:  {"theme", "srcDir", "outDir", "rolesDir", "themesDir", "headers", "footers", "assets", "page", "colors", "text", "iterator", "reviewerDispositionDefault", "reviewerWeightDefault", "web", "formats"},
+	Doc:        {"current", "assets", "theme", "page", "text", "iterator", "reviewerDispositionDefault", "reviewerWeightDefault", "formats"},
+	Manuscript: {"title", "theme", "reviewers", "proofreaders", "iterator", "reviewerDispositionDefault", "reviewerWeightDefault", "authors", "date", "assets", "page", "colors", "text", "qr", "image", "links", "formats"},
 }
 
 // OldOpen is the name openCmdDefault had until 0.0.38. A user file that still has it works, with a warning.
@@ -238,6 +238,8 @@ type Layer struct {
 	Iterator *string `json:"iterator,omitempty"`
 	// ReviewerDispositionDefault is the temper of the reviewers whose own file sets none.
 	ReviewerDispositionDefault *string `json:"reviewerDispositionDefault,omitempty"`
+	// ReviewerWeightDefault is the weight of the reviewers whose own file sets none.
+	ReviewerWeightDefault *string `json:"reviewerWeightDefault,omitempty"`
 
 	// workspace
 	SrcDir    *string `json:"srcDir,omitempty"`
@@ -432,6 +434,9 @@ func validate(l *Layer, level Level, label string) []rules.Finding {
 	}
 	if d := l.ReviewerDispositionDefault; d != nil && !review.ValidDisposition(*d) {
 		bad("reviewerDispositionDefault must be %s, not %q", review.DispositionChoice(), *d)
+	}
+	if w := l.ReviewerWeightDefault; w != nil && !review.ValidWeight(*w) {
+		bad("reviewerWeightDefault must be %s, not %q", review.WeightChoice(), *w)
 	}
 	if l.Date != nil {
 		if _, err := time.Parse("2006-01-02", *l.Date); err != nil {

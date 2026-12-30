@@ -2,6 +2,32 @@
 
 What changed for people who use smitten, newest first. Until 0.0.8 it was called docsmith.
 
+## 0.0.40 (2026-12-30)
+
+- `smitten export <doc> --per-image 4` puts four pages on each picture, with their numbers, so you or your agent can look over a long doc fast. It takes 2 to 9, for `png`, `png-booklet` and `png-booklet-seq`. The pictures go in a folder of their own, `<doc>-<version>-png-4-per-image/`, and your other files stay as they are.
+- The review skill and the smitten block in your agent file now tell your agent to use it on a long doc: a quarter as many pictures to open. Run `smitten install agent <system> <folder>` again to get the new block.
+- A doc with only a title no longer looks finished. `smitten vet` and `smitten export` both say it holds no text, and where the text of an old file waits when you brought one in. The README says how to put it in by hand.
+- `reviewerWeightDefault` is a new setting: how large a model reads, for each reviewer whose own file does not say. It goes where `reviewerDispositionDefault` goes, such as `smitten config set reviewerWeightDefault light`.
+- `smitten vet` puts a star before a weight or a disposition that is a default, such as `*hard`, and says who set it: the version, the doc, the workspace or you. When no reviewers are listed it says why. In `--json` these are `weightFrom`, `dispositionFrom` and `noReviewers`.
+- Every built-in reviewer sets its own weight and disposition. `hard`: the fact checker, the layout checker, the hungry reader, the skeptic, what-if and safe-to-send. `roast`: Fry and the goat. `fair`: the gates, the first-timer, the skimmer and Strunk and White. So `reviewerWeightDefault` and `reviewerDispositionDefault` are for the readers you make. `vet --disposition` still changes all of them for one run.
+- `hard` also looks for what is not there: a thing named and never used, or a step nobody did. `roast` looks again before it says a page leaves something out. No eval has read the new words yet.
+- An error from Pandoc names the section and the line you wrote, not a joined file you never see. When Typst cannot compile a doc, `vet` no longer adds a warning about smitten's own file.
+- A new doc's `ABOUT.md` has a hint under each heading.
+- The iterate skill gives a gate the folded booklet to look at, when the doc makes one.
+- Advice for a booklet's page count: plan it in fours, and what to do with the white pages. It is in `smitten export man`, and the export skill has your agent ask you.
+- The chili book is mended: a step breaks the turkey up, the pepper in two lists goes in, the times add up, the tip for a thinner pot no longer fights the step that thickens it, and it says to wash up after raw meat.
+- In PowerPoint, the slide with four pictures in *Meet smitten* stays one slide.
+- `guides/reference/reviewers.md` is a new page: who reads each example and guide, with the weight, the disposition, where the reviewer lives and what it starts from. It lists the built-in ones too.
+- With no workspace, `smitten start-here` says its guide is for an agent, and gives the command to start by hand.
+- *Clawd and Smol Fry* makes its own folded booklet now, `clawd-and-smol-fry-v1-booklet.pdf`, and the same pages in reading order, `-booklet-seq.pdf`. The separate example `clawd-booklet` is gone.
+- `clawd-fry-nail-styles` is a new example: a picture book of 18 nail designs, one to a page, as a PDF and in Markdown.
+- `clawd-fry-nail-salon-menu-2` is a new example: a picture of every nail style, with its price in nails. The first menu is named `clawd-fry-nail-salon-menu` now.
+- A Typst or Pandoc that hangs is stopped after 10 minutes, with an error. smitten used to wait for it forever.
+- `smitten compare` no longer counts a picture's description as lost words when the new file has it.
+- `smitten docs list`, and every other list of versions, puts v2 before v10.
+- `smitten config set install` stops when there is no smitten program in the folder.
+- The `business-cards` template makes one card in one look, on 4 pages instead of 26. The other sizes and the dark look are still in it, switched off. The `brochure` and `program` templates say how many panels they need.
+
 ## 0.0.39 (2026-12-30)
 
 - smitten no longer makes Word files. `docx` is not a format any more: `--format docx` and `"docx"` in `formats` stop with an error, and `smitten vet` says so. If a doc of yours lists it, take it out. A reviewer cannot read one either. Use the PDF.

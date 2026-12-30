@@ -207,6 +207,9 @@ func trace(layers []layer, ws, home string) map[string]any {
 		if l.ReviewerDispositionDefault != nil {
 			set(out, "reviewerDispositionDefault", valueFrom{Value: *l.ReviewerDispositionDefault})
 		}
+		if l.ReviewerWeightDefault != nil {
+			set(out, "reviewerWeightDefault", valueFrom{Value: *l.ReviewerWeightDefault})
+		}
 		if l.OutDir != nil {
 			v := valueFrom{Value: *l.OutDir}
 			if ws != "" {

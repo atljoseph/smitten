@@ -24,8 +24,9 @@ func TestTheClosestDispositionWins(t *testing.T) {
 			t.Fatalf("%s: exit %d, %v, readers %v", step, code, r.Errors, r.Reviewers)
 		}
 		got := r.Reviewers[0]
-		if got.Disposition != want {
-			t.Errorf("%s: disposition %q, want %q", step, got.Disposition, want)
+		if from := map[string]string{"nothing set": "default", "the user's own": "user", "workspace": "workspace", "doc": "doc", "manuscript": "manuscript",
+			"the reviewer's own fair": "reviewer", "the command": "command", "the command, for one reviewer": "command"}[step]; got.Disposition != want || got.DispositionFrom != from {
+			t.Errorf("%s: disposition %q from %q, want %q from %q", step, got.Disposition, got.DispositionFrom, want, from)
 		}
 		block := review.DispositionBlock(want)
 		if (want == review.Fair) != (block == "") || !strings.Contains(got.Prompt, block+"{{context}}") {
@@ -52,21 +53,24 @@ func TestTheClosestDispositionWins(t *testing.T) {
 	}
 	check("the command", "hard", "--disposition", "hard")
 	check("the command, for one reviewer", "easy", "--disposition", "easy", "--reviewer", "hat-two")
-	if _, out, _ := call(t, testutil.Home(t), "vet", "doc", "--disposition", "hard", "--workspace", ws, "--config", testutil.Config(t)); !strings.Contains(out, "reviewer hat-two (manuscript, hard)") {
+	if _, out, _ := call(t, testutil.Home(t), "vet", "doc", "--disposition", "hard", "--workspace", ws, "--config", testutil.Config(t)); !strings.Contains(out, "reviewer hat-two (manuscript, *standard, hard)") {
 		t.Errorf("vet does not say how the reader reads:\n%s", out)
 	}
 }
 
-// The settings do not reach a gate, also not a workspace's own one; its file and the command do. The two
-// readers that start from a gate are not gates.
+// The settings do not reach a gate, also not a workspace's own one; its file and the command do. Nor
+// do they reach a built-in reader, which sets its own; they are for the readers a person makes.
 func TestAGateKeepsItsDisposition(t *testing.T) {
 	testutil.RequireTools(t)
 	ws := compositeWorkspace(t)
-	write(t, filepath.Join(ws, "work.smit.json"), `{"formats": {"pdf": {}, "png": {}}, "reviewerDispositionDefault": "hard"}`)
+	write(t, filepath.Join(ws, "work.smit.json"), `{"formats": {"pdf": {}, "png": {}}, "reviewerDispositionDefault": "easy"}`)
 	const gate = "smit-reviewer-gate-skeptic"
 	is := func(name, want string, extra ...string) {
 		t.Helper()
 		_, r := vetReport(t, ws, append(extra, "--reviewer", name)...)
+		if len(r.Reviewers) == 1 && want == "fair" && r.Reviewers[0].DispositionFrom != "reviewer" {
+			t.Errorf("%s: the disposition of a gate comes from %q", name, r.Reviewers[0].DispositionFrom)
+		}
 		if len(r.Reviewers) != 1 || r.Reviewers[0].Disposition != want {
 			t.Errorf("%s %v: %v, want %s", name, extra, r.Reviewers, want)
 		}
@@ -76,6 +80,7 @@ func TestAGateKeepsItsDisposition(t *testing.T) {
 	}
 	is("smit-reviewer-skeptic", "hard")
 	is("smit-reviewer-layout-checker", "hard")
+	is("hat-two", "easy")
 	is(gate, "easy", "--disposition", "easy")
 	own := `{"type": "reviewer", "description": "d", "extends": "` + gate + `"`
 	write(t, filepath.Join(ws, "roles", gate+".json"), own+`}`)
@@ -126,5 +131,26 @@ func TestABadDispositionIsAnError(t *testing.T) {
 		if want := map[bool]string{true: four, false: "needs a doc"}[c[0] != ""]; code != 2 || !strings.Contains(errOut, want) {
 			t.Errorf("%v: exit %d, %s", c, code, errOut)
 		}
+	}
+}
+
+// An empty list of reviewers says why, so nobody takes it for a review that found nothing.
+func TestAnEmptyListOfReviewersSaysWhy(t *testing.T) {
+	testutil.RequireTools(t)
+	ws := compositeWorkspace(t)
+	doc := filepath.Join(ws, "documents", "doc", "v1")
+	if _, r := vetReport(t, ws); len(r.Reviewers) == 0 || r.NoReviewers != "" {
+		t.Errorf("a doc with reviewers says %q", r.NoReviewers)
+	}
+	write(t, filepath.Join(doc, "manuscript.smit.json"), `{"title":"Doc"}`)
+	if _, r := vetReport(t, ws); len(r.Reviewers) != 0 || !strings.Contains(r.NoReviewers, "names none") {
+		t.Errorf("no reviewers named: %q", r.NoReviewers)
+	}
+	if _, out, _ := call(t, testutil.Home(t), "vet", "doc", "--workspace", ws, "--config", testutil.Config(t)); !strings.Contains(out, "no reviewers: ") {
+		t.Errorf("the text output does not say it:\n%s", out)
+	}
+	write(t, filepath.Join(doc, "manuscript.typ"), "= T\n\n#include \"sections/gone.typ\"\n")
+	if _, r := vetReport(t, ws); !strings.Contains(r.NoReviewers, "error to fix first") {
+		t.Errorf("a doc that cannot be read: %q", r.NoReviewers)
 	}
 }

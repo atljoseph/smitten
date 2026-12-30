@@ -46,6 +46,7 @@ type Report struct {
 	Warnings    []rules.Finding  `json:"warnings"`
 	Feedback    []FeedbackItem   `json:"feedback"`
 	Reviewers   []ReviewerItem   `json:"reviewers"`
+	NoReviewers string           `json:"noReviewers,omitempty"` // why reviewers is empty
 	Proofreader *ProofreaderItem `json:"proofreader,omitempty"`
 }
 
@@ -71,8 +72,12 @@ type ReviewerItem struct {
 	From        string `json:"from"`
 	Reads       any    `json:"reads"`
 	Description string `json:"description"`
-	Weight      string `json:"weight"`
-	Disposition string `json:"disposition"`
+	// WeightFrom and DispositionFrom are where the value was set: command, reviewer (its own file, or the built-in
+	// that extends), manuscript, doc, workspace, user, or default when nobody set one.
+	Weight          string `json:"weight"`
+	WeightFrom      string `json:"weightFrom"`
+	Disposition     string `json:"disposition"`
+	DispositionFrom string `json:"dispositionFrom"`
 	// Composite is set for a composite: one reader wearing the hats of Members, the tree of
 	// reviewers (name, weight, share, effective, members) it expands to.
 	Composite bool         `json:"composite,omitempty"`
@@ -401,6 +406,9 @@ func vetDoc(c cli.IO, s *session.Session, doc, version string, o options) (*Repo
 		}
 		all = append(all, v.extra...)
 	}
+	if len(rep.Reviewers) == 0 {
+		rep.NoReviewers = v.noReviewers(assembled)
+	}
 	return rep, all, nil
 }
 
@@ -433,12 +441,14 @@ func reportLines(rep *Report) []string {
 	for _, f := range rep.Warnings {
 		out = append(out, f.Line())
 	}
+	stars := false
 	for _, r := range rep.Reviewers {
-		how := r.From
-		if r.Disposition != review.Fair {
-			how += ", " + r.Disposition
-		}
-		out = append(out, fmt.Sprintf("reviewer %s (%s)", r.Name, how))
+		weight, disposition := starred(r.Weight, r.WeightFrom), starred(r.Disposition, r.DispositionFrom)
+		stars = stars || strings.Contains(weight+disposition, "*")
+		out = append(out, fmt.Sprintf("reviewer %s (%s, %s, %s)", r.Name, r.From, weight, disposition))
+	}
+	if stars {
+		out = append(out, "* is a default: the reviewer's own file does not set it")
 	}
 	if rep.Proofreader != nil {
 		out = append(out, fmt.Sprintf("proofreader %s (%s, %s)", rep.Proofreader.Name, rep.Proofreader.From, rep.Proofreader.Kind), rep.Proofreader.Prompt)
@@ -467,6 +477,9 @@ func finish(c cli.IO, rep *Report, all []rules.Finding, asJSON bool) int {
 	} else {
 		for _, l := range reportLines(rep) {
 			c.Outf("%s", l)
+		}
+		if rep.NoReviewers != "" {
+			c.Outf("no reviewers: %s", rep.NoReviewers)
 		}
 		// always said, so a doc that passes does not read as vet having done nothing
 		c.Outf("%s/%s: %d errors, %d warnings", rep.Doc, rep.Version, len(rep.Errors), len(rep.Warnings))

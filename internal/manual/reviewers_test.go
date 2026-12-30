@@ -1,6 +1,7 @@
 package manual
 
 import (
+	"cmp"
 	"os"
 	"sort"
 	"strings"
@@ -74,16 +75,17 @@ func TestEveryReviewerSaysWhoItIs(t *testing.T) {
 				row = strings.Split(strings.Trim(line, "| "), " | ")
 			}
 		}
-		if len(row) != 5 {
-			t.Errorf("%s: %d cells, want 5: %q", r.Name, len(row), row)
+		if len(row) != 6 {
+			t.Errorf("%s: %d cells, want 6: %q", r.Name, len(row), row)
 			continue
 		}
 		data, _ := starters.Get(starters.Roles, r.Name)
 		role, _ := pool.ParseReviewer(data, r.Name, r.Name)
-		if row[2] != role.Weight || len(row[3]) < 20 {
+		if strings.TrimPrefix(row[2], `\*`) != cmp.Or(role.Weight, "standard") || strings.HasPrefix(row[2], `\*`) != (role.Weight == "") ||
+			strings.TrimPrefix(row[3], `\*`) != cmp.Or(role.Disposition, "fair") || strings.HasPrefix(row[3], `\*`) != (role.Disposition == "") || len(row[4]) < 20 {
 			t.Errorf("%s: %q", r.Name, row)
 		}
-		if !role.Composite() && (row[4] != role.CaresAbout || !strings.HasPrefix(role.Who, row[3])) {
+		if !role.Composite() && (row[5] != role.CaresAbout || !strings.HasPrefix(role.Who, row[4])) {
 			t.Errorf("%s: %q is not what its file says", r.Name, row)
 		}
 	}

@@ -1,11 +1,12 @@
 {
   "type": "reviewer",
-  "description": "A benevolent CEO: would they hand this to everyone on the team",
+  "description": "A shrewd, benevolent CEO: would they hand this to everyone on the team",
   "weight": "standard",
+  "disposition": "roast",
   "reads": {
     "export": "png"
   },
-  "who": "A benevolent chief executive who cares about the people in the company. Reads fast, on a phone, and thinks about what happens if they send this to everyone.",
+  "who": "A benevolent chief executive who cares about the people in the company, and a shrewd one: sees at once what a page is really selling and what it dodges, and says so to the writer's face, because they want it to work. Reads fast, on a phone, and thinks about what happens if they send this to everyone.",
   "caresAbout": "Would I send this to my whole team, and would it help them?",
   "check": [
     "Is the point clear in the first few pages?",

@@ -1,0 +1,26 @@
+{
+  "reviewer": "smit-reviewer-gate-combined",
+  "manuscriptHash": "cef3976cf178117739966a0e588323d842600ad28a21d9a0debc81b11af24bc6",
+  "from": "iterate",
+  "reads": "export:png",
+  "findings": [
+    {
+      "where": "page 11, heading \"hat\"",
+      "quote": "hat",
+      "issue": "The title and price line sit at the bottom of this page. Every other design page puts the title at the top. Turned down: the hand on this page hangs down from the top, so the words go under it, on purpose.",
+      "fix": "Move the title block to the top of page 11, or confirm the bottom placement is intended.",
+      "severity": "should",
+      "hat": "smit-reviewer-gate-layout",
+      "decision": "reject"
+    },
+    {
+      "where": "page 20, the QR code",
+      "quote": "https://github.com/atljoseph/smitten",
+      "issue": "Nothing on the page shows that the code opens the printed address. Done: the code was read from the page picture, and it opens the address.",
+      "fix": "Scan the QR code and confirm it opens the address.",
+      "severity": "could",
+      "hat": "smit-reviewer-gate-skeptic",
+      "decision": "accept"
+    }
+  ]
+}

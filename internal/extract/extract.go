@@ -6,14 +6,13 @@ package extract
 
 import (
 	"bytes"
-	"context"
 	"crypto/sha256"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"image"
 	"image/png"
 	"os"
-	"os/exec"
 	"path"
 	"path/filepath"
 	"regexp"
@@ -26,6 +25,7 @@ import (
 
 	"smitten/internal/pdf"
 	"smitten/internal/qr"
+	docrules "smitten/internal/rules"
 	"smitten/internal/tools"
 )
 
@@ -478,27 +478,18 @@ func sortStable(m *Manifest) {
 
 // runPandoc runs Pandoc with --sandbox always first, inside the time left.
 func (b *builder) runPandoc(dir string, stdin []byte, args ...string) ([]byte, error) {
-	ctx, cancel := context.WithTimeout(context.Background(), b.ck.remaining())
-	defer cancel()
-	cmd := exec.CommandContext(ctx, b.tl.Pandoc, append([]string{"--sandbox"}, args...)...)
-	cmd.Dir = dir
-	cmd.Env = b.tl.Env
-	if stdin != nil {
-		cmd.Stdin = bytes.NewReader(stdin)
-	}
-	var so, se bytes.Buffer
-	cmd.Stdout, cmd.Stderr = &so, &se
-	if err := cmd.Run(); err != nil {
-		if ctx.Err() != nil {
+	so, se, err := tools.RunWithin(b.ck.remaining(), b.tl.Pandoc, append([]string{"--sandbox"}, args...), dir, b.tl.Env, stdin)
+	if err != nil {
+		if errors.Is(err, tools.ErrTooLong) {
 			return nil, refuse("reading the file took longer than the limit of %s", b.o.Limits.Timeout)
 		}
-		msg := strings.TrimSpace(se.String())
+		msg := strings.TrimSpace(string(se))
 		if msg == "" {
 			msg = err.Error()
 		}
 		return nil, refuse("%s could not be read: %s", filepath.Base(b.src), msg)
 	}
-	return so.Bytes(), nil
+	return so, nil
 }
 
 func fmtName(ext string) string {
@@ -559,13 +550,36 @@ func ReadText(path string, tl Tools, o Options) (string, error) {
 	case ".docx", ".pptx", ".html", ".htm":
 		b := &builder{src: path, o: o, ck: ck, tl: tl}
 		abs, _ := filepath.Abs(path)
-		out, err := b.runPandoc(filepath.Dir(abs), nil, "--from", fmtName(ext), "--to", "plain", "--wrap=none", abs)
+		out, err := b.runPandoc(filepath.Dir(abs), nil, "--from", fmtName(ext), "--to", "json", abs)
 		if err != nil {
+			return "", err
+		}
+		if out, err = plainPictures(out); err != nil {
+			return "", err
+		}
+		if out, err = b.runPandoc(filepath.Dir(abs), out, "--from", "json", "--to", "plain", "--wrap=none"); err != nil {
 			return "", err
 		}
 		return strings.ReplaceAll(string(out), "\r\n", "\n"), nil
 	}
 	return "", fmt.Errorf("%s is not a type compare reads", path)
+}
+
+// plainPictures turns each picture of a Pandoc JSON document into its description. Pandoc writes a picture as
+// plain text with brackets round that, and compare took "[A" for a word the new file had lost.
+func plainPictures(doc []byte) ([]byte, error) {
+	dec := json.NewDecoder(bytes.NewReader(doc))
+	dec.UseNumber()
+	var d any
+	if err := dec.Decode(&d); err != nil {
+		return nil, err
+	}
+	docrules.Walk(d, func(m map[string]any) {
+		if c, ok := m["c"].([]any); ok && m["t"] == "Image" && len(c) == 3 {
+			m["t"], m["c"] = "Span", c[:2]
+		}
+	})
+	return json.Marshal(d)
 }
 
 func decodeImage(data []byte, maxPixels int64) (png []byte, limit error) {

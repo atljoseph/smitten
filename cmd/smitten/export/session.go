@@ -34,6 +34,7 @@ type options struct {
 	workspace, config, format, out string
 	sheet                          string // the paper the pdf comes out on, over the doc's own setting
 	ppi                            int    // the pixels to an inch of a png page; 0 is pagePPI
+	perImage                       int    // the pages on each picture of a png; 0 is one, with no number
 	preview                        bool
 	allVersions                    bool // every version of the doc, not the current one
 	watch                          bool // keep running and rerun the export when the doc's files change

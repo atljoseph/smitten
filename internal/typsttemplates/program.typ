@@ -1,3 +1,4 @@
+// Four panels, one after each #pagebreak(): front cover, inside left, inside right, back. Keep all four: for a blank one, write only ~ in it.
 = Front cover title
 
 #todo[Front cover text]

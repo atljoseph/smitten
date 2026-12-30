@@ -6,7 +6,5 @@ exports/**/*.pptx
 exports/**/*.png
 exports/**/*.svg
 !exports/.gitkeep
-# The pictures of the Markdown and AsciiDoc copies that ship (the root .gitignore lets the folders in).
-!exports/clawd-and-smol-fry/clawd-and-smol-fry-*-assets/*
-!exports/fry-say-less-better-more/fry-say-less-better-more-*-assets/*
-!exports/chili-book/chili-book-*-assets/*
+# The pictures of the Markdown and AsciiDoc copies that ship. The root .gitignore says which folders those are.
+!exports/**/*-assets/*

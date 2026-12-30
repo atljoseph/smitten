@@ -195,6 +195,24 @@ func coverDoc(marks bool, middle ...string) string {
 		mark(`#cover("back")`) + "#page(margin: 0pt)[Outside back]\n"
 }
 
+// An empty page the author places is a page of the booklet: it fills the sheet, so no white one is added.
+func TestAnEmptyPageFillsTheBooklet(t *testing.T) {
+	testutil.RequireTools(t)
+	env, cfg := setup(t)
+	ws := copySample(t)
+	smallDoc(t, ws, `{"title":"Small"}`)
+	for body, want := range map[string]string{
+		"One\n\n#pagebreak()\n\nTwo\n\n#pagebreak()\n\nThree\n":                        "pdf-booklet: 1 white page added: page 4 of the booklet",
+		"One\n\n#page(header: none, footer: none)[]\n\nTwo\n\n#pagebreak()\n\nThree\n": "",
+	} {
+		writeFile(t, filepath.Join(ws, "documents", "small", "v1", "manuscript.typ"), body)
+		r := call(t, env, cfg, "small", "--workspace", ws, "--out", t.TempDir(), "--format", settings.PDFBooklet)
+		if r.code != 0 || strings.TrimSpace(r.errOut) != want {
+			t.Errorf("exit %d, stderr %q, want %q", r.code, r.errOut, want)
+		}
+	}
+}
+
 // The sequential booklet is the booklet's own pages in reading order, in a file of their own.
 func TestBookletSeqShowsTheOpenBook(t *testing.T) {
 	testutil.RequireTools(t)

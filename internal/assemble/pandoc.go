@@ -8,6 +8,7 @@ import (
 	"path/filepath"
 	"regexp"
 	"sort"
+	"strconv"
 	"strings"
 
 	"smitten/internal/rules"
@@ -194,6 +195,9 @@ func Scan(r *settings.Resolved) *Prepared {
 		}
 	}
 	p.Findings = append(p.Findings, rules.CheckImages(p.Images)...)
+	if !rules.HasErrors(p.Findings) && onlyHeadings(p.Text) {
+		p.Findings = append(p.Findings, rules.Finding{Rule: rules.EmptyDoc, File: Manuscript, Message: "the doc holds only headings, no text" + broughtIn(r.VersionDir)})
+	}
 	names := make([]string, 0, len(r.Settings.Links))
 	for n := range r.Settings.Links {
 		names = append(names, n)
@@ -232,7 +236,12 @@ func Prepare(in Input) (*Prepared, error) {
 	p.Hash = Hash(lib + text) // of the author's own text, so the marks never make a review look old
 	doc, f := PandocRead(in.Pandoc, in.Env, in.Work, lib+coverCalls+markUnlisted(text))
 	if f != nil {
-		p.Findings = append(p.Findings, *f)
+		if text != p.Text { // the marks move the lines, so read it once more without them to learn which line it is
+			if _, plain := PandocRead(in.Pandoc, in.Env, in.Work, lib+coverCalls+p.Text); plain != nil {
+				f = plain
+			}
+		}
+		p.Findings = append(p.Findings, asWritten(*f, r.VersionDir, strings.Count(lib+coverCalls, "\n")))
 		return p, nil
 	}
 	if in.MarkOutline {
@@ -243,6 +252,30 @@ func Prepare(in Input) (*Prepared, error) {
 	p.Findings = append(p.Findings, rules.CheckLinks(doc, Manuscript)...)
 	rules.Sort(p.Findings)
 	return p, nil
+}
+
+var flatPlace = regexp.MustCompile(`"flat\.typ" \(line (\d+), column (\d+)\)`)
+
+// asWritten gives a pandoc-read finding the file and the line the author wrote: Pandoc names a place in the
+// flat file, which is above lines of smitten's own and then the joined text. A place it cannot find stays as it is.
+func asWritten(f rules.Finding, versionDir string, above int) rules.Finding {
+	m := flatPlace.FindStringSubmatch(f.Message)
+	if m == nil {
+		return f
+	}
+	n, _ := strconv.Atoi(m[1])
+	lines, _, _ := AssembleLines(filepath.Join(versionDir, Manuscript), filepath.Base)
+	i := n - above - 1
+	if i < 0 || i >= len(lines) || lines[i].File == "" {
+		return f
+	}
+	rel, err := filepath.Rel(versionDir, lines[i].File)
+	if err != nil {
+		return f
+	}
+	f.File = filepath.ToSlash(rel)
+	f.Message = strings.Replace(f.Message, m[0], fmt.Sprintf("line %d, column %s", lines[i].N, m[2]), 1)
+	return f
 }
 
 // PandocRead reads the flat Typst file once, into Pandoc JSON.

@@ -108,11 +108,11 @@ func RunOpenList(args []string, c cli.IO) int {
 		return 2
 	}
 	user, _ := settings.LoadUser(cfg)
-	now := user.Open
+	now := user.OpenCmdDefault
 	if now == "" {
 		now = "the default"
 	}
 	c.Table(t)
-	c.Outf("\nYours now: %s. To change it: smitten config --set-open-cmd \"<command>\"", now)
+	c.Outf("\nYours now: %s. To change it: smitten config set openCmdDefault \"<command>\"", now)
 	return 0
 }

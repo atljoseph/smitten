@@ -67,6 +67,9 @@ func TestStartHereWithNoWorkspacePrintsTheGuide(t *testing.T) {
 	if code != 0 {
 		t.Fatalf("start-here: %d\n%s%s", code, out, errOut)
 	}
+	if !strings.Contains(out, "for an AI agent") || !strings.Contains(out, "smitten workspaces new \"my documents\"\n") {
+		t.Errorf("a person without an agent gets no command to start with:\n%.400s", out)
+	}
 	if !strings.Contains(out, manual.FirstRun()) {
 		t.Errorf("start-here with no workspace does not print the setup guide:\n%s", out)
 	}

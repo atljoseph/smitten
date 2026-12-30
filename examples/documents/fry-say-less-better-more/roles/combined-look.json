@@ -1,8 +1,9 @@
 {
   "type": "reviewer",
   "description": "How the pages look, in one read: the layout checker and the page-flipper",
-  "who": "One fair reader with sharp eyes. Already settled by the author, so not findings: on the prayer page the outlaw sits with his back to us, so his legs are out of sight; and on the page for rule 6 Fry eats from a full box.",
   "weight": "standard",
+  "disposition": "fair",
+  "who": "One fair reader with sharp eyes. Already settled by the author, so not findings: on the prayer page the outlaw sits with his back to us, so his legs are out of sight; and on the page for rule 6 Fry eats from a full box.",
   "reads": {
     "export": "png"
   },

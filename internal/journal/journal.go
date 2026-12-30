@@ -419,12 +419,15 @@ type Status struct {
 }
 
 // ReadStatus reads the run.json of a run folder. A folder with no run.json is an open run. The
-// problems are the ways the file does not fit the schema; a file that does not fit is read as open,
-// and the command says so.
+// problems are the ways the file does not fit the schema, or why it cannot be read; such a file is
+// read as open, and the command says so.
 func ReadStatus(runDir string) (Status, []Problem) {
 	b, err := os.ReadFile(filepath.Join(runDir, RunFile))
-	if err != nil {
+	if errors.Is(err, os.ErrNotExist) {
 		return Status{}, nil
+	}
+	if err != nil {
+		return Status{}, []Problem{{Msg: "cannot be read: " + err.Error()}}
 	}
 	probs := ValidateRun(b)
 	if len(probs) > 0 {

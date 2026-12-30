@@ -149,7 +149,7 @@ func schemaCases(f *schemaFixture) []schemaCase {
 		{"export formats list", []string{"export", "formats", "list", "--json"}, true, []string{"format", "program", "themeFile", "themes"}, 0},
 		{"vet rules list", []string{"vet", "rules", "list", "--json"}, true, []string{"name", "summary"}, 0},
 		{"config", in("config"), false, []string{"docs", "feedback", "levels", "outDir", "rolesDir", "settings", "srcDir", "themesDir", "userConfig", "workspace"}, 0},
-		{"config list", []string{"config", "list", "--json"}, true, []string{"name", "summary"}, 0},
+		{"config list", []string{"config", "list", "--json"}, true, []string{"configSet", "holds", "levels", "name", "summary"}, 0},
 		{"syntax list", []string{"syntax", "list", "--json"}, true, []string{"branch", "name", "summary", "type"}, 0},
 		{"syntax find", []string{"syntax", "find", "table", "--json"}, true, []string{"branch", "name", "summary", "type"}, 0},
 		{"syntax templates list", []string{"syntax", "templates", "list", "--json"}, true, []string{"bare", "colors", "kind", "license", "lines", "name", "source", "theme", "version"}, 0},
@@ -275,7 +275,7 @@ func TestVetJSONKeysOnACleanDoc(t *testing.T) {
 		t.Fatalf("exit %d: %q", code, se)
 	}
 	obj, _ := oneDocument(t, "vet", out).(map[string]any)
-	want := []string{"context", "contextHash", "doc", "errors", "feedback", "ok", "reviewers", "version", "warnings"}
+	want := []string{"context", "contextHash", "doc", "errors", "feedback", "noReviewers", "ok", "reviewers", "version", "warnings"}
 	if got := sortedKeys(obj); !reflect.DeepEqual(got, want) {
 		t.Errorf("keys of vet changed:\n got %v\nwant %v", got, want)
 	}
@@ -285,7 +285,7 @@ func TestVetJSONKeysOnACleanDoc(t *testing.T) {
 // and commands.md prints it as a "JSON:" line under that command.
 func TestEveryJSONCommandCarriesItsShape(t *testing.T) {
 	f := newSchemaFixture(t)
-	pinned := map[string][]string{"vet": {"context", "contextHash", "doc", "errors", "feedback", "ok", "reviewers", "version", "warnings"}}
+	pinned := map[string][]string{"vet": {"context", "contextHash", "doc", "errors", "feedback", "noReviewers", "ok", "reviewers", "version", "warnings"}}
 	arrays := map[string]bool{}
 	for _, c := range schemaCases(f) {
 		pinned[c.name] = c.keys

@@ -23,6 +23,7 @@ var TaskList = []Task{
 	{"Open a finished doc, or any file", "smitten open <doc>"},
 	{"Change the look", "smitten themes man"},
 	{"See where a setting comes from", "smitten config <doc>"},
+	{"Change a setting", "smitten config list"},
 	{"Start a new draft", "smitten docs new <doc> --as v2 --from v1"},
 	{"Approve a version as final", "smitten skills show approve"},
 }

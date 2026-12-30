@@ -207,7 +207,7 @@ func (j job) make(c cli.IO) ([]byte, int, error) {
 	if err := gallery.Write(m.Dir, map[string][]byte{"in" + j.kind: j.body, "job.json": []byte(data), "main.typ": []byte(source)}); err != nil {
 		return nil, 1, err
 	}
-	home := tools.Home{Env: c.Env, Executable: c.Executable, Fonts: tools.UserFonts(cfg)}
+	home := tools.Home{Env: c.Env, Executable: c.Executable, Temp: c.TempDir, Fonts: tools.UserFonts(cfg)}
 	to := filepath.Join(m.Dir, "out.png")
 	args := append([]string{"--format", "png", "--ppi", "72"}, tools.FontArgs(home.FontDirs(""))...)
 	if err := m.Compile(filepath.Join(m.Dir, "main.typ"), to, args...); err != nil {

@@ -23,7 +23,7 @@ func loadWeight(t *testing.T, extra string) (*Reviewer, []rules.Finding) {
 
 func TestReviewerWeight(t *testing.T) {
 	for _, c := range []struct{ extra, want string }{
-		{``, WeightStandard},
+		{``, ""}, // left to the settings
 		{`, "weight": "light"`, WeightLight},
 		{`, "weight": "standard"`, WeightStandard},
 		{`, "weight": "heavy"`, WeightHeavy},
@@ -97,5 +97,27 @@ func TestCheckUsedFindsBuiltInReviewers(t *testing.T) {
 	}
 	if fs := CheckUsed(ws, "", label, []string{"smith-fact-checker"}); len(fs) == 0 {
 		t.Error("the workspace file must win over the built-in, so its errors show")
+	}
+}
+
+// A reference outside the workspace is never read, so its text cannot reach a reviewer's prompt.
+func TestReferenceTextStaysInTheWorkspace(t *testing.T) {
+	dir := t.TempDir()
+	ws := filepath.Join(dir, "ws")
+	if err := os.MkdirAll(filepath.Join(ws, "notes"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	for p, text := range map[string]string{filepath.Join(dir, "outside.txt"): "outside", filepath.Join(ws, "notes", "in.txt"): "inside"} {
+		if err := os.WriteFile(p, []byte(text), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if got, err := ReferenceText(ws, "notes/in.txt"); err != nil || got != "inside" {
+		t.Errorf("notes/in.txt: %q %v", got, err)
+	}
+	for _, ref := range []string{"../outside.txt", "notes/../../outside.txt"} {
+		if got, err := ReferenceText(ws, ref); err == nil || got != "" {
+			t.Errorf("%s: %q %v, want an error and no text", ref, got, err)
+		}
 	}
 }

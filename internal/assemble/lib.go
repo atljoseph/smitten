@@ -23,8 +23,6 @@ const (
 	CoverMark    = "<smitten-cover>"
 )
 
-var imageExt = map[string]bool{".png": true, ".jpg": true, ".jpeg": true, ".gif": true, ".svg": true, ".webp": true}
-
 // ImageFile is one image in a declared alias folder, with the text assets.smit.json gives it.
 type ImageFile struct {
 	Alias, Rel string // the file is <alias>/<rel>, rel with forward slashes
@@ -47,7 +45,7 @@ func ImageFiles(aliases []settings.AliasDecl) []ImageFile {
 	cache := map[string]map[string]assetEntry{}
 	for _, a := range aliases {
 		_ = filepath.WalkDir(a.Dir, func(p string, d fs.DirEntry, err error) error {
-			if err != nil || d.IsDir() || strings.HasPrefix(d.Name(), ".") || !imageExt[strings.ToLower(filepath.Ext(d.Name()))] {
+			if err != nil || d.IsDir() || !settings.IsPicture(d.Name()) {
 				return nil
 			}
 			rel, err := filepath.Rel(a.Dir, p)
@@ -167,6 +165,9 @@ func (c Caption) typst() string {
 	}
 	return "(size: " + size + ", wrap: " + wrap + ", width: " + width + ", align: " + align + ")"
 }
+
+// pandocPages keeps the text of a #page(...)[ ] call for Pandoc. Typst has no such rule and warns of it.
+const pandocPages = "#show page: it => { parbreak(); it.body; parbreak() }\n"
 
 // Lib writes _smitten/lib.typ: a dictionary that maps every source form pic() takes to the
 // image's path in the stage folder, its alt text and its caption, and the pic function. The
@@ -387,7 +388,7 @@ func Lib(files []ImageFile, qrs []string, links map[string]string, qrSize, image
 		b.WriteString("#let swatch(name) = black\n")
 		b.WriteString("#let landscape(body) = body\n")
 		// Pandoc drops the text of a #page(...)[ ] call; this keeps it, as blocks of its own.
-		b.WriteString("#show page: it => { parbreak(); it.body; parbreak() }\n")
+		b.WriteString(pandocPages)
 	}
 	return b.String()
 }

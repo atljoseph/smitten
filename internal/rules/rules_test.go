@@ -43,8 +43,9 @@ func TestCheckImages(t *testing.T) {
 		{Src: "../a.png", Status: ImageDotPath},
 		{Src: "zzz/a.png", Status: ImageNotAlias},
 		{Src: "gone.png", Status: ImageNotFound},
+		{Src: "local/a.tiff", Status: ImageNotPicture},
 	})
-	want := []string{UndeclaredAsset, UndeclaredAsset, UndeclaredAsset, UndeclaredAsset, BrokenLink}
+	want := []string{UndeclaredAsset, UndeclaredAsset, UndeclaredAsset, UndeclaredAsset, BrokenLink, BadOption}
 	if len(got) != len(want) {
 		t.Fatal(got)
 	}

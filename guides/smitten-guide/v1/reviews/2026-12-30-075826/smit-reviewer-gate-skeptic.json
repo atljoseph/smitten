@@ -1,0 +1,50 @@
+{
+  "reviewer": "smit-reviewer-gate-skeptic",
+  "manuscriptHash": "8d7e6a61c22d9759e2aede3fb33b2cb96b5ec09532936701ea83d89e070216bc",
+  "from": "iterate",
+  "reads": "manuscript",
+  "findings": [
+    {
+      "where": "=== First steps (the intake paragraph)",
+      "quote": "pulls the text and pictures out into the version's `extracted/` folder",
+      "issue": "The pictures are pulled out, but the next steps only say to copy extracted/sections/ to sections/. The page never says where the pictures go or how a section points to them, so a reader who does the copying by hand gets the text without its pictures.",
+      "fix": "Add one sentence after the copy step that says where the pictures go (the version's assets/ folder, per the version list) and how a section includes them. To check against the official source: none. This is a smitten behavior, so confirm it in the intake skill.",
+      "severity": "should",
+      "decision": "accept",
+      "result": "done"
+    },
+    {
+      "where": "=== How a document is kept",
+      "quote": "A version holds:",
+      "issue": "The list of what a version holds leaves out extracted/. The intake paragraph at line 184 depends on that folder, so a reader checking this list finds nothing about it. Turned down: The folder is a holding place, and the paragraph on bringing in a file explains it.",
+      "fix": "Add a line to the list: `extracted/`, what `--source` pulled out, until its files are copied to `sections/`.",
+      "severity": "should",
+      "decision": "reject"
+    },
+    {
+      "where": "=== Setting up your computer (under the agent table)",
+      "quote": "Copilot needs version 22 or newer.",
+      "issue": "The sentence before it is about Node.js, so this line reads as if Copilot has its own version 22. A reader could check the wrong program.",
+      "fix": "Change the sentence to: Node.js needs version 22 or newer, for Copilot.",
+      "severity": "should",
+      "decision": "accept",
+      "result": "done"
+    },
+    {
+      "where": "=== Getting Pandoc and Typst",
+      "quote": "These steps are for Apple Silicon",
+      "issue": "A Mac with an Intel chip gets no install route here, and the page does not say what to do instead. That reader stops at this step. For later: A Mac with an Intel chip: to be written when somebody can check the steps on one.",
+      "fix": "Either add the Intel file names from the same release pages (to check against the official source) or add a line that says Intel Macs should run `smitten install deps` and follow its links.",
+      "severity": "should",
+      "decision": "later"
+    },
+    {
+      "where": "end of text after == Setting up your computer",
+      "quote": "Look hardest there. The rest was read before.",
+      "issue": "This is a note to the writer and reviewer, not guide text. It sits at the end of the text the reader gets, and if it ships it shows to every reader and points them at a paragraph as if it were a finding. Turned down: It was a note in the request to the reader, not text of the guide.",
+      "fix": "Remove the note from the guide text. Keep the change summary in the review request, outside the manuscript.",
+      "severity": "must",
+      "decision": "reject"
+    }
+  ]
+}

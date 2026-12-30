@@ -20,24 +20,25 @@ It works with an AI agent, and it saves tokens: the agent writes only the conten
   repo("guides/exports/smitten-slides/smitten-slides-v1.pdf")[#pic("covers/smitten-slides.png", height: 0.85in, caption: none) Meet smitten],
 ))
 
-#repo("examples/README.md")[See all 18 examples]
+#repo("examples/README.md")[See all 20 examples]
 
 The skills and the man pages are inside the program, and the agent loads one only when it needs it.
 
-Each document is kept as Typst source. Typst makes the PDF, PNG and SVG, and a booklet to print, fold and staple. Pandoc makes the HTML, DOCX, PPTX, EPUB, Markdown, AsciiDoc and plain text: those keep the words and pictures (plain text has each picture’s description), but not the page layout. Word and PowerPoint also need a #repo("guides/reference/themes.md")[theme] that makes them. What you already have can come in as a Word, PowerPoint, HTML or PDF file, or from a web address.
+Each document is kept as Typst source. Typst makes the PDF, PNG and SVG, and a booklet to print, fold and staple. Pandoc makes the HTML, PPTX, EPUB, Markdown, AsciiDoc and plain text: those keep the words and pictures (plain text has each picture’s description), but not the page layout. PowerPoint also needs a #repo("guides/reference/themes.md")[theme] that makes it. What you already have can come in as a Word, PowerPoint, HTML or PDF file, or from a web address.
 
 === Examples
 
 Books:
 
-- #repo("examples/exports/clawd-and-smol-fry/clawd-and-smol-fry-v1.pdf")[Clawd and Smol Fry]: seven short stories about working with an AI. Also as an #repo("examples/exports/clawd-and-smol-fry/clawd-and-smol-fry-v1.epub")[EPUB], #repo("examples/exports/clawd-and-smol-fry/clawd-and-smol-fry-v1.md")[Markdown], #repo("examples/exports/clawd-and-smol-fry/clawd-and-smol-fry-v1.adoc")[AsciiDoc], a #repo("examples/exports/clawd-booklet/clawd-booklet-v1.pdf")[booklet] to fold and staple, and a #repo("examples/exports/clawd-picture-book/clawd-picture-book-v1.pdf")[picture book].
+- #repo("examples/exports/clawd-and-smol-fry/clawd-and-smol-fry-v1.pdf")[Clawd and Smol Fry]: seven short stories about working with an AI. Also as an #repo("examples/exports/clawd-and-smol-fry/clawd-and-smol-fry-v1.epub")[EPUB], #repo("examples/exports/clawd-and-smol-fry/clawd-and-smol-fry-v1.md")[Markdown], #repo("examples/exports/clawd-and-smol-fry/clawd-and-smol-fry-v1.adoc")[AsciiDoc], a #repo("examples/exports/clawd-and-smol-fry/clawd-and-smol-fry-v1-booklet.pdf")[booklet] to fold and staple, and a #repo("examples/exports/clawd-picture-book/clawd-picture-book-v1.pdf")[picture book].
 - #repo("examples/exports/fry-say-less-better-more/fry-say-less-better-more-v1-us-letter.pdf")[Fry Say Less Better More]: seven rules for your AI. Also as an #repo("examples/exports/fry-say-less-better-more/fry-say-less-better-more-v1.epub")[EPUB], #repo("examples/exports/fry-say-less-better-more/fry-say-less-better-more-v1.md")[Markdown] and #repo("examples/exports/fry-say-less-better-more/fry-say-less-better-more-v1.adoc")[AsciiDoc].
 - #repo("examples/exports/chili-book/chili-book-v1.pdf")[Chili Recipe Book]: for home cooks who want a good pot of chili without fuss. Also as #repo("examples/exports/chili-book/chili-book-v1.md")[Markdown].
 - #repo("examples/exports/strunk-elements-of-style/strunk-elements-of-style-v1.pdf")[The Elements of Style]: Chapter II, seven rules of usage. It shows how an old document is brought in. Also as #repo("examples/exports/strunk-elements-of-style/strunk-elements-of-style-v1.md")[Markdown].
+- #repo("examples/exports/clawd-fry-nail-styles/clawd-fry-nail-styles-v1.pdf")[Painted Nail Salon: book of nail design]: a picture book of 18 designs, one to a page. Also as #repo("examples/exports/clawd-fry-nail-styles/clawd-fry-nail-styles-v1.md")[Markdown].
 
 Smaller things:
 
-- Menus: #repo("examples/exports/clawd-second-barn-menu/clawd-second-barn-menu-v1.pdf")[Second Barn], where Fry likes to eat, the #repo("examples/exports/nail-salon-menu/nail-salon-menu-v1.pdf")[Painted Nail Salon], and #repo("examples/exports/clawd-nail-salon-menu/clawd-nail-salon-menu-v1.pdf")[another] where Fry gets nails done.
+- Menus: #repo("examples/exports/clawd-second-barn-menu/clawd-second-barn-menu-v1.pdf")[Second Barn], where Fry likes to eat, the #repo("examples/exports/nail-salon-menu/nail-salon-menu-v1.pdf")[Painted Nail Salon], and #repo("examples/exports/clawd-fry-nail-salon-menu/clawd-fry-nail-salon-menu-v1.pdf")[another] where Fry gets nails done, with #repo("examples/exports/clawd-fry-nail-salon-menu-2/clawd-fry-nail-salon-menu-2-v1.pdf")[a picture of every nail style].
 - Certificates: #repo("examples/exports/clawd-goat-certificate/clawd-goat-certificate-v1.pdf")[Goat's] and a #repo("examples/exports/nail-salon-gift-certificate/nail-salon-gift-certificate-v1.pdf")[gift certificate].
 - Checklists: the #repo("examples/exports/clawd-fry-travel-checklist/clawd-fry-travel-checklist-v1.pdf")[Clawd and Smol Fry Travel Checklist], and #repo("examples/exports/clawd-fry-two-lists/clawd-fry-two-lists-v1.pdf")[Two Lists], where Clawd plans and Fry waits.
 - Cards: seven #repo("examples/exports/chili-card/chili-card-v1.pdf")[recipe cards] and #repo("examples/exports/strunk-rule-cards/strunk-rule-cards-v1.pdf")[Strunk's rules] to cut out.
@@ -123,7 +124,7 @@ smitten logs each command it runs to a file on your computer, one file per day. 
 
 Each of these has more flags: see the reference below.
 
-*To bring in an old Word, PowerPoint, HTML or PDF file, or a website,* open your agent in the workspace, tell it which file or address, and ask: "bring in this document". `smitten docs new <doc> --as v1 --source <file or web address>` pulls the text and pictures out into the version's `extracted/` folder. The agent then writes the sections from them and compares the result with the original word for word, following the `intake` skill (`smitten skills show intake`).
+*To bring in an old Word, PowerPoint, HTML or PDF file, or a website,* open your agent in the workspace, tell it which file or address, and ask: "bring in this document". `smitten docs new <doc> --as v1 --source <file or web address>` pulls the text and pictures out into the version's `extracted/` folder. The document holds only a title until the text goes in: copy the files of `extracted/sections/` to `sections/`, and add a line such as #raw("\u{23}include \"sections/010-start.typ\"") to `manuscript.typ` for each. The pictures are already in `assets/`. The agent does this for you, and compares the result with the original word for word, following the `intake` skill (`smitten skills show intake`). A Word or PowerPoint file comes in without its look: to keep that, save it as a PDF too and give your agent both.
 
 === Words used here
 
@@ -148,6 +149,7 @@ Rounds and review runs are files, so you can stop and pick up later: tell your a
 - #repo("guides/reference/rules.md")[rules.md]: what vet checks.
 - #repo("guides/reference/themes.md")[themes.md]: the themes and the formats each makes.
 - #repo("guides/reference/roles.md")[roles.md]: what a reviewer, a proofreader and an iterator are.
+- #repo("guides/reference/reviewers.md")[reviewers.md]: who reads each example and guide, how large a model, and in what temper.
 - #repo("guides/reference/starters.md")[starters.md]: the built-in role starters, each a donor for `roles new --from`.
 
 From the terminal, `smitten man` prints the whole manual and `smitten man list` names its topics.
@@ -165,7 +167,7 @@ On a Mac where Homebrew has no prebuilt package, it builds 19 formulae from sour
 + Typst: https://github.com/typst/typst/releases/tag/v0.15.1, file `typst-aarch64-apple-darwin.tar.xz`.
 + Pandoc: https://github.com/jgm/pandoc/releases/tag/3.14, the file ending `-arm64-macOS.zip`.
 + Go to the folder they landed in: `cd ~/Downloads`.
-+ Compare each file's SHA-256 with the digest GitHub shows: `shasum -a 256 <file>`.
++ Compare each file's SHA-256 with the digest GitHub shows: `shasum -a 256 <file>`. If they differ, do not install it: delete the file and download it again.
 + Install:
   ```
   mkdir -p ~/.local/bin
@@ -183,4 +185,4 @@ On a Mac where Homebrew has no prebuilt package, it builds 19 formulae from sour
 
 === License
 
-MIT. See #repo("LICENSE")[LICENSE]. Two of the Typst templates came from elsewhere and carry their own license (MIT-0) at the top of the file. The example `strunk-elements-of-style` is a chapter of William Strunk's own book, which is in the public domain in the United States. The example `clawd-and-smol-fry` and the eight made from it, `fry-say-less-better-more`, `clawd-booklet`, `clawd-picture-book`, `clawd-second-barn-menu`, `clawd-nail-salon-menu`, `clawd-goat-certificate`, `clawd-fry-travel-checklist` and `clawd-fry-two-lists`, the picture in `art/` and the book cover shown in the slides (`guides/smitten-slides`), are not under the MIT license: they are © 2026 Joseph Gill, all rights reserved. See #repo("examples/documents/clawd-and-smol-fry/LICENSE")[its LICENSE].
+MIT. See #repo("LICENSE")[LICENSE]. The example `strunk-elements-of-style` is a chapter of William Strunk's own book, which is in the public domain in the United States. The example `clawd-and-smol-fry` and the eleven made from it, `fry-say-less-better-more`, `clawd-picture-book`, `clawd-second-barn-menu`, `clawd-fry-nail-salon-menu`, `clawd-fry-nail-salon-menu-2`, `clawd-fry-nail-styles`, `clawd-goat-certificate`, `clawd-fry-travel-checklist`, `clawd-fry-two-lists`, `smol-fry-business-cards` and `clawd-hopper-business-cards`, the picture in `art/` and the pictures of them in the slides (`guides/smitten-slides`), are not under the MIT license: they are © 2026 Joseph Gill, all rights reserved. See #repo("examples/documents/clawd-and-smol-fry/LICENSE")[its LICENSE].

@@ -34,6 +34,7 @@ type options struct {
 	workspace, config, format, out string
 	sheet                          string // the paper the pdf comes out on, over the doc's own setting
 	ppi                            int    // the pixels to an inch of a png page; 0 is pagePPI
+	perImage                       int    // the pages on each picture of a png; 0 is one, with no number
 	preview                        bool
 	allVersions                    bool // every version of the doc, not the current one
 	watch                          bool // keep running and rerun the export when the doc's files change
@@ -63,7 +64,7 @@ type rebuilt struct {
 }
 
 func newSession(c cli.IO, o options) (*session, *exitErr) {
-	s := &session{c: c, o: o, home: tools.Home{Env: c.Env, Executable: c.Executable}}
+	s := &session{c: c, o: o, home: tools.Home{Env: c.Env, Executable: c.Executable, Temp: c.TempDir}}
 	cfg, err := settings.UserConfigPath(o.config, c.HomeDir, c.WorkDir, c.ConfigDir)
 	if err != nil {
 		return nil, could("cannot find the user's config folder: %v", err)

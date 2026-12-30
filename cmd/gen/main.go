@@ -1,6 +1,6 @@
 // Command gen makes every generated file of this repo: the PNGs in art, the pictures in
-// examples/covers, README.md, the set-up page, the PDF of guides/smitten-guide, guides/reference/ and the examples
-// page. It is not part of smitten. go generate runs it.
+// examples/covers, README.md, the set-up page, the PDF of guides/smitten-guide, guides/reference/, the examples
+// page and the smitten block in the CLAUDE.md of examples and guides. It is not part of smitten. go generate runs it.
 package main
 
 import (
@@ -22,7 +22,7 @@ func main() {
 	if home, err := os.UserHomeDir(); err == nil { // where Typst and Pandoc are
 		os.Setenv("PATH", filepath.Join(home, ".local", "bin")+string(os.PathListSeparator)+os.Getenv("PATH"))
 	}
-	exit(errors.Join(artPictures(), covers(), guide(), referencePages(), examplesSite()))
+	exit(errors.Join(artPictures(), covers(), guide(), referencePages(), examplesSite(), agentBlocks()))
 }
 
 // exit ends the program, with 1 and the error when there is one.
@@ -32,6 +32,17 @@ func exit(err error) {
 		os.Exit(1)
 	}
 	os.Exit(0)
+}
+
+// agentBlocks puts today's smitten block in the CLAUDE.md of the two workspaces of the repo, as a person
+// would. The rest of each file stays.
+func agentBlocks() error {
+	for _, workspace := range []string{"examples", "guides"} {
+		if _, err := run("", "go", "run", ".", "install", "agent", "claude", workspace, "--yes"); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 // run runs a program in the repo root and returns what it printed.

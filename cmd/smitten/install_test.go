@@ -117,7 +117,7 @@ func TestInstallAgentWritesTheBlockOnceAndKeepsEverythingElse(t *testing.T) {
 // The block says only what the repo's own rules say.
 func TestAgentBlockHoldsTheRules(t *testing.T) {
 	b := manual.AgentBlock()
-	for _, want := range []string{"Run `smitten start-here` first", "`smitten <thing> man` for detail", "in double quotes", `smitten extract "path/to/old file.docx"`, "smitten vet <doc>", "To see the pages, export with `--format png`", "Run `smitten open` alone, once, only when asked", "never adds a fact", "With no `--out`, export writes to the workspace's `exports/` folder", "never the workspace folder or one of its source folders", "never colored", "color literal", "#pic", "`smitten image convert ", "image(", "plugin(", "#import", `\;`, manual.AgentBegin, manual.AgentEnd, "every command takes --help · --config", "├── Library", "j --json · w --workspace · a --all-workspaces · d --doc <doc>[/<version>]"} {
+	for _, want := range []string{"Run `smitten start-here` first", "`smitten <thing> man` for detail", "in double quotes", `smitten extract "path/to/old file.docx"`, "smitten vet <doc>", "To see pages, export `--format png`", "Long doc: `--per-image 4`, a quarter as many pictures", "Run `smitten open` alone, once, only when asked", "never adds a fact", "With no `--out`, export writes to the workspace's `exports/` folder", "never the workspace folder or one of its source folders", "never colored", "color literal", "#pic", "`smitten image convert ", "image(", "plugin(", "#import", `\;`, manual.AgentBegin, manual.AgentEnd, "every command takes --help · --config", "├── Library", "j --json · w --workspace · a --all-workspaces · d --doc <doc>[/<version>]"} {
 		if !strings.Contains(b, want) {
 			t.Errorf("the agent block lacks %q", want)
 		}

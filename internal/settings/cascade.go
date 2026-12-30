@@ -29,6 +29,13 @@ type Settings struct {
 	Iterator string
 }
 
+// take sets a value when the layer names it.
+func take[T any](to **T, from *T) {
+	if from != nil {
+		*to = from
+	}
+}
+
 // Merge runs the cascade over layers given from the least local to the most local.
 func Merge(layers ...*Layer) Settings {
 	s := Settings{Formats: map[string]map[string]any{}}
@@ -67,53 +74,29 @@ func Merge(layers ...*Layer) Settings {
 				s.Text.Font = &f
 			}
 		}
-		if l.QR != nil && l.QR.Size != nil {
-			s.QR.Size = l.QR.Size
+		if q := l.QR; q != nil {
+			take(&s.QR.Size, q.Size)
+			take(&s.QR.CaptionSize, q.CaptionSize)
+			take(&s.QR.CaptionWrap, q.CaptionWrap)
+			take(&s.QR.CaptionWidth, q.CaptionWidth)
+			take(&s.QR.CaptionAlign, q.CaptionAlign)
+			take(&s.QR.LabelSize, q.LabelSize)
+			take(&s.QR.LabelWrap, q.LabelWrap)
+			take(&s.QR.LabelWidth, q.LabelWidth)
+			take(&s.QR.LabelAlign, q.LabelAlign)
 		}
-		if l.QR != nil && l.QR.CaptionSize != nil {
-			s.QR.CaptionSize = l.QR.CaptionSize
-		}
-		if l.QR != nil && l.QR.CaptionWrap != nil {
-			s.QR.CaptionWrap = l.QR.CaptionWrap
-		}
-		if l.QR != nil && l.QR.CaptionWidth != nil {
-			s.QR.CaptionWidth = l.QR.CaptionWidth
-		}
-		if l.QR != nil && l.QR.CaptionAlign != nil {
-			s.QR.CaptionAlign = l.QR.CaptionAlign
-		}
-		if l.Image != nil && l.Image.CaptionSize != nil {
-			s.Image.CaptionSize = l.Image.CaptionSize
-		}
-		if l.Image != nil && l.Image.CaptionWrap != nil {
-			s.Image.CaptionWrap = l.Image.CaptionWrap
-		}
-		if l.Image != nil && l.Image.CaptionWidth != nil {
-			s.Image.CaptionWidth = l.Image.CaptionWidth
-		}
-		if l.Image != nil && l.Image.CaptionAlign != nil {
-			s.Image.CaptionAlign = l.Image.CaptionAlign
-		}
-		if l.QR != nil && l.QR.LabelSize != nil {
-			s.QR.LabelSize = l.QR.LabelSize
-		}
-		if l.QR != nil && l.QR.LabelWrap != nil {
-			s.QR.LabelWrap = l.QR.LabelWrap
-		}
-		if l.QR != nil && l.QR.LabelWidth != nil {
-			s.QR.LabelWidth = l.QR.LabelWidth
-		}
-		if l.QR != nil && l.QR.LabelAlign != nil {
-			s.QR.LabelAlign = l.QR.LabelAlign
+		if im := l.Image; im != nil {
+			take(&s.Image.Width, im.Width)
+			take(&s.Image.CaptionSize, im.CaptionSize)
+			take(&s.Image.CaptionWrap, im.CaptionWrap)
+			take(&s.Image.CaptionWidth, im.CaptionWidth)
+			take(&s.Image.CaptionAlign, im.CaptionAlign)
 		}
 		for k, v := range l.Links {
 			if s.Links == nil {
 				s.Links = map[string]string{}
 			}
 			s.Links[k] = v
-		}
-		if l.Image != nil && l.Image.Width != nil {
-			s.Image.Width = l.Image.Width
 		}
 		if l.Colors != nil {
 			if l.Colors.Accent != nil {
@@ -183,23 +166,52 @@ func (s Settings) HTMLFolder() bool {
 	return on
 }
 
-// Booklet is the format that prints a doc as a small book: half-size pages, two on each side of a
-// full sheet, in the order the folded stack needs. Its file is a PDF.
-const Booklet = "booklet"
-
-// BookletSeq is the format that shows the booklet as the open book: the same pages, two side by side, in the
-// order a reader turns them. It is to look at, not to fold. Its file is a PDF.
-const BookletSeq = "booklet-seq"
+// A format is the kind of file and then, for a booklet, the way its pages go on the sheet: pdf-booklet.
+//
+// PDFBooklet prints a doc as a small book: half-size pages, two on each side of a full sheet, in the order
+// the folded stack needs. PDFBookletSeq shows that book lying open: the same pages, two side by side, in the
+// order a reader turns them, to look at and not to fold. PNGBooklet and PNGBookletSeq are the sheets of those
+// two as pictures, one file for each side, so a person can look before printing.
+const (
+	PDFBooklet    = "pdf-booklet"
+	PDFBookletSeq = "pdf-booklet-seq"
+	PNGBooklet    = "png-booklet"
+	PNGBookletSeq = "png-booklet-seq"
+)
 
 // BookletPages says whether the format is laid out on the pages of the folded booklet.
-func BookletPages(format string) bool { return format == Booklet || format == BookletSeq }
+func BookletPages(format string) bool { return layout(format) != "" }
+
+// layout is the part of a format after the kind of file: booklet, booklet-seq or "".
+func layout(format string) string {
+	_, l, _ := strings.Cut(format, "-")
+	return l
+}
+
+// PageFiles is the ending of the files of a format that writes one for each page, in an ExportFolder: png
+// or svg. It is "" for a format that is one file.
+func PageFiles(format string) string {
+	if kind, _, _ := strings.Cut(format, "-"); kind == "png" || kind == "svg" {
+		return kind
+	}
+	return ""
+}
 
 // FormatOrder is every format export makes, in export order. A format's name is the extension of its
-// file, but for Booklet and BookletSeq: see ExportFile.
-var FormatOrder = []string{"pdf", Booklet, BookletSeq, "png", "svg", "html", "docx", "pptx", "epub", "md", "adoc", "txt"}
+// file, but for the booklets: see ExportFile and PageFiles.
+var FormatOrder = []string{"pdf", PDFBooklet, PDFBookletSeq, "png", PNGBooklet, PNGBookletSeq, "svg", "html", "pptx", "epub", "md", "adoc", "txt"}
 
 // ValidFormat reports whether name is one of FormatOrder.
 func ValidFormat(name string) bool { return slices.Contains(FormatOrder, name) }
+
+// WhyNoFormat is what to add after saying that name is not a format, or "": a Word file can be brought
+// in, so a person may expect to get one out.
+func WhyNoFormat(name string) string {
+	if name == "docx" {
+		return ". smitten brings Word files in but does not make them"
+	}
+	return ""
+}
 
 // PageFormat reports whether the format draws the page header and footer: the ones Typst makes and html do.
 func PageFormat(name string) bool { return typstFormats[name] || name == "html" }
@@ -207,29 +219,34 @@ func PageFormat(name string) bool { return typstFormats[name] || name == "html" 
 // TypstFormat reports whether Typst makes the format; Pandoc makes the others.
 func TypstFormat(name string) bool { return typstFormats[name] }
 
-var typstFormats = map[string]bool{"pdf": true, Booklet: true, BookletSeq: true, "png": true, "svg": true}
+var typstFormats = map[string]bool{"pdf": true, PDFBooklet: true, PDFBookletSeq: true, "png": true, PNGBooklet: true, PNGBookletSeq: true, "svg": true}
 
 // halfPaper is the paper that is half of another: two of them side by side fill the sheet with
 // nothing to cut.
 var halfPaper = map[string]string{"us-letter": "us-digest", "a4": "a5"}
 
-// OptionsFor is the options a Typst format is made with. A format the doc does not list takes the
-// pdf's (see CanExport). A booklet takes them listed too, under its own, and lays the pages out on half
-// of the pdf's paper. BookletSeq takes the booklet's under its own, so it shows its pages.
+// OptionsFor is the options a Typst format is made with. Every one starts from the pdf's, listed or
+// not (see CanExport), and its own win, so the pages are the same size in each. A booklet
+// lays them out on half of the pdf's paper. PDFBookletSeq takes the booklet's under its own, so it shows its pages, and the pictures
+// of each take its options the same way.
 func (s Settings) OptionsFor(format string) map[string]any {
-	own, listed := s.Formats[format]
-	if !BookletPages(format) {
-		if !listed {
-			return s.Formats["pdf"]
-		}
+	own := s.Formats[format]
+	if format == "pdf" {
 		return own
+	}
+	if !BookletPages(format) {
+		out := map[string]any{}
+		maps.Copy(out, s.Formats["pdf"])
+		maps.Copy(out, own)
+		return out
 	}
 	out := map[string]any{"papersize": DefaultPaper}
 	maps.Copy(out, s.Formats["pdf"])
 	if paper, _ := out["papersize"].(string); halfPaper[paper] != "" {
 		out["papersize"] = halfPaper[paper]
 	}
-	maps.Copy(out, s.Formats[Booklet])
+	maps.Copy(out, s.Formats[PDFBooklet])
+	maps.Copy(out, s.Formats["pdf-"+layout(format)])
 	maps.Copy(out, own)
 	return out
 }
@@ -271,7 +288,7 @@ func FormatChoice() string {
 }
 
 // CanExport reports whether the doc can be asked for the format: it lists it, or lists pdf and the
-// format is the pdf's pages in another form, png, booklet or booklet-seq.
+// format is the pdf's pages in another form, png or a booklet.
 func (s Settings) CanExport(format string) bool {
 	_, listed := s.Formats[format]
 	_, pdf := s.Formats["pdf"]
@@ -313,7 +330,12 @@ func AbsFrom(home, dir, p string) string {
 func ListDocs(ws string) []string { return listMarked(SrcDir(ws), "doc.smit.json") }
 
 // ListVersions returns the versions in a doc: folders holding manuscript.smit.json.
-func ListVersions(docDir string) []string { return listMarked(docDir, "manuscript.smit.json") }
+// They are in number order, v2 before v10, so the last one is the newest in every command.
+func ListVersions(docDir string) []string {
+	out := listMarked(docDir, "manuscript.smit.json")
+	sort.Slice(out, func(i, j int) bool { return versionLess(out[i], out[j]) })
+	return out
+}
 
 func listMarked(dir, marker string) []string {
 	ents, _ := os.ReadDir(dir)
@@ -330,12 +352,12 @@ func listMarked(dir, marker string) []string {
 	return out
 }
 
-// ThemeFile is the file a theme must hold for a format: the Typst template for pdf, booklet, booklet-seq, png and
-// svg, the reference document for docx and pptx, the style sheet for html and epub. md, adoc and
+// ThemeFile is the file a theme must hold for a format: the Typst template for pdf, png, svg and
+// the booklets, the reference document for pptx, the style sheet for html and epub. md, adoc and
 // txt carry no look, so they need no file and it is "".
 func ThemeFile(format string) string {
-	return map[string]string{"pdf": "template.typ", Booklet: "template.typ", BookletSeq: "template.typ", "png": "template.typ", "svg": "template.typ",
-		"docx": "reference.docx", "pptx": "reference.pptx", "html": "style.css", "epub": "style.css"}[format]
+	return map[string]string{"pdf": "template.typ", PDFBooklet: "template.typ", PDFBookletSeq: "template.typ", "png": "template.typ", PNGBooklet: "template.typ", PNGBookletSeq: "template.typ", "svg": "template.typ",
+		"pptx": "reference.pptx", "html": "style.css", "epub": "style.css"}[format]
 }
 
 // ThemeFormats lists the formats the theme folder dir can make, in export order: a format is

@@ -21,7 +21,7 @@ There are two ways: a live page that stays open while the person edits, or one P
 
 **A file already made, or any other file**
 
-Run `open <doc>` for the finished PDF, or `open --file <path>` for any file. It opens in the program the person set. A sandbox may block it: run it outside the sandbox, alone, with nothing before or after it (no `| tail`, no `cd`, no `&&`). `--print` only prints the command, to change it when the person wants another program. `open list` shows commands to choose from and `config --set-open-cmd "<command>"` saves one for good.
+Run `open <doc>` for the finished PDF, or `open --file <path>` for any file. It opens in the program the person set. A sandbox may block it: run it outside the sandbox, alone, with nothing before or after it (no `| tail`, no `cd`, no `&&`). `--print` only prints the command, to change it when the person wants another program. `open list` shows commands to choose from and `config set openCmdDefault "<command>"` saves one for good.
 
 **Either way**
 

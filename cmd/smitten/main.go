@@ -79,7 +79,7 @@ var commands = map[string]command{
 	"export": {
 		Summary: "Exports every doc, one doc, or one version, in all formats or one, to the folder given with --out",
 		Detail:  "With no --out the folder is the workspace's outDir folder (exports/ when unset). The files are <doc>/<doc>-<version>.<format>.",
-		Usage:   "export [<doc> [<version>]] [--format pdf] [--ppi <n>] [--out <folder>] [--preview] [--watch] [--all-versions] [--workspace <name or folder>] [--config <path>]",
+		Usage:   "export [<doc> [<version>]] [--format pdf] [--ppi <n>] [--per-image <n>] [--out <folder>] [--preview] [--watch] [--all-versions] [--workspace <name or folder>] [--config <path>]",
 		Flags:   export.Flags,
 		Run:     export.Run,
 	},
@@ -92,7 +92,7 @@ var commands = map[string]command{
 	},
 	"open": {
 		Summary: "Opens a doc's finished file, or any file, or prints the command that would",
-		Detail:  "It makes nothing. --print only prints the command, such as code /path/to/doc.pdf, to run or change yourself. For a doc it opens the PDF, or the first other format there is, of the current version or the one named; --format picks one. With no finished file it exits 1 and prints the export command. --file opens any other file and needs no workspace. The command is for VS Code (code), else LibreOffice or OpenOffice (soffice) for Word, PowerPoint and Excel files, else the computer's own app, whichever is there. To choose your own, use smitten config --set-open-cmd \"open -a Preview {file}\", which saves it as open in your own user.smit.json. preview there picks one by format and wins over open. A workspace's settings are not used. smitten open list shows commands to choose from.",
+		Detail:  "It makes nothing. --print only prints the command, such as code /path/to/doc.pdf, to run or change yourself. For a doc it opens the PDF, or the first other format there is, of the current version or the one named; --format picks one. With no finished file it exits 1 and prints the export command. --file opens any other file and needs no workspace. The command is for VS Code (code), else LibreOffice or OpenOffice (soffice) for Word, PowerPoint and Excel files, else the computer's own app, whichever is there. To choose your own, use smitten config set openCmdDefault \"open -a Preview {file}\", which saves it in your own user.smit.json. preview there picks one by format and wins over it. A workspace's settings are not used. smitten open list shows commands to choose from.",
 		Usage:   "open <doc> [<version>] [--format <format>|source] [--print] [--workspace <name or folder>] [--config <path>] | open --file <path> [--print] [--config <path>]",
 		Flags:   export.OpenFlags,
 		Run:     export.RunOpen,
@@ -108,14 +108,14 @@ var commands = map[string]command{
 	"vet": {
 		Summary:   "Runs rule checks, confirms Pandoc can read the manuscript, finds dead files and lists matching feedback entries",
 		Detail:    "It also lists the configured reviewers (the manuscript's reviewers) with their composed prompts, for the review skill. A review runs those by default, or only the ones the person names; with none configured it runs a default set (roles man). --no-feedback leaves feedback out.",
-		Usage:     "vet [<doc> [<version>]] [--json] [--no-feedback] [--reviewer <name>] [--workspace <name or folder>] [--config <path>]",
-		JSONShape: "{doc, version, contextHash, context, ok, errors, warnings, feedback, reviewers: array of {name, from, reads, description, weight, composite, members, prompt, skipped}}",
+		Usage:     "vet [<doc> [<version>]] [--json] [--no-feedback] [--reviewer <name>] [--disposition <easy|fair|hard|roast>] [--workspace <name or folder>] [--config <path>]",
+		JSONShape: "{doc, version, contextHash, context, ok, errors, warnings, feedback, reviewers: array of {name, from, reads, description, weight, weightFrom, disposition, dispositionFrom, composite, members, prompt, skipped}, noReviewers}",
 		Flags:     vet.Flags,
 		Run:       vet.Run,
 	},
 	"reviews list": {
 		Summary:   "Lists the review runs of a version (one folder per run): whether each is closed, and the findings files it holds",
-		Detail:    "A run is <version>/reviews/<run>/: one findings file per reviewer and a run.json saying whether the run is closed. A run folder with no run.json is open. --open lists only the runs still to answer, which is how review loads its memory before a round; --closed lists only the ones it closed. A run.json that does not fit the schema is listed as open and reported. With --json the report goes to stderr, since stdout holds the one JSON document.",
+		Detail:    "A run is <version>/reviews/<run>/: one findings file per reviewer and a run.json saying whether the run is closed. A run folder with no run.json is open. --open lists only the runs still to answer, which is how review loads its memory before a round; --closed lists only the ones it closed. A run.json that cannot be read or does not fit the schema is listed as open and reported. With --json the report goes to stderr, since stdout holds the one JSON document.",
 		Usage:     "reviews list [--doc <doc>] [--version <version>] [--open | --closed] [--json] [--workspace <name or folder>] [--config <path>]",
 		JSONShape: "array of {doc, version, run, closed, findings}",
 		Flags:     reviews.ListFlags,
@@ -139,7 +139,7 @@ var commands = map[string]command{
 	},
 	"reviews close": {
 		Summary:   "Closes a review run: writes run.json with closed and the day it was closed, so reviews list --open leaves it out",
-		Detail:    "The run is over: its findings are answered or set aside. reviews reopen puts it back in the open list.",
+		Detail:    "The run is over: its findings are answered or set aside. A run already closed keeps its first day. A run.json that cannot be read exits 2 and is left alone. reviews reopen puts it back in the open list.",
 		Usage:     "reviews close <doc> <version> <run> [--json] [--workspace <name or folder>] [--config <path>]",
 		JSONShape: "{doc, version, run, closed, closedOn, path}",
 		Flags:     reviews.CloseFlags,
@@ -293,11 +293,18 @@ var commands = map[string]command{
 	},
 	"config": {
 		Summary:   "Prints the settings the cascade gives for a doc or version, which file set each, and the docs of the workspace",
-		Detail:    "It names the settings files it read, least local first, then each value with the level that set it and the levels it won over: (from doc, over workspace, built-in). With a doc, --json also has doc and version, which say whose settings these are, and with a version it has nextRun. --set-open-cmd saves the command smitten open runs, as open in your own user.smit.json, and prints no settings. Put the whole command in quotes, with {file} where the path goes; without {file} the path goes at the end, and \"\" goes back to the default. The rest of the file stays as it is, comments too.",
-		Usage:     "config [<doc> [<version>]] [--json] [--workspace <name or folder>] [--config <path>] | config --set-open-cmd \"<command>\" [--config <path>]",
+		Detail:    "It names the settings files it read, least local first, then each value with the level that set it and the levels it won over: (from doc, over workspace, built-in). With a doc, --json also has doc and version, which say whose settings these are, and with a version it has nextRun. smitten config set changes one.",
+		Usage:     "config [<doc> [<version>]] [--json] [--workspace <name or folder>] [--config <path>]",
 		JSONShape: "{workspace, userConfig, levels, settings, outDir, srcDir, feedback, rolesDir, themesDir, docs}",
 		Flags:     config.Flags,
 		Run:       config.Run,
+	},
+	"config set": {
+		Summary: "Saves one setting: your own for every workspace on this computer, or a workspace's, a doc's or a version's",
+		Detail:  "smitten config list shows each setting, whether config set saves it, and where it goes. What you name picks the file. With no --workspace and no --doc it is your own user.smit.json, even inside a workspace. --workspace <name or folder> is that workspace's work.smit.json. --doc <doc> is the doc's doc.smit.json and --doc <doc>/<version> is the version's manuscript.smit.json, in the workspace you are in or the one --workspace names. It takes a setting that is one word or one line, such as reviewerDispositionDefault, openCmdDefault or theme; one that holds a list or a group, such as formats or page, you write in the file (smitten config show <setting> has the shape). \"\" takes the setting out of that file. A setting that file does not take, or a value smitten can tell is wrong, changes nothing. The rest of the file stays as it is, comments too. For openCmdDefault, put the whole command in quotes with {file} where the path goes; without {file} the path goes at the end.",
+		Usage:   "config set <setting> \"<value>\" [--workspace <name or folder>] [--doc <doc>[/<version>]] [--config <path>]",
+		Flags:   config.SetFlags,
+		Run:     config.RunSet,
 	},
 	"version": {
 		Summary:   "Prints smitten's version, when the binary was built (UTC) and for which system and processor",
@@ -403,11 +410,11 @@ func templateNewDetail(one, many string) string {
 
 // static adapts a manual text that does not depend on the machine.
 // subs are commands that take a doc and also have verbs: vet rules list, export formats list,
-// config list. The doc names list, show, man, rules and formats are reserved for them.
+// config list. The doc names list, show, set, man, rules and formats are reserved for them.
 var subs = map[string]group{
 	"export": {"", []string{"formats list", "man"}, static(reference.ExportMan)},
 	"vet":    {"", []string{"rules list", "rules show", "man"}, static(reference.VetMan)},
-	"config": {"", []string{"list", "show", "man"}, static(reference.ConfigMan)},
+	"config": {"", []string{"set", "list", "show", "man"}, static(reference.ConfigMan)},
 	// preview, open, extract, compare and tidy are single commands with no group; their man is the text
 	// the command table already holds, so --help, commands.md and the man are one text.
 	"preview": {"", []string{"man"}, commandMan("preview")},
@@ -584,6 +591,14 @@ func init() {
 			Run:     func(args []string, c cli.IO) int { return reference.RunShow(k, args, c) },
 		}
 	}
+	commands["config list"] = command{
+		Summary:   "Lists every setting: what it holds, which settings files take it, and whether config set saves it",
+		Detail:    "CONFIG SET is yes for a setting that smitten config set saves, and no for one you write in the file. GOES IN names the levels that take it: user is your own user.smit.json, for every workspace on this computer. The last lines say which flag of config set picks each level.",
+		Usage:     "config list [--json]",
+		JSONShape: "array of {name, configSet, levels, holds, summary}",
+		Flags:     skillscmd.ListFlags,
+		Run:       func(args []string, c cli.IO) int { return reference.RunSettingsList(skillscmd.ListFlags, args, c) },
+	}
 	commands["syntax list"] = command{
 		Summary:   "Lists what you can write in a section, in two branches: what only works in smitten, and snippets of plain Typst",
 		Detail:    "Alone it prints the branches, list typst prints the types, and list typst <type>, list smitten and list all print the entries. With --json it is always the entries: all of them, or those of the branch and type named.",
@@ -613,7 +628,7 @@ func init() {
 		Run:     syntaxcmd.RunGallery,
 	}
 	commands["syntax templates list"] = command{
-		Summary:   "Lists the Typst templates smitten carries, curated and Typst Universe, one line each: name, kind, lines and source; --json is the form to parse",
+		Summary:   "Lists the Typst templates smitten carries, one line each: name, kind, lines and source; --json is the form to parse",
 		Usage:     "syntax templates list [--json]",
 		JSONShape: "array of {name, kind, version, license, source, lines, theme, bare, colors}",
 		Flags:     syntaxtemplates.ListFlags,
@@ -904,7 +919,7 @@ func topics() []string {
 
 func overview() string {
 	var b strings.Builder
-	b.WriteString("# smitten manual\n\nsmitten turns Typst documents into PDF, PNG, SVG, HTML, DOCX, PPTX, EPUB, Markdown, AsciiDoc and plain text, checks them, and keeps your docs, roles and themes in a workspace folder. The words it uses in its own sense are in `smitten man show words`. The commands are in three groups:\n")
+	b.WriteString("# smitten manual\n\nsmitten turns Typst documents into PDF, PNG, SVG, HTML, PPTX, EPUB, Markdown, AsciiDoc and plain text, checks them, and keeps your docs, roles and themes in a workspace folder. The words it uses in its own sense are in `smitten man show words`. The commands are in three groups:\n")
 	for _, h := range helpGroups {
 		fmt.Fprintf(&b, "\n%s, %s: %s.\n", h.Title, h.Text, strings.Join(h.Names, ", "))
 	}
@@ -1102,7 +1117,7 @@ func startHereRun(args []string, c cli.IO) int {
 		return session.Fail(c, err)
 	}
 	if s.Workspace == "" {
-		c.Outf("No workspace found, so here is the set-up guide instead of the command tree.\n\n%s\n", manual.FirstRun())
+		c.Outf("No workspace found, so here is the set-up guide instead of the command tree. It is written for an AI agent.\nTo start without one: smitten workspaces new \"my documents\"\n\n%s\n", manual.FirstRun())
 		return 0
 	}
 	c.Outf("%s\n```\n%s```\n", manual.Tasks(), manual.CommandTree())
@@ -1128,7 +1143,7 @@ func printVersionJSON(c cli.IO) int {
 	if t, ok := version.BuildTime(c.Executable); ok {
 		out.BuildTime = t.UTC().Format("2006-01-02T15:04:05Z")
 	}
-	h := tools.Home{Env: c.Env, Executable: c.Executable}
+	h := tools.Home{Env: c.Env, Executable: c.Executable, Temp: c.TempDir}
 	for name, p := range map[string]*program{"pandoc": &out.Pandoc, "typst": &out.Typst} {
 		i := tools.Inspect(h, name)
 		*p = program{Version: i.Version, Lowest: i.Lowest, Status: "ok"}
@@ -1165,7 +1180,7 @@ func printVersion(c cli.IO) {
 		line += " built " + t.Format("2006-01-02 15:04") + " UTC"
 	}
 	c.Outf("%s %s/%s", line, runtime.GOOS, runtime.GOARCH)
-	h := tools.Home{Env: c.Env, Executable: c.Executable}
+	h := tools.Home{Env: c.Env, Executable: c.Executable, Temp: c.TempDir}
 	for _, name := range []string{"pandoc", "typst"} {
 		i := tools.Inspect(h, name)
 		switch {

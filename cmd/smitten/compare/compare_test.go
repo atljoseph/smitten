@@ -145,6 +145,27 @@ func TestCompareCommand(t *testing.T) {
 	}
 }
 
+// Pandoc writes a picture as its description in brackets. The brackets are not part of any word, so a file
+// that says the same words has lost none.
+func TestAPictureDescriptionIsNotALoss(t *testing.T) {
+	testutil.RequireTools(t)
+	dir := t.TempDir()
+	page, words := filepath.Join(dir, "a.html"), filepath.Join(dir, "b.md")
+	os.WriteFile(page, []byte(`<p>Eat well.</p><p><img src="x.png" alt="A pot of chili"></p><p>Call [me] now.</p>`), 0o644)
+	os.WriteFile(words, []byte("Eat well.\n\nA pot of chili\n\nCall [me] now.\n"), 0o644)
+	code, so, se := run(t, page, words)
+	if code != 0 {
+		t.Fatal(se)
+	}
+	var r Result
+	if err := json.Unmarshal([]byte(so), &r); err != nil {
+		t.Fatalf("%v\n%s", err, so)
+	}
+	if r.LostWords != 0 || len(r.Diffs) != 0 || r.A.Words != r.B.Words {
+		t.Errorf("the same words, but compare says: %s", so)
+	}
+}
+
 func TestCompareExitCodes(t *testing.T) {
 	dir := t.TempDir()
 	good := filepath.Join(dir, "a.txt")

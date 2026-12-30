@@ -60,7 +60,7 @@ func TestBrokenWorkspaces(t *testing.T) {
 				t.Fatalf("stderr: %s", errOut)
 			}
 			r := report(t, out)
-			warn := map[string]bool{"dead-file": true, "dead-image": true, "unused-alias": true, "missing-asset-entry": true, "open-todo": true, "unchecked-intake": true}
+			warn := map[string]bool{"dead-file": true, "dead-image": true, "unused-alias": true, "missing-asset-entry": true, "open-todo": true, "unchecked-intake": true, "empty-doc": true}
 			list := r.Errors
 			if warn[rule] {
 				list = r.Warnings
@@ -258,7 +258,7 @@ func TestPanelAndPrompts(t *testing.T) {
 	}
 	// the text form: one line per reader and feedback entry, no prompt bodies
 	code, out, _ = call(t, home, "vet", "doc", "--workspace", ws, "--config", testutil.Config(t))
-	if code != 0 || !strings.Contains(out, "reviewer alpha (manuscript)\n") || !strings.Contains(out, "feedback reviewer-alpha a1: Only for alpha\n") || strings.Contains(out, "You are reviewing") {
+	if code != 0 || !strings.Contains(out, "reviewer alpha (manuscript, light, *fair)\n") || !strings.Contains(out, "feedback reviewer-alpha a1: Only for alpha\n") || strings.Contains(out, "You are reviewing") {
 		t.Errorf("text output (exit %d):\n%s", code, out)
 	}
 }
@@ -685,7 +685,7 @@ func tinyWorkspace(t *testing.T) string {
 	write(t, filepath.Join(ws, "work.smit.json"), `{}`)
 	write(t, filepath.Join(ws, "documents", "d", "doc.smit.json"), `{"current":"v1"}`)
 	write(t, filepath.Join(ws, "documents", "d", "v1", "manuscript.smit.json"), `{"title":"T"}`)
-	write(t, filepath.Join(ws, "documents", "d", "v1", "manuscript.typ"), "= T\n")
+	write(t, filepath.Join(ws, "documents", "d", "v1", "manuscript.typ"), "= T\n\nSome text.\n")
 	return ws
 }
 

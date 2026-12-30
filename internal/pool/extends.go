@@ -1,6 +1,7 @@
 package pool
 
 import (
+	"cmp"
 	"fmt"
 	"strings"
 
@@ -54,7 +55,7 @@ func (r *Reviewer) extend(f reviewerFile) string {
 		AlwaysMust: list("alwaysMust", base.AlwaysMust),
 	}
 	r.References = list("references", base.References)
-	r.Weight = base.Weight // the file's own, when set, is read after this
+	r.Weight, r.Disposition = base.Weight, base.Disposition // the file's own, when set, is read after this
 	if len(f.Reads) == 0 || string(f.Reads) == "null" {
 		r.Export, r.Format = base.Export, base.Format
 	}
@@ -93,9 +94,14 @@ func HatsRole(hats []*Node, who string) string {
 
 // Filled is a reviewer as its reader gets it: what a file with extends or members comes to.
 type Filled struct {
+	// Weight is the one the file sets, or the built-in it extends, else standard.
 	Weight string `json:"weight"`
-	Reads  string `json:"reads"` // "manuscript" or the export format
-	Role   string `json:"role"`  // the "## Your role" block of the prompt
+	// WeightUnset is true when neither set one, so a setting can still change it.
+	WeightUnset bool   `json:"-"`
+	Reads       string `json:"reads"` // "manuscript" or the export format
+	Role        string `json:"role"`  // the "## Your role" block of the prompt
+	// Disposition is the one the file sets, or the built-in it extends; left out when neither does.
+	Disposition string `json:"disposition,omitempty"`
 }
 
 // Fill is the filled-in version of the reviewer of that name; nil for a name that is not one, and for
@@ -105,7 +111,7 @@ func Fill(name string, get Lookup) *Filled {
 	if !ok || r == nil || (r.Extends == "" && !r.Composite()) {
 		return nil
 	}
-	f := &Filled{Weight: r.Weight, Reads: "manuscript"}
+	f := &Filled{Weight: cmp.Or(r.Weight, WeightStandard), WeightUnset: r.Weight == "", Reads: "manuscript", Disposition: r.Disposition}
 	if r.Export {
 		f.Reads = r.Format
 	}

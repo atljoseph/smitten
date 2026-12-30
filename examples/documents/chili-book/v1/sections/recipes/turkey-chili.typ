@@ -31,7 +31,7 @@ You need:
 Steps:
 
 + Heat the oil in a pot over medium heat. Cook the onion and bell pepper for 6 minutes.
-+ Add the garlic and turkey. Cook for about 7 minutes, until the turkey reaches 165 degrees Fahrenheit.
++ Add the garlic and turkey, and break the turkey up. Cook for about 7 minutes, until the turkey reaches 165 degrees Fahrenheit.
 + Stir in the spices for 1 minute.
 + Add the tomatoes, beans and stock. Bring to a boil over medium-high heat.
 + Lower the heat to medium-low and simmer for 25 minutes, until thick. Season to taste.

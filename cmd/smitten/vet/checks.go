@@ -3,6 +3,7 @@ package vet
 import (
 	"crypto/sha256"
 	"fmt"
+	"math"
 	"os"
 	"path/filepath"
 	"sort"
@@ -11,6 +12,7 @@ import (
 	"smitten/internal/assemble"
 	"smitten/internal/assetmeta"
 	"smitten/internal/names"
+	"smitten/internal/pdf"
 	"smitten/internal/pool"
 	"smitten/internal/proofread"
 	"smitten/internal/qr"
@@ -29,6 +31,7 @@ type vetter struct {
 	env        []string
 	noFeedback bool
 	only       string
+	disp       string // the disposition of every reader this run; "" leaves it to the files and the settings
 	typst      string // full path; empty when Typst is missing or too old
 	typstMsg   string // why typst is empty
 	fontDirs   []string
@@ -190,13 +193,69 @@ func (v *vetter) checkGlyphs() []rules.Finding {
 	if _, err := os.Stat(filepath.Join(themeDir, "template.typ")); err != nil {
 		return nil
 	}
-	ms := v.res.Layers.Manuscript
-	out, err := assemble.MissingGlyphs(v.typst, v.env, v.fontDirs, filepath.Join(v.work, "stage-glyphs"), v.res, v.p.Files, themeDir,
-		map[string]any{"title": ms.Title, "version": v.res.Version})
+	l := v.res.Layers
+	conf := map[string]any{"title": l.Manuscript.Title, "version": v.res.Version}
+	paper, file := pdfPaper(l.Manuscript, l.Doc, l.Workspace, l.User, l.BuiltIn)
+	if paper != "" {
+		conf["paper"] = paper
+	}
+	out, err := assemble.MissingGlyphs(v.typst, v.env, v.fontDirs, v.glyphDir(), v.res, v.p.Files, themeDir, conf)
+	if err != nil && paper != "" && strings.Contains(err.Error(), `expected "a0"`) { // Typst answers a paper it does not know with every name it does
+		return []rules.Finding{{Rule: rules.BadOption, File: file,
+			Message: fmt.Sprintf("formats.pdf.papersize is %q, which is not a paper Typst has; write one it has, such as us-letter, us-digest, a4 or a5", paper)}}
+	}
 	if err != nil {
 		return []rules.Finding{{Rule: rules.TypstError, File: assemble.Manuscript, Message: "the glyph check could not compile the document: " + err.Error()}}
 	}
 	return out
+}
+
+func (v *vetter) glyphDir() string { return filepath.Join(v.work, "stage-glyphs") }
+
+// pdfPaper is the papersize of the pdf and the file that sets it. The layers come most local first, and the
+// first that names the pdf sets all its options. Both are "" when it sets no papersize.
+func pdfPaper(layers ...*settings.Layer) (paper, file string) {
+	for _, l := range layers {
+		if l == nil {
+			continue
+		}
+		if options, ok := l.Formats["pdf"]; ok {
+			if paper, _ = options["papersize"].(string); paper != "" {
+				file = l.Label
+			}
+			return paper, file
+		}
+	}
+	return "", ""
+}
+
+// checkPaper gives unused-papersize: the version or its doc sets a papersize, and no page of the PDF the
+// glyph check made is that size, on its side or not. A papersize the workspace sets is for all its docs, so
+// one doc with a page of its own is no mistake.
+func (v *vetter) checkPaper() []rules.Finding {
+	paper, file := pdfPaper(v.res.Layers.Manuscript, v.res.Layers.Doc)
+	want, known := settings.Sheets[paper]
+	if !known {
+		return nil
+	}
+	d, err := pdf.Open(filepath.Join(v.glyphDir(), assemble.GlyphPDF))
+	if err != nil { // no PDF: the glyph check has said why, or Typst is missing
+		return nil
+	}
+	defer d.Close()
+	sizes := d.Sizes()
+	if len(sizes) == 0 {
+		return nil
+	}
+	near := func(a, b float64) bool { return math.Abs(a-b) < 1 }
+	for _, s := range sizes {
+		if near(s[0], want[0]) && near(s[1], want[1]) || near(s[0], want[1]) && near(s[1], want[0]) {
+			return nil
+		}
+	}
+	return []rules.Finding{{Rule: rules.UnusedPapersize, File: file,
+		Message: fmt.Sprintf("formats.pdf.papersize is %q, and no page is that size: page 1 is %.4g by %.4g inches. #set page in the doc or the theme %s sets the page, and that wins. Take the papersize out, or change the size there",
+			paper, sizes[0][0]/72, sizes[0][1]/72, v.res.Settings.Theme)}}
 }
 
 var imageExt = map[string]bool{".png": true, ".jpg": true, ".jpeg": true, ".gif": true, ".svg": true, ".webp": true, ".bmp": true, ".tif": true, ".tiff": true}

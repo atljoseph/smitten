@@ -2,6 +2,7 @@
   "type": "reviewer",
   "description": "Has work to give and looks at the faces first: would they hire this Fry, or cross the street",
   "extends": "smit-reviewer-skeptic",
+  "disposition": "fair",
   "reads": {"export": "png"},
   "who": "Someone with a job to give and three cards on the table. Has hired the wrong person before, and it showed on the card. Goes by the face first and the words second. Is fair: likes odd, does not like sour, creepy or careless. Judges one card, not the sheet it is printed on.",
   "caresAbout": "Would I want this one in my cave, working for me?",

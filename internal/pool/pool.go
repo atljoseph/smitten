@@ -13,6 +13,7 @@ import (
 	"strings"
 
 	"smitten/internal/jsonc"
+	"smitten/internal/review"
 	"smitten/internal/rules"
 	"smitten/internal/settings"
 	"smitten/starters"
@@ -196,20 +197,27 @@ type Reviewer struct {
 	Format      string // the export format when Export is set
 	Rubric
 	References []string
-	Weight     string   // WeightLight, WeightStandard or WeightHeavy
-	Members    []Member // set for a composite: its members are its hats
-	Extends    string   // the built-in this file starts from, already filled in
+	// Weight is the one the file sets, or the built-in it extends; "" when neither does, so the settings can.
+	Weight  string
+	Members []Member // set for a composite: its members are its hats
+	Extends string   // the built-in this file starts from, already filled in
+	// Disposition is the temper the file sets, one of review.Dispositions; "" when it sets none, so the
+	// settings can. It is not filled in with fair here: a file that says fair wins over the settings.
+	Disposition string
 }
 
 // Composite reports whether the reviewer is a composite: one agent wearing its members' hats.
 func (r *Reviewer) Composite() bool { return len(r.Members) > 0 }
 
-// The weights of a reviewer: how large a model its reader needs. A reviewer file that sets no
-// weight is WeightStandard.
+// IsGate reports whether name is a gate, the quick look after a change. A workspace's own file with a gate's
+// name is a gate too. A gate takes no disposition or weight from the settings, only from its file or the command.
+func IsGate(name string) bool { return strings.HasPrefix(name, "smit-reviewer-gate-") }
+
+// The weights of a reviewer, as review names them.
 const (
-	WeightLight    = "light"
-	WeightStandard = "standard"
-	WeightHeavy    = "heavy"
+	WeightLight    = review.Light
+	WeightStandard = review.Standard
+	WeightHeavy    = review.Heavy
 )
 
 type reviewerFile struct {
@@ -225,6 +233,7 @@ type reviewerFile struct {
 	AlwaysMust  []string        `json:"alwaysMust"`
 	References  []string        `json:"references"`
 	Weight      *string         `json:"weight"`
+	Disposition *string         `json:"disposition"`
 	Members     json.RawMessage `json:"members"`
 }
 
@@ -267,7 +276,7 @@ func ParseReviewer(b []byte, label, name string) (*Reviewer, []rules.Finding) {
 	bad := func(format string, a ...any) {
 		fs = append(fs, rules.Finding{Rule: rules.BadOption, File: label, Message: fmt.Sprintf(format, a...)})
 	}
-	r := &Reviewer{Name: name, References: f.References, Weight: WeightStandard}
+	r := &Reviewer{Name: name, References: f.References}
 	str := func(key string, p *string, dst *string) {
 		if p == nil {
 			bad("the required key %q is missing", key)
@@ -318,12 +327,18 @@ func ParseReviewer(b []byte, label, name string) (*Reviewer, []rules.Finding) {
 	if err := readsOf(f.Reads, r); err != nil {
 		bad("reads %v", err)
 	}
-	if f.Weight != nil {
-		switch *f.Weight {
-		case WeightLight, WeightStandard, WeightHeavy:
-			r.Weight = *f.Weight
-		default:
-			bad("weight must be %q, %q or %q, not %q", WeightLight, WeightStandard, WeightHeavy, *f.Weight)
+	if w := f.Weight; w != nil {
+		if review.ValidWeight(*w) {
+			r.Weight = *w
+		} else {
+			bad("weight must be %s, not %q", review.WeightChoice(), *w)
+		}
+	}
+	if d := f.Disposition; d != nil {
+		if review.ValidDisposition(*d) {
+			r.Disposition = *d
+		} else {
+			bad("disposition must be %s, not %q", review.DispositionChoice(), *d)
 		}
 	}
 	return r, fs
@@ -348,14 +363,20 @@ func readsOf(raw json.RawMessage, r *Reviewer) error {
 		Export string `json:"export"`
 	}
 	if err := jsonc.Unmarshal(raw, &o); err != nil || !slices.Contains(readable, o.Export) {
-		return fmt.Errorf("must be \"manuscript\", \"export\" or {\"export\": pdf, html, docx or pptx}")
+		return fmt.Errorf("must be \"manuscript\", \"export\" or {\"export\": %s}", ReadableChoice())
 	}
 	r.Export, r.Format = true, o.Export
 	return nil
 }
 
 // readable are the exports a reviewer may read: those that extract can turn back into text or pages.
-var readable = []string{"pdf", "png", "svg", "html", "docx", "pptx"}
+var readable = []string{"pdf", "png", "svg", "html", "pptx"}
+
+// ReadableChoice is every name in readable as prose.
+func ReadableChoice() string {
+	last := len(readable) - 1
+	return strings.Join(readable[:last], ", ") + " or " + readable[last]
+}
 
 // inside reports whether rel is a relative path that stays inside its base folder.
 func inside(rel string) bool {
@@ -391,6 +412,9 @@ func CheckReferences(ws string, r *Reviewer, label string) []rules.Finding {
 // ReferenceText reads a reference file. It returns an error when the file is not in the
 // workspace or cannot be read, so a caller can tell that from an empty file.
 func ReferenceText(ws, ref string) (string, error) {
+	if !inside(ref) {
+		return "", fmt.Errorf("reference %q must be a relative path that stays inside the workspace", ref)
+	}
 	p, ok := settings.ExactPath(ws, ref)
 	if !ok {
 		return "", fmt.Errorf("reference %q is not a file in the workspace", ref)

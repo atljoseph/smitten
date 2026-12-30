@@ -59,7 +59,7 @@ func RunDeps(args []string, c cli.IO) int {
 		c.Errf("install deps: %v", err)
 		return 2
 	}
-	h := tools.Home{Env: c.Env, Executable: c.Executable}
+	h := tools.Home{Env: c.Env, Executable: c.Executable, Temp: c.TempDir}
 	var deps []dep
 	for _, name := range []string{"pandoc", "typst"} {
 		i := tools.Inspect(h, name)

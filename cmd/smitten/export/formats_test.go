@@ -201,7 +201,19 @@ func zipText(t *testing.T, path string) map[string]string {
 	return out
 }
 
-// html, docx and pptx each export the chili-book example, from the sandboxed JSON.
+// slideText is the text of every slide of a pptx, as XML.
+func slideText(t *testing.T, path string) string {
+	t.Helper()
+	text := ""
+	for n, x := range zipText(t, path) {
+		if strings.HasPrefix(n, "ppt/slides/slide") {
+			text += x
+		}
+	}
+	return text
+}
+
+// html and pptx each export the chili-book example, from the sandboxed JSON.
 func TestDocFormatsExportChiliBook(t *testing.T) {
 	testutil.RequireTools(t)
 	env, cfg := setup(t)
@@ -217,7 +229,7 @@ func TestDocFormatsExportChiliBook(t *testing.T) {
 		t.Fatal("the chili-book cover must pass caption: none")
 	}
 	writeManuscript(t, ws, strings.Replace(string(b), ", caption: none", "", 1))
-	for _, f := range []string{"html", "docx", "pptx"} {
+	for _, f := range []string{"html", "pptx"} {
 		if r := call(t, env, cfg, "chili-book", "--workspace", ws, "--format", f, "--out", out); r.code != 0 {
 			t.Fatalf("%s: exit %d: %s", f, r.code, r.errOut)
 		}
@@ -230,22 +242,18 @@ func TestDocFormatsExportChiliBook(t *testing.T) {
 	if strings.Contains(string(html), "<link") {
 		t.Error("the html must be one file: no linked style sheet")
 	}
-	docx := zipText(t, filepath.Join(dir, "chili-book", "chili-book-v1.docx"))
+	if !strings.Contains(string(html), `<nav id="TOC"`) {
+		t.Error("the contents section makes the html hold a nav#TOC")
+	}
+	pptx := filepath.Join(dir, "chili-book", "chili-book-v1.pptx")
 	media := 0
-	for n := range docx {
-		if strings.HasPrefix(n, "word/media/") {
+	for n := range zipText(t, pptx) {
+		if strings.HasPrefix(n, "ppt/media/") {
 			media++
 		}
 	}
-	if media == 0 || !strings.Contains(docx["word/document.xml"], "The recipe book") || !strings.Contains(docx["word/document.xml"], "Weeknight chili") {
-		t.Errorf("docx: %d media files; it must hold the image and the caption text", media)
-	}
-	if !strings.Contains(docx["word/document.xml"], "TOC \\o") || !strings.Contains(string(html), `<nav id="TOC"`) {
-		t.Error("the contents section makes the docx hold a TOC field and the html a nav#TOC")
-	}
-	pptx := zipText(t, filepath.Join(dir, "chili-book", "chili-book-v1.pptx"))
-	if len(pptx) == 0 {
-		t.Error("pptx: empty")
+	if text := slideText(t, pptx); media == 0 || !strings.Contains(text, "The recipe book") || !strings.Contains(text, "Weeknight chili") {
+		t.Errorf("pptx: %d media files; it must hold the image and the caption text", media)
 	}
 }
 
@@ -259,7 +267,7 @@ func TestImageTargetOutsideTheAssetSetStopsTheExport(t *testing.T) {
 	if e != nil {
 		t.Fatal(e.msg)
 	}
-	j, e := s.job("chili-book", "", "docx")
+	j, e := s.job("chili-book", "", "pptx")
 	if e != nil {
 		t.Fatal(e.msg, e.findings)
 	}
@@ -277,9 +285,9 @@ func TestImageTargetOutsideTheAssetSetStopsTheExport(t *testing.T) {
 		return doc
 	}
 	for _, src := range []string{"/etc/passwd", "../../secret.png", "/logos/nope.png"} {
-		dest := filepath.Join(t.TempDir(), "out.docx")
+		dest := filepath.Join(t.TempDir(), "out.pptx")
 		p.Doc = img(src)
-		_, err := j.docFormat(p, "docx", dest)
+		_, err := j.docFormat(p, "pptx", dest)
 		var ee *exitErr
 		if !errors.As(err, &ee) || len(ee.findings) != 1 || ee.findings[0].Rule != rules.UnsafeCode {
 			t.Errorf("%s: want unsafe-code, got %v", src, err)
@@ -289,18 +297,18 @@ func TestImageTargetOutsideTheAssetSetStopsTheExport(t *testing.T) {
 		}
 	}
 	p.Doc = img("/logos/pot.png")
-	dest := filepath.Join(t.TempDir(), "out.docx")
-	if _, err := j.docFormat(p, "docx", dest); err != nil {
+	dest := filepath.Join(t.TempDir(), "out.pptx")
+	if _, err := j.docFormat(p, "pptx", dest); err != nil {
 		t.Fatalf("a staged asset is fine: %v", err)
 	}
 	media := 0
 	for n := range zipText(t, dest) {
-		if strings.HasPrefix(n, "word/media/") {
+		if strings.HasPrefix(n, "ppt/media/") {
 			media++
 		}
 	}
 	if media != 1 {
-		t.Errorf("the staged image is not in the docx: %d media files", media)
+		t.Errorf("the staged image is not in the pptx: %d media files", media)
 	}
 }
 
@@ -323,7 +331,7 @@ func TestOutlineArgsReadTheAuthorsOutlineCall(t *testing.T) {
 }
 
 // The author's contents file decides the output: an edited title and depth, with set and show
-// rules and intro text, reach the PDF, the docx and the html, and the file vets clean.
+// rules and intro text, reach the PDF, the pptx and the html, and the file vets clean.
 func TestEditedContentsFileReachesEveryFormat(t *testing.T) {
 	testutil.RequireTools(t)
 	env, cfg := setup(t)
@@ -334,7 +342,7 @@ func TestEditedContentsFileReachesEveryFormat(t *testing.T) {
 		t.Fatal(err)
 	}
 	out := t.TempDir()
-	for _, f := range []string{"pdf", "html", "docx"} {
+	for _, f := range []string{"pdf", "html", "pptx"} {
 		if r := call(t, env, cfg, "chili-book", "--workspace", ws, "--format", f, "--out", out); r.code != 0 {
 			t.Fatalf("%s: exit %d: %s", f, r.code, r.errOut)
 		}
@@ -354,8 +362,8 @@ func TestEditedContentsFileReachesEveryFormat(t *testing.T) {
 	if !strings.Contains(string(html), `<nav id="TOC"`) || !strings.Contains(string(html), "In this book") {
 		t.Error("the html must carry the edited contents title")
 	}
-	if x := zipText(t, filepath.Join(dir, "chili-book", "chili-book-v1.docx"))["word/document.xml"]; !strings.Contains(x, "TOC \\o") || !strings.Contains(x, "In this book") {
-		t.Error("the docx must carry a TOC field and the edited title")
+	if !strings.Contains(slideText(t, filepath.Join(dir, "chili-book", "chili-book-v1.pptx")), "In this book") {
+		t.Error("the pptx must carry the edited contents title")
 	}
 }
 
@@ -634,12 +642,12 @@ func TestQRLabelUnderTheCode(t *testing.T) {
 	const url, raw = "https://example.org/locator", "https://example.org/raw?a=1"
 	ws := copySample(t)
 	writeManuscript(t, ws, "= T\n\n#qr(\"local-library-locator\", size: 3cm)\n\n#pic(\"qr:"+raw+"\", width: 3cm)\n")
-	ms := `{"title":"T","links":{"local-library-locator":"` + url + `"},"formats":{"pdf":{},"html":{},"docx":{}}}`
+	ms := `{"title":"T","links":{"local-library-locator":"` + url + `"},"formats":{"pdf":{},"html":{},"pptx":{}}}`
 	if err := os.WriteFile(filepath.Join(ws, "documents", "chili-book", "v1", "manuscript.smit.json"), []byte(ms), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	out := t.TempDir()
-	for _, f := range []string{"pdf", "html", "docx"} {
+	for _, f := range []string{"pdf", "html", "pptx"} {
 		if r := call(t, env, cfg, "chili-book", "--workspace", ws, "--format", f, "--out", out); r.code != 0 {
 			t.Fatalf("%s: exit %d: %s", f, r.code, r.errOut)
 		}
@@ -659,9 +667,9 @@ func TestQRLabelUnderTheCode(t *testing.T) {
 	if strings.Contains(h, "<figcaption") || strings.Contains(h, "Figure") {
 		t.Error("a label is not a figure caption")
 	}
-	docx := zipText(t, filepath.Join(dir, "chili-book", "chili-book-v1.docx"))["word/document.xml"]
-	if !strings.Contains(docx, "local-library-locator") || !strings.Contains(docx, "example.org/raw?a=1") {
-		t.Error("the docx lacks a label")
+	pptx := slideText(t, filepath.Join(dir, "chili-book", "chili-book-v1.pptx"))
+	if !strings.Contains(pptx, "local-library-locator") || !strings.Contains(pptx, "example.org/raw?a=1") {
+		t.Error("the pptx lacks a label")
 	}
 	d, err := pdf.Open(filepath.Join(dir, "chili-book", "chili-book-v1.pdf"))
 	if err != nil {
@@ -822,5 +830,22 @@ func TestLandscapeTableRunsOnAndRepeatsItsHeader(t *testing.T) {
 		if err != nil || !strings.Contains(strings.Join(pg.Lines, " "), "Head A") {
 			t.Errorf("landscape page %d lacks the repeated header row: %v %v", n, pg.Lines, err)
 		}
+	}
+}
+
+// A Word file can come in and never goes out: --format docx is refused with the reason, and nothing is made.
+func TestWordIsNotAnExportFormat(t *testing.T) {
+	env, cfg := setup(t)
+	ws, out := copySample(t), t.TempDir()
+	r := call(t, env, cfg, "chili-book", "--workspace", ws, "--format", "docx", "--out", out)
+	if ents, _ := os.ReadDir(out); r.code != 2 || !strings.Contains(r.errOut, "brings Word files in but does not make them") || len(ents) != 0 {
+		t.Errorf("--format docx: exit %d, %d files, stderr %q", r.code, len(ents), r.errOut)
+	}
+	editManuscriptJSON(t, ws, func(m map[string]any) {
+		m["formats"] = map[string]any{"pdf": map[string]any{}, "docx": map[string]any{}}
+	})
+	r = call(t, env, cfg, "chili-book", "--workspace", ws, "--out", out)
+	if ents, _ := os.ReadDir(out); r.code != 1 || !strings.Contains(r.errOut, "error bad-option") || !strings.Contains(r.errOut, "brings Word files in but does not make them") || len(ents) != 0 {
+		t.Errorf("docx in formats: exit %d, %d files, stderr %q", r.code, len(ents), r.errOut)
 	}
 }

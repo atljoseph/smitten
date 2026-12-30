@@ -40,8 +40,8 @@ func (e *env) runIn(dir string, args ...string) (code int, out, errOut string) {
 	return code, so.String(), se.String()
 }
 
-// TestFreshFolderRunsClean is step 2's stop: workspaces new, then docs new, then vet run clean
-// on a fresh folder.
+// TestFreshFolderRunsClean is step 2's stop: workspaces new, then docs new, then vet run with no error on a
+// fresh folder. The new doc holds only its title, and that is the one thing vet says; a line of text clears it.
 func TestFreshFolderRunsClean(t *testing.T) {
 	testutil.RequireTools(t)
 	e := newEnv(t)
@@ -57,8 +57,17 @@ func TestFreshFolderRunsClean(t *testing.T) {
 		t.Fatalf("docs new must print only the version folder, got %q", out)
 	}
 	code, out, errOut = e.run("vet", "first", "--workspace", "mine", "--config", e.config)
-	if code != 0 || out != "first/v1: 0 errors, 0 warnings\n" || errOut != "" {
+	lines := strings.Split(strings.TrimSuffix(out, "\n"), "\n")
+	if code != 0 || errOut != "" || len(lines) != 3 || lines[0] != "warning empty-doc manuscript.typ: the doc holds only headings, no text" ||
+		!strings.HasPrefix(lines[1], "no reviewers: ") || lines[2] != "first/v1: 0 errors, 1 warnings" {
 		t.Fatalf("vet on a fresh doc: %d\nstdout: %q\nstderr: %q", code, out, errOut)
+	}
+	manuscript := filepath.Join(ws, "documents", "first", "v1", "manuscript.typ")
+	if b, err := os.ReadFile(manuscript); err != nil || string(b) != "= first\n" {
+		t.Fatalf("the new manuscript is %q, %v", b, err)
+	}
+	if err := os.WriteFile(manuscript, []byte("= first\n\nHello.\n"), 0o644); err != nil {
+		t.Fatal(err)
 	}
 	code, out, errOut = e.run("vet", "first", "--json", "--workspace", ws, "--config", e.config)
 	if code != 0 {
@@ -74,7 +83,7 @@ func TestFreshFolderRunsClean(t *testing.T) {
 	if err := json.Unmarshal([]byte(out), &rep); err != nil {
 		t.Fatal(err)
 	}
-	if !rep.OK || len(rep.Errors) != 0 || len(rep.Warnings) != 0 || len(rep.Reviewers) != 0 || rep.Context != "= first\n" {
+	if !rep.OK || len(rep.Errors) != 0 || len(rep.Warnings) != 0 || len(rep.Reviewers) != 0 || rep.Context != "= first\n\nHello.\n" {
 		t.Fatalf("unexpected report: %+v", rep)
 	}
 }

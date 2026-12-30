@@ -2,6 +2,7 @@
   "type": "reviewer",
   "description": "Finds every word the line can stand without, and every line that is hard to read",
   "weight": "standard",
+  "disposition": "fair",
   "reads": "manuscript",
   "who": "Strunk and White at one desk. Strunk holds one rule, omit needless words. White makes sure the line still sounds like the person who wrote it. A cut that loses the meaning, the joke or the voice is a bad cut, and they say so.",
   "caresAbout": "Does every word earn its place?",

@@ -59,8 +59,9 @@ type spot struct {
 }
 
 // layOut makes dest from the PDF file in the stage folder, with its pages placed on the sheets. The
-// text stays text.
-func (j *job) layOut(stage, file, dest string, sheets []sheet) error {
+// text stays text. For a format of settings.PageFiles it leaves a picture of each sheet in the stage folder, for
+// makeTypst to move, and no dest.
+func (j *job) layOut(stage, file, dest, format string, sheets []sheet) error {
 	b, err := json.Marshal(map[string]any{"file": file, "sheets": sheets})
 	if err != nil {
 		return err
@@ -70,8 +71,17 @@ func (j *job) layOut(stage, file, dest string, sheets []sheet) error {
 			return err
 		}
 	}
-	if _, stderr, err := tools.Run(j.typst, []string{"compile", "--root", ".", "_sheets.typ", "sheets.pdf"}, stage, j.s.c.Env, nil); err != nil {
+	args, pictures := []string{"compile", "--root", "."}, settings.PageFiles(format) != ""
+	if pictures {
+		args = append(append(args, pngArgs(float64(j.pagePixels()))...), "_sheets.typ", "out-{0p}.png")
+	} else {
+		args = append(args, "_sheets.typ", "sheets.pdf")
+	}
+	if _, stderr, err := tools.Run(j.typst, args, stage, j.s.c.Env, nil); err != nil {
 		return fmt.Errorf("typst failed: %v\n%s", err, stderr)
+	}
+	if pictures {
+		return nil
 	}
 	return moveFile(filepath.Join(stage, "sheets.pdf"), dest)
 }
@@ -103,7 +113,7 @@ func (j *job) finishPDF(stage, file, dest string) error {
 	if sheets == nil {
 		return moveFile(from, dest)
 	}
-	return j.layOut(stage, file, dest, sheets)
+	return j.layOut(stage, file, dest, "pdf", sheets)
 }
 
 // fitSheets puts each page alone on a sheet of the paper, as large as fits and in the middle. Nothing is

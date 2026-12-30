@@ -18,8 +18,8 @@
 //
 // The theme has no header or footer; the inside pages carry their number. It takes no color except
 // colors.accent for the bar at the top of the front cover. Headings and body text stay the text color
-// and color never carries meaning alone. The theme has a style.css but no reference.docx or
-// reference.pptx, so it exports to html as well as pdf, png and svg, but not to docx or pptx.
+// and color never carries meaning alone. The theme has a style.css but no
+// reference.pptx, so it exports to html as well as pdf, png and svg, but not to pptx.
 
 #let page-inset = (x: 0.6in, top: 0.65in, bottom: 0.8in)
 #let text-width = 5.5in - 2 * page-inset.x

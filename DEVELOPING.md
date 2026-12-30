@@ -1,6 +1,6 @@
 # Working on smitten
 
-Everything about working on smitten itself is here, for people and for Claude. CLAUDE.md imports this file, so every session sees it. The block between the smitten markers in CLAUDE.md is the sample `smitten install agent claude <folder>` writes; its rules hold here too and are not repeated. This file is what the repo adds.
+Everything about working on smitten itself is here, for people and for Claude. `CLAUDE.md` points here and does not load it. `examples/CLAUDE.md` and `guides/CLAUDE.md` show what a workspace has: the block `smitten install agent claude <folder>` writes, and a few rules of its own. The rules in that block hold for every doc in this repo and are not repeated here.
 
 ## Layout
 
@@ -10,10 +10,11 @@ Everything about working on smitten itself is here, for people and for Claude. C
 - `art/`: the picture at the top of the README, and a PNG of it for GitHub's social preview. `profile.svg` there is Fry and the goat as a GitHub profile picture, with its PNG. `examples/covers/` holds page 1 of each example PDF, for the README and the examples page. `go generate` makes them, from the version `current` names, and moves the links to that version too. It reads the PDF in `exports/`, so export a doc after you change it.
 - `guides/`: everything to read about smitten. It is a smitten workspace with two docs, `smitten-guide` and `smitten-slides`, right in it (`srcDir` is `.`). `README.md` and `internal/manual/setup.md` are the main sections of `smitten-guide`, written by `go generate`, never edited by hand. Change the text in `guides/smitten-guide/v1/sections/`, then run it; it makes the PDF too. A test fails when one of them is out of date. Write a link to a file of the repo with `#repo("<path>")[text]`.
 - `guides/reference/`: the reference pages, written by `go generate`, never edited by hand. Run it after a command, flag, rule, theme, starter, setting, author lib function, placeholder, folder name or version changes. `settings.md`, `authoring.md` and `folders.md` come from tables beside the code (`internal/settings/keys.go`, `internal/assemble/libdoc.go`, `internal/folders/folders.go`); a test fails when a table lacks a key, function or name the code has.
-- `examples/`: example docs for people to look at. They can change or move at any time. `examples/README.md` shows all of them, and `examples/index.html` is that README as a web page. It keeps its docs in `documents/` (`srcDir`).
+- `examples/`: example docs for people to look at. They can change or move at any time. `examples/README.md` shows all of them, and `examples/index.html` is that README as a web page. It keeps its docs in `documents/` (`srcDir`). Its rules are in `examples/CLAUDE.md`.
 - `workspaces/`: Joseph's private work and the source files he brought in, ignored by git on purpose. Never commit any of it, and never copy a file or any text from it into something git tracks: not `testdata/`, `examples/`, `guides/`, or a sample in Go code. Run with `--workspace workspaces/<name>`; no `--config` needed.
+- `evals/`: checks Go cannot do, because a model has to do the reading and reasoning: the cold reads, and the test of how reviewers read. Not part of smitten. `evals/README.md` lists them.
 - `cmd/gen/`: the Go program behind `go generate`. It is not part of smitten.
-- `go generate`: makes every generated file: the pictures, the README, the set-up page, the PDF of the guide, `guides/reference/` and the examples page.
+- `go generate`: makes every generated file: the pictures, the README, the set-up page, the PDF of the guide, `guides/reference/`, the examples page, and the smitten block in `examples/CLAUDE.md` and `guides/CLAUDE.md`.
 - `./test.sh`: every test, then `go vet`. Go, Typst and Pandoc are all this repo uses: no Python or any other tool.
 
 ## How to work in this repo
@@ -50,15 +51,18 @@ export PATH="$HOME/.local/bin:$PATH" SMITTEN_REQUIRE_TOOLS=1
 go run -tags dev . <command> ...
 ```
 
+- `go run` ends with 1 whatever number smitten ended with. To check an exit code, build smitten and run that.
+
 - An AI in Claude's sandbox: start Claude in the repo root, so it reads `.claude/settings.json`. That file lets the tests open a local port, and runs `go install` and `smitten open` outside the sandbox: give each as its own command, with nothing before it. Go also needs a build cache it can write: `export GOCACHE="$TMPDIR/gocache"`.
 - Typst and Pandoc live in `~/.local/bin`. Without them, the tests that need them print a skip; `SMITTEN_REQUIRE_TOOLS=1` turns a skip into a failure. poppler is not installed. To see a PDF page, render it with Typst (`#image("x.pdf", page: N)`, compiled to PNG).
 - A change is proven by a test that fails without it and passes with it. While working, test only the package you changed (`go test ./cmd/smitten/export`), without `-count=1`. Once, at the end of the task, run `./test.sh`: the full suite (`go test -count=1 ./...`) and `go vet ./...`. The only allowed skips are `TestMakeJPEG` and `TestMakeFixtures`.
+- If only docs changed since the last full run (`guides/`, `examples/`, `CHANGELOG.md`, `TODO.md`), do not run it again. Run `go generate ./...`, `smitten vet` on the docs, and the tests that read them: `go test ./cmd/gen ./internal/manual ./internal/version` and `go test ./cmd/smitten -run 'Payload|StartHere|RepoClaudeMd'`.
 
 ## Rules
 
 - No git. Joseph commits.
 - Tests read only `testdata/`, never `examples/` or `workspaces/`. When a test needs a real file, copy one from `examples/`.
-- Before you add to `internal/typsttemplates/` or `testdata/`, read the README.md in that folder. For `examples/`, read "Examples" below. Templates are plain, with no brand. When Joseph asks for something made up, it is Smol Fry and goes in `examples/` or `testdata/`, never in a template.
+- Before you add to `internal/typsttemplates/` or `testdata/`, read the README.md in that folder. For `examples/`, read `examples/CLAUDE.md`. Templates are plain, with no brand. When Joseph asks for something made up, it is Smol Fry and goes in `examples/` or `testdata/`, never in a template.
 - Never invent examples, content, or features. Use Joseph's own documents from `examples/`. Remove an invented fixture or rule when you find it.
 - Raise the version with the change. Any change a user of `smitten` can see (a command, flag, format, setting, rule, theme, fix) gets a new number in `internal/version/VERSION`, one step per commit, in the same commit, and an entry at the top of `CHANGELOG.md` that says in plain words what changed for the user.
 - **Rebuild the Go binary before you say done:** `go install .` in the repo root, after the last change to code, a skill, the agent text or the version. Joseph runs the installed `smitten`, not `go run` and not a copy in a temporary folder. `smitten version` must show the number in `internal/version/VERSION`.
@@ -67,14 +71,3 @@ go run -tags dev . <command> ...
 - Exports go only to the workspace's `exports/` folder (or `$TMPDIR` for a check). A PDF never goes into a doc's own folder, review runs included.
 - The contents page is titled "Table of Contents". Section navigation links ("Top", "Table of Contents") live in the page header or footer, never at the end of a section.
 - Color never carries meaning alone.
-
-## Examples
-
-Finished docs for people to look at. They are public.
-
-- Something made up goes here, on brand: Smol Fry and Clawd. Make it new; do not copy it from another example.
-- Make one only when Joseph asks for it.
-- Clawd drawings live in `examples/assets/`, once each. Docs point there and never keep their own copies.
-- Every Clawd or Smol Fry piece has a QR code to https://github.com/atljoseph/smitten, with the address printed under it.
-- Nothing from `workspaces/` goes in here. That folder is private.
-- No test reads this folder.

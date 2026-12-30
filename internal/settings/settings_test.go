@@ -241,6 +241,18 @@ func TestAliasesAndLookup(t *testing.T) {
 			t.Errorf("%s: got %v want %v", src, st, want)
 		}
 	}
+	// A path with an empty, . or .. part never matches a picture the lib knows, so no such path resolves,
+	// even when it comes back to a file of the folder or leads to one outside it.
+	write(t, filepath.Join(root, "ws", "shared", "secret.png"), "x")
+	write(t, filepath.Join(root, "ws", "shared", "logos", "sub", "in.png"), "x")
+	if _, st := FindImage("logos/sub/in.png", al); st != rules.ImageOK {
+		t.Error("a file in a folder inside the alias resolves")
+	}
+	for _, src := range []string{"logos/../secret.png", "logos/sub/../club.png", "logos/./club.png", "logos//club.png"} {
+		if p, st := FindImage(src, al); st != rules.ImageDotPath {
+			t.Errorf("%s: got %q %v, want ImageDotPath", src, p, st)
+		}
+	}
 	wsl2 := &Layer{Dir: filepath.Join(root, "ws"), Label: "ws.json", Assets: []Alias{{"logos", "elsewhere"}}}
 	_, fs = Aliases("", "", ms, nil, wsl2, nil)
 	if !ruleSet(fs)[rules.AliasClash] {
@@ -498,8 +510,8 @@ func TestManuscriptDate(t *testing.T) {
 	}
 }
 
-// A format's own page object replaces the top-level page for that format only; docx and pptx
-// refuse one, and a key the page object does not have is bad-option.
+// A format's own page object replaces the top-level page for that format only; pptx
+// refuses one, and a key the page object does not have is bad-option.
 func TestFormatPageReplacesTheTopLevelPageForThatFormat(t *testing.T) {
 	dir := t.TempDir()
 	write(t, filepath.Join(dir, "ms.json"), `{"title":"T","page":{"header":"H","footer":"F","skip":["first"]},"formats":{"pdf":{},"html":{"page":{"footer":"HF"}}}}`)
@@ -518,7 +530,9 @@ func TestFormatPageReplacesTheTopLevelPageForThatFormat(t *testing.T) {
 
 func TestFormatPageErrors(t *testing.T) {
 	for name, c := range map[string]struct{ body, want string }{
-		"docx":        {`{"title":"T","formats":{"docx":{"page":{"footer":"x"}}}}`, "formats.docx.page"},
+		"docx":        {`{"title":"T","formats":{"docx":{}}}`, `"docx" is not pdf`},
+		"docx, why":   {`{"title":"T","formats":{"docx":{}}}`, "brings Word files in but does not make them"},
+		"docx off":    {`{"title":"T","formats":{"docx":false}}`, `"docx" is not pdf`},
 		"pptx":        {`{"title":"T","formats":{"pptx":{"page":{"footer":"x"}}}}`, "formats.pptx.page"},
 		"epub":        {`{"title":"T","formats":{"epub":{"page":{"footer":"x"}}}}`, "formats.epub.page"},
 		"md":          {`{"title":"T","formats":{"md":{"page":{"footer":"x"}}}}`, "formats.md.page"},
@@ -526,7 +540,7 @@ func TestFormatPageErrors(t *testing.T) {
 		"bad skip":    {`{"title":"T","formats":{"pdf":{"page":{"skip":["last"]}}}}`, "formats.pdf.page.skip"},
 		"bad text":    {`{"title":"T","formats":{"html":{"page":{"footer":7}}}}`, "formats.html.page"},
 		"bad folder":  {`{"title":"T","formats":{"html":{"folder":"yes"}}}`, "formats.html.folder"},
-		"docx folder": {`{"title":"T","formats":{"docx":{"folder":true}}}`, "formats.docx.folder"},
+		"pptx folder": {`{"title":"T","formats":{"pptx":{"folder":true}}}`, "formats.pptx.folder"},
 	} {
 		dir := t.TempDir()
 		write(t, filepath.Join(dir, "ms.json"), c.body)
@@ -750,5 +764,25 @@ func TestWorkspacePreviewIsMoved(t *testing.T) {
 	l, fs := ReadBytes([]byte(`{"preview": {"pdf": "evil"}, "outDir": "out"}`), Workspace, "work.smit.json", "")
 	if rules.HasErrors(fs) || len(fs) != 1 || fs[0].Rule != rules.MovedSetting || l.Preview != nil || l.OutDir == nil {
 		t.Errorf("%v, preview %v, outDir %v", fs, l.Preview, l.OutDir)
+	}
+}
+
+// A user file that still says open keeps its command, with a warning that names the new setting.
+// The new name wins when both are there.
+func TestOpenIsNowOpenCmdDefault(t *testing.T) {
+	for body, want := range map[string]string{
+		`{"open": "zed {file}", "default": "a"}`:                  "zed {file}",
+		`{"open": "old {file}", "openCmdDefault": "code {file}"}`: "code {file}",
+	} {
+		l, fs := ReadBytes([]byte(body), User, "user.smit.json", "")
+		if rules.HasErrors(fs) || len(fs) != 1 || fs[0].Rule != rules.MovedSetting || !strings.Contains(fs[0].Message, "openCmdDefault") || l.OpenCmdDefault != want {
+			t.Errorf("%s: %v, the command is %q, want %q", body, fs, l.OpenCmdDefault, want)
+		}
+	}
+	if _, fs := ReadBytes([]byte(`{"open": 1}`), User, "user.smit.json", ""); !rules.HasErrors(fs) {
+		t.Error("open with a number passed")
+	}
+	if _, fs := ReadBytes([]byte(`{"open": "x"}`), Workspace, "work.smit.json", ""); !rules.HasErrors(fs) {
+		t.Error("a workspace may not pick the program that opens files")
 	}
 }

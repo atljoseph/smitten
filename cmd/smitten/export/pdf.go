@@ -6,11 +6,13 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
 
 	"smitten/internal/assemble"
+	"smitten/internal/pdf"
 	"smitten/internal/settings"
 	"smitten/internal/tools"
 )
@@ -127,10 +129,26 @@ func (j *job) themeSettings(format string) map[string]any {
 }
 
 // pagePPI is how many pixels an inch of a page has in a png export, unless --ppi says another number.
+// A sheet of a booklet holds two pages at their own size, so its words are as sharp as those of a page.
 const pagePPI = 144
 
-// makeTypst compiles the stage folder for a format Typst makes. For pdf, booklet and booklet-seq, dest is the file;
-// for png and svg it is a folder that gets one file per page, named <doc>-<version>-<page>.<ext>.
+// pagePixels is how many pixels an inch of a page or a booklet's sheet gets. With --per-image, --ppi is for
+// the larger picture, and a sheet is never made with fewer pixels than it gets there. See lookPixels for a page.
+func (j *job) pagePixels() int {
+	ppi := cmp.Or(j.s.o.ppi, pagePPI)
+	if j.s.o.perImage > 0 {
+		return max(ppi, pagePPI)
+	}
+	return ppi
+}
+
+// pngArgs asks Typst for a picture of each page, with ppi pixels to an inch; 0 is pagePPI.
+func pngArgs(ppi float64) []string {
+	return []string{"--format", "png", "--ppi", strconv.FormatFloat(cmp.Or(ppi, pagePPI), 'f', -1, 64)}
+}
+
+// makeTypst compiles the stage folder for a format Typst makes. dest is the file, or for a format of
+// settings.PageFiles the folder that gets one file per page, or per --per-image pages, named by settings.PageName.
 func (j *job) makeTypst(p *assemble.Prepared, format, dest string) ([]string, error) {
 	stage, err := j.stage(p, format)
 	if err != nil {
@@ -138,14 +156,25 @@ func (j *job) makeTypst(p *assemble.Prepared, format, dest string) ([]string, er
 	}
 	args := []string{"compile", "--root", "."}
 	args = append(args, tools.FontArgs(j.fontDirs)...)
-	switch format {
-	case "pdf", settings.Booklet, settings.BookletSeq:
-		if settings.BookletPages(format) {
-			args = append(args, bookletArgs...)
+	ppi := float64(j.pagePixels())
+	if format == "png" && j.s.o.perImage > 0 { // a PDF is the fast way to learn how large the pages are
+		if _, stderr, err := tools.Run(j.typst, append(slices.Clip(args), "_main.typ", "_sizes.pdf"), stage, j.s.c.Env, nil); err != nil {
+			return nil, fmt.Errorf("typst failed: %v\n%s", err, j.typstError(stage, p, string(stderr)))
 		}
+		d, err := pdf.Open(filepath.Join(stage, "_sizes.pdf"))
+		if err != nil {
+			return nil, err
+		}
+		ppi = j.lookPixels(d.Sizes())
+		d.Close()
+	}
+	switch {
+	case settings.BookletPages(format): // its pages go on the sheets as a pdf, whatever the sheets come out as
+		args = append(append(args, bookletArgs...), "_main.typ", "out.pdf")
+	case format == "pdf":
 		args = append(args, "_main.typ", "out.pdf")
-	case "png":
-		args = append(args, "--format", "png", "--ppi", strconv.Itoa(cmp.Or(j.s.o.ppi, pagePPI)), "_main.typ", "out-{0p}.png")
+	case format == "png":
+		args = append(append(args, pngArgs(ppi)...), "_main.typ", "out-{0p}.png")
 	default:
 		args = append(args, "--format", "svg", "_main.typ", "out-{0p}.svg")
 	}
@@ -155,16 +184,26 @@ func (j *job) makeTypst(p *assemble.Prepared, format, dest string) ([]string, er
 	switch format {
 	case "pdf":
 		return nil, j.finishPDF(stage, "out.pdf", dest)
-	case settings.Booklet:
-		return nil, j.fold(stage, "out.pdf", dest, format, bookletSides)
-	case settings.BookletSeq:
-		return nil, j.fold(stage, "out.pdf", dest, format, bookletPairs)
+	case settings.PDFBooklet, settings.PNGBooklet:
+		err = j.fold(stage, "out.pdf", dest, format, bookletSides)
+	case settings.PDFBookletSeq, settings.PNGBookletSeq:
+		err = j.fold(stage, "out.pdf", dest, format, bookletPairs)
 	}
-	pages, _ := filepath.Glob(filepath.Join(stage, "out-*."+format))
+	ext := settings.PageFiles(format)
+	if err != nil || ext == "" {
+		return nil, err
+	}
+	pages, _ := filepath.Glob(filepath.Join(stage, "out-*."+ext))
 	sort.Strings(pages) // {0p} pads the page numbers to one width, so byte order is page order
+	if j.s.o.perImage > 0 {
+		if pages, err = j.look(stage, pages, format); err != nil {
+			return nil, err
+		}
+	}
+	name := settings.PerImage(settings.PageName(settings.ExportName(j.res.Doc, j.res.Version), format), j.s.o.perImage)
 	var moved []string
 	for i, pg := range pages {
-		to := filepath.Join(dest, fmt.Sprintf("%s-%d.%s", settings.ExportName(j.res.Doc, j.res.Version), i+1, format))
+		to := filepath.Join(dest, fmt.Sprintf("%s-%d.%s", name, i+1, ext))
 		if err := moveFile(pg, to); err != nil {
 			return moved, err
 		}

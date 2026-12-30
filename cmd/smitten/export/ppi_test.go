@@ -42,3 +42,31 @@ func TestPPISetsThePixelsOfAPage(t *testing.T) {
 		}
 	}
 }
+
+// A png the doc lists has the page of its pdf: the papersize is set once. Its own papersize wins. When the pdf
+// goes on a sheet, the png shows the page grown to its shape, not made larger.
+func TestAPNGHasThePageOfThePDF(t *testing.T) {
+	testutil.RequireTools(t)
+	env, cfg := setup(t)
+	for formats, want := range map[string][2]int{
+		`"pdf":{"papersize":"a5"},"png":{}`:                                {420, 595},
+		`"pdf":{"papersize":"a5","sheet":"us-letter"},"png":{}`:            {460, 595},
+		`"pdf":{"papersize":"a5"},"png":{"papersize":"us-letter"}`:         {612, 792},
+		`"pdf":{"papersize":"a5","sheet":"us-letter"},"png":{"lang":"fr"}`: {460, 595},
+	} {
+		ws, out := copySample(t), t.TempDir()
+		smallDoc(t, ws, `{"title":"Small","formats":{`+formats+`,"html":false}}`, "Hi")
+		if r := call(t, env, cfg, "small", "--workspace", ws, "--out", out, "--ppi", "72"); r.code != 0 {
+			t.Fatalf("%s: exit %d, %s", formats, r.code, r.errOut)
+		}
+		f, err := os.Open(filepath.Join(out, "small", "small-v1-png", "small-v1-1.png"))
+		if err != nil {
+			t.Fatal(err)
+		}
+		m, _, err := image.DecodeConfig(f)
+		f.Close()
+		if err != nil || m.Width < want[0]-1 || m.Width > want[0]+1 || m.Height < want[1]-1 || m.Height > want[1]+1 {
+			t.Errorf("%s: %d x %d (%v), want about %v", formats, m.Width, m.Height, err, want)
+		}
+	}
+}

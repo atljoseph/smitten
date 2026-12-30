@@ -51,6 +51,28 @@ func contains(list []string, s string) bool {
 	return false
 }
 
+// starred is a value for the text output: with a star when it is a default, and with the settings file that set it.
+func starred(value, from string) string {
+	switch from {
+	case "command", "reviewer":
+		return value
+	case "default":
+		return review.Starred(value, true)
+	}
+	return review.Starred(value, true) + " from " + from
+}
+
+// noReviewers is why the list of readers is empty, so that an empty list never reads as a clean review.
+func (v *vetter) noReviewers(assembled bool) string {
+	switch {
+	case !assembled:
+		return "the doc has an error to fix first, so there is no text to give a reviewer"
+	case len(v.res.Layers.Manuscript.Reviewers) == 0:
+		return "this version names none. A review then uses a default set (smitten skills show review), and --reviewer <name> gives the prompt of any one"
+	}
+	return "none of the reviewers this version names was found"
+}
+
 // panel lists the readers: the pool reviewers the manuscript names, sorted by name.
 // --reviewer lists any one reviewer. A reader that reads a format the doc does
 // not export is listed with a skipped reason and no prompt; png counts as exported when pdf is.
@@ -76,7 +98,9 @@ func (v *vetter) panel() []ReviewerItem {
 		if r.Export {
 			reads = map[string]string{"export": r.Format}
 		}
-		item := ReviewerItem{Name: n, From: from, Reads: reads, Description: r.Description, Weight: r.Weight}
+		item := ReviewerItem{Name: n, From: from, Reads: reads, Description: r.Description}
+		item.Weight, item.WeightFrom = pool.WeightOf(v.res, v.rev(n), r)
+		item.Disposition, item.DispositionFrom = pool.DispositionOf(v.res, v.rev(n), r, v.disp)
 		var tree *pool.Node
 		if r.Composite() {
 			tree, _ = pool.Expand(n, v.lookup)
@@ -88,7 +112,7 @@ func (v *vetter) panel() []ReviewerItem {
 		if r.Export && !v.res.Settings.CanExport(r.Format) {
 			item.Skipped = fmt.Sprintf("this doc does not export %s", r.Format)
 		} else {
-			item.Prompt = v.prompt(r.Rubric, n, r, tree)
+			item.Prompt = v.prompt(r.Rubric, n, r, tree, item.Disposition)
 		}
 		out = append(out, item)
 	}
@@ -99,11 +123,11 @@ func (v *vetter) panel() []ReviewerItem {
 }
 
 // prompt composes one reader's prompt from the parts, in order: the frame, the rubric,
-// the context and the known issues. The manuscript itself is held
+// the context, headed by the disposition's words, and the known issues. The manuscript itself is held
 // once, in the report's context field; the prompt carries {{context}} where it belongs. A
 // composite (tree is its expansion) has one prompt: the manuscript once, and each leaf reviewer's
 // role as a hat in place of a role of its own.
-func (v *vetter) prompt(rub pool.Rubric, name string, r *pool.Reviewer, tree *pool.Node) string {
+func (v *vetter) prompt(rub pool.Rubric, name string, r *pool.Reviewer, tree *pool.Node, disposition string) string {
 	var b strings.Builder
 	var hats []*pool.Node
 	b.WriteString(review.Frame())
@@ -117,6 +141,7 @@ func (v *vetter) prompt(rub pool.Rubric, name string, r *pool.Reviewer, tree *po
 	b.WriteString("\n## Context\n")
 	fmt.Fprintf(&b, "Title: %s\n", v.res.Layers.Manuscript.Title)
 	b.WriteString("\n")
+	b.WriteString(review.DispositionBlock(disposition))
 	if r != nil && r.Export {
 		fmt.Fprintf(&b, "{{export:%s}}\n", r.Format)
 	} else {

@@ -2,6 +2,7 @@
   "type": "reviewer",
   "description": "Prints the sheets on two sides, cuts them, and finds what the knife or the printer ruins",
   "extends": "smit-reviewer-layout-checker",
+  "disposition": "hard",
   "who": "The person at the print shop who runs the sheets through on two sides and cuts them by hand. The cut is off by up to a sixteenth of an inch, and the back can land that far from the front. Looks at the sheet, then at single cards.",
   "caresAbout": "When these are cut, is every card in the stack a good card?",
   "check": [

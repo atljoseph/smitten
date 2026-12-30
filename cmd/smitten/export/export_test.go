@@ -82,6 +82,30 @@ func TestPngIsAllowedWhenTheDocExportsPdf(t *testing.T) {
 	}
 }
 
+// The file made from a doc with only a title looks finished, so export says the doc is empty, and where the
+// text of an old file waits.
+func TestExportSaysADocIsEmpty(t *testing.T) {
+	testutil.RequireTools(t)
+	env, cfg := setup(t)
+	ws := copySample(t)
+	v1 := filepath.Join(ws, "documents", "small", "v1")
+	writeFile(t, filepath.Join(ws, "documents", "small", "doc.smit.json"), `{"current":"v1"}`)
+	writeFile(t, filepath.Join(v1, "manuscript.smit.json"), `{"title":"Small"}`)
+	says := func(text, want string) {
+		t.Helper()
+		writeFile(t, filepath.Join(v1, "manuscript.typ"), text)
+		r := call(t, env, cfg, "small", "--workspace", ws, "--out", t.TempDir(), "--format", "pdf")
+		if r.code != 0 || (want == "") != (r.errOut == "") || !strings.Contains(r.errOut, want) {
+			t.Errorf("%q: exit %d, stderr %q, want %q", text, r.code, r.errOut, want)
+		}
+	}
+	says("= Small\n", "holds only headings")
+	writeFile(t, filepath.Join(v1, "extracted", "sections", "010-small.typ"), "= Small\n\nHello.\n")
+	says("= Small\n", "extracted/sections/")
+	says("= Small\n\n#line(length: 1in)\n", "")
+	says("= Small\n\nHello.\n", "")
+}
+
 // The png pages of a doc that lists only pdf are the pdf's pages, so they take its paper size.
 func TestPngTakesThePaperSizeOfThePdf(t *testing.T) {
 	testutil.RequireTools(t)
@@ -336,7 +360,7 @@ func TestHostileTitleReachesTheHeaderAsPlainText(t *testing.T) {
 // A theme folder that lacks the file a format needs is unknown-theme.
 func TestThemeMissingAFileIsUnknownTheme(t *testing.T) {
 	testutil.RequireTools(t)
-	for _, c := range []struct{ gone, format string }{{"template.typ", "pdf"}, {"reference.docx", "docx"}, {"reference.pptx", "pptx"}, {"style.css", "html"}, {"style.css", "epub"}} {
+	for _, c := range []struct{ gone, format string }{{"template.typ", "pdf"}, {"reference.pptx", "pptx"}, {"style.css", "html"}, {"style.css", "epub"}} {
 		home := testutil.Home(t)
 		if err := os.Remove(filepath.Join(home, "themes", "smit-default", c.gone)); err != nil {
 			t.Fatal(err)

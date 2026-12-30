@@ -28,9 +28,10 @@ var Flags = []cli.Flag{
 	{Name: "workspace", Type: "string", Default: "", Text: "workspace name or folder"},
 	{Name: "config", Type: "string", Default: "", Text: "path of the user's user.smit.json"},
 	{Name: "all-workspaces", Type: "bool", Default: "false", Text: "vet every workspace the user's user.smit.json registers, in name order, each under a \"== workspace <name>\" line, with --- between them; with --json one object {ok, workspaces: {<name>: report}}; cannot be used with --workspace, a doc or --reviewer"},
-	{Name: "json", Type: "bool", Default: "false", Text: "print one JSON object; a reviewers entry is {name, from, reads, description, weight, prompt | skipped} and, for a composite, also composite (true) and members (the tree, each {reviewer, weight, share, effective, members}, share and effective as numbers from 0 to 1); weight is the composite's own"},
+	{Name: "json", Type: "bool", Default: "false", Text: "print one JSON object; a reviewers entry is {name, from, reads, description, weight, disposition, prompt | skipped} and, for a composite, also composite (true) and members (the tree, each {reviewer, weight, share, effective, members}, share and effective as numbers from 0 to 1); weight and disposition are the composite's own"},
 	{Name: "no-feedback", Type: "bool", Default: "false", Text: "leave feedback entries out"},
 	{Name: "reviewer", Type: "string", Default: "", Text: "list only this reviewer, configured or not"},
+	{Name: "disposition", Type: "string", Default: "", Text: "the reviewer disposition for this run: easy, fair, hard or roast, for every reviewer it lists, whatever its file or the settings say; needs a doc"},
 	{Name: "proofread", Type: "string", Default: "", Text: "print the proofreader that iterate runs after each round, for one kind of run: intake, update or edit; needs a doc; the one the manuscript's proofreaders names for the kind, else a role file called after the kind, in the doc's roles/ or in rolesDir, else the built-in smit-proofreader-<kind>; a named proofreader that is missing, or of another type or kind, exits 2; with --json the report gains proofreader {name, from, kind, prompt}, without it the prompt is printed after the other lines; the review list does not change"},
 }
 
@@ -45,6 +46,7 @@ type Report struct {
 	Warnings    []rules.Finding  `json:"warnings"`
 	Feedback    []FeedbackItem   `json:"feedback"`
 	Reviewers   []ReviewerItem   `json:"reviewers"`
+	NoReviewers string           `json:"noReviewers,omitempty"` // why reviewers is empty
 	Proofreader *ProofreaderItem `json:"proofreader,omitempty"`
 }
 
@@ -70,7 +72,12 @@ type ReviewerItem struct {
 	From        string `json:"from"`
 	Reads       any    `json:"reads"`
 	Description string `json:"description"`
-	Weight      string `json:"weight"`
+	// WeightFrom and DispositionFrom are where the value was set: command, reviewer (its own file, or the built-in
+	// that extends), manuscript, doc, workspace, user, or default when nobody set one.
+	Weight          string `json:"weight"`
+	WeightFrom      string `json:"weightFrom"`
+	Disposition     string `json:"disposition"`
+	DispositionFrom string `json:"dispositionFrom"`
 	// Composite is set for a composite: one reader wearing the hats of Members, the tree of
 	// reviewers (name, weight, share, effective, members) it expands to.
 	Composite bool         `json:"composite,omitempty"`
@@ -97,6 +104,7 @@ type Findings struct {
 type options struct {
 	noFeedback bool
 	only       string
+	disp       string // the disposition of every reader this run
 	proofread  string // the kind of iterate run to print the proofreader for
 	stray      bool   // run the workspace-level checks too (single-doc vet)
 }
@@ -111,12 +119,22 @@ func Run(args []string, c cli.IO) int {
 	}
 	str := func(n string) string { return fs.Lookup(n).Value.String() }
 	if len(pos) > 2 {
-		c.Errf("vet: use vet [<doc> [<version>]] [--json] [--no-feedback] [--reviewer <name>] [--proofread <intake|update|edit>]")
+		c.Errf("vet: use vet [<doc> [<version>]] [--json] [--no-feedback] [--reviewer <name>] [--disposition <easy|fair|hard|roast>] [--proofread <intake|update|edit>]")
 		return 2
 	}
 	if len(pos) == 0 && str("reviewer") != "" {
 		c.Errf("vet: --reviewer needs a doc, because reviewer prompts are per doc; name one: vet <doc> --reviewer %s", str("reviewer"))
 		return 2
+	}
+	if d := str("disposition"); d != "" {
+		if !review.ValidDisposition(d) {
+			c.Errf("vet: --disposition takes %s, not %q", review.DispositionChoice(), d)
+			return 2
+		}
+		if len(pos) == 0 {
+			c.Errf("vet: --disposition needs a doc, because reviewer prompts are per doc; name one: vet <doc> --disposition %s", d)
+			return 2
+		}
 	}
 	if kind := str("proofread"); kind != "" {
 		if !proofread.ValidKind(kind) {
@@ -141,7 +159,7 @@ func Run(args []string, c cli.IO) int {
 	if err != nil {
 		return session.Fail(c, err)
 	}
-	o := options{noFeedback: str("no-feedback") == "true", only: str("reviewer"), proofread: str("proofread"), stray: true}
+	o := options{noFeedback: str("no-feedback") == "true", only: str("reviewer"), disp: str("disposition"), proofread: str("proofread"), stray: true}
 	if allWs {
 		return runAll(c, s, o, str("json") == "true")
 	}
@@ -333,7 +351,7 @@ func vetDoc(c cli.IO, s *session.Session, doc, version string, o options) (*Repo
 		rep.Context, rep.ContextHash = &p.Text, &p.Hash
 	}
 
-	v := &vetter{res: res, ws: s.Workspace, dirs: settings.LoadDirs(s.Workspace), p: p, themes: themes, home: c.HomeDir, env: c.Env, work: work, noFeedback: o.noFeedback, only: o.only}
+	v := &vetter{res: res, ws: s.Workspace, dirs: settings.LoadDirs(s.Workspace), p: p, themes: themes, home: c.HomeDir, env: c.Env, work: work, noFeedback: o.noFeedback, only: o.only, disp: o.disp}
 	all := append([]rules.Finding{}, res.Findings...)
 	all = append(all, p.Findings...)
 	for _, f := range p.Files {
@@ -365,6 +383,7 @@ func vetDoc(c cli.IO, s *session.Session, doc, version string, o options) (*Repo
 	}
 	all = append(all, v.checkFiles()...)
 	all = append(all, v.checkGlyphs()...)
+	all = append(all, v.checkPaper()...)
 	all = append(all, v.checkFonts(s.Home, c)...)
 	rec, ifs := intake.Load(filepath.Join(res.VersionDir, intake.File), intake.File)
 	all = append(all, ifs...)
@@ -386,6 +405,9 @@ func vetDoc(c cli.IO, s *session.Session, doc, version string, o options) (*Repo
 			rep.Proofreader = &ProofreaderItem{Name: pr.Name, From: pr.From, Kind: pr.Kind, Prompt: review.Frame() + "\n\n" + pr.Prompt()}
 		}
 		all = append(all, v.extra...)
+	}
+	if len(rep.Reviewers) == 0 {
+		rep.NoReviewers = v.noReviewers(assembled)
 	}
 	return rep, all, nil
 }
@@ -419,8 +441,14 @@ func reportLines(rep *Report) []string {
 	for _, f := range rep.Warnings {
 		out = append(out, f.Line())
 	}
+	stars := false
 	for _, r := range rep.Reviewers {
-		out = append(out, fmt.Sprintf("reviewer %s (%s)", r.Name, r.From))
+		weight, disposition := starred(r.Weight, r.WeightFrom), starred(r.Disposition, r.DispositionFrom)
+		stars = stars || strings.Contains(weight+disposition, "*")
+		out = append(out, fmt.Sprintf("reviewer %s (%s, %s, %s)", r.Name, r.From, weight, disposition))
+	}
+	if stars {
+		out = append(out, "* is a default: the reviewer's own file does not set it")
 	}
 	if rep.Proofreader != nil {
 		out = append(out, fmt.Sprintf("proofreader %s (%s, %s)", rep.Proofreader.Name, rep.Proofreader.From, rep.Proofreader.Kind), rep.Proofreader.Prompt)
@@ -449,6 +477,9 @@ func finish(c cli.IO, rep *Report, all []rules.Finding, asJSON bool) int {
 	} else {
 		for _, l := range reportLines(rep) {
 			c.Outf("%s", l)
+		}
+		if rep.NoReviewers != "" {
+			c.Outf("no reviewers: %s", rep.NoReviewers)
 		}
 		// always said, so a doc that passes does not read as vet having done nothing
 		c.Outf("%s/%s: %d errors, %d warnings", rep.Doc, rep.Version, len(rep.Errors), len(rep.Warnings))

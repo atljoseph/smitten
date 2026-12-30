@@ -13,7 +13,6 @@ import (
 	"smitten/internal/cli"
 	"smitten/internal/reference"
 	"smitten/internal/session"
-	"smitten/internal/settings"
 	"smitten/internal/snippets"
 )
 
@@ -78,38 +77,17 @@ func (r *renderer) example(name, dir, format string) ([]string, error) {
 	picture, data := snippets.Picture()
 	as := format
 	if x.Booklet { // two pages share the picture, so the words are larger
-		as = settings.Booklet
+		as = format + "-booklet"
 		ms["text"] = map[string]string{"size": "30pt", "h1": "40pt"}
 	}
 	files, err := r.Export(dir, gallery.Doc{Text: snippets.ExampleText(name), Settings: ms, Files: map[string][]byte{
 		"documents/example/v1/assets/" + picture:       data,
 		"documents/example/v1/assets/assets.smit.json": []byte(snippets.PictureEntry()),
 	}}, as)
-	if err == nil && x.Booklet && format == "png" {
-		files, err = r.sides(dir, files[0])
-	}
 	if err != nil {
 		return nil, fmt.Errorf("%s: %w", name, err)
 	}
 	return files, nil
-}
-
-// sides makes a png of each side of the booklet's sheet, since a booklet is only ever a PDF.
-func (r *renderer) sides(dir, booklet string) ([]string, error) {
-	b, err := os.ReadFile(booklet)
-	if err != nil {
-		return nil, err
-	}
-	const page = "#set page(width: auto, height: auto, margin: 0pt)\n#image(\"booklet.pdf\", page: 1)\n#pagebreak()\n#image(\"booklet.pdf\", page: 2)\n"
-	dir = filepath.Join(dir, "sides")
-	in := filepath.Join(dir, "in.typ")
-	if err := gallery.Write(dir, map[string][]byte{"booklet.pdf": b, "in.typ": []byte(page)}); err != nil {
-		return nil, err
-	}
-	if err := r.Compile(in, filepath.Join(dir, "side-{0p}.png")); err != nil {
-		return nil, err
-	}
-	return gallery.Made(dir, "png")
 }
 
 // outDir is where the files go that no --out names.

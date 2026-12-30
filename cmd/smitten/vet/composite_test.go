@@ -162,3 +162,37 @@ func TestTheBuiltInGateRunsOnADocThatDoesNotNameIt(t *testing.T) {
 		}
 	}
 }
+
+// A role file with a gate's name replaces the built-in gate: the workspace's for every doc, a doc's own
+// over that one. The combined gate wears it, and the slow reader that extends the built-in gate does not.
+func TestAWorkspaceOrADocReplacesAGate(t *testing.T) {
+	testutil.RequireTools(t)
+	ws := compositeWorkspace(t)
+	const gate = "smit-reviewer-gate-skeptic"
+	mine := func(must string) string {
+		return `{"type": "reviewer", "description": "d", "extends": "` + gate + `", "alwaysMust": ["` + must + `"]}`
+	}
+	prompt := func(name string) string {
+		code, r := vetReport(t, ws, "--reviewer", name)
+		if code != 0 || len(r.Reviewers) != 1 {
+			t.Fatalf("%s: exit %d, %d readers, errors %v", name, code, len(r.Reviewers), r.Errors)
+		}
+		return r.Reviewers[0].Prompt
+	}
+	const kept = "You are a gate: one quick look"
+	for _, step := range []struct{ file, want, not string }{
+		{"roles/" + gate + ".json", "FROM THE WORKSPACE", "FROM THE DOC"},
+		{"documents/doc/roles/" + gate + ".json", "FROM THE DOC", "FROM THE WORKSPACE"},
+	} {
+		write(t, filepath.Join(ws, filepath.FromSlash(step.file)), mine(step.want))
+		for _, name := range []string{gate, "smit-reviewer-gate-combined"} {
+			p := prompt(name)
+			if !strings.Contains(p, step.want) || strings.Contains(p, step.not) || !strings.Contains(p, kept) {
+				t.Errorf("%s with %s: want %q and %q, not %q, in the prompt:\n%s", name, step.file, step.want, kept, step.not, p)
+			}
+		}
+		if p := prompt("smit-reviewer-skeptic"); strings.Contains(p, step.want) {
+			t.Errorf("smit-reviewer-skeptic took the gate of %s", step.file)
+		}
+	}
+}

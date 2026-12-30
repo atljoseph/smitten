@@ -35,3 +35,15 @@ func TestLibDocsCoverTheLib(t *testing.T) {
 		}
 	}
 }
+
+// `smitten syntax show` prints Text as it is, and an agent reads it before its first call. The text of pic
+// grew to one paragraph of 2,768 characters: past this length, break it up or make a list.
+func TestLibDocsAreNoWallOfText(t *testing.T) {
+	for _, f := range LibFuncs {
+		for _, p := range strings.Split(f.Text, "\n") {
+			if len(p) > 900 {
+				t.Errorf("%s: a paragraph of %d characters, starting %q", f.Name, len(p), p[:40])
+			}
+		}
+	}
+}

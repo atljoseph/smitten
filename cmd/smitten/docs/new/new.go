@@ -127,7 +127,7 @@ func Run(args []string, c cli.IO) int {
 		return 2
 	}
 	if !copying && names.In(doc, names.ReservedDocs) {
-		c.Errf("docs new: the name %q is reserved: a command reads it as a verb (vet rules, export formats, config list|show|man)", doc)
+		c.Errf("docs new: the name %q is reserved: a command reads it as a verb (vet rules, export formats, config list|show|set|man)", doc)
 		return 2
 	}
 	for _, n := range reservedBy(doc, label, copying) {
@@ -375,7 +375,7 @@ func copyFromDoc(c cli.IO, ws, docDir, donorDir, donorDoc, donorVer, doc, label,
 }
 
 // writeAbout writes a new doc's ABOUT.md: the three headings a person can read without a guide,
-// left for the author to fill in. A doc that already holds an ABOUT.md keeps it —
+// each with a hint of what goes there, for the author to fill in. A doc that already holds an ABOUT.md keeps it —
 // the file is the author's, and a new version is not a licence to overwrite it. A failure to
 // write is reported and does not fail the command: the doc is already in place.
 func writeAbout(c cli.IO, docDir string) {
@@ -383,7 +383,10 @@ func writeAbout(c cli.IO, docDir string) {
 	if _, err := os.Stat(p); err == nil {
 		return
 	}
-	stub := "# About this document\n\n## Who reads it\n\n## How they read it\n\n## Author's choices\n"
+	stub := "# About this document\n\n" +
+		"## Who reads it\n\n<!-- A line or two: who it is for, and what they need from it. -->\n\n" +
+		"## How they read it\n\n<!-- Printed, on a phone, on a screen in a meeting. -->\n\n" +
+		"## Author's choices\n\n<!-- A line with its date for each choice that should stay, such as a word never to use. -->\n"
 	if err := os.WriteFile(p, []byte(stub), 0o644); err != nil {
 		c.Errf("docs new: cannot write ABOUT.md: %v", err)
 	}

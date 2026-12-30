@@ -7,8 +7,7 @@
 // A panel that does not fit its 5.5in x 8.5in is an error that names it, never clipped text. The theme has no header, footer or contents, and
 // takes no color except colors.accent for the bar at the top of each panel. Headings and body text stay
 // the text color and color never carries meaning alone. The theme has a style.css but no
-// reference.docx or reference.pptx, so it exports to html as well as pdf, png and svg, but not to docx
-// or pptx.
+// reference.pptx, so it exports to html as well as pdf, png and svg, but not to pptx.
 
 #let panel-names = ("front cover", "inside left", "inside right", "back")
 

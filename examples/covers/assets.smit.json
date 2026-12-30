@@ -20,11 +20,14 @@
   "smitten-slides.png": {
     "alt": "The first slide of Meet smitten"
   },
-  "clawd-booklet.png": {
-    "alt": "The outside sheet of the booklet Clawd and Smol Fry, with the back cover on the left and the front cover on the right"
-  },
   "nail-menu-for-fry.png": {
     "alt": "A menu for the Painted Nail Salon on a slab of stone, with prices in nails"
+  },
+  "nail-menu-for-fry-2.png": {
+    "alt": "A slab of stone with a picture of each nail style, what it is and its price in nails"
+  },
+  "nail-styles.png": {
+    "alt": "The cover of a book of nail designs: two big hands with a different picture on each nail, over Fry, Clawd and the goat at the salon"
   },
   "goat-certificate.png": {
     "alt": "A certificate for the goat, with a bite out of one corner"
@@ -49,6 +52,9 @@
   },
   "strunk-rules-poster.png": {
     "alt": "A poster of seven rules of usage"
+  },
+  "smol-fry-business-cards.png": {
+    "alt": "The cover of the Smol Fry business cards: Fry and Clawd slap hands, and the goat brings a card"
   },
   "fry-say-less-better-more.png": {
     "alt": "The cover of the book Fry Say Less Better More: Clawd rides the goat at night, under one bright star"

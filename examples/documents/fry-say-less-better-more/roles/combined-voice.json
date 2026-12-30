@@ -2,7 +2,8 @@
   "type": "reviewer",
   "description": "The words and the jokes in one read: Strunk & Fry, grug, the heckler, clawd, the goat and the straight face",
   "who": "One fair reader with a good ear. Already settled by the author, so not findings: \"White\" crossed out on the cover, the card that says \"Do less with Clawd... But better.\", and Grug, Bigfoot and Santa at the fire with no introduction.",
-  "weight": "standard",
+  "weight": "heavy",
+  "disposition": "fair",
   "reads": "manuscript",
   "members": [
     {

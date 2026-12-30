@@ -54,7 +54,11 @@ func settingsCascade() string {
 // settingSection is the section of one key, from its "## name" line to the last line of its text.
 func settingSection(k settings.KeyDoc) string {
 	var b strings.Builder
-	fmt.Fprintf(&b, "## %s\n\nType: %s. Taken at: %s.\n\n%s\n", k.Name, k.Type, levelNames(settings.KeyLevels(k.Name)), k.Text)
+	saves := "`smitten config set` saves it."
+	if !k.OneValue() {
+		saves = "Write it in the file; `smitten config set` does not save it."
+	}
+	fmt.Fprintf(&b, "## %s\n\nType: %s. Taken at: %s. %s\n\n%s\n", k.Name, k.Type, levelNames(settings.KeyLevels(k.Name)), saves, k.Text)
 	if len(k.Notes) > 0 {
 		b.WriteString("\n")
 		for _, n := range k.Notes {
@@ -112,7 +116,7 @@ func authoringHead() string {
 }
 
 func funcSection(f assemble.LibFunc) string {
-	return fmt.Sprintf("## %s\n\n```\n%s\n```\n\n%s\n\n- In the pdf, booklet, booklet-seq, png and svg: %s\n- In the other formats, and in vet: %s\n", f.Name, f.Signature, f.Text, f.Pdf, f.Other)
+	return fmt.Sprintf("## %s\n\n```\n%s\n```\n\n%s\n\n- In the pdf, png, svg and the booklets: %s\n- In the other formats, and in vet: %s\n", f.Name, f.Signature, f.Text, f.Pdf, f.Other)
 }
 
 func assetsFileSection() string {

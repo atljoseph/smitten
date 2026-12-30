@@ -2,6 +2,84 @@
 
 What changed for people who use smitten, newest first. Until 0.0.8 it was called docsmith.
 
+## 0.0.40 (2026-12-30)
+
+- `smitten export <doc> --per-image 4` puts four pages on each picture, with their numbers, so you or your agent can look over a long doc fast. It takes 2 to 9, for `png`, `png-booklet` and `png-booklet-seq`. The pictures go in a folder of their own, `<doc>-<version>-png-4-per-image/`, and your other files stay as they are.
+- The review skill and the smitten block in your agent file now tell your agent to use it on a long doc: a quarter as many pictures to open. Run `smitten install agent <system> <folder>` again to get the new block.
+- A doc with only a title no longer looks finished. `smitten vet` and `smitten export` both say it holds no text, and where the text of an old file waits when you brought one in. The README says how to put it in by hand.
+- `reviewerWeightDefault` is a new setting: how large a model reads, for each reviewer whose own file does not say. It goes where `reviewerDispositionDefault` goes, such as `smitten config set reviewerWeightDefault light`.
+- `smitten vet` puts a star before a weight or a disposition that is a default, such as `*hard`, and says who set it: the version, the doc, the workspace or you. When no reviewers are listed it says why. In `--json` these are `weightFrom`, `dispositionFrom` and `noReviewers`.
+- Every built-in reviewer sets its own weight and disposition. `hard`: the fact checker, the layout checker, the hungry reader, the skeptic, what-if and safe-to-send. `roast`: Fry and the goat. `fair`: the gates, the first-timer, the skimmer and Strunk and White. So `reviewerWeightDefault` and `reviewerDispositionDefault` are for the readers you make. `vet --disposition` still changes all of them for one run.
+- `hard` also looks for what is not there: a thing named and never used, or a step nobody did. `roast` looks again before it says a page leaves something out. No eval has read the new words yet.
+- An error from Pandoc names the section and the line you wrote, not a joined file you never see. When Typst cannot compile a doc, `vet` no longer adds a warning about smitten's own file.
+- A new doc's `ABOUT.md` has a hint under each heading.
+- The iterate skill gives a gate the folded booklet to look at, when the doc makes one.
+- Advice for a booklet's page count: plan it in fours, and what to do with the white pages. It is in `smitten export man`, and the export skill has your agent ask you.
+- The chili book is mended: a step breaks the turkey up, the pepper in two lists goes in, the times add up, the tip for a thinner pot no longer fights the step that thickens it, and it says to wash up after raw meat.
+- In PowerPoint, the slide with four pictures in *Meet smitten* stays one slide.
+- `guides/reference/reviewers.md` is a new page: who reads each example and guide, with the weight, the disposition, where the reviewer lives and what it starts from. It lists the built-in ones too.
+- With no workspace, `smitten start-here` says its guide is for an agent, and gives the command to start by hand.
+- *Clawd and Smol Fry* makes its own folded booklet now, `clawd-and-smol-fry-v1-booklet.pdf`, and the same pages in reading order, `-booklet-seq.pdf`. The separate example `clawd-booklet` is gone.
+- `clawd-fry-nail-styles` is a new example: a picture book of 18 nail designs, one to a page, as a PDF and in Markdown.
+- `clawd-fry-nail-salon-menu-2` is a new example: a picture of every nail style, with its price in nails. The first menu is named `clawd-fry-nail-salon-menu` now.
+- A Typst or Pandoc that hangs is stopped after 10 minutes, with an error. smitten used to wait for it forever.
+- `smitten compare` no longer counts a picture's description as lost words when the new file has it.
+- `smitten docs list`, and every other list of versions, puts v2 before v10.
+- `smitten config set install` stops when there is no smitten program in the folder.
+- The `business-cards` template makes one card in one look, on 4 pages instead of 26. The other sizes and the dark look are still in it, switched off. The `brochure` and `program` templates say how many panels they need.
+
+## 0.0.39 (2026-12-30)
+
+- smitten no longer makes Word files. `docx` is not a format any more: `--format docx` and `"docx"` in `formats` stop with an error, and `smitten vet` says so. If a doc of yours lists it, take it out. A reviewer cannot read one either. Use the PDF.
+- You can still bring a Word file in, with its words, headings, tables, links and pictures. Its look does not come in. The intake skill now tells your agent to say so, and how to keep the look: save the file as a PDF too, and rebuild the pages from it. The same goes for PowerPoint.
+- PowerPoint slides from the `smit-slides` theme look more like the PDF. The bar is still gray, and there are no slide numbers. The font is Times New Roman, which Windows and macOS have. It was Cambria, which comes with Office, so without Office the text got wider and could run off the slide. The title and the text sit where the PDF has them, with more room under them. Export your slides again to get it.
+- smitten works in a sandbox that blocks your cache folder. The first run after an update used to stop with "the themes folder was not found"; now smitten keeps its themes in the temp folder when it cannot write to the cache.
+
+## 0.0.38 (2026-12-29)
+
+- `smitten config set <setting> "<value>"` saves a setting, so you need not find the file. On its own it is your setting for every workspace on this computer; add `--workspace <name>`, `--doc <doc>` or `--doc <doc>/<version>` to save it there instead. `""` takes it out. It says which file it changed, and it changes nothing when that file does not take the setting or the value is wrong. `smitten config man` has the table.
+- `smitten config list` says which settings `config set` saves and which settings files take each one, with the flag for each. Its `--json` has `configSet`, `levels` and `holds` beside `name` and `summary`. `smitten start-here` points to it.
+- `smitten config set openCmdDefault "<command>"` replaces `smitten config --set-open-cmd`, which is gone.
+- The setting `open` in `user.smit.json` is now `openCmdDefault`, because it is the command for every file that `preview` names none for. The old name still works, and `vet` says to change it.
+- A new doc cannot be called `set`, because `smitten config set` reads it as a command.
+
+## 0.0.37 (2026-12-29)
+
+- The agent block tells a model to reach for smitten before Typst or Pandoc from memory, and to run `smitten version` to learn the Typst and Pandoc on the machine, so it writes for those versions and not for the ones it remembers.
+
+## 0.0.36 (2026-12-29)
+
+- Reviewer disposition: how gently or bluntly a reviewer reads. It is `easy`, `fair`, `hard` or `roast`. `easy` reports only what would stop, mislead or hurt the reader. `fair` is how they have always read, and what you get when nothing is set. `hard` expects something to be wrong and digs. `roast` is a friend back from the future who says the few big true things no one else would. Set it with `disposition` in a reviewer's own file, or for every reviewer with `reviewerDispositionDefault` in `manuscript.smit.json`, `doc.smit.json`, `work.smit.json` or your own `user.smit.json`. `smitten vet <doc> --disposition hard` sets it for one run. The gates take it only from their own file or the command. `smitten roles man` has the tables.
+- PNG and SVG pages are the size of the PDF's. A doc with `papersize` set to `a5` under `pdf`, and `png` listed too, made an A5 PDF and letter PNGs. `png` and `svg` now start from all of the PDF's options (`papersize`, `lang` and `page`), and what you set under them still wins.
+- `smitten vet` says when the PDF's `papersize` does nothing, because `#set page` in the doc or the theme sets the page: the new warning is `unused-papersize`. A `papersize` that the workspace sets for all its docs is not reported.
+- `smitten vet` reports a `papersize` of the PDF that Typst does not know, such as `letter`. It passed vet, then the PDF stopped.
+- `smitten export man` has a short "Which size do I set?", and `smitten export formats list` points to it.
+- `smitten roles man` has three more tables: what a reviewer is made of, and who each built-in reviewer is and what it cares about, the gates first.
+- `smitten man show role-fields` lists every export a reviewer can read. It left out `png` and `svg`.
+
+## 0.0.35 (2026-12-29)
+
+- The booklet formats have new names, with the kind of file first: `booklet` is `pdf-booklet` and `booklet-seq` is `pdf-booklet-seq`. The old names stop with an error, with `--format` and in `formats`. The files keep their names.
+- Look at a booklet before you print it: `smitten export <doc> --format png-booklet` and `--format png-booklet-seq` make a picture of each side of each sheet, in `<doc>-<version>-png-booklet/` and `<doc>-<version>-png-booklet-seq/`. `--ppi` works on both.
+- `smitten roles man` says how to replace a gate, the quick reader that looks after each change, with one of your own: "Replace a gate". It already worked, and nothing said so.
+
+## 0.0.34 (2026-12-29)
+
+- The templates `appreciated-letter` and `charged-ieee` are short blank forms with `#todo`, like the other eleven. A doc made from the old ones failed `smitten vet` and could not become a web page. They no longer set fonts, page numbers or a bibliography of their own.
+
+## 0.0.33 (2026-12-29)
+
+- `smitten vet` reports a picture no export can place: a file that is not a png, jpg, jpeg, gif, svg or webp, such as a `.tiff`, or one whose name starts with a dot. It passed vet, then the PDF stopped and a web page came out with the picture missing.
+- `smitten syntax show pic` is a short list, one line for each option. It was one paragraph of 2,768 characters. It now says what `margin: 0` does.
+
+## 0.0.32 (2026-12-29)
+
+- `smitten reviews close` keeps the first day when a run is closed twice. It wrote the new day over it. `reviews close` and `reviews reopen` now stop when a run's `run.json` cannot be read, and `reviews list` and `reviews show` say so. Before, the run looked open and the file was written over.
+- `smitten vet` reports a picture with `..`, `.` or `//` in its path, such as `#pic("local/../cat.png")`. It passed vet, then the PDF stopped and a web page came out with the picture missing. Write `#pic("local/cat.png")`.
+- A reviewer's `references` can name only files inside the workspace. `vet` said so already, but still put the text of an outside file in the reviewer's prompt.
+- The `systems` setting showed an example that gave an error. It has only `agent`, never `skills`: `{"systems": {"mytool": {"agent": "MYTOOL.md"}}}`.
+- `smitten extract` no longer sets aside up to 1 GB of memory for a small PDF that says a picture in it is that big.
+
 ## 0.0.31 (2026-12-29)
 
 - `smitten image convert "picture.svg" --out "picture.png" --width 1200` is new: it makes a PNG or a JPEG from an SVG, PNG, JPEG, GIF or WebP file. You name the file and the place. It needs no workspace, writes nothing else and never changes the original.

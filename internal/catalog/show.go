@@ -2,6 +2,7 @@ package catalog
 
 import (
 	"bytes"
+	"cmp"
 	"encoding/json"
 	"os"
 	"path/filepath"
@@ -11,6 +12,7 @@ import (
 	"smitten/internal/cli"
 	"smitten/internal/names"
 	"smitten/internal/pool"
+	"smitten/internal/review"
 	"smitten/internal/session"
 	"smitten/internal/settings"
 	"smitten/internal/themeinfo"
@@ -141,7 +143,12 @@ func RunShow(cmd, kind string, args []string, c cli.IO) int {
 			}
 			if f := t.Filled; f != nil {
 				c.Outf("")
-				c.Outf("filled in, as the reader gets it (weight %s, reads %s):", f.Weight, f.Reads)
+				star := ""
+				if f.WeightUnset || f.Disposition == "" {
+					star = "; * is a default, which a setting can change"
+				}
+				c.Outf("filled in, as the reader gets it (weight %s, disposition %s, reads %s%s):",
+					review.Starred(f.Weight, f.WeightUnset), review.Starred(cmp.Or(f.Disposition, review.Fair), f.Disposition == ""), f.Reads, star)
 				for _, l := range strings.Split(strings.TrimRight(f.Role, "\n"), "\n") {
 					c.Outf("%s", strings.TrimRight("  "+l, " "))
 				}

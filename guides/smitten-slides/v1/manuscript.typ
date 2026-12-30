@@ -42,23 +42,42 @@ It can’t check words inside a picture or a scan, and it skips page headers and
 
 #pagebreak()
 
-= Up to ten kinds of file\*
+= What goes in
 
 #[
-#set text(size: 26pt)
+#set text(size: 24pt)
 #table(
-  columns: (1fr, 1.4fr),
-  [*To…*], [*smitten makes*],
-  [print it or email it], [PDF],
-  [show a page as a picture], [PNG, SVG],
-  [put it on the web], [HTML],
-  [open it in Word or PowerPoint], [DOCX, PPTX],
-  [read it on an e-reader], [EPUB],
-  [keep it as simple text], [Markdown, AsciiDoc, plain text],
+  columns: (1fr, 1.98fr),
+  [*You have…*], [*Notes*],
+  [PDF], [words and pictures; your agent rebuilds the look],
+  [Word (DOCX)], [words, tables, pictures, not the look; in only, for now],
+  [PowerPoint (PPTX)], [words, tables, pictures, not the look],
+  [web page (HTML)], [a saved page or a web address],
+  [picture (PNG, JPG, SVG)], [used as is, or redrawn in Typst; reviewers check it],
+  [anything else], [your agent reads it and writes Typst or HTML],
 )
 ]
 
-\* The next slide says which to pick.
+To keep the look of Word or PowerPoint, save a PDF too.
+
+#pagebreak()
+
+= What comes out
+
+#[
+#set text(size: 24pt)
+#table(
+  columns: (1fr, 1.2fr, 1.1fr),
+  [*To…*], [*You get*], [*Notes*],
+  [print it or email it], [PDF], [looks as you made it],
+  [print it and fold it], [PDF booklet], [a small book to staple],
+  [show it as a picture], [PNG, SVG], [one picture for each page],
+  [put it on the web], [HTML], [one file, pictures inside],
+  [open it in PowerPoint], [PPTX], [best for short slides],
+  [read it on an e-reader], [EPUB], [text fits the screen],
+  [keep it as simple text], [Markdown, AsciiDoc, text], [no page layout],
+)
+]
 
 #pagebreak()
 
@@ -69,8 +88,8 @@ It can’t check words inside a picture or a scan, and it skips page headers and
 #table(
   columns: (1fr, 1.7fr),
   [*You made…*], [*Send it as…*],
-  [slides], [PowerPoint or PDF. The other kinds work too, except Word.],
-  [a report or a guide], [PDF, Word, a web page or an e-book. Not PowerPoint: long text runs off the slide.],
+  [slides], [PowerPoint or PDF. The other kinds work too.],
+  [a report or a guide], [PDF, a web page or an e-book. Not PowerPoint: long text runs off the slide.],
   [a brochure, a booklet or a card], [PDF or a picture. Other kinds lose the layout, or can’t be made.],
 )
 ]
@@ -81,19 +100,22 @@ Need another kind? Ask your agent for a second document, such as short slides ma
 
 = All made with smitten
 
-#[
-#set text(size: 24pt)
-#grid(
-  columns: (1fr, 1.5fr, 1fr),
-  column-gutter: 0.5in,
-  align: center + horizon,
-  box(stroke: 0.5pt, pic("menu.png", height: 4.2in)),
-  box(stroke: 0.5pt, inset: 6pt, pic("recipe-card.png", width: 100%)),
-  box(stroke: 0.5pt, pic("book-cover.png", height: 4.2in)),
-  grid.cell(inset: (top: 0.15in))[a menu],
-  grid.cell(inset: (top: 0.15in))[a recipe card],
-  grid.cell(inset: (top: 0.15in))[a picture book],
-)
+// The pictures are page 1 of each example, from examples/covers, so they are never out of date.
+// They are laid on one block, words and all, so PowerPoint gets them as one picture on one slide.
+#block(width: 100%, height: 3.35in)[
+  #set text(size: 22pt)
+  #pic("covers/nail-menu-for-fry.png", width: 160.77pt, caption: none)
+  #place(top + left, dx: 0pt, dy: 213.5pt, box(width: 160.77pt, align(center)[a menu]))
+  #place(top + left, dx: 182.37pt, pic("covers/fry-say-less-better-more.png", width: 160.77pt, caption: none))
+  #place(top + left, dx: 182.37pt, dy: 213.5pt, box(width: 160.77pt, align(center)[a book]))
+  #place(top + left, dx: 364.74pt, pic("covers/smol-fry-business-cards.png", width: 160.77pt, caption: none))
+  #place(top + left, dx: 364.74pt, dy: 213.5pt, box(width: 160.77pt, align(center)[business cards]))
+  #place(top + left, dx: 547.11pt, pic("covers/goat-certificate.png", width: 268.87pt, caption: none))
+  #place(top + left, dx: 547.11pt, dy: 213.5pt, box(width: 268.87pt, align(center)[a certificate]))
+  #place(top + left, dx: 0pt, rect(width: 160.77pt, height: 207.89pt, stroke: 0.5pt))
+  #place(top + left, dx: 182.37pt, rect(width: 160.77pt, height: 207.89pt, stroke: 0.5pt))
+  #place(top + left, dx: 364.74pt, rect(width: 160.77pt, height: 207.89pt, stroke: 0.5pt))
+  #place(top + left, dx: 547.11pt, rect(width: 268.87pt, height: 207.89pt, stroke: 0.5pt))
 ]
 
 #pagebreak()
@@ -158,7 +180,11 @@ smitten, Go, Typst and Pandoc are free.
 
     The GitHub page has each command. Your AI agent can walk you through them.
   ],
-  qr("https://github.com/atljoseph/smitten", size: 2.5in, alt: "QR code that opens smitten's page on GitHub", caption-size: 20pt, caption-width: 4.4in),
+  align(center)[
+    #qr("https://github.com/atljoseph/smitten", size: 2.5in, alt: "QR code that opens smitten's page on GitHub", caption: none)
+
+    #text(size: 20pt)[github.com/atljoseph/smitten]
+  ],
 )
 
 #pagebreak()

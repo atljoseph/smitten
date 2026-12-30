@@ -190,19 +190,27 @@ func TestSkillWriteStepsNameTheirSchema(t *testing.T) {
 	}
 }
 
-// TestRepoClaudeMdIsTheExample: the repo's own CLAUDE.md carries the smitten block
-// install agent writes, word for word, and points to the development file DEVELOPING.md.
-func TestRepoClaudeMdIsTheExample(t *testing.T) {
+// TestRepoClaudeMd: guides/CLAUDE.md shows what a workspace has, so it carries the smitten block
+// install agent writes, word for word (examples/CLAUDE.md has it too, but no test reads examples/).
+// The CLAUDE.md of the repo is for work on smitten: it has no block, and it names DEVELOPING.md
+// without the @ that would load it in every session.
+func TestRepoClaudeMd(t *testing.T) {
 	root := testutil.Root()
-	b, err := os.ReadFile(filepath.Join(root, "CLAUDE.md"))
-	if err != nil {
-		t.Fatal(err)
+	read := func(name string) string {
+		b, err := os.ReadFile(filepath.Join(root, name))
+		if err != nil {
+			t.Fatal(err)
+		}
+		return string(b)
 	}
-	text := string(b)
-	if !strings.Contains(text, manual.AgentBlock()) {
-		t.Error("CLAUDE.md does not carry the smitten block (manual.AgentBlock) word for word")
+	if !strings.Contains(read(filepath.Join("guides", "CLAUDE.md")), manual.AgentBlock()) {
+		t.Error("guides/CLAUDE.md does not carry the smitten block (manual.AgentBlock) word for word; run go generate")
 	}
-	if !strings.Contains(text, "DEVELOPING.md") {
+	text := read("CLAUDE.md")
+	if strings.Contains(text, "smitten:begin") || strings.Contains(text, "@DEVELOPING.md") {
+		t.Error("CLAUDE.md loads the smitten block or DEVELOPING.md in every session")
+	}
+	if !strings.Contains(text, "`DEVELOPING.md`") {
 		t.Error("CLAUDE.md has no line pointing to DEVELOPING.md")
 	}
 	if _, err := os.Stat(filepath.Join(root, "DEVELOPING.md")); err != nil {
@@ -304,7 +312,7 @@ func TestThemesPageExplainsMakingATheme(t *testing.T) {
 	if !strings.Contains(page, "\n## Making your own theme\n") || !strings.Contains(page, "smitten man show roles") {
 		t.Error("themes.md lacks the making section or its opening line pointing at the roles man topic")
 	}
-	for _, f := range []string{"pdf", "png", "svg", "html", "docx", "pptx", "epub"} {
+	for _, f := range []string{"pdf", "png", "svg", "html", "pptx", "epub"} {
 		if file := settings.ThemeFile(f); !strings.Contains(page, "| `"+file+"` |") || !strings.Contains(page, f) {
 			t.Errorf("themes.md does not name %s for %s", file, f)
 		}
@@ -373,5 +381,39 @@ func TestFoldersPageNamesEveryItem(t *testing.T) {
 		if !strings.Contains(page, fmt.Sprintf("| %d | `%s` |", i+1, f.Name)) {
 			t.Errorf("folders.md has no table row %d for %s", i+1, f.Name)
 		}
+	}
+}
+
+// The intake skill says that the look of a Word or PowerPoint file does not come in, and how to keep it.
+func TestIntakeSaysHowToKeepTheLook(t *testing.T) {
+	code, out, se := newEnv(t).run("skills", "show", "intake")
+	for _, want := range []string{"without its look", "Save As, PDF", "soffice --headless --convert-to pdf"} {
+		if code != 0 || !strings.Contains(out, want) {
+			t.Errorf("skills show intake: exit %d, lacks %q: %s", code, want, se)
+		}
+	}
+}
+
+// The step that gives a reader the page pictures says to add the pictures of four for a long doc, and keeps
+// the single pages, because small text blurs on the fours. The reader whose job is every page still opens each.
+func TestReviewGivesAReaderTheFoursToo(t *testing.T) {
+	code, out, se := newEnv(t).run("skills", "show", "review")
+	if code != 0 {
+		t.Fatalf("exit %d: %s", code, se)
+	}
+	found := false
+	for _, line := range strings.Split(out, "\n") {
+		if !strings.Contains(line, "`{{export:png}}`") {
+			continue
+		}
+		found = true
+		for _, want := range []string{"the path of every page picture", "`--per-image 4`", "a quarter as many pictures", "open the single page before you call anything wrong", "`smit-reviewer-layout-checker` opens every single page all the same"} {
+			if !strings.Contains(line, want) {
+				t.Errorf("the step lacks %q: %s", want, line)
+			}
+		}
+	}
+	if !found {
+		t.Error("skills show review has no step for `{{export:png}}`")
 	}
 }

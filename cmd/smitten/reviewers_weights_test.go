@@ -15,7 +15,7 @@ func TestReviewersWeights(t *testing.T) {
 		"light     Claude: Haiku   the smallest model the agent can pick\n" +
 		"standard  Claude: Sonnet  the middle one; what a reviewer with no weight gets\n" +
 		"heavy     Claude: Opus    the largest model the agent can pick\n\n" +
-		"A reviewer sets its weight in the \"weight\" field of its file; left out, it is standard.\n"
+		"A reviewer sets its weight in the \"weight\" field of its file; left out, it is the reviewerWeightDefault setting, else standard.\n"
 	if code != 0 || se != "" || out != want {
 		t.Fatalf("roles weights: %d %q\n%s", code, se, out)
 	}

@@ -15,7 +15,7 @@ Install smitten first: see "Installing smitten" in the README. It needs Pandoc a
     | GitHub Copilot | built in: sign in with GitHub | `npm install -g @github/copilot`, then `copilot` |
     | Claude Code | `code --install-extension anthropic.claude-code` | https://claude.com/claude-code, then `claude` |
 
-    The `npm` command comes with Node.js, from https://nodejs.org. Copilot needs version 22 or newer.
+    The `npm` command comes with Node.js, from https://nodejs.org. Copilot needs Node.js 22 or newer.
 
     Any other agent works if it reads a rules file and can run commands.
 
@@ -39,4 +39,4 @@ Install smitten first: see "Installing smitten" in the README. It needs Pandoc a
 
     Check with `soffice --version`. If it is not found, add its folder to your PATH: `/Applications/LibreOffice.app/Contents/MacOS` on a Mac, `C:\Program Files\LibreOffice\program` on Windows.
 
-7. **Choose what opens your files.** `smitten open <doc>` or `smitten open --file <path>` opens one, in VS Code when it is there. `smitten open list` shows other commands, and `smitten config --set-open-cmd "<command>"` saves the one you want.
+7. **Choose what opens your files.** `smitten open <doc>` or `smitten open --file <path>` opens one, in VS Code when it is there. `smitten open list` shows other commands, and `smitten config set openCmdDefault "<command>"` saves the one you want.

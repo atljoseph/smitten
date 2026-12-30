@@ -39,9 +39,10 @@ func Extract(cacheRoot string) (string, error) {
 	}
 	base := filepath.Join(cacheRoot, "smitten", "themes-"+hex.EncodeToString(sum.Sum(nil))[:12])
 	final := filepath.Join(base, "themes")
-	if st, err := os.Stat(final); err == nil && st.IsDir() {
+	if whole(final) {
 		return final, nil
 	}
+	_ = os.RemoveAll(base) // a cleaner took some of its files, or it is not there
 	if err := os.MkdirAll(filepath.Dir(base), 0o755); err != nil {
 		return "", fmt.Errorf("themes: %w", err)
 	}
@@ -69,10 +70,28 @@ func Extract(cacheRoot string) (string, error) {
 	}
 	if err := os.Rename(tmp, base); err != nil {
 		// Another run won the race; its folder is complete.
-		if st, serr := os.Stat(final); serr == nil && st.IsDir() {
+		if whole(final) {
 			return final, nil
 		}
 		return "", fmt.Errorf("themes: %w", err)
 	}
 	return final, nil
+}
+
+// whole reports whether dir holds every embedded file at its full size: a temp folder is cleaned file by file.
+func whole(dir string) bool {
+	return fs.WalkDir(files, ".", func(p string, d fs.DirEntry, err error) error {
+		if err != nil || d.IsDir() {
+			return err
+		}
+		want, err := d.Info()
+		if err != nil {
+			return err
+		}
+		got, err := os.Stat(filepath.Join(dir, filepath.FromSlash(p)))
+		if err == nil && got.Size() != want.Size() {
+			err = fs.ErrNotExist
+		}
+		return err
+	}) == nil
 }

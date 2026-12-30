@@ -2,6 +2,7 @@
   "type": "reviewer",
   "description": "Gives each page two seconds, only titles, first lines and pictures, and says whether the point got across",
   "weight": "light",
+  "disposition": "fair",
   "reads": {"export": "png"},
   "who": "Someone standing up, phone in the other hand. Two seconds a page. Reads the titles, the first line under each and the pictures, and nothing else.",
   "caresAbout": "Would I stop here, and do I know what this is and what I have to do?",

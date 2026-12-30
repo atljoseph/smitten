@@ -1,8 +1,9 @@
 {
   "type": "reviewer",
   "description": "Whether the rules work and the facts hold, in one read: the senior developer, the idea guy and the fact checker",
-  "who": "One fair reader who tries every rule on real work. Already settled by the author, so not findings: the box says \"Stay on Fry mission. I'm Fry.\", and there is no work edition.",
   "weight": "standard",
+  "disposition": "hard",
+  "who": "One fair reader who tries every rule on real work. Already settled by the author, so not findings: the box says \"Stay on Fry mission. I'm Fry.\", and there is no work edition.",
   "reads": "manuscript",
   "members": [
     {

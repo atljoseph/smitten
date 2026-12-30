@@ -40,6 +40,7 @@ func TestTidy(t *testing.T) {
 		filepath.Join(ws, "exports", "guide", "guide-v1-assets", ".smit-tmp-dddd", "pot.png"),
 		filepath.Join(ws, "exports", "guide", "guide-v1-svg", ".smit-tmp-eeee", "pot.png"),
 		filepath.Join(ws, "exports", "guide", "guide-v1-png", ".smit-tmp-eeee.png"),
+		filepath.Join(ws, "exports", "guide", "guide-v1-png-booklet", ".smit-tmp-ffff.png"),
 		filepath.Join(ws, "exports", ".smit-old-guide-x", "x"),
 	}
 	for _, p := range append(append([]string{}, keep...), gone...) {

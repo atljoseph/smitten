@@ -2,19 +2,15 @@
   {
     "name": "appreciated-letter",
     "kind": "letter",
-    "version": "0.2.0",
-    "license": "MIT-0",
-    "source": "https://typst.app/universe/package/appreciated-letter",
-    "lines": 109,
+    "source": "smitten",
+    "lines": 27,
     "bare": true
   },
   {
     "name": "charged-ieee",
     "kind": "paper",
-    "version": "0.1.4",
-    "license": "MIT-0",
-    "source": "https://typst.app/universe/package/charged-ieee",
-    "lines": 365
+    "source": "smitten",
+    "lines": 36
   },
   {
     "name": "plain-sheet",
@@ -39,7 +35,7 @@
     "name": "program",
     "kind": "program",
     "source": "smitten",
-    "lines": 21,
+    "lines": 22,
     "theme": "smit-program"
   },
   {
@@ -60,7 +56,7 @@
     "name": "brochure",
     "kind": "brochure",
     "source": "smitten",
-    "lines": 34,
+    "lines": 35,
     "theme": "smit-brochure"
   },
   {
@@ -74,7 +70,7 @@
     "name": "business-cards",
     "kind": "cards",
     "source": "smitten",
-    "lines": 156,
+    "lines": 158,
     "bare": true,
     "colors": {
       "card": "#17202b",

@@ -31,7 +31,7 @@ name! required
 │
 ├── Workbench          working on a doc, in order
 │   ├── extract
-│   ├── config{jw}
+│   ├── config{jw}     set{dw}
 │   ├── preview{w}
 │   ├── open{w}        list{j}
 │   ├── vet{jw}

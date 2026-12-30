@@ -37,7 +37,7 @@ Steps:
 + Add the beans, water or stock, and the bay leaf. Bring to a rolling boil over high heat and boil hard, uncovered, for 10 minutes.
 + Lower the heat to medium-low, cover partly and simmer for 50 minutes, until the beans are nearly tender.
 + Add the tomatoes and the salt. Simmer for 20 to 30 minutes, until a bean mashes easily against the pot.
-+ Remove the bay leaf, which stays too tough to eat. Mash some beans to thicken. Serve with lime.
++ Remove the bay leaf, which stays too tough to eat. Mash some beans to thicken. Season with black pepper. Serve with lime.
 
 Tips:
 

@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 
@@ -512,4 +513,51 @@ type shownFindings struct {
 		Where    string `json:"where"`
 		Severity string `json:"severity"`
 	} `json:"findings"`
+}
+
+// TestReviewsCloseKeepsTheFirstDay: a run closed before stays closed on its first day.
+func TestReviewsCloseKeepsTheFirstDay(t *testing.T) {
+	f := workspace(t)
+	mark := filepath.Join(f.runDir(runs[0]), "run.json")
+	was := `{"closed": true, "closedOn": "2025-12-25"}`
+	write(t, mark, was)
+	code, out, se := f.run(t, RunClose, "doc", "v1", runs[0])
+	if code != 0 || se != "" || !strings.Contains(out, "closed on 2025-12-25") {
+		t.Errorf("exit %d, stdout %q, stderr %q", code, out, se)
+	}
+	if b, err := os.ReadFile(mark); err != nil || string(b) != was {
+		t.Errorf("run.json: %q %v", b, err)
+	}
+}
+
+// TestReviewsWithAnUnreadableRunFile: a run.json that is there and cannot be read is reported by list
+// and show, and close and reopen leave it alone.
+func TestReviewsWithAnUnreadableRunFile(t *testing.T) {
+	if runtime.GOOS == "windows" || os.Getuid() == 0 {
+		t.Skip("a file nobody may read needs a system with file modes and a user who is not root")
+	}
+	f := workspace(t)
+	mark := filepath.Join(f.runDir(runs[0]), "run.json")
+	was := `{"closed": true, "closedOn": "2025-12-25"}`
+	write(t, mark, was)
+	if err := os.Chmod(mark, 0); err != nil {
+		t.Fatal(err)
+	}
+	if code, out, se := f.run(t, RunList); code != 1 || !strings.Contains(out+se, "cannot be read") {
+		t.Errorf("list: exit %d, stdout %q, stderr %q", code, out, se)
+	}
+	if code, out, se := f.run(t, RunShow, "doc", "v1", runs[0]); code != 1 || !strings.Contains(out+se, "cannot be read") {
+		t.Errorf("show: exit %d, stdout %q, stderr %q", code, out, se)
+	}
+	for name, verb := range map[string]func([]string, cli.IO) int{"close": RunClose, "reopen": RunReopen} {
+		if code, _, se := f.run(t, verb, "doc", "v1", runs[0]); code != 2 || !strings.Contains(se, "cannot read") {
+			t.Errorf("%s: exit %d, stderr %q", name, code, se)
+		}
+	}
+	if err := os.Chmod(mark, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if b, err := os.ReadFile(mark); err != nil || string(b) != was {
+		t.Errorf("run.json: %q %v", b, err)
+	}
 }

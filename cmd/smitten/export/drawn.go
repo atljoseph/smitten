@@ -3,6 +3,7 @@ package export
 import (
 	"bytes"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"image/png"
 	"os"
@@ -47,7 +48,7 @@ func (j *job) drawWords(doc any, p *assemble.Prepared, format, stage string, all
 	var drawn []drawing
 	if len(boxes) > 0 && format != "txt" {
 		ext := "svg"
-		if format == "docx" || format == "pptx" || format == "epub" { // an epub reader may drop the letters of an svg
+		if format == "pptx" || format == "epub" { // an epub reader may drop the letters of an svg
 			ext = "png"
 		}
 		err := fmt.Errorf("one of them is used more than once")
@@ -101,16 +102,11 @@ func (j *job) drawWords(doc any, p *assemble.Prepared, format, stage string, all
 	return doc
 }
 
-// sideAttr puts a drawing on its side of the page: a style in html and epub, and in docx a style of
-// reference.docx. The other formats have no way to say it.
+// sideAttr puts a drawing on its side of the page: a style in html and epub. The other
+// formats have no way to say it.
 func sideAttr(format, side string) []any {
-	style := map[string]string{"center": "Centered Picture", "right": "Right Picture"}[side]
-	switch {
-	case style == "":
-	case format == "html" || format == "epub":
+	if (side == "center" || side == "right") && (format == "html" || format == "epub") {
 		return []any{"", []any{}, []any{[]any{"style", "text-align: " + side}}}
-	case format == "docx":
-		return []any{"", []any{}, []any{[]any{"custom-style", style}}}
 	}
 	return noAttr()
 }
@@ -226,7 +222,10 @@ func (j *job) drawings(p *assemble.Prepared, ext string, want int) ([]drawing, e
 		failed = nil
 		_, stderr, err := tools.Run(typst, args, dir, j.s.c.Env, nil)
 		if err != nil {
-			failed = fmt.Errorf("typst failed: %v: %s", err, strings.TrimSpace(string(stderr)))
+			failed = fmt.Errorf("typst failed: %w: %s", err, strings.TrimSpace(string(stderr)))
+			if errors.Is(err, tools.ErrTooLong) {
+				return nil, failed
+			}
 			continue
 		}
 		pages, _ := filepath.Glob(filepath.Join(dir, "out-*."+ext))

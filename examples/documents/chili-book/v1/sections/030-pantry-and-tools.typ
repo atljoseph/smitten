@@ -25,9 +25,9 @@ The boil for kidney beans follows #go("kidney-bean-safety")[University of Illino
 
 #figure(
   align(center)[#table(
-    columns: (25%, 25%, 25%, 25%),
+    columns: (28%, 22%, 25%, 25%),
     align: (auto,auto,auto,auto,),
-    table.header([Bean], [Soak overnight], [Simmer after soaking], [One can equals],),
+    table.header([Bean], [Soak overnight], [Simmer after the boil], [One can equals],),
     table.hline(),
     [Kidney], [Yes], [60 to 90 minutes], [About 1.5 cups cooked],
     [Black], [Yes], [60 minutes], [About 1.5 cups cooked],
@@ -39,7 +39,7 @@ The boil for kidney beans follows #go("kidney-bean-safety")[University of Illino
 
 One pound of dried beans, about 2 1/4 cups, makes about 6 cups cooked. That is the same as four cans. The amounts and simmer times are approximate. Older beans take longer, so cook until a bean mashes easily.
 
-Do not add acid such as tomatoes to dried beans until they are nearly tender. Acid keeps the skins firm.
+Do not add acid such as tomatoes to dried beans until they are nearly tender. Acid keeps the skins firm, so a pot with tomatoes in it takes longer than the table says.
 
 #block(breakable: false)[
 === Tools
@@ -57,5 +57,7 @@ To use the thermometer, put the tip in the center of the thickest piece of meat,
 === Safe handling
 <safe-handling>
 These times and temperatures follow USDA guidance on #go("usda-safe-temperatures")[safe temperatures] and #go("usda-leftovers")[leftovers].
+
+After raw meat, wash your hands with soap for 20 seconds, and the board and knife in hot, soapy water. That follows the CDC on #go("cdc-food-poisoning")[preventing food poisoning].
 
 Cook ground beef to 160 degrees Fahrenheit, and ground turkey and chicken to 165. Cool leftovers within two hours. Divide a big pot into shallow containers so it cools fast, then refrigerate for up to four days. Chili freezes well for up to three months. Reheat it until it is steaming hot, 165 degrees Fahrenheit, all the way through.

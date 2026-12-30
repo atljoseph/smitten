@@ -16,7 +16,10 @@ func about(t *testing.T, ws, doc string) string {
 	return string(b)
 }
 
-const aboutHeadings = "# About this document\n\n## Who reads it\n\n## How they read it\n\n## Author's choices\n"
+const aboutStub = "# About this document\n\n" +
+	"## Who reads it\n\n<!-- A line or two: who it is for, and what they need from it. -->\n\n" +
+	"## How they read it\n\n<!-- Printed, on a phone, on a screen in a meeting. -->\n\n" +
+	"## Author's choices\n\n<!-- A line with its date for each choice that should stay, such as a word never to use. -->\n"
 
 // A new doc carries an ABOUT.md holding the three headings a person can read without a guide,
 // left for the author to fill in. A doc that already has one keeps it: the file
@@ -26,7 +29,7 @@ func TestNewDocWritesAbout(t *testing.T) {
 	if runOn2026(t, ws, "guide", "--as", "v1") != 0 {
 		t.Fatal("new doc failed")
 	}
-	if got := about(t, ws, "guide"); got != aboutHeadings {
+	if got := about(t, ws, "guide"); got != aboutStub {
 		t.Errorf("a new doc's ABOUT.md is not the stub:\n%q", got)
 	}
 
@@ -53,7 +56,7 @@ func TestCopyFromDocWritesItsOwnAbout(t *testing.T) {
 	if runOn2026(t, ws, "other", "--from", "guide/v1", "--as", "v1") != 0 {
 		t.Fatal("copy from another doc failed")
 	}
-	if got := about(t, ws, "other"); got != aboutHeadings {
+	if got := about(t, ws, "other"); got != aboutStub {
 		t.Errorf("a doc copied from another has no stub of its own:\n%q", got)
 	}
 }

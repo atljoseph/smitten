@@ -1,4 +1,4 @@
-// Business cards on letter paper: two looks, each in six sizes. A page of fronts, then a page of backs.
+// Business cards on letter paper: a page of fronts, then a page of backs.
 // Print at 100%, two-sided, flip on the long edge, then cut on the dots.
 // Your words are here. Your colors are in manuscript.smit.json, by name.
 
@@ -10,13 +10,14 @@
 #let code(size) = qr("https://example.com", size: size, margin: 0, caption: none) // what the QR code opens
 
 // Three real cards, each standing up and lying down: a golden card (1.618 to 1), a bank card (ISO/IEC 7810 ID-1), and the
-// US card. Width, height, how many across and down, the size of the small print, the QR code. For fewer sizes, delete lines.
+// US card. Width, height, how many across and down, the size of the small print, the QR code.
+// Only the US card is on. The other sizes are kept on purpose, ready to use: take the // off a line to print that size too.
 #let sizes = (
-  (label: "Portrait 1", kind: "golden card", w: 1.625in, h: 2.629in, across: 4, down: 4, small: 6pt, code: 0.85in),
-  (label: "Portrait 2", kind: "bank card", w: 2.125in, h: 3.375in, across: 3, down: 3, small: 7.5pt, code: 1.05in),
-  (label: "Portrait 3", kind: "US card", w: 2in, h: 3.5in, across: 3, down: 3, small: 7.5pt, code: 1.05in),
-  (label: "Landscape 1", kind: "golden card", w: 2.629in, h: 1.625in, across: 3, down: 6, small: 6pt, code: 0.75in),
-  (label: "Landscape 2", kind: "bank card", w: 3.375in, h: 2.125in, across: 2, down: 4, small: 7.5pt, code: 0.95in),
+  // (label: "Portrait 1", kind: "golden card", w: 1.625in, h: 2.629in, across: 4, down: 4, small: 6pt, code: 0.85in),
+  // (label: "Portrait 2", kind: "bank card", w: 2.125in, h: 3.375in, across: 3, down: 3, small: 7.5pt, code: 1.05in),
+  // (label: "Portrait 3", kind: "US card", w: 2in, h: 3.5in, across: 3, down: 3, small: 7.5pt, code: 1.05in),
+  // (label: "Landscape 1", kind: "golden card", w: 2.629in, h: 1.625in, across: 3, down: 6, small: 6pt, code: 0.75in),
+  // (label: "Landscape 2", kind: "bank card", w: 3.375in, h: 2.125in, across: 2, down: 4, small: 7.5pt, code: 0.95in),
   (label: "Landscape 3", kind: "US card", w: 3.5in, h: 2in, across: 2, down: 5, small: 7.5pt, code: 0.95in),
 )
 #let bleed = 0.12in // color runs this far past the cut
@@ -53,9 +54,10 @@
 
 // One line for each look: its name, the color of the card (none is bare paper), the color of the words, the front and the back.
 // For another look, add a line.
+// Only the plain look is on. The dark one is kept on purpose: take the // off its line to print it too.
 #let themes = (
   (name: "Plain", card: none, ink: swatch("ink"), front: bordered(front), back: bordered(back(swatch("ink")))),
-  (name: "Dark", card: swatch("card"), ink: swatch("paper"), front: front, back: back(swatch("line"))),
+  // (name: "Dark", card: swatch("card"), ink: swatch("paper"), front: front, back: back(swatch("line"))),
 )
 
 // ---- A sheet ----
@@ -119,7 +121,7 @@
 // ---- The pages ----
 
 // The first page shows a front and a back of each look, full size.
-#page(margin: 0.75in, header: none, footer: none)[
+#page(margin: 0.65in, header: none, footer: none)[
   #mark-section(0)
   #text(size: 28pt, weight: "bold")[Business cards]
 
@@ -132,7 +134,7 @@
   #foot(0)
 ]
 
-#page(margin: 0.75in, header: none, footer: none)[
+#page(margin: 0.65in, header: none, footer: none)[
   #mark-section(1)
   #outline(title: [Table of Contents], depth: 2)
 

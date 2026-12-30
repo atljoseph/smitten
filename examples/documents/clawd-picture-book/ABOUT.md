@@ -14,4 +14,4 @@ Ten landscape pages: a cover, who is who, seven stories with one large picture a
 - 2026-12-25: The QR code opens the smitten page on GitHub, with the address printed under it.
 
 ## Review reports
-- None yet. The readers have not run.
+- 2026-12-28: a gate and the layout checker, in `v1/reviews/`. No answers were saved.

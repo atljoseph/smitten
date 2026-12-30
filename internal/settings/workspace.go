@@ -172,3 +172,22 @@ func Resolve(ws, doc, version string, builtIn, user *Layer, userFindings []rules
 	r.Findings = append(r.Findings, fs...)
 	return r, nil
 }
+
+// DocFile is the settings file --doc names, with its level: doc.smit.json for <doc>, and
+// manuscript.smit.json for <doc>/<version>. A doc or version that is not there is an error.
+func DocFile(ws, arg string) (string, Level, error) {
+	doc, version, _ := strings.Cut(arg, "/")
+	dir := DocDir(ws, doc)
+	file := filepath.Join(dir, "doc.smit.json")
+	if st, err := os.Stat(file); err != nil || st.IsDir() || doc == "" || strings.HasPrefix(doc, ".") {
+		return "", Doc, fmt.Errorf("the doc %q does not exist in %s", doc, ws)
+	}
+	if version == "" {
+		return file, Doc, nil
+	}
+	file = filepath.Join(dir, version, "manuscript.smit.json")
+	if _, err := os.Stat(file); err != nil {
+		return "", Manuscript, fmt.Errorf("the version %q does not exist in the doc %q", version, doc)
+	}
+	return file, Manuscript, nil
+}

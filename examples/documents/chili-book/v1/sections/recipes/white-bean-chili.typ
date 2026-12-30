@@ -41,4 +41,4 @@ Tips:
 
 - Chicken breast works in place of thighs. Check it at 20 minutes, because it dries out sooner.
 - This is the mildest chili in the book. Add a diced jalapeno for heat (see #link(<heat-and-spice>)[Heat and spice]).
-- For a thinner, soupier pot, use two cans of beans and 5 cups of stock.
+- For a thinner, soupier pot, use two cans of beans and 5 cups of stock, and skip step 5.

@@ -164,7 +164,7 @@ func TestShowByTier(t *testing.T) {
 		}
 	}
 	_, th, _ := e.run("themes", "show", "default", "--config", none)
-	for _, w := range []string{"default\nbuilt-in\n  files: template.typ, style.css, reference.docx, reference.pptx\n  makes: pdf, png, svg, html, docx, pptx, epub, md, adoc, txt\n", "  fonts: ", "  colors: "} {
+	for _, w := range []string{"default\nbuilt-in\n  files: template.typ, style.css, reference.pptx\n  makes: pdf, png, svg, html, pptx, epub, md, adoc, txt\n", "  fonts: ", "  colors: "} {
 		if !strings.Contains(th, w) {
 			t.Errorf("themes show lacks %q:\n%s", w, th)
 		}

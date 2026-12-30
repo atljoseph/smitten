@@ -159,9 +159,9 @@ func (j *job) docFormat(p *assemble.Prepared, format, dest string) (pics map[str
 			return nil, err
 		}
 		args = append(args, "--include-before-body", before, "--include-after-body", after, "--embed-resources")
-	case "docx", "pptx":
+	case "pptx":
 		args = append(args, outlineArgs(p.Text)...)
-		args = append(args, "--reference-doc", filepath.Join(j.themeDir, "reference."+format))
+		args = append(args, "--reference-doc", filepath.Join(j.themeDir, settings.ThemeFile(format)))
 	default:
 		more, err := j.textArgs(text)
 		if err != nil {
@@ -289,8 +289,8 @@ func (j *job) colorsCSS() string {
 }
 
 // markTodo turns what the lib's todo() gave Pandoc (a Div of class rect whose first block starts with
-// an empty span with the id smitten-todo) into a Div of class todo with the custom style Todo, so the
-// note keeps its bar in html (style.css) and in docx (the Todo style of reference.docx). Any other Div is left as it is.
+// an empty span with the id smitten-todo) into a Div of class todo, so the note keeps
+// its bar in html (style.css). Any other Div is left as it is.
 func markTodo(m map[string]any) {
 	if m["t"] != "Div" {
 		return
@@ -328,7 +328,7 @@ func markTodo(m map[string]any) {
 	}
 	para["c"] = inl[1:]
 	attr[1] = []any{"todo"}
-	attr[2] = []any{[]any{"custom-style", "Todo"}}
+	attr[2] = []any{}
 }
 
 var (

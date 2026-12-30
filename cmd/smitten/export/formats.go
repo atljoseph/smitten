@@ -35,7 +35,7 @@ func RunFormats(args []string, c cli.IO) int {
 		c.Errf("export formats list: takes only --json")
 		return 2
 	}
-	dir, looked := tools.Home{Env: c.Env, Executable: c.Executable}.FindItem("themes")
+	dir, looked := tools.Home{Env: c.Env, Executable: c.Executable, Temp: c.TempDir}.FindItem("themes")
 	if dir == "" {
 		c.Errf("export formats list: the themes folder was not found. Looked in: %s", strings.Join(looked, "; "))
 		return 2
@@ -52,7 +52,7 @@ func RunFormats(args []string, c cli.IO) int {
 			made[f] = append(made[f], e.Name())
 		}
 	}
-	for _, f := range []string{settings.Booklet, settings.BookletSeq} {
+	for _, f := range []string{settings.PDFBooklet, settings.PDFBookletSeq, settings.PNGBooklet, settings.PNGBookletSeq} {
 		made[f] = []string{"smit-default"} // the others set their own page, wider than tall
 	}
 	rows := []formatRow{}
@@ -91,5 +91,6 @@ func RunFormats(args []string, c cli.IO) int {
 		t.Rows = append(t.Rows, []string{r.Format, r.Program, file, in})
 	}
 	c.Table(t)
+	c.Outf("\nPage size: see \"Which size do I set?\" in smitten export man.\n")
 	return 0
 }

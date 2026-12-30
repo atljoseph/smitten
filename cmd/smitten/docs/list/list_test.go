@@ -39,7 +39,7 @@ func workspace(t *testing.T, srcDir string) string {
 	d := filepath.Join(ws, srcDir)
 	put(t, filepath.Join(d, "guide", "doc.smit.json"), `{"current": "v2"}`)
 	put(t, filepath.Join(d, "guide", "v1", "manuscript.smit.json"), `{"title": "Safe Cooking"}`)
-	put(t, filepath.Join(d, "guide", "v2", "manuscript.smit.json"), `{"title": "Safe Cooking, second", "date": "2027-01-01", "formats": {"docx": {}}}`)
+	put(t, filepath.Join(d, "guide", "v2", "manuscript.smit.json"), `{"title": "Safe Cooking, second", "date": "2027-01-01", "formats": {"pptx": {}}}`)
 	put(t, filepath.Join(d, "reading-list", "doc.smit.json"), `{"current": "v1"}`)
 	put(t, filepath.Join(d, "reading-list", "v1", "manuscript.smit.json"), `{"title": "Reading List"}`)
 	put(t, filepath.Join(ws, "exports", "guide", "guide-v2.pdf"), "x") // only guide v2 is exported
@@ -52,7 +52,7 @@ func table(name, ws, base string) string {
 	return name + "  " + ws + "\n\n" +
 		"DOC  VERSION  DATE  MAKES  TITLE\n" +
 		"guide  v1  -  " + base + "  Safe Cooking\n" +
-		"guide  v2 *  2027-01-01  " + base + ", docx  Safe Cooking, second\n" +
+		"guide  v2 *  2027-01-01  " + base + ", pptx  Safe Cooking, second\n" +
 		"reading-list  v1  -  " + base + "  Reading List\n\n" +
 		"* is the current version.\n"
 }
@@ -113,7 +113,7 @@ func TestListJSON(t *testing.T) {
 		t.Fatalf("exit %d, stderr %q, stdout %q, want %q", code, e, out, want)
 	}
 	_, out, _ = runList(t, ws, "second", "--json") // date and exports are present for guide v2
-	f2, _ := json.Marshal(append(builtIn(t), "docx"))
+	f2, _ := json.Marshal(append(builtIn(t), "pptx"))
 	want = `[{"doc":"guide","version":"v2","current":true,"title":"Safe Cooking, second","formats":` + string(f2) +
 		`,"date":"2027-01-01","exports":` + strconv.Quote(filepath.Join(ws, "exports", "guide")) + `}]` + "\n"
 	if out != want {

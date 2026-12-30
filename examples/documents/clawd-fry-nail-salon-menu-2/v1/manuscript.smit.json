@@ -1,0 +1,25 @@
+{
+  "assets": [
+    {
+      "alias": "local",
+      "path": "assets"
+    }
+  ],
+  "date": "2026-12-30",
+  "title": "Painted Nail Salon: every nail style",
+  "page": {
+    "header": false,
+    "footer": false
+  },
+  "formats": {
+    "pdf": {},
+    "md": {},
+    "html": false
+  },
+  "colors": {
+    "named": {
+      "carve": "#4a4038",
+      "crack": "#b9ad9f"
+    }
+  }
+}

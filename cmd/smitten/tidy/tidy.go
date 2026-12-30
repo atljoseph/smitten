@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"slices"
 	"sort"
 	"strings"
 
@@ -98,7 +99,7 @@ func Run(args []string, c cli.IO) int {
 				return 1
 			}
 			for _, f := range fs { // the folders of pictures and of pages
-				if i := strings.LastIndex(f, "-"); i < 0 || f[i+1:] != "assets" && !settings.ValidFormat(f[i+1:]) {
+				if !slices.ContainsFunc(append(settings.FormatList(), "assets"), func(what string) bool { return strings.HasSuffix(f, "-"+what) }) {
 					continue
 				}
 				if !addTmp(filepath.Join(dir, f)) {

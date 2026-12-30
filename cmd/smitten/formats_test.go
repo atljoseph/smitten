@@ -23,17 +23,20 @@ func TestExportFormatsList(t *testing.T) {
 	want := []string{
 		"FORMAT MADE BY THEME FILE THEMES",
 		"pdf Typst template.typ all",
-		"booklet Typst template.typ smit-default",
-		"booklet-seq Typst template.typ smit-default",
+		"pdf-booklet Typst template.typ smit-default",
+		"pdf-booklet-seq Typst template.typ smit-default",
 		"png Typst template.typ all",
+		"png-booklet Typst template.typ smit-default",
+		"png-booklet-seq Typst template.typ smit-default",
 		"svg Typst template.typ all",
 		"html Pandoc style.css all",
-		"docx Pandoc reference.docx smit-default",
 		"pptx Pandoc reference.pptx smit-default, smit-slides",
 		"epub Pandoc style.css all",
 		"md Pandoc none all",
 		"adoc Pandoc none all",
 		"txt Pandoc none all",
+		"",
+		"Page size: see \"Which size do I set?\" in smitten export man.",
 	}
 	if strings.Join(got, "\n") != strings.Join(want, "\n") {
 		t.Errorf("got\n%s\nwant\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"))
@@ -43,7 +46,7 @@ func TestExportFormatsList(t *testing.T) {
 		Format, Program, ThemeFile string
 		Themes                     []string
 	}
-	if err := json.Unmarshal([]byte(out), &rows); err != nil || code != 0 || len(rows) != 12 || rows[6].Format != "docx" || rows[6].Program != "Pandoc" || strings.Join(rows[6].Themes, ",") != "smit-default" {
+	if err := json.Unmarshal([]byte(out), &rows); err != nil || code != 0 || len(rows) != 13 || rows[8].Format != "pptx" || rows[8].Program != "Pandoc" || strings.Join(rows[8].Themes, ",") != "smit-default,smit-slides" {
 		t.Errorf("--json: %d %v %s", code, err, out)
 	}
 	if code, _, _ := e.run("export", "formats", "list", "extra"); code != 2 {

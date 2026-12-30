@@ -1,0 +1,53 @@
+{
+  "reviewer": "smit-reviewer-gate-combined",
+  "manuscriptHash": "5df6dfcbebcadc011e91bb6cdae8c417d9cccb300799222ef78d362f5437edcc",
+  "from": "iterate",
+  "reads": "export:png",
+  "findings": [
+    {
+      "where": "slide 8, heading \"All made with smitten\"",
+      "quote": "PAINTED NAIL SALON",
+      "issue": "The menu picture is too small on the slide. Its item lines (for example plain, shiny, full set, white tip) and its prices cannot be read at this size, so the picture looks like a blur of text. Turned down: The picture shows the look of a menu. The slide does not ask anybody to read it, and the menu itself is one link away.",
+      "fix": "Give the menu more height on the slide, or crop the picture to the header and a few lines, or export it larger so the item text reads at slide size.",
+      "severity": "must",
+      "hat": "smit-reviewer-gate-layout",
+      "decision": "reject"
+    },
+    {
+      "where": "slide 8, heading \"All made with smitten\"",
+      "quote": "https://github.com/atljoseph/smitten",
+      "issue": "The web address printed under the QR code on the certificate is far too small to read at slide size. Turned down: The certificate is shown for its look, as the menu is. The address is on the last slide, large.",
+      "fix": "Make the URL text larger in the certificate picture, or leave it out of the picture and rely on the QR code and the address on slide 13.",
+      "severity": "must",
+      "hat": "smit-reviewer-gate-layout",
+      "decision": "reject"
+    },
+    {
+      "where": "heading \"All made with smitten\" (two PowerPoint slides with the same title)",
+      "quote": "All made with smitten",
+      "issue": "In the PowerPoint version the four pictures are split over two slides with the same heading: the menu and book on one, the business cards and certificate on the next. The PDF keeps all four on one page, so the PowerPoint file runs to 15 slides against the PDF's 14 and the picture row breaks where it should not.",
+      "fix": "Fit all four pictures on one PowerPoint slide, for example by making them smaller or setting them in two rows, so the heading appears once.",
+      "severity": "should",
+      "hat": "smit-reviewer-gate-layout",
+      "decision": "accept"
+    },
+    {
+      "where": "Set it up once, slide 13",
+      "quote": "them.",
+      "issue": "The last line of the text holds one word. Turned down: a matter of taste, and every line can be read.",
+      "fix": "Widen the text column a little.",
+      "severity": "could",
+      "hat": "smit-reviewer-gate-layout",
+      "decision": "reject"
+    },
+    {
+      "where": "Pick the right kind, slide 7",
+      "quote": "a brochure, a booklet or a card",
+      "issue": "One cell of the table wraps to a second line, and the others do not. Turned down: a matter of taste.",
+      "fix": "Widen the left column or shorten the words.",
+      "severity": "could",
+      "hat": "smit-reviewer-gate-layout",
+      "decision": "reject"
+    }
+  ]
+}
